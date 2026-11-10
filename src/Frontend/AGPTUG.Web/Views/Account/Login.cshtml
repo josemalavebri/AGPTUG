@@ -1,0 +1,364 @@
+@{
+  Layout = "_AuthLayout";
+  ViewData["Title"] = "Iniciar sesión";
+}
+
+@section Styles {
+  <link rel="stylesheet" href="~/css/pages/auth/login.css" asp-append-version="true" />
+}
+
+<div class="login-page min-vh-100 w-100 d-flex align-items-center justify-content-center p-3" id="app"
+     data-page="pageLogin">
+
+  <div class="position-relative">
+
+    <!-- LOGIN -->
+
+    <div class="card login-card shadow-sm w-100">
+
+      <div class="card-body p-4 p-md-5">
+
+        <!-- BRAND -->
+
+        <div class="text-center mb-4">
+
+          <div class="brand-icon d-flex align-items-center justify-content-center mx-auto mb-3">
+            <i class="bi bi-headset fs-1 text-white"></i>
+          </div>
+
+          <h4 class="brand-title mb-2">
+            Bienvenido
+          </h4>
+
+          <p class="brand-subtitle mb-0">
+            Inicia sesión para acceder al sistema
+          </p>
+
+        </div>
+
+
+        <!-- ERROR -->
+
+        <div id="loginErrorAlert" class="alert alert-danger d-none py-2 px-3 mb-3 text-center" role="alert">
+        </div>
+
+
+        <!-- FORM -->
+
+        <form id="loginForm">
+
+          <!-- EMAIL -->
+
+          <div class="mb-3">
+
+            <label for="correo" class="form-label small fw-semibold">
+              Correo electrónico
+            </label>
+
+            <div class="input-group">
+
+              <span class="input-group-text">
+                <i class="bi bi-envelope"></i>
+              </span>
+
+              <input type="email" id="correo" name="correo" class="form-control" placeholder="ejemplo@correo.com"
+                     autocomplete="email" required />
+
+            </div>
+
+          </div>
+
+
+          <!-- PASSWORD -->
+
+          <div class="mb-4">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+              <label for="password" class="form-label small fw-semibold mb-2">
+                Contraseña
+              </label>
+
+              <a href="#" class="forgot-link mb-2">
+                ¿Olvidaste tu contraseña?
+              </a>
+
+            </div>
+
+            <div class="input-group">
+
+              <span class="input-group-text">
+                <i class="bi bi-lock"></i>
+              </span>
+
+              <input type="password" id="password" name="password" class="form-control"
+                     placeholder="Ingresa tu contraseña" autocomplete="current-password" required />
+
+              <button type="button" id="togglePassword" class="input-group-text password-toggle"
+                      title="Mostrar contraseña" aria-label="Mostrar contraseña">
+
+                <i id="passwordIcon" class="bi bi-eye"></i>
+
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- LOGIN -->
+
+          <button type="submit" id="loginButton" class="btn btn-primary btn-login w-100">
+
+            <i class="bi bi-box-arrow-in-right me-2"></i>
+            Iniciar sesión
+
+          </button>
+
+        </form>
+
+
+        <!-- FOOTER -->
+
+        <div class="text-center mt-4">
+
+          <span class="system-name">
+            Sistema de Tickets
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ACCESOS DE PRUEBA -->
+
+    <aside class="test-access-panel position-absolute top-50 start-100 translate-middle-y d-none d-xl-block ms-4">
+
+      <div class="test-access-header mb-3 pb-2">
+
+        <div class="small fw-semibold">
+          <i class="bi bi-key me-1"></i>
+          Accesos de prueba
+        </div>
+
+        <div class="text-muted small">
+          Utiliza cualquiera de estas cuentas
+        </div>
+
+      </div>
+
+
+      <div class="d-flex flex-column gap-2">
+
+
+        <!-- ADMIN -->
+
+        <div class="test-access-item p-2">
+
+          <div class="small fw-semibold mb-1">
+            Carlos Admin
+          </div>
+
+          <div class="d-flex align-items-center gap-2">
+
+            <i class="bi bi-envelope text-muted small"></i>
+
+            <span class="text-muted small text-truncate flex-grow-1">
+              carlos.admin@ug.edu.ec
+            </span>
+
+            <button type="button" class="btn btn-sm btn-outline-secondary copy-credential"
+                    data-copy="carlos.admin@ug.edu.ec" title="Copiar correo" aria-label="Copiar correo">
+
+              <i class="bi bi-copy"></i>
+
+            </button>
+
+          </div>
+
+          <div class="d-flex align-items-center gap-2 mt-1">
+
+            <i class="bi bi-lock text-muted small"></i>
+
+            <code class="small flex-grow-1">
+              Password123!
+            </code>
+
+            <button type="button" class="btn btn-sm btn-outline-secondary copy-credential" data-copy="Password123!"
+                    title="Copiar contraseña" aria-label="Copiar contraseña">
+
+              <i class="bi bi-copy"></i>
+
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- SUPERVISOR -->
+
+        <div class="test-access-item p-2">
+
+          <div class="small fw-semibold mb-1">
+            Lucía Supervisor
+          </div>
+
+          <div class="d-flex align-items-center gap-2">
+
+            <i class="bi bi-envelope text-muted small"></i>
+
+            <span class="text-muted small text-truncate flex-grow-1">
+              lucia.supervisor@ug.edu.ec
+            </span>
+
+            <button type="button" class="btn btn-sm btn-outline-secondary copy-credential"
+                    data-copy="lucia.supervisor@ug.edu.ec" title="Copiar correo" aria-label="Copiar correo">
+
+              <i class="bi bi-copy"></i>
+
+            </button>
+
+          </div>
+
+          <div class="d-flex align-items-center gap-2 mt-1">
+
+            <i class="bi bi-lock text-muted small"></i>
+
+            <code class="small flex-grow-1">
+              Password123!
+            </code>
+
+            <button type="button" class="btn btn-sm btn-outline-secondary copy-credential" data-copy="Password123!"
+                    title="Copiar contraseña" aria-label="Copiar contraseña">
+
+              <i class="bi bi-copy"></i>
+
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- TECNICO -->
+
+        <div class="test-access-item p-2">
+
+          <div class="small fw-semibold mb-1">
+            Mateo Técnico
+          </div>
+
+          <div class="d-flex align-items-center gap-2">
+
+            <i class="bi bi-envelope text-muted small"></i>
+
+            <span class="text-muted small text-truncate flex-grow-1">
+              mateo.tecnico@ug.edu.ec
+            </span>
+
+            <button type="button" class="btn btn-sm btn-outline-secondary copy-credential"
+                    data-copy="mateo.tecnico@ug.edu.ec" title="Copiar correo" aria-label="Copiar correo">
+
+              <i class="bi bi-copy"></i>
+
+            </button>
+
+          </div>
+
+          <div class="d-flex align-items-center gap-2 mt-1">
+
+            <i class="bi bi-lock text-muted small"></i>
+
+            <code class="small flex-grow-1">
+              Password123!
+            </code>
+
+            <button type="button" class="btn btn-sm btn-outline-secondary copy-credential" data-copy="Password123!"
+                    title="Copiar contraseña" aria-label="Copiar contraseña">
+
+              <i class="bi bi-copy"></i>
+
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- EMPLEADO -->
+
+        <div class="test-access-item p-2">
+
+          <div class="small fw-semibold mb-1">
+            Sofía Empleado
+          </div>
+
+          <div class="d-flex align-items-center gap-2">
+
+            <i class="bi bi-envelope text-muted small"></i>
+
+            <span class="text-muted small text-truncate flex-grow-1">
+              sofia.empleado@ug.edu.ec
+            </span>
+
+            <button type="button" class="btn btn-sm btn-outline-secondary copy-credential"
+                    data-copy="sofia.empleado@ug.edu.ec" title="Copiar correo" aria-label="Copiar correo">
+
+              <i class="bi bi-copy"></i>
+
+            </button>
+
+          </div>
+
+          <div class="d-flex align-items-center gap-2 mt-1">
+
+            <i class="bi bi-lock text-muted small"></i>
+
+            <code class="small flex-grow-1">
+              Password123!
+            </code>
+
+            <button type="button" class="btn btn-sm btn-outline-secondary copy-credential" data-copy="Password123!"
+                    title="Copiar contraseña" aria-label="Copiar contraseña">
+
+              <i class="bi bi-copy"></i>
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </aside>
+
+  </div>
+
+</div>
+
+<script>
+  document.querySelectorAll(".copy-credential").forEach(button => {
+
+    button.addEventListener("click", async () => {
+
+      const value = button.dataset.copy;
+
+      await navigator.clipboard.writeText(value);
+
+      const icon = button.querySelector("i");
+
+      icon.className = "bi bi-check";
+
+      setTimeout(() => {
+        icon.className = "bi bi-copy";
+      }, 1200);
+
+    });
+
+  });
+</script>

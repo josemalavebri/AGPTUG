@@ -1,0 +1,60 @@
+﻿@using SGTS.Web.Models.View
+@using SGTS.Web.Services.Layout
+
+@inject ILayoutPageViewModelFactory LayoutFactory
+
+@{
+  Layout = "_LayoutBase";
+  LayoutPageViewModel layoutModel = await LayoutFactory.CreateAsync();
+}
+
+@section Styles {
+  @RenderSection("Styles", required: false)
+}
+
+<!-- Layout Shell con utilidades Bootstrap -->
+<div id="appShell" class="d-flex min-vh-100 position-relative overflow-x-hidden">
+
+  <!-- Sidebar Lateral -->
+  <aside id="appSidebar" class="app-sidebar p-3 d-flex flex-column z-3">
+    <partial name="_Sidebar" model="layoutModel" />
+  </aside>
+
+  <!-- Overlay Responsive para Móviles -->
+  <div id="sidebarOverlay" class="sidebar-overlay position-fixed top-0 start-0 w-100 h-100 d-md-none z-2">
+  </div>
+
+  <!-- Área de Contenido Principal -->
+  <main class="content flex-grow-1 min-vw-0 d-flex flex-column">
+
+    <!-- Encabezado Superior -->
+    <header class="page-header px-4 py-3 bg-white border-bottom">
+      <div class="d-flex align-items-center gap-3">
+
+        <button id="sidebarToggle" type="button"
+                class="btn btn-outline-secondary d-inline-flex align-items-center justify-content-center p-0"
+                aria-label="Mostrar menú" aria-expanded="false">
+          <i class="bi bi-layout-sidebar"></i>
+        </button>
+
+        <div class="flex-grow-1">
+          <partial name="_PageHeader" model="layoutModel" />
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Área Variable del Sistema -->
+    <section class="app-content flex-grow-1 p-4">
+      <div class="app-content-container container-fluid p-0">
+        @RenderBody()
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+@section Scripts {
+  @RenderSection("Scripts", required: false)
+}
