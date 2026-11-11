@@ -19,25 +19,11 @@ app.UseAuthorization();
 app.MapStaticAssets();
 
 app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
-    .WithStaticAssets();
-
-app.MapControllerRoute(
     name: "error",
     pattern: "Error/{statusCode}",
     defaults: new
     {
         controller = "Error",
-        action = "Index"
-    });
-
-app.MapControllerRoute(
-    name: "root",
-    pattern: "",
-    defaults: new
-    {
-        controller = "Home",
         action = "Index"
     });
 
@@ -51,7 +37,8 @@ app.MapControllerRoute(
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    pattern: "{controller=Account}/{action=Login}")
+    .WithStaticAssets();
 
 
 app.Run();
