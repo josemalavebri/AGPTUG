@@ -1,14 +1,12 @@
+
 <Solution>
-  <Folder Name="/src/" />
-  <Folder Name="/src/Backend/">
-    <Project Path="src/Backend/AGPTUG.Api/AGPTUG.Api.csproj" />
-    <Project Path="src/Backend/AGPTUG.Bootstrapper/AGPTUG.Bootstrapper.csproj" />
-    <Project Path="src/Backend/AGPTUG.Business/AGPTUG.Business.csproj" />
-    <Project Path="src/Backend/AGPTUG.Data/AGPTUG.Data.csproj" />
-    <Project Path="src/Backend/AGPTUG.Models/AGPTUG.Models.csproj" />
-    <Project Path="src/Backend/AGPTUG.Shared/AGPTUG.Shared.csproj" />
-  </Folder>
-  <Folder Name="/src/Frontend/">
-    <Project Path="src/Frontend/AGPTUG.Web/AGPTUG.Web.csproj" />
+  <Folder Name="/src/">
+    <Project Path="src/AGPTUG.Api/AGPTUG.Api.csproj" />
+    <Project Path="src/AGPTUG.Bootstrapper/AGPTUG.Bootstrapper.csproj" />
+    <Project Path="src/AGPTUG.Business/AGPTUG.Business.csproj" />
+    <Project Path="src/AGPTUG.Data/AGPTUG.Data.csproj" />
+    <Project Path="src/AGPTUG.Models/AGPTUG.Models.csproj" />
+    <Project Path="src/AGPTUG.Shared/AGPTUG.Shared.csproj" />
+    <Project Path="src/AGPTUG.Web/AGPTUG.Web.csproj" />
   </Folder>
 </Solution>
