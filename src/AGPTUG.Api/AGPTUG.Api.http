@@ -1,3 +1,0 @@
-@Host = http://localhost:5034
-
-GET {{Host}}/api/Prueba

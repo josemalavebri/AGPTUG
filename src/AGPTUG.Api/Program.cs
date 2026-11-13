@@ -1,10 +1,11 @@
+// PROGRAM API
 using AGPTUG.Api;
-using AGPTUG.Bootstrapper;
-
+using AGPTUG.Business;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddApiServices(builder.Configuration);
-builder.Services.AddAGPTUG(builder.Configuration);
+builder.Services.AddBusiness();
+
 
 var app = builder.Build();
 

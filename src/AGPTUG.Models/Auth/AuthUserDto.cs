@@ -16,3 +16,4 @@ public class AuthUserDto
 
     public int? IdDepartamento { get; set; }
 }
+

@@ -2,7 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace AGPTUG.Business;
 
-public static class DependencyInjection
+public static class BusinessDependencyInjection
 {
     public static IServiceCollection AddBusiness(
         this IServiceCollection services)

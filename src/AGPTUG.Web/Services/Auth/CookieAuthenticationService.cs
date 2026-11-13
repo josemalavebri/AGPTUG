@@ -1,35 +1,67 @@
-using AGPTUG.Models.Auth;
-using AGPTUG.Web.Interfaces;
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authentication.Cookies;
-using System.Security.Claims;
 
 namespace AGPTUG.Web.Services.Auth;
 
 public sealed class CookieAuthenticationService(
-    IHttpContextAccessor httpContextAccessor) : ICookieAuthenticationService
+    IHttpContextAccessor httpContextAccessor,
+    IConfiguration configuration) : ICookieAuthenticationService
 {
-    private readonly IHttpContextAccessor _httpContextAccessor = httpContextAccessor;
+    private const string CookieName = "AGPTUG.AccessToken";
 
-    public async Task SignInAsync(AuthUserDto user)
+    private readonly IHttpContextAccessor _httpContextAccessor =
+        httpContextAccessor;
+
+    private readonly IConfiguration _configuration = configuration;
+
+    public Task SignInAsync(string token)
     {
-        var claims = new List<Claim>
+        var context = _httpContextAccessor.HttpContext
+            ?? throw new InvalidOperationException(
+                "No existe un contexto HTTP disponible.");
+
+        var cookieOptions = new CookieOptions
         {
-            new(ClaimTypes.NameIdentifier, user.IdUsuario.ToString()),
-            new(ClaimTypes.Name,$"{user.Nombre} {user.Apellido}"),
-            new(ClaimTypes.Email,user.Correo),
-            new(ClaimTypes.Role,user.Rol)
+            HttpOnly = true,
+            Secure = true,
+            SameSite = SameSiteMode.Lax,
+            Path = "/",
+            Expires = DateTimeOffset.UtcNow.AddMinutes(30),
+            IsEssential = true
         };
 
-        var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+        // Solo configurar Domain en producción.
+        var cookieDomain = _configuration["Authentication:CookieDomain"];
 
-        var principal = new ClaimsPrincipal(identity);
+        if (!string.IsNullOrWhiteSpace(cookieDomain))
+        {
+            cookieOptions.Domain = cookieDomain;
+        }
 
-        await _httpContextAccessor.HttpContext!.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
+        context.Response.Cookies.Append(
+            CookieName,
+            token,
+            cookieOptions);
+
+        return Task.CompletedTask;
     }
 
-    public async Task SignOutAsync()
+    public Task SignOutAsync()
     {
-        await _httpContextAccessor.HttpContext!.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+        var context = _httpContextAccessor.HttpContext
+            ?? throw new InvalidOperationException(
+                "No existe un contexto HTTP disponible.");
+
+        context.Response.Cookies.Delete(
+            CookieName,
+            new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = true,
+                SameSite = SameSiteMode.Lax,
+                Domain = _configuration["Authentication:CookieDomain"],
+                Path = "/"
+            });
+
+        return Task.CompletedTask;
     }
+    
 }

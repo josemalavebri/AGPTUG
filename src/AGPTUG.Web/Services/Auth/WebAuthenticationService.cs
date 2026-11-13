@@ -1,27 +1,29 @@
-/* using AGPTUG.Business.Interfaces;
+
 using AGPTUG.Models.Auth;
 using AGPTUG.Web.Interfaces;
 
-namespace AGPTUG.Web.Services;
+namespace AGPTUG.Web.Services.Auth;
 
 public sealed class WebAuthenticationService(
     IAuthService authService,
-    ICookieAuthenticationService cookieService) : IWebAuthenticationService
+    ICookieAuthenticationService cookieService)
+    : IWebAuthenticationService
 {
     private readonly IAuthService _authService = authService;
-    private readonly ICookieAuthenticationService _cookieService = cookieService;
+    private readonly ICookieAuthenticationService _cookieService =
+        cookieService;
 
     public async Task<AuthUserDto> LoginAsync(AuthUserRequestDto dto)
     {
-        var user = await _authService.LoginAsync(dto);
+        var response = await _authService.LoginAsync(dto);
 
-        await _cookieService.SignInAsync(user);
+        await _cookieService.SignInAsync(response.Token);
 
-        return user;
+        return response.Data;
     }
 
     public Task LogoutAsync()
     {
         return _cookieService.SignOutAsync();
     }
-} */
+}

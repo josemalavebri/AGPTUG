@@ -108,3 +108,9 @@ TestResults/
 *.prettierrc
 Tareas.md
 *.rest
+
+
+# ============================
+# NO IDENTIFICADO
+# ============================
+*.pem

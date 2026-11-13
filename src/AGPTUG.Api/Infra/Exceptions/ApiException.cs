@@ -1,7 +1,7 @@
 using AGPTUG.Shared.Enums;
 using AGPTUG.Shared.Exceptions;
 
-namespace AGPTUG.Api.Exceptions;
+namespace AGPTUG.Api.Infra.Exceptions;
 
 public sealed class ApiException : Exception, IApplicationException
 {

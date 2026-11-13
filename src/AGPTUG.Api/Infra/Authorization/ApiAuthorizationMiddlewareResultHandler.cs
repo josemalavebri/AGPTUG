@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Authorization.Policy;
 using AGPTUG.Shared.Enums;
 using AGPTUG.Api.Mappers;
 
-namespace AGPTUG.Api.Authorization;
+namespace AGPTUG.Api.Infra.Authorization;
 
 public sealed class AuthorizationMiddlewareResultHandler
     : IAuthorizationMiddlewareResultHandler

@@ -1,10 +1,10 @@
 using System.Security.Claims;
 using AGPTUG.Shared.Enums;
-using AGPTUG.Api.Exceptions;
+using AGPTUG.Api.Infra.Exceptions;
 
-namespace AGPTUG.Api.Security;
+namespace AGPTUG.Api.Services.User;
 
-public sealed class CurrentUser(
+public sealed class CurrentUserService(
     IHttpContextAccessor httpContextAccessor)
 {
     private readonly IHttpContextAccessor _httpContextAccessor =

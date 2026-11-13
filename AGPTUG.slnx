@@ -2,11 +2,10 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/AGPTUG.Api/AGPTUG.Api.csproj" />
-    <Project Path="src/AGPTUG.Bootstrapper/AGPTUG.Bootstrapper.csproj" />
     <Project Path="src/AGPTUG.Business/AGPTUG.Business.csproj" />
     <Project Path="src/AGPTUG.Data/AGPTUG.Data.csproj" />
     <Project Path="src/AGPTUG.Models/AGPTUG.Models.csproj" />
     <Project Path="src/AGPTUG.Shared/AGPTUG.Shared.csproj" />
     <Project Path="src/AGPTUG.Web/AGPTUG.Web.csproj" />
   </Folder>
-</Solution>
+</Solution> 

@@ -4,7 +4,7 @@ using AGPTUG.Shared.Exceptions;
 using AGPTUG.Api.Mappers;
 using AGPTUG.Api.Log;
 
-namespace AGPTUG.Api.Middleware;
+namespace AGPTUG.Api.Infra.Middleware;
 
 public class ExceptionMiddleware
 {
