@@ -1,0 +1,120 @@
+/* ==========================================
+  COMPONENTE: TICKET CARD
+  ========================================== */
+
+.ticket-card {
+  background-color: var(--color-bg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.ticket-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+
+/* ==========================================
+  TÍTULO
+  ========================================== */
+
+.ticket-card .ticket-title {
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+
+  transition: color var(--transition-fast);
+}
+
+.ticket-card .ticket-title:hover {
+  color: var(--color-brand);
+}
+
+
+/* ==========================================
+  DESCRIPCIÓN
+  ========================================== */
+
+.ticket-card .ticket-description {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+}
+
+
+/* ==========================================
+  METADATOS
+  ========================================== */
+
+.ticket-card .ticket-metadata {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+}
+
+.ticket-card .ticket-metadata i {
+  color: var(--color-text-tertiary);
+  transition: color var(--transition-fast);
+}
+
+.ticket-card:hover .ticket-metadata i {
+  color: var(--color-brand);
+}
+
+.ticket-card .ticket-category,
+.ticket-card .ticket-technician {
+  min-width: 0;
+}
+
+
+/* ==========================================
+  IDENTIFICADOR
+  ========================================== */
+
+.ticket-card .ticket-id {
+  color: var(--color-text-secondary);
+  background-color: var(--color-bg-subtle);
+  font-weight: var(--font-weight-medium);
+
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.ticket-card:hover .ticket-id {
+  color: var(--color-brand);
+  background-color: var(--color-brand-light);
+  border-color: var(--color-brand);
+}
+
+
+/* ==========================================
+  PIE
+  ========================================== */
+
+.ticket-card .ticket-updated {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+}
+
+
+/* ==========================================
+  SEPARADOR
+  ========================================== */
+
+.ticket-card hr {
+  opacity: 1;
+
+  transition: color var(--transition-fast);
+}
+
+.ticket-card:hover hr {
+  color: var(--color-border-strong);
+}

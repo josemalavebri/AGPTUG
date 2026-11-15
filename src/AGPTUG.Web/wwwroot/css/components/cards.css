@@ -1,0 +1,72 @@
+/* Tarjetas puramente estáticas e interactivas */
+.card {
+  background-color: var(--color-bg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.card-header {
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+.card-footer {
+  background-color: var(--color-bg-soft);
+  border-top: 1px solid var(--color-border);
+}
+
+.card-interactive {
+  cursor: pointer;
+}
+
+.card-interactive:hover {
+  border-color: var(--color-brand);
+  box-shadow: var(--shadow-md);
+}
+
+/* ==========================================
+   COMPONENTE: CARDS & FILTROS DE TICKETS
+   ========================================== */
+
+/* Tarjeta de Filtros */
+.card-filter {
+  background-color: #ffffff;
+  border-radius: var(--radius-lg, 0.5rem);
+  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.05));
+}
+
+.card-filter .input-group-text {
+  color: var(--color-text-muted, #64748b);
+  border-color: #cbd5e1;
+}
+
+.card-filter .form-control:focus+.input-group-text,
+.card-filter .input-group:focus-within .input-group-text {
+  border-color: var(--color-primary, #0d6efd);
+}
+
+/* Tarjetas Individuales de Ticket */
+.ticket-card {
+  transition: transform var(--transition-fast, 0.15s ease),
+    box-shadow var(--transition-fast, 0.15s ease);
+  border-radius: var(--radius-md, 0.375rem);
+  background-color: #ffffff;
+}
+
+.ticket-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md, 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)) !important;
+}
+
+.ticket-card .ticket-title {
+  color: var(--color-text-main, #1e293b);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ticket-card .ticket-title:hover {
+  color: var(--color-primary, #0d6efd);
+}

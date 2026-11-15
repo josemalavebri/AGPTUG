@@ -1,0 +1,42 @@
+/* Pintado de alertas estilo Fluent UI */
+.alert {
+  border: 1px solid var(--color-border);
+  border-left-width: 4px;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: var(--shadow-sm);
+}
+
+.alert-primary,
+.alert-info {
+  border-left-color: var(--color-brand);
+  background-color: var(--color-brand-light);
+  color: var(--color-text-accent);
+}
+
+.alert-success {
+  border-left-color: var(--color-success);
+  background-color: var(--color-success-bg);
+  color: #0e5e0e;
+}
+
+.alert-warning {
+  border-left-color: var(--color-warning);
+  background-color: var(--color-warning-bg);
+  color: #794f00;
+}
+
+.alert-danger {
+  border-left-color: var(--color-danger);
+  background-color: var(--color-danger-bg);
+  color: #a82023;
+}
+
+.alert .btn-close {
+  opacity: 0.6;
+  transition: opacity var(--transition-fast);
+}
+
+.alert .btn-close:hover {
+  opacity: 1;
+}

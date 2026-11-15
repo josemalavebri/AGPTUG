@@ -1,0 +1,110 @@
+/* ============================================================
+   TICKET CHAT
+   ============================================================ */
+
+
+/* ============================================================
+   TECHNICIAN MESSAGE
+   ============================================================ */
+
+.ticket-chat__message--technician .chat__message-role {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+
+/* ============================================================
+   USER MESSAGE
+   ============================================================ */
+
+.ticket-chat__message--user .chat__message-meta {
+  justify-content: flex-end;
+}
+
+
+/* ============================================================
+   USER BUBBLE
+   ============================================================ */
+
+.ticket-chat__message--user .chat__bubble {
+  border-radius: 14px 4px 14px 14px;
+
+  background-color: var(--color-primary-light);
+
+  border-color: transparent;
+}
+
+
+/* ============================================================
+   USER BUBBLE HOVER
+   ============================================================ */
+
+.ticket-chat__message--user .chat__bubble:hover {
+  background-color: var(--color-primary-light);
+
+  border-color: transparent;
+}
+
+
+/* ============================================================
+   TECHNICIAN BUBBLE TAIL
+   ============================================================ */
+
+.ticket-chat__message--technician .chat__bubble::before {
+  content: "";
+
+  position: absolute;
+
+  left: -6px;
+  bottom: 8px;
+
+  width: 10px;
+  height: 10px;
+
+  background-color: var(--color-surface-muted);
+
+  border-left: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+
+  transform: rotate(45deg);
+}
+
+
+/* ============================================================
+   USER BUBBLE TAIL
+   ============================================================ */
+
+.ticket-chat__message--user .chat__bubble::before {
+  content: "";
+
+  position: absolute;
+
+  right: -6px;
+  bottom: 8px;
+
+  width: 10px;
+  height: 10px;
+
+  background-color: var(--color-primary-light);
+
+  transform: rotate(45deg);
+}
+
+
+/* ============================================================
+   COMMENT INPUT
+   ============================================================ */
+
+.ticket-chat__input {
+  min-height: 105px;
+  resize: vertical;
+}
+
+
+/* ============================================================
+   COMMENT COUNTER
+   ============================================================ */
+
+#commentCounter {
+  font-size: 0.72rem;
+}

@@ -1,6 +1,8 @@
 
+using System.Security.Claims;
 using AGPTUG.Models.Auth;
 using AGPTUG.Web.Interfaces;
+using Microsoft.AspNetCore.Authentication.Cookies;
 
 namespace AGPTUG.Web.Services.Auth;
 
@@ -10,16 +12,27 @@ public sealed class WebAuthenticationService(
     : IWebAuthenticationService
 {
     private readonly IAuthService _authService = authService;
-    private readonly ICookieAuthenticationService _cookieService =
-        cookieService;
+    private readonly ICookieAuthenticationService _cookieService = cookieService;
 
     public async Task<AuthUserDto> LoginAsync(AuthUserRequestDto dto)
     {
-        var response = await _authService.LoginAsync(dto);
+        var user = await _authService.LoginAsync(dto);
 
-        await _cookieService.SignInAsync(response.Token);
+        var claims = new List<Claim>
+        {
+            new(ClaimTypes.NameIdentifier, user.IdUsuario.ToString()),
+            new(ClaimTypes.Name, user.Nombre),
+            new(ClaimTypes.Email, user.Correo),
+            new(ClaimTypes.Surname, user.Apellido)
+        };
 
-        return response.Data;
+        var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+
+        var principal = new ClaimsPrincipal(identity);
+
+        await _cookieService.SignInAsync(principal);
+
+        return user;
     }
 
     public Task LogoutAsync()

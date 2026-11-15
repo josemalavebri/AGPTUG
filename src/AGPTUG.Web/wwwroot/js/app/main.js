@@ -1,5 +1,4 @@
 import loader from "../components/ui/loader.js";
-import logout from "../auth/logout.js";
 import { initSidebar } from "../components/ui/sidebar.js";
 
 import { pages } from "./routes.js";
@@ -10,7 +9,6 @@ const getCurrentPage = () => {
 
 const initializeGlobalComponents = () => {
   loader.init();
-  logout.init();
   initSidebar();
 };
 

@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Authorization;
-using AGPTUG.Web.Constants;
 using AGPTUG.Web.Models.View;
 using AGPTUG.Web.Security;
 using System.Security.Claims;
+using AGPTUG.Shared.Constants;
 
 namespace AGPTUG.Web.Services.Layout;
 
@@ -30,13 +30,14 @@ public sealed class LayoutPageViewModelFactory
         var esTecnico =
             (await _authorizationService.AuthorizeAsync(
                 user,
-                AppPolicies.SoloTecnico))
-            .Succeeded;
+                AppPolicies.UsuarioAutenticado))
+            .Succeeded
+            && user.IsInRole("Tecnico");
 
         var esSupervisor =
             (await _authorizationService.AuthorizeAsync(
                 user,
-                AppPolicies.SoloSupervisor))
+                AppPolicies.AdministradorOSupervisor))
             .Succeeded;
 
         return new LayoutPageViewModel

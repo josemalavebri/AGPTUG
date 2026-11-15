@@ -1,7 +1,6 @@
 
 <Solution>
   <Folder Name="/src/">
-    <Project Path="src/AGPTUG.Api/AGPTUG.Api.csproj" />
     <Project Path="src/AGPTUG.Business/AGPTUG.Business.csproj" />
     <Project Path="src/AGPTUG.Data/AGPTUG.Data.csproj" />
     <Project Path="src/AGPTUG.Models/AGPTUG.Models.csproj" />

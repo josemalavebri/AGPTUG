@@ -1,0 +1,87 @@
+/* Aspecto visual de botones e interacciones */
+
+.btn {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--font-size-sm);
+
+  border-radius: var(--radius-md);
+
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+
+/* ==============================
+  Primary
+  ============================== */
+
+.btn-primary {
+  background-color: var(--color-brand);
+  border-color: var(--color-brand);
+  color: var(--color-text-inverse);
+}
+
+.btn-primary:hover,
+.btn-primary:active {
+  background-color: var(--color-brand-hover) !important;
+  border-color: var(--color-brand-hover) !important;
+  color: var(--color-text-inverse) !important;
+}
+
+.btn-primary:active {
+  background-color: var(--color-brand-active) !important;
+  border-color: var(--color-brand-active) !important;
+}
+
+
+/* ==============================
+  Secondary
+  ============================== */
+
+.btn-outline-secondary,
+.btn-secondary {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.btn-outline-secondary:hover,
+.btn-secondary:hover {
+  background-color: var(--color-bg-subtle) !important;
+  border-color: var(--color-border-strong) !important;
+  color: var(--color-text) !important;
+}
+
+
+/* ==============================
+  Ghost
+  ============================== */
+
+.btn-ghost {
+  background-color: transparent;
+  border: 1px solid transparent;
+  color: var(--color-text-secondary);
+}
+
+.btn-ghost:hover {
+  background-color: var(--color-bg-subtle);
+  color: var(--color-text);
+}
+
+
+/* ==============================
+  Tamaños
+  ============================== */
+
+.btn-sm {
+  font-size: var(--font-size-xs);
+  border-radius: var(--radius-sm);
+}
+
+.btn-lg {
+  font-size: var(--font-size-md);
+  border-radius: var(--radius-lg);
+}

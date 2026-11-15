@@ -1,0 +1,5 @@
+.ticket-form {
+  border: 0;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}

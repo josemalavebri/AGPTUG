@@ -1,7 +1,7 @@
 import authStorage from "./authStorage.js";
 
 const init = () => {
-  if (authStorage.isAuthenticated()) {
+  if (authStorage.hasUser()) {
     return true;
   }
 

@@ -1,31 +1,32 @@
-html {
-  font-size: 14px;
-}
+/* 1. Base y Tokens */
+@import "base/variables.css";
+@import "base/reset.css";
+@import "base/bootstrap-overrides.css";
+@import "base/typography.css";
+@import "base/utilities.css";
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
+/* 2. Layout */
+@import "layout/app-shell.css";
+@import "layout/header.css";
+@import "layout/sidebar.css";
+@import "layout/footer.css";
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
-
-body {
-  margin-bottom: 60px;
-}
-
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
-}
-
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
-}
+/* 3. Componentes UI */
+@import "components/alerts.css";
+@import "components/avatars.css";
+@import "components/badges.css";
+@import "components/buttons.css";
+@import "components/cards.css";
+@import "components/chats.css";
+@import "components/dropdowns.css";
+@import "components/empty-state.css";
+@import "components/file-preview.css";
+@import "components/forms.css";
+@import "components/loader.css";
+@import "components/modals.css";
+@import "components/pagination.css";
+@import "components/priority.css";
+@import "components/tables.css";
+@import "components/tabs.css";
+@import "components/toasts.css";
+@import "components/tooltips.css";

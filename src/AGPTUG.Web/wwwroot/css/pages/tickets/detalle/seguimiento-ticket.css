@@ -1,0 +1,285 @@
+/* ==========================================
+   SEGUIMIENTO
+   ========================================== */
+
+.ticket-followup {
+  overflow: hidden;
+
+  background-color: var(--color-bg);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  box-shadow: var(--shadow-sm);
+}
+
+
+/* ==========================================
+   CABECERA
+   ========================================== */
+
+.ticket-followup__header {
+  padding: 1.25rem 1.5rem;
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ticket-followup__heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+
+/* ==========================================
+   ICONO
+   ========================================== */
+
+.ticket-followup__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 2.25rem;
+
+  width: 2.25rem;
+  height: 2.25rem;
+
+  border-radius: var(--radius-md);
+
+  background-color: var(--color-brand-light);
+  color: var(--color-brand);
+
+  font-size: var(--font-size-sm);
+}
+
+
+/* ==========================================
+   TÍTULO
+   ========================================== */
+
+.ticket-followup__title {
+  margin: 0;
+
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+.ticket-followup__subtitle {
+  margin: 0.25rem 0 0;
+
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+}
+
+
+/* ==========================================
+   TIMELINE
+   ========================================== */
+
+.ticket-timeline {
+  position: relative;
+
+  padding: 1.5rem;
+}
+
+
+/* ==========================================
+   ITEM
+   ========================================== */
+
+.ticket-timeline__item {
+  position: relative;
+
+  display: flex;
+  gap: 1rem;
+
+  min-height: 90px;
+}
+
+
+/* ==========================================
+   LÍNEA DE CONEXIÓN
+   ========================================== */
+
+.ticket-timeline__item--connected::after {
+  content: "";
+
+  position: absolute;
+
+  top: 2rem;
+  bottom: 0;
+  left: 1rem;
+
+  width: 1px;
+
+  background-color: var(--color-border);
+}
+
+
+/* ==========================================
+   INDICADOR
+   ========================================== */
+
+.ticket-timeline__dot {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 2rem;
+
+  width: 2rem;
+  height: 2rem;
+
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+
+  background-color: var(--color-bg);
+  color: var(--color-text-tertiary);
+
+  font-size: var(--font-size-xs);
+}
+
+
+/* ==========================================
+   TIPOS DE ACTIVIDAD
+   ========================================== */
+
+.ticket-timeline__dot--status {
+  background-color: var(--color-brand-light);
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+}
+
+.ticket-timeline__dot--priority {
+  background-color: var(--color-warning-bg);
+  border-color: var(--color-warning);
+  color: var(--color-warning);
+}
+
+.ticket-timeline__dot--assignment {
+  background-color: var(--color-bg-soft);
+  border-color: var(--color-border-strong);
+  color: var(--color-text-accent);
+}
+
+
+/* ==========================================
+   CONTENIDO
+   ========================================== */
+
+.ticket-timeline__content {
+  flex: 1;
+  min-width: 0;
+
+  padding-bottom: 1.5rem;
+}
+
+
+/* ==========================================
+   ENCABEZADO DE ACTIVIDAD
+   ========================================== */
+
+.ticket-timeline__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+
+  gap: 1rem;
+}
+
+.ticket-timeline__title {
+  margin: 0;
+
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+
+/* ==========================================
+   USUARIO
+   ========================================== */
+
+.ticket-timeline__actor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+
+  margin-top: 0.35rem;
+
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+}
+
+.ticket-timeline__actor i {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+
+/* ==========================================
+   FECHA
+   ========================================== */
+
+.ticket-timeline__date {
+  flex-shrink: 0;
+
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+  white-space: nowrap;
+}
+
+
+/* ==========================================
+   DESCRIPCIÓN
+   ========================================== */
+
+.ticket-timeline__description {
+  margin: 0.65rem 0 0;
+
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+}
+
+
+/* ==========================================
+   ELEMENTO DESTACADO
+   ========================================== */
+
+.ticket-timeline__highlight {
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 576px) {
+
+  .ticket-followup__header {
+    padding: 1.25rem;
+  }
+
+  .ticket-timeline {
+    padding: 1.25rem;
+  }
+
+  .ticket-timeline__header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+}

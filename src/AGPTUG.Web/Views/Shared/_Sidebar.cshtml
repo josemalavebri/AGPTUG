@@ -13,7 +13,10 @@
   <!-- Navegación Principal (Toma el espacio restante y habilita scroll si excede el alto) -->
   <nav class="nav nav-pills flex-column gap-1 flex-grow-1 overflow-y-auto pe-1" aria-label="Navegación principal">
 
-    <a asp-controller="Tickets" asp-action="Explorador">
+
+    <a asp-controller="Tickets" asp-action="Explorador"
+       class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("Tickets", "Explorador")">
+      <i class="bi bi-ticket-detailed"></i>
       <span>Tesis</span>
     </a>
 

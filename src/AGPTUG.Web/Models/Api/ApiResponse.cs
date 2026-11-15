@@ -14,21 +14,17 @@ public class ApiResponse<T>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public T? Data { get; set; }
 
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? Token { get; set; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ErrorResponse? Error { get; set; }
 
     public static ApiResponse<T> Success(
         T? data = default,
-        Pagination? pagination = default,
-        string? token = default)
+        Pagination? pagination = default)
         => new()
         {
             Data = data,
             Pagination = pagination,
-            Token = token
         };
 
     public static ApiResponse<T> Fail(

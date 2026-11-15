@@ -1,0 +1,48 @@
+/* ==========================================
+   CAPA VISUAL DE DISEÑO: PAGE HEADER
+   ========================================== */
+
+/* Tipografía de Títulos */
+
+.page-title {
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  letter-spacing: -0.01em;
+}
+
+.page-subtitle {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+/* Identidad del Usuario */
+
+.user-name {
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+}
+
+.user-role {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+/* Avatar de Usuario */
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  background-color: var(--color-brand);
+  font-size: var(--font-size-sm);
+  letter-spacing: 0.5px;
+  user-select: none;
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.user-avatar:hover {
+  transform: scale(1.04);
+  box-shadow: var(--shadow-md) !important;
+}

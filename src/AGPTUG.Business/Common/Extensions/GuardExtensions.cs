@@ -1,0 +1,9 @@
+namespace AGPTUG.Business.Extensions;
+
+public static class GuardExtensions
+{
+    public static T EnsureFound<T>(this T? entity, string message) where T : class
+    {
+        return entity ?? throw new BusinessException(ErrorCode.NotFound, message);
+    }
+}

@@ -2,12 +2,12 @@ const ENV = "development";
 
 const CONFIG = {
   development: {
-    API_BASE_URL: "https://localhost:5273/api",
+    API_BASE_URL: "http://localhost:5273/api",
     TIMEOUT: 5000,
     ENABLE_LOGS: true,
   },
   production: {
-    API_BASE_URL: "https://api.dominio.com/api",
+    API_BASE_URL: "http://api.dominio.com/api",
     TIMEOUT: 5000,
     ENABLE_LOGS: false,
   },

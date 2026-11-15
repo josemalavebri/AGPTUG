@@ -1,0 +1,32 @@
+/* Estilizado cromático de tablas */
+
+.table {
+  color: var(--color-text);
+  border-color: var(--color-border);
+  font-size: var(--font-size-sm);
+}
+
+.table> :not(caption)>*>* {
+  background-color: transparent;
+  border-bottom-color: var(--color-border);
+}
+
+.table thead th {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  background-color: var(--color-bg-soft);
+  border-bottom: 2px solid var(--color-border-strong);
+  font-size: var(--font-size-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.table-hover tbody tr:hover {
+  background-color: var(--color-brand-light) !important;
+  color: var(--color-brand-active);
+}
+
+.table-striped>tbody>tr:nth-of-type(odd)>* {
+  background-color: var(--color-bg-soft);
+}

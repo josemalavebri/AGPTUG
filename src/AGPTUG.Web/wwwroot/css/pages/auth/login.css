@@ -1,0 +1,200 @@
+/* ==========================================
+   PAGE: AUTH / LOGIN
+   ========================================== */
+
+/* Asegura que el body no tape el gradiente en esta vista */
+
+body {
+  background-color: transparent !important;
+}
+
+/* ==========================================
+   CONTENEDOR PRINCIPAL
+   ========================================== */
+
+.login-page {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  background-color: #0f2b48 !important;
+  background-image:
+    radial-gradient(circle at 15% 20%,
+      rgba(59, 130, 246, 0.35) 0%,
+      transparent 45%),
+    radial-gradient(circle at 85% 80%,
+      rgba(99, 102, 241, 0.35) 0%,
+      transparent 45%),
+    linear-gradient(135deg,
+      #0f2b48 0%,
+      #0067b8 50%,
+      #0b1a2d 100%) !important;
+}
+
+/* Esferas decorativas abstractas de fondo */
+
+.login-page::before,
+.login-page::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.login-page::before {
+  top: -180px;
+  left: -150px;
+  width: 420px;
+  height: 420px;
+  background-color: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(4px);
+}
+
+.login-page::after {
+  right: -200px;
+  bottom: -220px;
+  width: 500px;
+  height: 500px;
+  background-color: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(4px);
+}
+
+/* ==========================================
+   CONTENEDOR Y TARJETA
+   ========================================== */
+
+.login-container {
+  max-width: 420px;
+  z-index: 2;
+}
+
+.login-card {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ==========================================
+   BRAND / ENCABEZADO
+   ========================================== */
+
+.brand-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-brand);
+  color: var(--color-text-inverse);
+  box-shadow: 0 8px 20px rgba(0, 103, 184, 0.3);
+}
+
+.brand-title {
+  color: var(--color-text);
+  font-family: var(--font-heading);
+}
+
+.brand-subtitle {
+  color: var(--color-text-secondary);
+}
+
+/* ==========================================
+   RECUPERACIÓN DE CONTRASEÑA
+   ========================================== */
+
+.forgot-link {
+  color: var(--color-brand);
+  font-size: var(--font-size-sm);
+  transition: color var(--transition-fast);
+}
+
+.forgot-link:hover {
+  color: var(--color-brand-hover);
+  text-decoration: underline;
+}
+
+/* ==========================================
+   CONTRASEÑA
+   ========================================== */
+
+.btn-toggle-password {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-tertiary);
+  background-color: var(--color-bg);
+}
+
+.btn-toggle-password:hover,
+.btn-toggle-password:focus {
+  background-color: var(--color-bg-subtle);
+  color: var(--color-brand);
+  border-color: var(--color-border-strong);
+}
+
+/* ==========================================
+   PIE DE TARJETA
+   ========================================== */
+
+.system-name {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+}
+
+/* ==========================================
+   PANEL DE ACCESOS DE PRUEBA
+   ========================================== */
+
+.test-access-panel {
+  width: 300px;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  box-shadow: var(--shadow-lg);
+  z-index: 2;
+}
+
+.test-access-header {
+  color: var(--color-text-secondary);
+  border-bottom-color: var(--color-border) !important;
+}
+
+.test-access-item {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.test-access-item:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.test-access-item code {
+  color: var(--color-brand-active);
+  background-color: var(--color-brand-light);
+  padding: 0.15rem 0.35rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+}
+
+/* ==========================================
+   BOTÓN ICONO
+   ========================================== */
+
+.btn-icon {
+  padding: 0.15rem 0.35rem;
+  font-size: var(--font-size-xs);
+  line-height: 1;
+  color: var(--color-text-tertiary);
+  border-color: transparent;
+  background: transparent;
+}
+
+.btn-icon:hover {
+  color: var(--color-brand);
+  background-color: var(--color-bg-subtle);
+}

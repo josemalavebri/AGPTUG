@@ -1,0 +1,30 @@
+/* Paginación de tablas y exploradores */
+
+.page-link {
+  color: var(--color-text-secondary);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.page-link:hover {
+  color: var(--color-brand-active);
+  background-color: var(--color-bg-subtle);
+  border-color: var(--color-border-strong);
+}
+
+.page-item.active .page-link {
+  color: var(--color-text-inverse);
+  background-color: var(--color-brand);
+  border-color: var(--color-brand);
+}
+
+.page-item.disabled .page-link {
+  color: var(--color-text-tertiary);
+  background-color: var(--color-bg-subtle);
+  border-color: var(--color-border);
+}

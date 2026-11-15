@@ -1,87 +1,194 @@
+import authService from "../../services/authService.js";
+import alertUI from "./alert.js";
+
 /**
- * Control del Sidebar (Mobile Offcanvas & Desktop Collapse)
+ * Configuración
  */
-export function initSidebar() {
-  const appShell = document.querySelector("#appShell");
-  const sidebar = document.querySelector(".app-sidebar");
-  const sidebarToggle = document.querySelector("#sidebarToggle");
 
-  if (!appShell || !sidebar || !sidebarToggle) return;
+const MOBILE_BREAKPOINT = 767.98;
 
-  const mobileBreakpoint = 767.98;
+const SELECTORS = {
+  appShell: "#appShell",
+  sidebar: ".app-sidebar",
+  toggle: "#sidebarToggle",
+  logout: "#logoutButton",
+};
 
-  const isMobile = () =>
-    window.matchMedia(`(max-width: ${mobileBreakpoint}px)`).matches;
+const CLASSES = {
+  mobileOpen: "sidebar-mobile-open",
+  desktopCollapsed: "sidebar-collapsed",
+};
 
-  const isMobileSidebarOpen = () =>
-    appShell.classList.contains("sidebar-mobile-open");
+const ICONS = {
+  open: "bi bi-layout-sidebar-inset",
+  closed: "bi bi-layout-sidebar",
+};
 
-  const updateButton = (isOpen) => {
-    sidebarToggle.setAttribute("aria-expanded", String(isOpen));
-    sidebarToggle.setAttribute(
-      "aria-label",
-      isOpen ? "Ocultar menú" : "Mostrar menú",
-    );
+const LABELS = {
+  open: "Ocultar menú",
+  closed: "Mostrar menú",
+};
 
-    const icon = sidebarToggle.querySelector("i");
+/**
+ * Control del Sidebar
+ * Mobile Offcanvas & Desktop Collapse
+ */
+
+const setupSidebar = () => {
+  const appShell = document.querySelector(SELECTORS.appShell);
+  const sidebar = document.querySelector(SELECTORS.sidebar);
+  const toggle = document.querySelector(SELECTORS.toggle);
+
+  if (!appShell || !sidebar || !toggle) return;
+
+  const mediaQuery = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`);
+
+  // Estado
+
+  const isMobile = () => mediaQuery.matches;
+
+  const isMobileOpen = () => appShell.classList.contains(CLASSES.mobileOpen);
+
+  const isDesktopCollapsed = () =>
+    appShell.classList.contains(CLASSES.desktopCollapsed);
+
+  // Interfaz
+
+  const updateToggle = (isExpanded) => {
+    toggle.setAttribute("aria-expanded", String(isExpanded));
+    toggle.setAttribute("aria-label", isExpanded ? LABELS.open : LABELS.closed);
+
+    const icon = toggle.querySelector("i");
+
     if (icon) {
-      icon.className = isOpen
-        ? "bi bi-layout-sidebar-inset"
-        : "bi bi-layout-sidebar";
+      icon.className = isExpanded ? ICONS.open : ICONS.closed;
     }
   };
 
-  const closeMobileSidebar = () => {
-    if (!isMobile()) return;
-    appShell.classList.remove("sidebar-mobile-open");
-    updateButton(false);
+  // Estado del Sidebar
+
+  const openMobile = () => {
+    appShell.classList.add(CLASSES.mobileOpen);
+    updateToggle(true);
+  };
+
+  const closeMobile = () => {
+    appShell.classList.remove(CLASSES.mobileOpen);
+    updateToggle(false);
+  };
+
+  const toggleMobile = () => {
+    if (isMobileOpen()) {
+      closeMobile();
+      return;
+    }
+
+    openMobile();
+  };
+
+  const toggleDesktop = () => {
+    appShell.classList.toggle(CLASSES.desktopCollapsed);
+    updateToggle(!isDesktopCollapsed());
   };
 
   const toggleSidebar = () => {
     if (isMobile()) {
-      const isOpen = appShell.classList.toggle("sidebar-mobile-open");
-      updateButton(isOpen);
+      toggleMobile();
       return;
     }
 
-    const isCollapsed = appShell.classList.toggle("sidebar-collapsed");
-    updateButton(!isCollapsed);
+    toggleDesktop();
   };
 
-  /* Event Listeners */
-  sidebarToggle.addEventListener("click", (event) => {
+  // Eventos
+
+  const handleToggleClick = (event) => {
     event.stopPropagation();
     toggleSidebar();
-  });
+  };
 
-  /* Clic fuera en móviles */
-  document.addEventListener("click", (event) => {
-    if (!isMobile() || !isMobileSidebarOpen()) return;
+  const handleOutsideClick = (event) => {
+    if (!isMobile() || !isMobileOpen()) return;
 
     const clickedInsideSidebar = sidebar.contains(event.target);
-    const clickedToggle = sidebarToggle.contains(event.target);
+    const clickedToggle = toggle.contains(event.target);
 
     if (!clickedInsideSidebar && !clickedToggle) {
-      closeMobileSidebar();
+      closeMobile();
     }
-  });
+  };
 
-  /* Tecla Escape */
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && isMobileSidebarOpen()) {
-      closeMobileSidebar();
+  const handleKeydown = (event) => {
+    if (event.key === "Escape" && isMobileOpen()) {
+      closeMobile();
     }
-  });
+  };
 
-  /* Manejo de Resize */
-  window.addEventListener("resize", () => {
-    if (!isMobile()) {
-      appShell.classList.remove("sidebar-mobile-open");
-      updateButton(!appShell.classList.contains("sidebar-collapsed"));
+  const handleBreakpointChange = (event) => {
+    if (event.matches) {
+      appShell.classList.remove(CLASSES.desktopCollapsed);
+      updateToggle(isMobileOpen());
       return;
     }
 
-    appShell.classList.remove("sidebar-collapsed");
-    updateButton(isMobileSidebarOpen());
+    appShell.classList.remove(CLASSES.mobileOpen);
+    updateToggle(!isDesktopCollapsed());
+  };
+
+  // Inicialización
+
+  toggle.addEventListener("click", handleToggleClick);
+  document.addEventListener("click", handleOutsideClick);
+  document.addEventListener("keydown", handleKeydown);
+  mediaQuery.addEventListener("change", handleBreakpointChange);
+
+  handleBreakpointChange(mediaQuery);
+};
+
+/**
+ * Cierre de sesión
+ */
+
+const initLogout = () => {
+  const logoutButton = document.querySelector(SELECTORS.logout);
+
+  if (!logoutButton) return;
+
+  logoutButton.addEventListener("click", handleLogoutClick);
+};
+
+const handleLogoutClick = async (event) => {
+  event.preventDefault();
+
+  const confirmed = await alertUI.confirm({
+    title: "Cerrar sesión",
+    message: "¿Desea cerrar sesión?",
+    confirmText: "Sí, cerrar sesión",
+    cancelText: "Cancelar",
   });
-}
+
+  if (!confirmed) return;
+
+  try {
+    await authService.logout();
+
+    window.location.href = "/Account/Login";
+  } catch (error) {
+    const message = error?.userMessage || "No se pudo cerrar la sesión.";
+
+    alertUI.toast(message, "warning");
+  }
+};
+
+/**
+ * Inicialización del componente
+ */
+
+export const initSidebar = () => {
+  setupSidebar();
+  initLogout();
+};
+
+export default {
+  init: setupSidebar,
+};

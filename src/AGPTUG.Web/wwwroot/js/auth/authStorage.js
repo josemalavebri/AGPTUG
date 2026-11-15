@@ -1,67 +1,33 @@
-const STORAGE_KEY = "AGPTUG_session";
+const STORAGE_KEY = "AGPTUG_user";
 
-const setSession = (data, token) => {
-  const session = {
-    user: data,
-    token,
-  };
-
-  sessionStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+const setUser = (user) => {
+  sessionStorage.setItem(STORAGE_KEY, JSON.stringify(user));
 };
 
-const getSession = () => {
-  const session = sessionStorage.getItem(STORAGE_KEY);
+const getUser = () => {
+  const user = sessionStorage.getItem(STORAGE_KEY);
 
-  if (!session) {
+  if (!user) {
     return null;
   }
 
   try {
-    return JSON.parse(session);
+    return JSON.parse(user);
   } catch {
-    removeSession();
+    removeUser();
     return null;
   }
 };
 
-const getUser = () => {
-  const session = getSession();
+const hasUser = () => getUser() !== null;
 
-  return session?.user ?? null;
-};
-
-const getToken = () => {
-  const session = getSession();
-
-  return session?.token ?? null;
-};
-
-const getAuthorizationHeader = () => {
-  const token = getToken();
-
-  if (!token) {
-    return {};
-  }
-
-  return {
-    Authorization: `Bearer ${token}`,
-  };
-};
-
-const isAuthenticated = () => {
-  return getToken() !== null;
-};
-
-const removeSession = () => {
+const removeUser = () => {
   sessionStorage.removeItem(STORAGE_KEY);
 };
 
 export default {
-  setSession,
-  getSession,
+  setUser,
   getUser,
-  getToken,
-  getAuthorizationHeader,
-  isAuthenticated,
-  removeSession,
+  hasUser,
+  removeUser,
 };

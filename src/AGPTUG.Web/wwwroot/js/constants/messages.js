@@ -27,7 +27,6 @@ export const MESSAGES = {
     CONCURRENCY: "El registro fue modificado por otro usuario",
 
     INVALID_CREDENTIALS: "Correo o contraseña incorrectos",
-    INVALID_TOKEN: "El token de autenticación no es válido",
 
     INTERNAL: "Error interno del servidor",
   },

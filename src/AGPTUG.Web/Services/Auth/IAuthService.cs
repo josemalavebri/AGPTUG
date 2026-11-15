@@ -1,56 +1,27 @@
-
 using AGPTUG.Models.Auth;
-using System.Net;
-using System.Net.Http.Json;
-
-using AGPTUG.Models.Auth;
-using AGPTUG.Web.Interfaces;
 
 namespace AGPTUG.Web.Services.Auth;
 
-
-
-
-public class AuthResponseDto
-{
-    public AuthUserDto Data { get; set; } = null!;
-
-    public string Token { get; set; } = null!;
-}
-
 public interface IAuthService
 {
-    Task<AuthResponseDto> LoginAsync(AuthUserRequestDto dto);
+    Task<AuthUserDto> LoginAsync(AuthUserRequestDto dto);
 }
 
-
-
-
-
-public sealed class AuthService(
-    HttpClient httpClient) : IAuthService
+public sealed class MockAuthService : IAuthService
 {
-    private readonly HttpClient _httpClient = httpClient;
-
-    public async Task<AuthResponseDto> LoginAsync(
-        AuthUserRequestDto dto)
+    public Task<AuthUserDto> LoginAsync(AuthUserRequestDto dto)
     {
-        var response = await _httpClient.PostAsJsonAsync(
-            "api/auth/login",
-            dto);
-
-        if (response.StatusCode == HttpStatusCode.Unauthorized)
+        var user = new AuthUserDto
         {
-            throw new UnauthorizedAccessException(
-                "Las credenciales proporcionadas son incorrectas.");
-        }
+            IdUsuario = 1,
+            Nombre = "Usuario",
+            Apellido = "Administrador",
+            Correo = dto.Correo,
+            IdRol = 1,
+            Rol = "Administrador",
+            IdDepartamento = null
+        };
 
-        response.EnsureSuccessStatusCode();
-
-        var result = await response.Content.ReadFromJsonAsync<AuthResponseDto>();
-
-        return result
-            ?? throw new InvalidOperationException(
-                "La API devolvió una respuesta de autenticación vacía.");
+        return Task.FromResult(user);
     }
 }

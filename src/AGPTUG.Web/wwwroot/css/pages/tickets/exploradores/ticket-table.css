@@ -1,0 +1,97 @@
+/* ============================================================
+  TICKET ID
+  ============================================================ */
+
+.ticket-id {
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+
+/* ============================================================
+  TICKET TITLE
+  ============================================================ */
+
+.ticket-title {
+  display: block;
+  max-width: 300px;
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* ============================================================
+  TICKET STATUS
+  ============================================================ */
+
+.ticket-status {
+  white-space: nowrap;
+}
+
+
+/* ============================================================
+  TICKET CATEGORY
+  ============================================================ */
+
+.ticket-category {
+  color: var(--color-text-secondary);
+  font-size: 0.825rem;
+  white-space: nowrap;
+}
+
+
+/* ============================================================
+  TICKET PRIORITY
+  ============================================================ */
+
+.ticket-priority {
+  font-size: 0.825rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+
+/* ============================================================
+  TICKET TECHNICIAN
+  ============================================================ */
+
+.ticket-technician {
+  max-width: 160px;
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  font-size: 0.825rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* ============================================================
+  TICKET DATE
+  ============================================================ */
+
+.ticket-date {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+
+/* ============================================================
+  TICKET ACTIONS
+  ============================================================ */
+
+.ticket-actions {
+  white-space: nowrap;
+}
+
+.ticket-actions .btn {
+  font-size: 0.8rem;
+  font-weight: 500;
+}

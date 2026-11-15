@@ -1,0 +1,33 @@
+/* Menús desplegables y contextuales */
+
+.dropdown-menu {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.dropdown-item {
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background-color: var(--color-bg-subtle);
+  color: var(--color-brand-active);
+}
+
+.dropdown-item.active,
+.dropdown-item:active {
+  background-color: var(--color-brand-light);
+  color: var(--color-brand-active);
+}
+
+.dropdown-divider {
+  border-top: 1px solid var(--color-border);
+}

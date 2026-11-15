@@ -1,6 +1,53 @@
 import { TIMEOUT } from "../constants/config.js";
 import errors from "./errors.js";
 
+// ─── URL ─────────────────────────────────────────────
+
+function buildUrl(url, params) {
+  if (!params || Object.keys(params).length === 0) {
+    return url;
+  }
+
+  const query = new URLSearchParams(params).toString();
+
+  return `${url}?${query}`;
+}
+
+// ─── Request ─────────────────────────────────────────
+
+function buildHeaders(headers = {}) {
+  return { ...headers };
+}
+
+function buildBody(body, headers) {
+  if (body == null) {
+    return undefined;
+  }
+
+  if (body instanceof FormData) {
+    return body;
+  }
+
+  if (!headers["Content-Type"]) {
+    headers["Content-Type"] = "application/json";
+  }
+
+  return JSON.stringify(body);
+}
+
+function buildRequestOptions(method, body, config = {}) {
+  const headers = buildHeaders(config.headers);
+
+  return {
+    method,
+    credentials: "same-origin",
+    headers,
+    body: buildBody(body, headers),
+  };
+}
+
+// ─── Transport ───────────────────────────────────────
+
 async function fetchWithTimeout(url, options = {}, timeout = TIMEOUT) {
   const controller = new AbortController();
 
@@ -28,23 +75,28 @@ async function fetchWithTimeout(url, options = {}, timeout = TIMEOUT) {
   }
 }
 
-async function handleResponse(response) {
+// ─── Response ────────────────────────────────────────
+
+async function parseResponse(response) {
   if (response.status === 204) {
     return null;
   }
 
   const contentType = response.headers.get("content-type");
 
-  let data = null;
-
-  if (contentType?.includes("application/json")) {
-    try {
-      data = await response.json();
-    } catch {
-      // La respuesta indicaba JSON,
-      // pero el cuerpo no pudo ser interpretado.
-    }
+  if (!contentType?.includes("application/json")) {
+    return null;
   }
+
+  try {
+    return await response.json();
+  } catch {
+    return null;
+  }
+}
+
+async function handleResponse(response) {
+  const data = await parseResponse(response);
 
   if (!response.ok) {
     throw errors.createBackendError(response.status, data);
@@ -53,38 +105,19 @@ async function handleResponse(response) {
   return data;
 }
 
+// ─── Execution ───────────────────────────────────────
+
 async function execute(method, url, body = null, config = {}) {
-  let finalUrl = url;
+  const finalUrl = buildUrl(url, config.params);
 
-  if (config.params && Object.keys(config.params).length > 0) {
-    const query = new URLSearchParams(config.params).toString();
-
-    finalUrl += `?${query}`;
-  }
-
-  const options = {
-    method,
-    headers: {
-      ...(config.headers || {}),
-    },
-  };
-
-  if (body != null) {
-    if (body instanceof FormData) {
-      options.body = body;
-    } else {
-      options.body = JSON.stringify(body);
-
-      if (!options.headers["Content-Type"]) {
-        options.headers["Content-Type"] = "application/json";
-      }
-    }
-  }
+  const options = buildRequestOptions(method, body, config);
 
   const response = await fetchWithTimeout(finalUrl, options);
 
   return handleResponse(response);
 }
+
+// ─── HTTP Methods ────────────────────────────────────
 
 function get(url, config) {
   return execute("GET", url, null, config);

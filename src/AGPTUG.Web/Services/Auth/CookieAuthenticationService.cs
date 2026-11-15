@@ -1,47 +1,34 @@
+using System.Security.Claims;
+
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 
 namespace AGPTUG.Web.Services.Auth;
 
 public sealed class CookieAuthenticationService(
-    IHttpContextAccessor httpContextAccessor,
-    IConfiguration configuration) : ICookieAuthenticationService
+    IHttpContextAccessor httpContextAccessor)
+    : ICookieAuthenticationService
 {
-    private const string CookieName = "AGPTUG.AccessToken";
-
     private readonly IHttpContextAccessor _httpContextAccessor =
         httpContextAccessor;
 
-    private readonly IConfiguration _configuration = configuration;
-
-    public Task SignInAsync(string token)
+    public Task SignInAsync(ClaimsPrincipal principal)
     {
         var context = _httpContextAccessor.HttpContext
             ?? throw new InvalidOperationException(
                 "No existe un contexto HTTP disponible.");
 
-        var cookieOptions = new CookieOptions
+        var properties = new AuthenticationProperties
         {
-            HttpOnly = true,
-            Secure = true,
-            SameSite = SameSiteMode.Lax,
-            Path = "/",
-            Expires = DateTimeOffset.UtcNow.AddMinutes(30),
-            IsEssential = true
+            IsPersistent = true,
+            AllowRefresh = true,
+            ExpiresUtc = DateTimeOffset.UtcNow.AddMinutes(30)
         };
 
-        // Solo configurar Domain en producción.
-        var cookieDomain = _configuration["Authentication:CookieDomain"];
-
-        if (!string.IsNullOrWhiteSpace(cookieDomain))
-        {
-            cookieOptions.Domain = cookieDomain;
-        }
-
-        context.Response.Cookies.Append(
-            CookieName,
-            token,
-            cookieOptions);
-
-        return Task.CompletedTask;
+        return context.SignInAsync(
+            CookieAuthenticationDefaults.AuthenticationScheme,
+            principal,
+            properties);
     }
 
     public Task SignOutAsync()
@@ -50,18 +37,7 @@ public sealed class CookieAuthenticationService(
             ?? throw new InvalidOperationException(
                 "No existe un contexto HTTP disponible.");
 
-        context.Response.Cookies.Delete(
-            CookieName,
-            new CookieOptions
-            {
-                HttpOnly = true,
-                Secure = true,
-                SameSite = SameSiteMode.Lax,
-                Domain = _configuration["Authentication:CookieDomain"],
-                Path = "/"
-            });
-
-        return Task.CompletedTask;
+        return context.SignOutAsync(
+            CookieAuthenticationDefaults.AuthenticationScheme);
     }
-    
 }

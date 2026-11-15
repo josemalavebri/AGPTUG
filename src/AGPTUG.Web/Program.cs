@@ -1,51 +1,46 @@
-// PROGRAM WEB
+
 using AGPTUG.Web;
+using AGPTUG.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllersWithViews();
-
+// Registro de dependencias
 builder.Services.AddWebServices(builder.Configuration);
+builder.Services.AddDataServices(builder.Configuration);
 
 var app = builder.Build();
 
+// Configuración de errores
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
 }
 
+// Pipeline HTTP
 app.UseHttpsRedirection();
+
 app.UseRouting();
 
 app.UseAuthentication();
 app.UseAuthorization();
-
+// Archivos estáticos
 app.MapStaticAssets();
 
-app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
-    .WithStaticAssets();
+// Controladores con rutas por atributos
+app.MapControllers();
 
+// Ruta para errores
 app.MapControllerRoute(
     name: "error",
-    pattern: "Error/{statusCode}",
+    pattern: "Error/{statusCode:int}",
     defaults: new
     {
         controller = "Error",
         action = "Index"
     });
 
-app.MapControllerRoute(
-    name: "root",
-    pattern: "",
-    defaults: new
-    {
-        controller = "Home",
-        action = "Index"
-    });
-
+// Ruta de autenticación
 app.MapControllerRoute(
     name: "auth",
     pattern: "Auth/{action=Login}",
@@ -54,8 +49,10 @@ app.MapControllerRoute(
         controller = "Account"
     });
 
+// Ruta convencional predeterminada
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    pattern: "{controller=Home}/{action=Index}/{id?}")
+    .WithStaticAssets();
 
 app.Run();

@@ -1,0 +1,27 @@
+
+
+.distribution-view .table tr {
+  vertical-align: middle;
+}
+
+.distribution-view .ticket-id {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted, #6c757d);
+  letter-spacing: 0.3px;
+}
+
+.distribution-view .ticket-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text);
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.distribution-view .technician-select {
+  font-size: 0.85rem;
+  min-width: 150px;
+}

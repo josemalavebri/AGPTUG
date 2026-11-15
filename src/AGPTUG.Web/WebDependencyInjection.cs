@@ -1,8 +1,7 @@
 
-using System.Text;
 using System.Text.Json.Serialization;
-
-using AGPTUG.Web.Authorization;
+using AGPTUG.Shared.Constants;
+using AGPTUG.Web.Infra.Filters;
 using AGPTUG.Web.Interfaces;
 using AGPTUG.Web.Security;
 using AGPTUG.Web.Services;
@@ -10,59 +9,104 @@ using AGPTUG.Web.Services.Auth;
 using AGPTUG.Web.Services.Context;
 using AGPTUG.Web.Services.Layout;
 
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.IdentityModel.Tokens;
 
 namespace AGPTUG.Web;
 
 public static class WebDependencyInjection
 {
-    private const string AuthenticationScheme = "ApiBearer";
-    private const string JwtCookieName = "AGPTUG.AccessToken";
-
     public static IServiceCollection AddWebServices(
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        // Servicios generales
+        services.AddWebInfrastructure();
+        services.AddWebContext();
+        services.AddWebAuthentication();
+        services.AddWebAuthorization();
+        services.AddWebLayout();
+        services.AddWebMvc();
+
+        return services;
+    }
+
+    private static IServiceCollection AddWebInfrastructure(
+        this IServiceCollection services)
+    {
         services.AddSingleton<ExceptionLoggingService>();
+
         services.AddHttpContextAccessor();
 
-        // Contexto del usuario y de la solicitud
+        return services;
+    }
+
+    private static IServiceCollection AddWebContext(
+        this IServiceCollection services)
+    {
+
         services.AddScoped<ICurrentHttpContext, CurrentHttpContext>();
         services.AddScoped<ICurrentPrincipal, CurrentPrincipal>();
         services.AddScoped<CurrentUser>();
 
-        // Autenticación
-        var apiBaseUrl = configuration["Api:BaseUrl"]
-            ?? throw new InvalidOperationException(
-                "Api:BaseUrl no está configurado.");
+        return services;
+    }
 
-        services.AddHttpClient<IAuthService, AuthService>(client =>
-        {
-            client.BaseAddress = new Uri(apiBaseUrl);
-        });
+    private static IServiceCollection AddWebAuthentication(
+        this IServiceCollection services)
+    {
+        services.AddCookieAuthentication();
 
+        services.AddScoped<IAuthService, MockAuthService>();
         services.AddScoped<ICookieAuthenticationService, CookieAuthenticationService>();
         services.AddScoped<IWebAuthenticationService, WebAuthenticationService>();
 
-        // Autorización
-        services.AddSingleton<
-            IAuthorizationMiddlewareResultHandler,
-            ApiAuthorizationMiddlewareResultHandler>();
+        return services;
+    }
 
-        services.AddAuthorization();
+    private static IServiceCollection AddWebAuthorization(
+    this IServiceCollection services)
+    {
+        services.AddAuthorization(options =>
+        {
+            options.AddPolicy(AppPolicies.SoloAdministrador, policy =>
+            {
+                policy.RequireRole("Administrador");
+            });
 
-        // Layout y navegación
+            options.AddPolicy(AppPolicies.AdministradorOSupervisor, policy =>
+            {
+                policy.RequireRole("Administrador", "Supervisor");
+            });
+
+            options.AddPolicy(AppPolicies.SoloDocente, policy =>
+            {
+                policy.RequireRole("Docente");
+            });
+
+            options.AddPolicy(AppPolicies.UsuarioAutenticado, policy =>
+            {
+                policy.RequireAuthenticatedUser();
+            });
+        });
+
+        return services;
+    }
+
+    private static IServiceCollection AddWebLayout(
+        this IServiceCollection services)
+    {
         services.AddScoped<ILayoutPageViewModelFactory, LayoutPageViewModelFactory>();
         services.AddScoped<ICurrentRouteService, CurrentRouteService>();
 
-        // Validación de JWT
-        services.AddWebJwtAuthentication(configuration);
+        return services;
+    }
 
-        // MVC y serialización JSON
+    private static IServiceCollection AddWebMvc(
+        this IServiceCollection services)
+    {
+
+        services.AddScoped<ValidationModelFilter>();
+
         services
             .AddControllersWithViews()
             .AddJsonOptions(options =>
@@ -82,81 +126,66 @@ public static class WebDependencyInjection
         return services;
     }
 
-    private static IServiceCollection AddWebJwtAuthentication(
-        this IServiceCollection services,
-        IConfiguration configuration)
+    private static IServiceCollection AddCookieAuthentication(
+        this IServiceCollection services)
     {
-        var issuer = configuration["Jwt:Issuer"]
-            ?? throw new InvalidOperationException(
-                "Jwt:Issuer no está configurado.");
-
-        var audience = configuration["Jwt:Audience"]
-            ?? throw new InvalidOperationException(
-                "Jwt:Audience no está configurado.");
-
-        var secret = configuration["Jwt:SecretKey"]
-            ?? throw new InvalidOperationException(
-                "Jwt:SecretKey no está configurado.");
-
-        var keyBytes = Encoding.UTF8.GetBytes(secret);
-
-        if (keyBytes.Length < 32)
-        {
-            throw new InvalidOperationException(
-                "La clave JWT debe tener al menos 256 bits.");
-        }
-
-        var securityKey = new SymmetricSecurityKey(keyBytes);
-
         services
             .AddAuthentication(options =>
             {
-                options.DefaultAuthenticateScheme = AuthenticationScheme;
-                options.DefaultChallengeScheme = AuthenticationScheme;
-                options.DefaultForbidScheme = AuthenticationScheme;
+                options.DefaultAuthenticateScheme =
+                    CookieAuthenticationDefaults.AuthenticationScheme;
+
+                options.DefaultSignInScheme =
+                    CookieAuthenticationDefaults.AuthenticationScheme;
+
+                options.DefaultChallengeScheme =
+                    CookieAuthenticationDefaults.AuthenticationScheme;
             })
-            .AddJwtBearer(AuthenticationScheme, options =>
+            .AddCookie(options =>
             {
-                options.MapInboundClaims = false;
+                options.Cookie.Name = "AGPTUG.Auth";
+                options.Cookie.HttpOnly = true;
+                options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+                options.Cookie.SameSite = SameSiteMode.Lax;
 
-                options.TokenValidationParameters =
-                    new TokenValidationParameters
-                    {
-                        ValidateIssuer = true,
-                        ValidIssuer = issuer,
+                //Retroalimentar
+                options.Cookie.IsEssential = true;
 
-                        ValidateAudience = true,
-                        ValidAudience = audience,
+                //Retroalimentar
+                options.LoginPath = "/Auth/Login";
+                options.AccessDeniedPath = "/Auth/AccessDenied";
 
-                        ValidateLifetime = true,
-                        RequireExpirationTime = true,
+                options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
+                options.SlidingExpiration = true;
 
-                        ValidateIssuerSigningKey = true,
-                        IssuerSigningKey = securityKey,
-
-                        RequireSignedTokens = true,
-
-                        ValidAlgorithms =
-                        [
-                            SecurityAlgorithms.HmacSha256
-                        ],
-
-                        NameClaimType = "sub",
-                        RoleClaimType = "role",
-
-                        ClockSkew = TimeSpan.FromSeconds(30)
-                    };
-
-                // Recuperar JWT desde la cookie HttpOnly
-                options.Events = new JwtBearerEvents
+                options.Events.OnRedirectToLogin = context =>
                 {
-                    OnMessageReceived = context =>
+                    if (context.Request.Path.StartsWithSegments("/api"))
                     {
-                        context.Token =
-                            context.Request.Cookies[JwtCookieName];
+                        context.Response.StatusCode =
+                            StatusCodes.Status401Unauthorized;
 
                         return Task.CompletedTask;
                     }
+
+                    context.Response.Redirect(context.RedirectUri);
+
+                    return Task.CompletedTask;
+                };
+
+                options.Events.OnRedirectToAccessDenied = context =>
+                {
+                    if (context.Request.Path.StartsWithSegments("/api"))
+                    {
+                        context.Response.StatusCode =
+                            StatusCodes.Status403Forbidden;
+
+                        return Task.CompletedTask;
+                    }
+
+                    context.Response.Redirect(context.RedirectUri);
+
+                    return Task.CompletedTask;
                 };
             });
 

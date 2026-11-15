@@ -1,0 +1,104 @@
+/* ==========================================
+   DETALLE DEL TICKET
+   ========================================== */
+
+.ticket-detail-page,
+.ticket-detail {
+  width: 100%;
+}
+
+
+/* ==========================================
+   TÍTULOS DE SECCIÓN
+   ========================================== */
+
+.ticket-section-title {
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+
+/* ==========================================
+   TABS
+   ========================================== */
+
+.ticket-tabs {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ticket-tabs .nav-link {
+  color: var(--color-text-tertiary);
+  border: 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.ticket-tabs .nav-link:hover {
+  color: var(--color-brand);
+}
+
+.ticket-tabs .nav-link.active {
+  color: var(--color-brand);
+  background-color: transparent;
+  border-bottom: 2px solid var(--color-brand);
+}
+
+
+/* ==========================================
+   INFORMACIÓN
+   ========================================== */
+
+.ticket-info__label {
+  margin-bottom: 0.25rem;
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.ticket-info__value {
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+
+/* ==========================================
+   SOLICITANTE
+   ========================================== */
+
+.requester-name {
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.requester-role {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+}
+
+
+/* ==========================================
+   PRIORIDADES
+   ========================================== */
+
+.ticket-info__value.priority-low {
+  color: var(--color-priority-low);
+}
+
+.ticket-info__value.priority-medium {
+  color: var(--color-priority-medium);
+}
+
+.ticket-info__value.priority-high {
+  color: var(--color-priority-high);
+}
+
+.ticket-info__value.priority-urgent {
+  color: var(--color-priority-urgent);
+}

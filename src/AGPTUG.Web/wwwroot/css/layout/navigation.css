@@ -1,0 +1,24 @@
+/* layout/navigation.css */
+
+.nav-link {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+
+  color: var(--color-text-secondary);
+  text-decoration: none;
+
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.nav-link i {
+  flex-shrink: 0;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #ffffff;
+}
