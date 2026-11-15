@@ -1,6 +1,6 @@
 namespace AGPTUG.Data.Persistence.Entities;
 
-public class UsuarioRrol
+public class UsuarioRol
 {
     public int UsuarioId { get; set; }
     public Usuario Usuario { get; set; } = null!;

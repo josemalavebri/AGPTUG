@@ -1,4 +1,4 @@
-namespace AGPTUG.Persistence.Interfaces;
+namespace AGPTUG.Data.Services.Interfaces;
 
 public interface IPersistenceService
 {

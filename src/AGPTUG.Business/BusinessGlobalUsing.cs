@@ -13,6 +13,9 @@ global using AGPTUG.Data.Repositories.Interfaces;
 // AGPTUG - Models
 global using AGPTUG.Models.Usuario.Request;
 global using AGPTUG.Models.Usuario.Response;
+global using AGPTUG.Models.Rol.Request;
+global using AGPTUG.Models.Rol.Response;
+
 
 // AGPTUG - Shared
 global using AGPTUG.Shared.Enums;

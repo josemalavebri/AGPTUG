@@ -1,0 +1,42 @@
+<template id="usuarioTemplate">
+
+  <tr class="usuario-item">
+
+    <td class="ps-4">
+      <div class="fw-semibold usuario-name"></div>
+      <small class="text-muted usuario-id"></small>
+    </td>
+
+    <td>
+      <span class="usuario-email"></span>
+    </td>
+
+    <td>
+      <div class="usuario-roles d-flex flex-wrap gap-1"></div>
+    </td>
+
+    <td class="text-end pe-4">
+
+      <div class="btn-group">
+
+        <button type="button" class="btn btn-sm btn-outline-primary usuario-edit" data-action="edit"
+                title="Editar usuario">
+
+          <i class="bi bi-pencil"></i>
+
+        </button>
+
+        <button type="button" class="btn btn-sm btn-outline-danger usuario-delete" data-action="delete"
+                title="Eliminar usuario">
+
+          <i class="bi bi-trash"></i>
+
+        </button>
+
+      </div>
+
+    </td>
+
+  </tr>
+
+</template>

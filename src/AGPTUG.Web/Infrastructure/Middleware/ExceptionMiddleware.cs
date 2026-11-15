@@ -1,5 +1,3 @@
-using AGPTUG.Web.Services.Log;
-
 namespace AGPTUG.Web.Infrastructure.Middleware;
 
 public class ExceptionMiddleware

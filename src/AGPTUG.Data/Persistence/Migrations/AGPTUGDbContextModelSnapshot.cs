@@ -73,7 +73,7 @@ namespace AGPTUG.Data.Migrations
                     b.ToTable("Usuarios", (string)null);
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.UsuarioRrol", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.UsuarioRol", b =>
                 {
                     b.Property<int>("UsuarioId")
                         .HasColumnType("int");
@@ -88,7 +88,7 @@ namespace AGPTUG.Data.Migrations
                     b.ToTable("UsuariosRoles", (string)null);
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.UsuarioRrol", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.UsuarioRol", b =>
                 {
                     b.HasOne("AGPTUG.Data.Persistence.Entities.Rol", "Rol")
                         .WithMany()

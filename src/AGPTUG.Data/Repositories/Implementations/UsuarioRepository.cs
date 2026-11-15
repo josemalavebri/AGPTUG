@@ -1,3 +1,5 @@
+using AGPTUG.Data.Services.Interfaces;
+
 namespace AGPTUG.Data.Repositories.Implementations;
 
 public class UsuarioRepository : IUsuarioRepository
@@ -102,7 +104,7 @@ public class UsuarioRepository : IUsuarioRepository
             );
         }
 
-        var asignaciones = roles.Select(rol => new UsuarioRrol
+        var asignaciones = roles.Select(rol => new UsuarioRol
         {
             UsuarioId = usuario.Id,
             RolId = rol.Id
@@ -162,7 +164,7 @@ public class UsuarioRepository : IUsuarioRepository
 
         _context.UsuariosRoles.RemoveRange(asignacionesActuales);
 
-        var nuevasAsignaciones = roles.Select(rol => new UsuarioRrol
+        var nuevasAsignaciones = roles.Select(rol => new UsuarioRol
         {
             UsuarioId = id,
             RolId = rol.Id

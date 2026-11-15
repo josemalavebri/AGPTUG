@@ -1,4 +1,5 @@
 namespace AGPTUG.Data.Persistence.Context;
+
 public class AGPTUGDbContext(DbContextOptions<AGPTUGDbContext> options) : DbContext(options)
 {
 
@@ -6,7 +7,7 @@ public class AGPTUGDbContext(DbContextOptions<AGPTUGDbContext> options) : DbCont
 
     public DbSet<Usuario> Usuarios { get; set; }
     public DbSet<Rol> Roles { get; set; }
-    public DbSet<UsuarioRrol> UsuariosRoles { get; set; }
+    public DbSet<UsuarioRol> UsuariosRoles { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
