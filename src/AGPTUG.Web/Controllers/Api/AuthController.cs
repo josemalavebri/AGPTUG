@@ -1,9 +1,3 @@
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using AGPTUG.Models.Auth;
-using AGPTUG.Web.Controllers.Base;
-using AGPTUG.Web.Interfaces;
-
 namespace AGPTUG.Web.Controllers.Api;
 
 public class AuthController : BaseApiController

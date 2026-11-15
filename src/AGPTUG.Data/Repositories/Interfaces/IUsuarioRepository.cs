@@ -1,6 +1,3 @@
-using AGPTUG.Models.Usuario.Request;
-using AGPTUG.Models.Usuario.Response;
-
 namespace AGPTUG.Data.Repositories.Interfaces;
 
 public interface IUsuarioRepository

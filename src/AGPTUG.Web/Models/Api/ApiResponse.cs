@@ -1,6 +1,3 @@
-using AGPTUG.Shared.Enums;
-using System.Text.Json.Serialization;
-
 namespace AGPTUG.Web.Models.Api;
 
 public class ApiResponse<T>

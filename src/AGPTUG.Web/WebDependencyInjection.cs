@@ -1,17 +1,3 @@
-
-using System.Text.Json.Serialization;
-using AGPTUG.Shared.Constants;
-using AGPTUG.Web.Infra.Filters;
-using AGPTUG.Web.Interfaces;
-using AGPTUG.Web.Security;
-using AGPTUG.Web.Services;
-using AGPTUG.Web.Services.Auth;
-using AGPTUG.Web.Services.Context;
-using AGPTUG.Web.Services.Layout;
-
-using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.Mvc;
-
 namespace AGPTUG.Web;
 
 public static class WebDependencyInjection

@@ -1,5 +1,3 @@
-using AGPTUG.Web.Services.Context;
-
 namespace AGPTUG.Web.Services.Layout;
 
 public sealed class CurrentRouteService : ICurrentRouteService

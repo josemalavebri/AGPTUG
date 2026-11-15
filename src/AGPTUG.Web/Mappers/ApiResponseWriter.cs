@@ -1,8 +1,3 @@
-using AGPTUG.Shared.Enums;
-using AGPTUG.Web.Models.Api;
-using System.Text.Json;
-using System.Text.Json.Serialization;
-
 namespace AGPTUG.Web.Mappers;
 
 public static class ApiResponseWriterMapper

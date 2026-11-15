@@ -1,5 +1,3 @@
-using AGPTUG.Shared.Enums;
-
 namespace AGPTUG.Web.Models.Api;
 
 public class ErrorResponse

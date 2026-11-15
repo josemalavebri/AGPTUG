@@ -1,7 +1,4 @@
-using AGPTUG.Shared.Enums;
-using System.Security.Claims;
-
-namespace AGPTUG.Web.Security;
+namespace AGPTUG.Web.Services.Security;
 
 public sealed class CurrentUser
 {

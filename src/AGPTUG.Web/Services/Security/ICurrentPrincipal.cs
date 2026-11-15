@@ -1,6 +1,4 @@
-using System.Security.Claims;
-
-namespace AGPTUG.Web.Security;
+namespace AGPTUG.Web.Services.Security;
 
 public interface ICurrentPrincipal
 {

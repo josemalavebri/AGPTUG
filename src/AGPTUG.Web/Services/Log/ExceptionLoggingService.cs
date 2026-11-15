@@ -1,7 +1,4 @@
-using AGPTUG.Shared.Enums;
-using AGPTUG.Shared.Exceptions;
-
-namespace AGPTUG.Web.Services;
+namespace AGPTUG.Web.Services.Log;
 
 public class ExceptionLoggingService
 {

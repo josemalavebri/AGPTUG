@@ -1,9 +1,3 @@
-using Microsoft.AspNetCore.Authorization;
-using AGPTUG.Web.Models.View;
-using AGPTUG.Web.Security;
-using System.Security.Claims;
-using AGPTUG.Shared.Constants;
-
 namespace AGPTUG.Web.Services.Layout;
 
 public sealed class LayoutPageViewModelFactory

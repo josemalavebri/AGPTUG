@@ -1,7 +1,4 @@
-using FluentValidation;
-using Microsoft.AspNetCore.Mvc.Filters;
-
-namespace AGPTUG.Web.Infra.Filters;
+namespace AGPTUG.Web.Infrastructure.Filters;
 
 public sealed class ValidationModelFilter : IAsyncActionFilter
 {
@@ -40,7 +37,7 @@ public sealed class ValidationModelFilter : IAsyncActionFilter
                             ? "El valor enviado no es válido."
                             : e.ErrorMessage));
 
-                throw new Exceptions.ValidationException(message);
+                throw new ValidationWebException(message);
             }
         }
 

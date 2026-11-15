@@ -1,6 +1,3 @@
-using Microsoft.EntityFrameworkCore;
-using System.Linq.Expressions;
-
 namespace AGPTUG.Data.Persistence.Extension;
 
 public static class ModelBuilderExtensions

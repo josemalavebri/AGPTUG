@@ -1,5 +1,3 @@
-using AGPTUG.Shared.Enums;
-
 namespace AGPTUG.Business.Authorization;
 
 public static class RolePermissions
@@ -11,7 +9,7 @@ public static class RolePermissions
         return permission switch
         {
             Permission.VerDashboardTecnicos =>
-                rol is Role.Tecnico
+                rol is Role.Docente
                     or Role.Supervisor
                     or Role.Administrador,
 
@@ -19,7 +17,7 @@ public static class RolePermissions
                 true,
 
             Permission.EditarTicketGlobal =>
-                rol is Role.Tecnico
+                rol is Role.Docente
                     or Role.Supervisor
                     or Role.Administrador,
 

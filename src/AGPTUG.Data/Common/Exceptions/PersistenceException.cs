@@ -1,4 +1,3 @@
-
 namespace AGPTUG.Data.Common.Exceptions;
 
 public class PersistenceException

@@ -1,4 +1,3 @@
-
 namespace AGPTUG.Data.Persistence.Context;
 public class AGPTUGDbContext(DbContextOptions<AGPTUGDbContext> options) : DbContext(options)
 {

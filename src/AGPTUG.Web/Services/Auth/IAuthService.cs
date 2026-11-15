@@ -1,5 +1,3 @@
-using AGPTUG.Models.Auth;
-
 namespace AGPTUG.Web.Services.Auth;
 
 public interface IAuthService

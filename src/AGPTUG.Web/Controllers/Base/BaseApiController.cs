@@ -1,7 +1,3 @@
-using AGPTUG.Web.Infra.Filters;
-using AGPTUG.Web.Models.Api;
-using Microsoft.AspNetCore.Mvc;
-
 namespace AGPTUG.Web.Controllers.Base;
 
 [ApiController]

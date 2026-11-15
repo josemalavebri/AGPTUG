@@ -1,7 +1,4 @@
-using AGPTUG.Shared.Enums;
-using AGPTUG.Shared.Exceptions;
-
-namespace AGPTUG.Web.Infra.Exceptions;
+namespace AGPTUG.Web.Common.Exceptions;
 
 public sealed class WebException(
     ErrorCode code,

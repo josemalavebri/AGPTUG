@@ -1,9 +1,3 @@
-
-using AGPTUG.Data.Persistence.Context;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Design;
-using Microsoft.Extensions.Configuration;
-
 namespace AGPTUG.Data.Persistence.Factories;
 
 public class AGPTUGDbContextFactory

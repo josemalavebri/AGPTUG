@@ -1,9 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Authorization.Policy;
-using AGPTUG.Shared.Enums;
-using AGPTUG.Web.Mappers;
-
-namespace AGPTUG.Web.Infra.Authorization;
+namespace AGPTUG.Web.Infrastructure.Authorization;
 
 public sealed class ApiAuthorizationMiddlewareResultHandler
     : IAuthorizationMiddlewareResultHandler

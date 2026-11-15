@@ -1,13 +1,3 @@
-
-using AGPTUG.Data.Persistence.Context;
-using AGPTUG.Data.Persistence.Entities;
-using AGPTUG.Persistence.Interfaces;
-using Microsoft.EntityFrameworkCore;
-using AGPTUG.Models.Usuario.Request;
-using AGPTUG.Models.Usuario.Response;
-using AGPTUG.Data.Repositories.Interfaces;
-using Microsoft.AspNetCore.Identity;
-
 namespace AGPTUG.Data.Repositories.Implementations;
 
 public class UsuarioRepository : IUsuarioRepository

@@ -1,9 +1,3 @@
-
-using System.Security.Claims;
-using AGPTUG.Models.Auth;
-using AGPTUG.Web.Interfaces;
-using Microsoft.AspNetCore.Authentication.Cookies;
-
 namespace AGPTUG.Web.Services.Auth;
 
 public sealed class WebAuthenticationService(

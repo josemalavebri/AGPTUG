@@ -1,9 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using AGPTUG.Web.Controllers.Base;
-using AGPTUG.Web.Infra.Filters;
-
-namespace AGPTUG.Web.Controllers.Sesion;
+namespace AGPTUG.Web.Controllers.View.Sesion;
 
 [AllowAnonymous]
 public class AccountController : BaseViewController

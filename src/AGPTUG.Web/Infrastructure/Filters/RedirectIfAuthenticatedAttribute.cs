@@ -1,7 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Filters;
-
-namespace AGPTUG.Web.Infra.Filters;
+namespace AGPTUG.Web.Infrastructure.Filters;
 
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method)]
 public class RedirectIfAuthAttributeFilterAttribute : ActionFilterAttribute

@@ -1,6 +1,4 @@
-using AGPTUG.Models.Auth;
-
-namespace AGPTUG.Web.Interfaces;
+namespace AGPTUG.Web.Services.Auth;
 
 public interface IWebAuthenticationService
 {

@@ -1,9 +1,6 @@
-using AGPTUG.Shared.Enums;
-using AGPTUG.Shared.Exceptions;
-using AGPTUG.Web.Mappers;
-using AGPTUG.Web.Services;
+using AGPTUG.Web.Services.Log;
 
-namespace AGPTUG.Web.Infra.Middleware;
+namespace AGPTUG.Web.Infrastructure.Middleware;
 
 public class ExceptionMiddleware
 {
