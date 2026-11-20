@@ -16,6 +16,14 @@ public static class WebDependencyInjection
         return services;
     }
 
+
+    private static IServiceCollection AddWebControllerServices(
+        this IServiceCollection services)
+    {
+
+        return services;
+    }
+
     private static IServiceCollection AddWebInfrastructure(
         this IServiceCollection services)
     {
@@ -87,8 +95,7 @@ public static class WebDependencyInjection
         return services;
     }
 
-    private static IServiceCollection AddWebMvc(
-        this IServiceCollection services)
+    private static IServiceCollection AddWebMvc(this IServiceCollection services)
     {
 
         services.AddScoped<ValidationModelFilter>();

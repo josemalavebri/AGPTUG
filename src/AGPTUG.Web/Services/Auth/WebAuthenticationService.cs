@@ -15,9 +15,10 @@ public sealed class WebAuthenticationService(
         var claims = new List<Claim>
         {
             new(ClaimTypes.NameIdentifier, user.IdUsuario.ToString()),
-            new(ClaimTypes.Name, user.Nombre),
+            new(ClaimTypes.Name, $"{user.Nombre} {user.Apellido}"),
             new(ClaimTypes.Email, user.Correo),
-            new(ClaimTypes.Surname, user.Apellido)
+            new(ClaimTypes.Surname, user.Apellido),
+            new(ClaimTypes.Role, user.Rol)
         };
 
         var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);

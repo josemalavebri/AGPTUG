@@ -106,7 +106,6 @@ TestResults/
 # ============================
 *.editorconfig
 *.prettierrc
-Tareas.md
 *.rest
 
 
@@ -114,3 +113,4 @@ Tareas.md
 # NO IDENTIFICADO
 # ============================
 *.pem
+*.ps1

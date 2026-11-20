@@ -22,6 +22,9 @@ global using AGPTUG.Business.Services.Interfaces;
 // AGPTUG - Models
 global using AGPTUG.Models.Auth;
 global using AGPTUG.Models.Usuario.Request;
+global using AGPTUG.Models.Rol.Response;
+global using AGPTUG.Models.Rol.Request;
+
 
 // AGPTUG - Shared
 global using AGPTUG.Shared.Constants;

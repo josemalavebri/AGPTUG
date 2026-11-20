@@ -20,6 +20,7 @@ global using AGPTUG.Data.Persistence.Extension;
 global using AGPTUG.Data.Repositories.Implementations;
 global using AGPTUG.Data.Repositories.Interfaces;
 global using AGPTUG.Data.Services.Interfaces;
+global using AGPTUG.Data.Services.Implementations;
 
 // AGPTUG - Shared
 global using AGPTUG.Shared.Enums;

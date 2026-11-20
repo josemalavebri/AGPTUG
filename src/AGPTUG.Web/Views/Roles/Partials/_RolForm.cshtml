@@ -1,0 +1,52 @@
+<div class="modal fade" id="rolModal" tabindex="-1" aria-labelledby="rolModalLabel" aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered">
+
+    <div class="modal-content">
+
+      <form id="rolForm">
+
+        <div class="modal-header">
+          <h5 class="modal-title fw-semibold" id="rolModalLabel">
+            Nuevo rol
+          </h5>
+
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar">
+          </button>
+        </div>
+
+        <div class="modal-body">
+
+          <input type="hidden" id="rolId" />
+
+          <div class="mb-3">
+            <label for="nombreInput" class="form-label">
+              Nombre del rol
+            </label>
+
+            <input type="text" class="form-control" id="nombreInput" name="nombre" placeholder="Ej. Administrador"
+                   maxlength="100" required />
+
+            <div class="form-text">
+              Ingresa el nombre que identificará al rol.
+            </div>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+            Cancelar
+          </button>
+
+          <button type="submit" class="btn btn-primary" id="saveRolButton">
+            Guardar
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+</div>

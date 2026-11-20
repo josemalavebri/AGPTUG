@@ -2,5 +2,5 @@ namespace AGPTUG.Web.Services.Layout;
 
 public interface ILayoutPageViewModelFactory
 {
-    Task<LayoutPageViewModel> CreateAsync();
+    Task<LayoutPageViewModel> CreateForCurrentRequestAsync();
 }

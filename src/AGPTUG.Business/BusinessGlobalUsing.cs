@@ -16,7 +16,6 @@ global using AGPTUG.Models.Usuario.Response;
 global using AGPTUG.Models.Rol.Request;
 global using AGPTUG.Models.Rol.Response;
 
-
 // AGPTUG - Shared
 global using AGPTUG.Shared.Enums;
 global using AGPTUG.Shared.Exceptions;

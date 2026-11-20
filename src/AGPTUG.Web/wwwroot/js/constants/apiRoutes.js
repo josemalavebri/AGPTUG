@@ -4,10 +4,17 @@ export const API_ROUTES = {
     logout: "/auth/logout",
   },
   usuario: {
-    getAll: "/usuario",
-    getById: (id) => `/usuario/${id}`,
-    create: "/usuario",
-    update: (id) => `/usuario/${id}`,
-    delete: (id) => `/usuario/${id}`,
+    getAll: "/usuarios",
+    getById: (id) => `/usuarios/${id}`,
+    create: "/usuarios",
+    update: (id) => `/usuarios/${id}`,
+    delete: (id) => `/usuarios/${id}`,
+  },
+  rol: {
+    getAll: "/rol",
+    getById: (id) => `/rol/${id}`,
+    create: "/rol",
+    update: (id) => `/rol/${id}`,
+    delete: (id) => `/rol/${id}`,
   },
 };

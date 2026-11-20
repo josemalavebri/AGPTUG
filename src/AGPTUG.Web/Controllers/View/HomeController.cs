@@ -1,4 +1,4 @@
-namespace AGPTUG.Web.Controllers;
+namespace AGPTUG.Web.Controllers.View;
 
 [Authorize]
 public class HomeController : Controller

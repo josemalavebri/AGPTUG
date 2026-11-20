@@ -5,7 +5,7 @@
 
 @{
   Layout = "_LayoutBase";
-  LayoutPageViewModel layoutModel = await LayoutFactory.CreateAsync();
+  LayoutPageViewModel layoutModel = await LayoutFactory.CreateForCurrentRequestAsync();
 }
 
 @section Styles {

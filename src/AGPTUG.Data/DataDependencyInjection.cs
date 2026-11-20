@@ -1,3 +1,4 @@
+
 namespace AGPTUG.Data;
 
 public static class DependencyInjection
@@ -9,7 +10,8 @@ public static class DependencyInjection
 
         services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
         services.AddScoped<IUsuarioRepository, UsuarioRepository>();
-
+        services.AddScoped<IRolRepository, RolRepository>();
+        services.AddScoped<IPersistenceService, PersistenceService>();
 
         var connectionString =
             configuration.GetConnectionString("DefaultConnection")
@@ -19,8 +21,6 @@ public static class DependencyInjection
         services.AddDbContext<AGPTUGDbContext>(options =>
             options.UseSqlServer(connectionString));
 
-        /*         services.AddScoped<IAsignacionTicketRepository, AsignacionTicketRepository>();
-         */
         return services;
     }
 }

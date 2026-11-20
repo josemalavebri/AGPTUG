@@ -12,8 +12,8 @@ public sealed class MockAuthService : IAuthService
         var user = new AuthUserDto
         {
             IdUsuario = 1,
-            Nombre = "Usuario",
-            Apellido = "Administrador",
+            Nombre = "Jose",
+            Apellido = "Malave",
             Correo = dto.Correo,
             IdRol = 1,
             Rol = "Administrador",

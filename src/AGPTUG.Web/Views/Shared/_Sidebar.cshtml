@@ -12,28 +12,27 @@
 
   <!-- Navegación Principal (Toma el espacio restante y habilita scroll si excede el alto) -->
   <nav class="nav nav-pills flex-column gap-1 flex-grow-1 overflow-y-auto pe-1" aria-label="Navegación principal">
-
-
-    <a asp-controller="Tickets" asp-action="Explorador"
-       class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("Tickets", "Explorador")">
-      <i class="bi bi-ticket-detailed"></i>
-      <span>Tesis</span>
+    <a asp-controller="Roles" asp-action="Index"
+       class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("Roles", "Index")">
+      <i class="bi bi-person"></i>
+      <span>Roles</span>
     </a>
 
+    <a asp-controller="Usuario" asp-action="Index"
+       class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("Usuario", "Index")">
+      <i class="bi bi-person"></i>
+      <span>Usuarios</span>
+    </a>
 
   </nav>
 
   <!-- Navegación de Usuario (Anclada permanentemente al fondo gracias a mt-auto) -->
   <div class="mt-auto pt-3 border-top border-secondary border-opacity-25 flex-shrink-0">
-
     <nav class="nav nav-pills flex-column gap-1" aria-label="Navegación de usuario">
-
-  
       <a id="logoutButton" href="#" class="nav-link nav-link-danger d-flex align-items-center gap-2">
         <i class="bi bi-box-arrow-right"></i>
         <span>Cerrar sesión</span>
       </a>
-
     </nav>
 
   </div>

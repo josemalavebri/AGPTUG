@@ -1,3 +1,4 @@
+
 namespace AGPTUG.Data.Persistence.Entities;
 
 public class UsuarioRol

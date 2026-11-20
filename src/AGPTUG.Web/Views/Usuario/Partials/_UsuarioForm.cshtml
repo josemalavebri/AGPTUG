@@ -1,0 +1,93 @@
+<div class="modal fade" id="usuarioModal" tabindex="-1" aria-labelledby="usuarioModalLabel" aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered">
+
+    <div class="modal-content">
+
+      <form id="usuarioForm">
+
+        <div class="modal-header">
+
+          <h5 class="modal-title" id="usuarioModalLabel">
+            Nuevo usuario
+          </h5>
+
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar">
+          </button>
+
+        </div>
+
+        <div class="modal-body">
+
+          <input type="hidden" id="usuarioId" />
+
+          <!-- NOMBRE -->
+          <div class="mb-3">
+
+            <label for="nombreInput" class="form-label">
+              Nombre
+            </label>
+
+            <input type="text" id="nombreInput" class="form-control" maxlength="150" required />
+
+          </div>
+
+          <!-- CORREO -->
+          <div class="mb-3">
+
+            <label for="correoInput" class="form-label">
+              Correo electrónico
+            </label>
+
+            <input type="email" id="correoInput" class="form-control" maxlength="256" required />
+
+          </div>
+
+          <!-- CONTRASEÑA -->
+          <div class="mb-3" id="passwordGroup">
+
+            <label for="contrasenaInput" class="form-label">
+              Contraseña
+            </label>
+
+            <input type="password" id="contrasenaInput" class="form-control" autocomplete="new-password" required />
+
+          </div>
+
+          <!-- ROLES -->
+          <div class="mb-3">
+
+            <label for="rolesSelect" class="form-label">
+              Roles
+            </label>
+
+            <select id="rolesSelect" class="form-select" multiple required>
+            </select>
+
+            <small class="text-muted">
+              Puedes seleccionar uno o varios roles.
+            </small>
+
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+            Cancelar
+          </button>
+
+          <button type="submit" id="saveUsuarioButton" class="btn btn-primary">
+            Guardar
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>

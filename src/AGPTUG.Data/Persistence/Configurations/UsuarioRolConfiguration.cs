@@ -11,15 +11,5 @@ public class UsuarioRolConfiguration : IEntityTypeConfiguration<UsuarioRol>
             ur.UsuarioId,
             ur.RolId
         });
-
-        builder.HasOne(ur => ur.Usuario)
-            .WithMany()
-            .HasForeignKey(ur => ur.UsuarioId)
-            .OnDelete(DeleteBehavior.Cascade);
-
-        builder.HasOne(ur => ur.Rol)
-            .WithMany()
-            .HasForeignKey(ur => ur.RolId)
-            .OnDelete(DeleteBehavior.Restrict);
     }
 }

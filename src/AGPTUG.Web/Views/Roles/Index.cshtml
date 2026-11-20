@@ -1,0 +1,87 @@
+@{
+  ViewData["Title"] = "Roles";
+}
+
+<div id="app" data-page="pageRol">
+
+  <div class="container-fluid">
+
+    <!-- Encabezado -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+      <div>
+        <h4 class="fw-bold mb-1">Gestión de roles</h4>
+        <p class="text-muted mb-0">
+          Administra los roles disponibles en la aplicación.
+        </p>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="createRolButton">
+        <i class="bi bi-plus-lg me-2"></i>
+        Nuevo rol
+      </button>
+    </div>
+
+    <!-- Filtros -->
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body">
+        <div class="row g-3 align-items-end">
+
+          <div class="col-md-6">
+            <label for="searchInput" class="form-label">
+              Buscar rol
+            </label>
+
+            <div class="input-group">
+              <span class="input-group-text">
+                <i class="bi bi-search"></i>
+              </span>
+
+              <input type="text" class="form-control" id="searchInput" placeholder="Buscar por nombre..." />
+            </div>
+          </div>
+
+          <div class="col-md-auto">
+            <button type="button" class="btn btn-outline-secondary" id="resetFiltersButton">
+              <i class="bi bi-arrow-counterclockwise me-1"></i>
+              Limpiar
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabla -->
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white py-3">
+        <h6 class="fw-semibold mb-0">
+          <i class="bi bi-shield-lock me-2"></i>
+          Listado de roles
+        </h6>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th class="ps-4">Rol</th>
+              <th>Identificador</th>
+              <th class="text-end pe-4">Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody id="rolContainer">
+          </tbody>
+        </table>
+      </div>
+
+      <div id="emptyState" class="d-none"></div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Parciales -->
+<partial name="Partials/_RolItem" />
+<partial name="Partials/_RolForm" />

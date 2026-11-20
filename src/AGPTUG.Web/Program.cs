@@ -1,10 +1,14 @@
 
 using AGPTUG.Web;
+using AGPTUG.Business;
+using AGPTUG.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Registro de dependencias
 builder.Services.AddWebServices(builder.Configuration);
+builder.Services.AddBusinessServices();
+builder.Services.AddDataServices(builder.Configuration);
 
 
 var app = builder.Build();

@@ -1,11 +1,11 @@
 namespace AGPTUG.Web.Controllers.Api;
 
 [Authorize]
-public class UsuarioController : BaseApiController
+public class UsuariosController : BaseApiController
 {
     private readonly IUsuarioService _usuarioService;
 
-    public UsuarioController(IUsuarioService usuarioService)
+    public UsuariosController(IUsuarioService usuarioService)
     {
         _usuarioService = usuarioService;
     }

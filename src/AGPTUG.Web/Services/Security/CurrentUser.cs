@@ -4,8 +4,7 @@ public sealed class CurrentUser
 {
     private readonly ICurrentPrincipal _currentPrincipal;
 
-    public CurrentUser(
-        ICurrentPrincipal currentPrincipal)
+    public CurrentUser(ICurrentPrincipal currentPrincipal)
     {
         _currentPrincipal = currentPrincipal;
     }
@@ -14,8 +13,7 @@ public sealed class CurrentUser
     {
         get
         {
-            var value = _currentPrincipal.User
-                .FindFirstValue(ClaimTypes.NameIdentifier);
+            var value = _currentPrincipal.User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             if (!int.TryParse(value, out var idUsuario))
                 throw new UnauthorizedAccessException();
@@ -28,13 +26,9 @@ public sealed class CurrentUser
     {
         get
         {
-            var value = _currentPrincipal.User
-                .FindFirstValue(ClaimTypes.Role);
+            var value = _currentPrincipal.User.FindFirstValue(ClaimTypes.Role);
 
-            if (!Enum.TryParse<Role>(
-                value,
-                true,
-                out var rol))
+            if (!Enum.TryParse<Role>(value, true, out var rol))
             {
                 throw new UnauthorizedAccessException();
             }
@@ -43,7 +37,5 @@ public sealed class CurrentUser
         }
     }
 
-    public string Nombre =>
-        _currentPrincipal.User.Identity?.Name
-        ?? "Usuario";
+    public string Nombre => _currentPrincipal.User.Identity?.Name ?? "Usuario";
 }

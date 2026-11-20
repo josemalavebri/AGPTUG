@@ -1,4 +1,4 @@
-namespace AGPTUG.Web.Controllers.View.Sesion;
+namespace AGPTUG.Web.Controllers.View;
 
 [AllowAnonymous]
 public class ErrorController : BaseViewController
