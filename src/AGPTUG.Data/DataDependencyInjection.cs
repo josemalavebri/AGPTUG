@@ -21,6 +21,7 @@ public static class DependencyInjection
         services.AddDbContext<AGPTUGDbContext>(options =>
             options.UseSqlServer(connectionString));
 
+        
         return services;
     }
 }

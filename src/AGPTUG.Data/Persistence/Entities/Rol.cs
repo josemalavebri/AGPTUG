@@ -1,4 +1,3 @@
-
 namespace AGPTUG.Data.Persistence.Entities;
 
 public class Rol

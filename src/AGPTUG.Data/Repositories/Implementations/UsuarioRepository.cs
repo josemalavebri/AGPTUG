@@ -27,7 +27,7 @@ public class UsuarioRepository : IUsuarioRepository
                 .Select(usuario => new UsuarioListResponseDto
                 {
                     Id = usuario.Id,
-                    Nombre = usuario.Nombre,
+                    Nombre = usuario.Nombres,
                     Correo = usuario.Correo,
 
                     Roles = _context.UsuariosRoles
@@ -53,7 +53,7 @@ public class UsuarioRepository : IUsuarioRepository
                 .Select(usuario => new UsuarioByIdResponseDto
                 {
                     Id = usuario.Id,
-                    Nombre = usuario.Nombre,
+                    Nombre = usuario.Nombres,
                     Correo = usuario.Correo,
 
                     Roles = _context.UsuariosRoles
@@ -74,11 +74,11 @@ public class UsuarioRepository : IUsuarioRepository
     {
         var usuario = new Usuario
         {
-            Nombre = request.Nombre,
+            Nombres = request.Nombre,
             Correo = request.Correo
         };
 
-        usuario.Contrasena = _passwordHasher.HashPassword(
+        usuario.ContrasenaHash = _passwordHasher.HashPassword(
             usuario,
             request.Contrasena
         );
@@ -117,7 +117,7 @@ public class UsuarioRepository : IUsuarioRepository
         return new UsuarioResponseDto
         {
             Id = usuario.Id,
-            Nombre = usuario.Nombre,
+            Nombre = usuario.Nombres,
             Correo = usuario.Correo
         };
     }
@@ -151,7 +151,7 @@ public class UsuarioRepository : IUsuarioRepository
                 PersistenceMessages.ERROR_GUARDAR
             );
         }
-        usuario.Nombre = request.Nombre;
+        usuario.Nombres = request.Nombre;
         usuario.Correo = request.Correo;
 
         var asignacionesActuales = await _persistenceService.ExecuteAsync(

@@ -11,5 +11,23 @@ public class UsuarioRolConfiguration : IEntityTypeConfiguration<UsuarioRol>
             ur.UsuarioId,
             ur.RolId
         });
+
+        builder.HasData(
+            new UsuarioRol
+            {
+                UsuarioId = 1,
+                RolId = 3
+            },
+            new UsuarioRol
+            {
+                UsuarioId = 2,
+                RolId = 1
+            },
+            new UsuarioRol
+            {
+                UsuarioId = 3,
+                RolId = 2
+            }
+        );
     }
 }
