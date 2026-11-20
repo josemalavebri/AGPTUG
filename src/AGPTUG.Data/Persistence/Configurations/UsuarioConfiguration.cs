@@ -46,11 +46,6 @@ public class UsuarioConfiguration : IEntityTypeConfiguration<Usuario>
         builder.HasIndex(u => u.Correo)
             .IsUnique();
 
-        builder.HasMany(u => u.Roles)
-            .WithOne(ur => ur.Usuario)
-            .HasForeignKey(ur => ur.UsuarioId)
-            .OnDelete(DeleteBehavior.Cascade);
-
         builder.HasData(
             new Usuario
             {

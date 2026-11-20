@@ -12,14 +12,6 @@ public class RolConfiguration : IEntityTypeConfiguration<Rol>
             .IsRequired()
             .HasMaxLength(50);
 
-        builder.HasIndex(r => r.Nombre)
-            .IsUnique();
-
-        builder.HasMany(r => r.Usuarios)
-            .WithOne(ur => ur.Rol)
-            .HasForeignKey(ur => ur.RolId)
-            .OnDelete(DeleteBehavior.Restrict);
-
         builder.HasData(
             new Rol
             {
