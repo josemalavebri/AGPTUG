@@ -1,3 +1,4 @@
+
 namespace AGPTUG.Web.Services.Auth;
 
 public sealed class CookieAuthenticationService(
@@ -10,7 +11,7 @@ public sealed class CookieAuthenticationService(
     public Task SignInAsync(ClaimsPrincipal principal)
     {
         var context = _httpContextAccessor.HttpContext
-            ?? throw new InvalidOperationException(
+            ?? throw new InfrastructureWebException(
                 "No existe un contexto HTTP disponible.");
 
         var properties = new AuthenticationProperties
@@ -29,7 +30,7 @@ public sealed class CookieAuthenticationService(
     public Task SignOutAsync()
     {
         var context = _httpContextAccessor.HttpContext
-            ?? throw new InvalidOperationException(
+            ?? throw new InfrastructureWebException(
                 "No existe un contexto HTTP disponible.");
 
         return context.SignOutAsync(

@@ -37,9 +37,6 @@ namespace AGPTUG.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Nombre")
-                        .IsUnique();
-
                     b.ToTable("Roles", (string)null);
 
                     b.HasData(
@@ -125,7 +122,7 @@ namespace AGPTUG.Data.Migrations
                             Activo = true,
                             Apellidos = "Mendoza Vera",
                             Cedula = "0901234567",
-                            ContrasenaHash = "HASH_DE_PRUEBA_NO_UTILIZAR",
+                            ContrasenaHash = "AQAAAAIAAYagAAAAEIar9NM2Slog3UcfM1PqQk4J8oKADYi0sztIeq4sIXSCa9r/8mHXHAJLb9m6cmlGPA==",
                             Correo = "carlos.mendoza@example.com",
                             FechaCreacion = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Utc),
                             Nombres = "Carlos Alberto",
@@ -137,7 +134,7 @@ namespace AGPTUG.Data.Migrations
                             Activo = true,
                             Apellidos = "Torres Ruiz",
                             Cedula = "0912345678",
-                            ContrasenaHash = "HASH_DE_PRUEBA_NO_UTILIZAR",
+                            ContrasenaHash = "HAQAAAAIAAYagAAAAENzyv2KXfnz+tWJhYliovFSwOsYQEnkoGz841V5O/sNyTCt2yjWrEMRjttoK92fr7Q==",
                             Correo = "maria.torres@example.com",
                             FechaCreacion = new DateTime(2026, 1, 11, 10, 0, 0, 0, DateTimeKind.Utc),
                             Nombres = "María Fernanda",
@@ -149,7 +146,7 @@ namespace AGPTUG.Data.Migrations
                             Activo = true,
                             Apellidos = "Castro López",
                             Cedula = "0923456789",
-                            ContrasenaHash = "HASH_DE_PRUEBA_NO_UTILIZAR",
+                            ContrasenaHash = "AQAAAAIAAYagAAAAEK36ETluH2mk2ZUfMtZu1LFrcea8HnjelzXQZgm2SkdmO1TxRvJPd1XEtcopLv4hvA==",
                             Correo = "andres.castro@example.com",
                             FechaCreacion = new DateTime(2026, 1, 12, 10, 0, 0, 0, DateTimeKind.Utc),
                             Nombres = "Andrés Felipe",
@@ -165,6 +162,16 @@ namespace AGPTUG.Data.Migrations
                     b.Property<int>("RolId")
                         .HasColumnType("int");
 
+                    b.Property<bool>("Activo")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<DateTime>("FechaAsignacion")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("SYSUTCDATETIME()");
+
                     b.HasKey("UsuarioId", "RolId");
 
                     b.HasIndex("RolId");
@@ -175,17 +182,23 @@ namespace AGPTUG.Data.Migrations
                         new
                         {
                             UsuarioId = 1,
-                            RolId = 3
+                            RolId = 3,
+                            Activo = true,
+                            FechaAsignacion = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             UsuarioId = 2,
-                            RolId = 1
+                            RolId = 1,
+                            Activo = true,
+                            FechaAsignacion = new DateTime(2026, 1, 11, 10, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             UsuarioId = 3,
-                            RolId = 2
+                            RolId = 2,
+                            Activo = true,
+                            FechaAsignacion = new DateTime(2026, 1, 12, 10, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });
 

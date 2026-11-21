@@ -7,8 +7,8 @@ public static class BusinessDependencyInjection
     {
         services.AddScoped<IUsuarioService, UsuarioService>();
         services.AddScoped<IRolService, RolService>();
-        services.AddScoped<RolBusinessValidator>();
         services.AddScoped<UsuarioBusinessValidator>();
+        services.AddScoped<IAuthService, AuthService>();
         return services;
     }
 }

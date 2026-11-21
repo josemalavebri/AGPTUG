@@ -1,3 +1,4 @@
+
 namespace AGPTUG.Web.Services.Security;
 
 public sealed class CurrentUser
@@ -13,10 +14,14 @@ public sealed class CurrentUser
     {
         get
         {
-            var value = _currentPrincipal.User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var value = _currentPrincipal.User.FindFirstValue(
+                ClaimTypes.NameIdentifier);
 
             if (!int.TryParse(value, out var idUsuario))
-                throw new UnauthorizedAccessException();
+            {
+                throw new UnauthorizedWebException(
+                    "No se pudo identificar al usuario autenticado.");
+            }
 
             return idUsuario;
         }
@@ -26,16 +31,19 @@ public sealed class CurrentUser
     {
         get
         {
-            var value = _currentPrincipal.User.FindFirstValue(ClaimTypes.Role);
+            var value = _currentPrincipal.User.FindFirstValue(
+                ClaimTypes.Role);
 
             if (!Enum.TryParse<Role>(value, true, out var rol))
             {
-                throw new UnauthorizedAccessException();
+                throw new UnauthorizedWebException(
+                    "No se pudo identificar el rol del usuario autenticado.");
             }
 
             return rol;
         }
     }
 
-    public string Nombre => _currentPrincipal.User.Identity?.Name ?? "Usuario";
+    public string Nombre =>
+        _currentPrincipal.User.Identity?.Name ?? "Usuario";
 }

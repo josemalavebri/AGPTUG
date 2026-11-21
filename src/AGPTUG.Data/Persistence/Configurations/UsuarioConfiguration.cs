@@ -55,7 +55,7 @@ public class UsuarioConfiguration : IEntityTypeConfiguration<Usuario>
                 Cedula = "0901234567",
                 Correo = "carlos.mendoza@example.com",
                 Telefono = "0991234567",
-                ContrasenaHash = "HASH_DE_PRUEBA_NO_UTILIZAR",
+                ContrasenaHash = "AQAAAAIAAYagAAAAEIar9NM2Slog3UcfM1PqQk4J8oKADYi0sztIeq4sIXSCa9r/8mHXHAJLb9m6cmlGPA==",
                 Activo = true,
                 FechaCreacion = new DateTime(2026, 1, 10, 10, 0, 0, DateTimeKind.Utc)
             },
@@ -67,7 +67,7 @@ public class UsuarioConfiguration : IEntityTypeConfiguration<Usuario>
                 Cedula = "0912345678",
                 Correo = "maria.torres@example.com",
                 Telefono = "0982345678",
-                ContrasenaHash = "HASH_DE_PRUEBA_NO_UTILIZAR",
+                ContrasenaHash = "AQAAAAIAAYagAAAAEO0XAUvsiVhzc8ru8wSbQ1QHRhex9wHvwToLYlk4emO+uADjpdaXOgd7wl3POMOhlA==",
                 Activo = true,
                 FechaCreacion = new DateTime(2026, 1, 11, 10, 0, 0, DateTimeKind.Utc)
             },
@@ -79,7 +79,7 @@ public class UsuarioConfiguration : IEntityTypeConfiguration<Usuario>
                 Cedula = "0923456789",
                 Correo = "andres.castro@example.com",
                 Telefono = "0973456789",
-                ContrasenaHash = "HASH_DE_PRUEBA_NO_UTILIZAR",
+                ContrasenaHash = "AQAAAAIAAYagAAAAEK36ETluH2mk2ZUfMtZu1LFrcea8HnjelzXQZgm2SkdmO1TxRvJPd1XEtcopLv4hvA==",
                 Activo = true,
                 FechaCreacion = new DateTime(2026, 1, 12, 10, 0, 0, DateTimeKind.Utc)
             }

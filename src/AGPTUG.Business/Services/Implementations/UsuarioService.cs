@@ -1,3 +1,4 @@
+
 namespace AGPTUG.Business.Services.Implementations;
 
 public class UsuarioService : IUsuarioService
@@ -27,11 +28,12 @@ public class UsuarioService : IUsuarioService
         return usuario;
     }
 
-    public async Task CreateAsync(UsuarioCreateRequestDto request)
+    public async Task<UsuarioResponseDto> CreateAsync(
+        UsuarioCreateRequestDto request)
     {
         _usuarioBusinessValidator.ValidateCreate(request);
 
-        await _usuarioRepository.CreateAsync(request);
+        return await _usuarioRepository.CreateAsync(request);
     }
 
     public async Task UpdateAsync(
@@ -52,4 +54,3 @@ public class UsuarioService : IUsuarioService
         _usuarioBusinessValidator.ValidateDeleteResult(deleted);
     }
 }
-

@@ -1,7 +1,4 @@
 
-using AGPTUG.Web;
-using AGPTUG.Business;
-using AGPTUG.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,7 +6,6 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddWebServices(builder.Configuration);
 builder.Services.AddBusinessServices();
 builder.Services.AddDataServices(builder.Configuration);
-
 
 var app = builder.Build();
 
@@ -23,10 +19,14 @@ if (!app.Environment.IsDevelopment())
 // Pipeline HTTP
 app.UseHttpsRedirection();
 
+// Manejo global de excepciones
+app.UseMiddleware<ExceptionMiddleware>();
+
 app.UseRouting();
 
 app.UseAuthentication();
 app.UseAuthorization();
+
 // Archivos estáticos
 app.MapStaticAssets();
 

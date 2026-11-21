@@ -1,4 +1,4 @@
-namespace AGPTUG.Business.Validations;
+/* namespace AGPTUG.Business.Validations;
 
 public class RolBusinessValidator
 {
@@ -56,4 +56,4 @@ public class RolBusinessValidator
             );
         }
     }
-}
+} */

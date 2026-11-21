@@ -16,25 +16,13 @@ global using Microsoft.AspNetCore.Diagnostics;
 global using Microsoft.AspNetCore.Mvc;
 global using Microsoft.AspNetCore.Mvc.Filters;
 
-// AGPTUG - Business
-global using AGPTUG.Business.Services.Interfaces;
-
-// AGPTUG - Models
-global using AGPTUG.Models.Auth;
-global using AGPTUG.Models.Usuario.Request;
-global using AGPTUG.Models.Rol.Response;
-global using AGPTUG.Models.Rol.Request;
-
-
-// AGPTUG - Shared
-global using AGPTUG.Shared.Constants;
-global using AGPTUG.Shared.Enums;
-global using AGPTUG.Shared.Exceptions;
-
 // AGPTUG - Web
+global using AGPTUG.Web;
 global using AGPTUG.Web.Common.Exceptions;
 global using AGPTUG.Web.Controllers.Base;
 global using AGPTUG.Web.Infrastructure.Filters;
+global using AGPTUG.Web.Infrastructure.Validations;
+global using AGPTUG.Web.Infrastructure.Middleware;
 global using AGPTUG.Web.Mappers;
 global using AGPTUG.Web.Models;
 global using AGPTUG.Web.Models.Api;
@@ -44,3 +32,20 @@ global using AGPTUG.Web.Services.Context;
 global using AGPTUG.Web.Services.Layout;
 global using AGPTUG.Web.Services.Log;
 global using AGPTUG.Web.Services.Security;
+
+// AGPTUG - Business
+global using AGPTUG.Business;
+global using AGPTUG.Business.Services.Interfaces;
+
+// AGPTUG - Data
+global using AGPTUG.Data;
+
+// AGPTUG - Models
+global using AGPTUG.Models.Auth;
+global using AGPTUG.Models.Usuario.Request;
+
+// AGPTUG - Shared
+global using AGPTUG.Shared.Constants;
+global using AGPTUG.Shared.Enums;
+global using AGPTUG.Shared.Exceptions;
+

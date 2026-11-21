@@ -1,4 +1,4 @@
-namespace AGPTUG.Business.Extensions;
+namespace AGPTUG.Business.Common.Extensions;
 
 public static class GuardExtensions
 {

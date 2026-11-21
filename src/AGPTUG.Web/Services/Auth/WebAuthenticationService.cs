@@ -8,20 +8,46 @@ public sealed class WebAuthenticationService(
     private readonly IAuthService _authService = authService;
     private readonly ICookieAuthenticationService _cookieService = cookieService;
 
-    public async Task<AuthUserDto> LoginAsync(AuthUserRequestDto dto)
+    public async Task<AuthUserResponseDto> LoginAsync(
+        AuthUserRequestDto request)
     {
-        var user = await _authService.LoginAsync(dto);
+        var user = await _authService.LoginAsync(request);
 
         var claims = new List<Claim>
         {
-            new(ClaimTypes.NameIdentifier, user.IdUsuario.ToString()),
-            new(ClaimTypes.Name, $"{user.Nombre} {user.Apellido}"),
-            new(ClaimTypes.Email, user.Correo),
-            new(ClaimTypes.Surname, user.Apellido),
-            new(ClaimTypes.Role, user.Rol)
+            new(
+                ClaimTypes.NameIdentifier,
+                user.IdUsuario.ToString()
+            ),
+            new(
+                ClaimTypes.Name,
+                $"{user.Nombres} {user.Apellidos}"
+            ),
+            new(
+                ClaimTypes.Email,
+                user.Correo
+            ),
+            new(
+                ClaimTypes.GivenName,
+                user.Nombres
+            ),
+            new(
+                ClaimTypes.Surname,
+                user.Apellidos
+            )
         };
 
-        var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+        // Incorporar los roles del usuario.
+        claims.AddRange(
+            user.Roles.Select(rol =>
+                new Claim(ClaimTypes.Role, rol)
+            )
+        );
+
+        var identity = new ClaimsIdentity(
+            claims,
+            CookieAuthenticationDefaults.AuthenticationScheme
+        );
 
         var principal = new ClaimsPrincipal(identity);
 

@@ -19,7 +19,9 @@ const renderRoles = (container, roles = []) => {
 
   rolesContainer.replaceChildren();
 
-  if (!roles.length) {
+  const activeRoles = roles.filter((role) => role.activo);
+
+  if (!activeRoles.length) {
     const emptyRole = document.createElement("span");
 
     emptyRole.className = "text-muted small";
@@ -29,7 +31,7 @@ const renderRoles = (container, roles = []) => {
     return;
   }
 
-  roles.forEach((role) => {
+  activeRoles.forEach((role) => {
     const badge = document.createElement("span");
 
     badge.className = "badge text-bg-light border";
@@ -49,9 +51,13 @@ const createUsuarioElement = (usuario) => {
     usuarioElement.dataset.usuarioId = usuario.id;
   }
 
-  setContent(clone, ".usuario-name", usuario.nombre);
+  const nombreCompleto = `${usuario.nombres} ${usuario.apellidos}`;
+
+  setContent(clone, ".usuario-name", nombreCompleto);
   setContent(clone, ".usuario-id", `ID: ${usuario.id}`);
   setContent(clone, ".usuario-email", usuario.correo);
+
+  setContent(clone, ".usuario-status", usuario.activo ? "Activo" : "Inactivo");
 
   renderRoles(clone, usuario.roles);
 

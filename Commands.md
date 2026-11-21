@@ -9,19 +9,19 @@ dotnet ef migrations add "NombreMigracion" `
     --context AGPTUGDbContext
 ```
 
-## Actualizar base de datos
+## Eliminar base de datos
 
 ```powershell
-dotnet ef database update `
+dotnet ef database drop --force `
     --project .\src\AGPTUG.Data\AGPTUG.Data.csproj `
     --startup-project .\src\AGPTUG.Data\AGPTUG.Data.csproj `
     --context AGPTUGDbContext
 ```
 
-## Eliminar base de datos
+## Actualizar base de datos
 
 ```powershell
-dotnet ef database drop --force `
+dotnet ef database update `
     --project .\src\AGPTUG.Data\AGPTUG.Data.csproj `
     --startup-project .\src\AGPTUG.Data\AGPTUG.Data.csproj `
     --context AGPTUGDbContext

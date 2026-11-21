@@ -12,6 +12,8 @@ public static class DependencyInjection
         services.AddScoped<IUsuarioRepository, UsuarioRepository>();
         services.AddScoped<IRolRepository, RolRepository>();
         services.AddScoped<IPersistenceService, PersistenceService>();
+        services.AddScoped<IAuthRepository, AuthRepository>();
+        services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
 
         var connectionString =
             configuration.GetConnectionString("DefaultConnection")
@@ -21,7 +23,7 @@ public static class DependencyInjection
         services.AddDbContext<AGPTUGDbContext>(options =>
             options.UseSqlServer(connectionString));
 
-        
+
         return services;
     }
 }

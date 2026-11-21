@@ -55,13 +55,13 @@ public class ExceptionMiddleware
             "Ocurrió un error inesperado.");
     }
 
-    private static int MapStatusCode(
-        ErrorCode code)
+
+    private static int MapStatusCode(ErrorCode code)
     {
         return code switch
         {
             ErrorCode.Validation => StatusCodes.Status400BadRequest,
-            ErrorCode.BusinessRule => StatusCodes.Status400BadRequest,
+            ErrorCode.BadRequest => StatusCodes.Status400BadRequest,
             ErrorCode.InvalidOperation => StatusCodes.Status400BadRequest,
 
             ErrorCode.Unauthorized => StatusCodes.Status401Unauthorized,
@@ -75,10 +75,13 @@ public class ExceptionMiddleware
             ErrorCode.Conflict => StatusCodes.Status409Conflict,
             ErrorCode.Concurrency => StatusCodes.Status409Conflict,
 
-            ErrorCode.Infrastructure => StatusCodes.Status500InternalServerError,
+            ErrorCode.BusinessRule => StatusCodes.Status422UnprocessableEntity,
+
             ErrorCode.PersistenceRead => StatusCodes.Status500InternalServerError,
             ErrorCode.PersistenceWrite => StatusCodes.Status500InternalServerError,
             ErrorCode.InternalError => StatusCodes.Status500InternalServerError,
+
+            ErrorCode.Infrastructure => StatusCodes.Status503ServiceUnavailable,
 
             _ => StatusCodes.Status500InternalServerError
         };

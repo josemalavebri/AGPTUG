@@ -11,15 +11,24 @@ const filterUsers = (users = []) => {
   if (!search) return users;
 
   return users.filter((user) => {
-    const name = user.nombre?.toLowerCase() ?? "";
-    const email = user.correo?.toLowerCase() ?? "";
+    const nombres = user.nombres?.toLowerCase() ?? "";
+    const apellidos = user.apellidos?.toLowerCase() ?? "";
+    const cedula = user.cedula?.toLowerCase() ?? "";
+    const correo = user.correo?.toLowerCase() ?? "";
 
     const roles =
-      user.roles?.map((role) => role.nombre?.toLowerCase() ?? "").join(" ") ??
-      "";
+      user.roles
+        ?.filter((role) => role.activo)
+        .map((role) => role.nombre?.toLowerCase() ?? "")
+        .join(" ") ?? "";
 
     return (
-      name.includes(search) || email.includes(search) || roles.includes(search)
+      nombres.includes(search) ||
+      apellidos.includes(search) ||
+      `${nombres} ${apellidos}`.includes(search) ||
+      cedula.includes(search) ||
+      correo.includes(search) ||
+      roles.includes(search)
     );
   });
 };

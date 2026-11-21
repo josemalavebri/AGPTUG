@@ -1,3 +1,4 @@
+
 namespace AGPTUG.Web;
 
 public static class WebDependencyInjection
@@ -6,6 +7,7 @@ public static class WebDependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
+        services.AddWebValidation();
         services.AddWebInfrastructure();
         services.AddWebContext();
         services.AddWebAuthentication();
@@ -17,12 +19,15 @@ public static class WebDependencyInjection
     }
 
 
-    private static IServiceCollection AddWebControllerServices(
+    private static IServiceCollection AddWebValidation(
         this IServiceCollection services)
     {
+        services.AddValidatorsFromAssemblyContaining<
+            ValidatorUsuarioCreateRequest>();
 
         return services;
     }
+
 
     private static IServiceCollection AddWebInfrastructure(
         this IServiceCollection services)
@@ -33,6 +38,8 @@ public static class WebDependencyInjection
 
         return services;
     }
+
+
 
     private static IServiceCollection AddWebContext(
         this IServiceCollection services)
@@ -50,7 +57,6 @@ public static class WebDependencyInjection
     {
         services.AddCookieAuthentication();
 
-        services.AddScoped<IAuthService, MockAuthService>();
         services.AddScoped<ICookieAuthenticationService, CookieAuthenticationService>();
         services.AddScoped<IWebAuthenticationService, WebAuthenticationService>();
 

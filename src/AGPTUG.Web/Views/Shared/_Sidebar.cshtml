@@ -12,16 +12,11 @@
 
   <!-- Navegación Principal (Toma el espacio restante y habilita scroll si excede el alto) -->
   <nav class="nav nav-pills flex-column gap-1 flex-grow-1 overflow-y-auto pe-1" aria-label="Navegación principal">
-    <a asp-controller="Roles" asp-action="Index"
-       class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("Roles", "Index")">
-      <i class="bi bi-person"></i>
-      <span>Roles</span>
-    </a>
 
     <a asp-controller="Usuario" asp-action="Index"
        class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("Usuario", "Index")">
       <i class="bi bi-person"></i>
-      <span>Usuarios</span>
+      <span>Revisores</span>
     </a>
 
   </nav>

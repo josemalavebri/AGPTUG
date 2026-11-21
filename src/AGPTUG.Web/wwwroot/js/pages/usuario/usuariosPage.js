@@ -57,7 +57,7 @@ const handleDelete = async (id) => {
   try {
     await usuarioService.delete(id);
 
-    await alertUI.toast(MESSAGES.SUCCESS.DELETE);
+    await alertUI.success(MESSAGES.SUCCESS.DELETE);
 
     await loadUsuarios();
   } catch (error) {
@@ -72,11 +72,11 @@ const handleSubmit = async ({ id, request }) => {
     if (id) {
       await usuarioService.update(id, request);
 
-      await alertUI.toast(MESSAGES.SUCCESS.UPDATE);
+      await alertUI.success(MESSAGES.SUCCESS.UPDATE);
     } else {
       await usuarioService.create(request);
 
-      await alertUI.toast(MESSAGES.SUCCESS.SAVE);
+      await alertUI.success(MESSAGES.SUCCESS.SAVE);
     }
 
     usuarioForm.close();

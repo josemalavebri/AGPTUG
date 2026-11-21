@@ -1,5 +1,3 @@
-using AGPTUG.Data.Services.Interfaces;
-
 namespace AGPTUG.Data.Repositories.Implementations;
 
 public class UsuarioRepository : IUsuarioRepository
@@ -27,15 +25,19 @@ public class UsuarioRepository : IUsuarioRepository
                 .Select(usuario => new UsuarioListResponseDto
                 {
                     Id = usuario.Id,
-                    Nombre = usuario.Nombres,
+                    Nombres = usuario.Nombres,
+                    Apellidos = usuario.Apellidos,
+                    Cedula = usuario.Cedula,
                     Correo = usuario.Correo,
+                    Activo = usuario.Activo,
 
-                    Roles = _context.UsuariosRoles
-                        .Where(ur => ur.UsuarioId == usuario.Id)
+                    Roles = usuario.Roles
                         .Select(ur => new UsuarioRolResponseDto
                         {
-                            Id = ur.Rol.Id,
-                            Nombre = ur.Rol.Nombre
+                            RolId = ur.RolId,
+                            Nombre = ur.Rol.Nombre,
+                            Activo = ur.Activo,
+                            FechaAsignacion = ur.FechaAsignacion
                         })
                         .ToList()
                 })
@@ -53,15 +55,21 @@ public class UsuarioRepository : IUsuarioRepository
                 .Select(usuario => new UsuarioByIdResponseDto
                 {
                     Id = usuario.Id,
-                    Nombre = usuario.Nombres,
+                    Nombres = usuario.Nombres,
+                    Apellidos = usuario.Apellidos,
+                    Cedula = usuario.Cedula,
                     Correo = usuario.Correo,
+                    Telefono = usuario.Telefono,
+                    Activo = usuario.Activo,
+                    FechaCreacion = usuario.FechaCreacion,
 
-                    Roles = _context.UsuariosRoles
-                        .Where(ur => ur.UsuarioId == usuario.Id)
+                    Roles = usuario.Roles
                         .Select(ur => new UsuarioRolResponseDto
                         {
-                            Id = ur.Rol.Id,
-                            Nombre = ur.Rol.Nombre
+                            RolId = ur.RolId,
+                            Nombre = ur.Rol.Nombre,
+                            Activo = ur.Activo,
+                            FechaAsignacion = ur.FechaAsignacion
                         })
                         .ToList()
                 })
@@ -72,21 +80,6 @@ public class UsuarioRepository : IUsuarioRepository
     public async Task<UsuarioResponseDto> CreateAsync(
         UsuarioCreateRequestDto request)
     {
-        var usuario = new Usuario
-        {
-            Nombres = request.Nombre,
-            Correo = request.Correo
-        };
-
-        usuario.ContrasenaHash = _passwordHasher.HashPassword(
-            usuario,
-            request.Contrasena
-        );
-
-        _context.Usuarios.Add(usuario);
-
-        await _persistenceService.SaveChangesAsync();
-
         var idsRoles = request.IdsRoles.Distinct().ToList();
 
         var roles = await _persistenceService.ExecuteAsync(async () =>
@@ -104,21 +97,44 @@ public class UsuarioRepository : IUsuarioRepository
             );
         }
 
-        var asignaciones = roles.Select(rol => new UsuarioRol
+        var usuario = new Usuario
         {
-            UsuarioId = usuario.Id,
-            RolId = rol.Id
-        });
+            Nombres = request.Nombres,
+            Apellidos = request.Apellidos,
+            Cedula = request.Cedula,
+            Correo = request.Correo,
+            Telefono = request.Telefono,
+            Activo = true
+        };
 
-        _context.UsuariosRoles.AddRange(asignaciones);
+        usuario.ContrasenaHash = _passwordHasher.HashPassword(
+            usuario,
+            request.Contrasena
+        );
+
+        var fechaAsignacion = DateTime.UtcNow;
+
+        foreach (var rol in roles)
+        {
+            usuario.Roles.Add(new UsuarioRol
+            {
+                RolId = rol.Id,
+                Activo = true,
+                FechaAsignacion = fechaAsignacion
+            });
+        }
+
+        _context.Usuarios.Add(usuario);
 
         await _persistenceService.SaveChangesAsync();
 
         return new UsuarioResponseDto
         {
             Id = usuario.Id,
-            Nombre = usuario.Nombres,
-            Correo = usuario.Correo
+            Nombres = usuario.Nombres,
+            Apellidos = usuario.Apellidos,
+            Correo = usuario.Correo,
+            Activo = usuario.Activo
         };
     }
 
@@ -151,8 +167,12 @@ public class UsuarioRepository : IUsuarioRepository
                 PersistenceMessages.ERROR_GUARDAR
             );
         }
-        usuario.Nombres = request.Nombre;
+
+        usuario.Nombres = request.Nombres;
+        usuario.Apellidos = request.Apellidos;
+        usuario.Cedula = request.Cedula;
         usuario.Correo = request.Correo;
+        usuario.Telefono = request.Telefono;
 
         var asignacionesActuales = await _persistenceService.ExecuteAsync(
             async () =>
@@ -162,13 +182,38 @@ public class UsuarioRepository : IUsuarioRepository
                     .ToListAsync();
             });
 
-        _context.UsuariosRoles.RemoveRange(asignacionesActuales);
+        var fechaActual = DateTime.UtcNow;
 
-        var nuevasAsignaciones = roles.Select(rol => new UsuarioRol
+        // Actualizar las asignaciones existentes.
+        foreach (var asignacion in asignacionesActuales)
         {
-            UsuarioId = id,
-            RolId = rol.Id
-        });
+            var debeEstarAsignado = idsRoles.Contains(asignacion.RolId);
+
+            if (debeEstarAsignado && !asignacion.Activo)
+            {
+                asignacion.Activo = true;
+                asignacion.FechaAsignacion = fechaActual;
+            }
+            else if (!debeEstarAsignado && asignacion.Activo)
+            {
+                asignacion.Activo = false;
+            }
+        }
+
+        // Identificar los roles que nunca fueron asignados.
+        var idsRolesExistentes = asignacionesActuales
+            .Select(ur => ur.RolId)
+            .ToHashSet();
+
+        var nuevasAsignaciones = roles
+            .Where(rol => !idsRolesExistentes.Contains(rol.Id))
+            .Select(rol => new UsuarioRol
+            {
+                UsuarioId = id,
+                RolId = rol.Id,
+                Activo = true,
+                FechaAsignacion = fechaActual
+            });
 
         _context.UsuariosRoles.AddRange(nuevasAsignaciones);
 
@@ -188,7 +233,20 @@ public class UsuarioRepository : IUsuarioRepository
         if (usuario is null)
             return false;
 
-        _context.Usuarios.Remove(usuario);
+        usuario.Activo = false;
+
+        var asignaciones = await _persistenceService.ExecuteAsync(
+            async () =>
+            {
+                return await _context.UsuariosRoles
+                    .Where(ur => ur.UsuarioId == id && ur.Activo)
+                    .ToListAsync();
+            });
+
+        foreach (var asignacion in asignaciones)
+        {
+            asignacion.Activo = false;
+        }
 
         await _persistenceService.SaveChangesAsync();
 

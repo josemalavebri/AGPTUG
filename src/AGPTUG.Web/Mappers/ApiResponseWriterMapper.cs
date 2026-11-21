@@ -19,6 +19,7 @@ public static class ApiResponseWriterMapper
         context.Response.StatusCode = statusCode;
 
         var response = ApiResponse<object>.Fail(code, message);
+        
 
         var json = JsonSerializer.Serialize(response, JsonOptions);
 
