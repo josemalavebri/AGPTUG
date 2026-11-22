@@ -1,19 +1,12 @@
-
-namespace AGPTUG.Web.Services.Auth;
-
 public sealed class CookieAuthenticationService(
-    IHttpContextAccessor httpContextAccessor)
+    ICurrentHttpContext currentHttpContext)
     : ICookieAuthenticationService
 {
-    private readonly IHttpContextAccessor _httpContextAccessor =
-        httpContextAccessor;
+    private readonly ICurrentHttpContext _currentHttpContext =
+        currentHttpContext;
 
     public Task SignInAsync(ClaimsPrincipal principal)
     {
-        var context = _httpContextAccessor.HttpContext
-            ?? throw new InfrastructureWebException(
-                "No existe un contexto HTTP disponible.");
-
         var properties = new AuthenticationProperties
         {
             IsPersistent = true,
@@ -21,7 +14,7 @@ public sealed class CookieAuthenticationService(
             ExpiresUtc = DateTimeOffset.UtcNow.AddMinutes(30)
         };
 
-        return context.SignInAsync(
+        return _currentHttpContext.SignInAsync(
             CookieAuthenticationDefaults.AuthenticationScheme,
             principal,
             properties);
@@ -29,11 +22,7 @@ public sealed class CookieAuthenticationService(
 
     public Task SignOutAsync()
     {
-        var context = _httpContextAccessor.HttpContext
-            ?? throw new InfrastructureWebException(
-                "No existe un contexto HTTP disponible.");
-
-        return context.SignOutAsync(
+        return _currentHttpContext.SignOutAsync(
             CookieAuthenticationDefaults.AuthenticationScheme);
     }
 }

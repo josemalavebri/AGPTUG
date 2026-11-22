@@ -1,27 +1,33 @@
+using AGPTUG.Web.Services.Security.Auth;
+
 namespace AGPTUG.Web.Infrastructure.Filters;
 
-[AttributeUsage(AttributeTargets.Class | AttributeTargets.Method)]
-public class RedirectIfAuthAttributeFilterAttribute : ActionFilterAttribute
+public class RedirectIfAuthAttributeFilter : ActionFilterAttribute
 {
+    private readonly IAuthenticatedUser _currentUser;
     private readonly string _controller;
     private readonly string _action;
 
-    public RedirectIfAuthAttributeFilterAttribute(
-        string controller = "Tickets",
-        string action = "Explorador")
+    public RedirectIfAuthAttributeFilter(
+        IAuthenticatedUser currentUser,
+        string controller,
+        string action)
     {
+        _currentUser = currentUser;
         _controller = controller;
         _action = action;
     }
 
     public override void OnActionExecuting(ActionExecutingContext context)
     {
-        if (context.HttpContext.User.Identity?.IsAuthenticated == true)
+        if (_currentUser.IsAuthenticated)
         {
             context.Result = new RedirectToActionResult(
                 _action,
                 _controller,
                 null);
+
+            return;
         }
 
         base.OnActionExecuting(context);

@@ -172,7 +172,7 @@ const handleLogoutClick = async (event) => {
   try {
     await authService.logout();
 
-    window.location.href = "/Account/Login";
+    window.location.href = "/Account/Index";
   } catch (error) {
     const message = error?.userMessage || "No se pudo cerrar la sesión.";
 

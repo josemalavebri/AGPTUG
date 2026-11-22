@@ -1,6 +1,7 @@
+
 namespace AGPTUG.Web.Infrastructure.Middleware;
 
-public class ExceptionMiddleware
+public sealed class ExceptionMiddleware
 {
     private readonly RequestDelegate _next;
     private readonly ExceptionLoggingService _exceptionLoggingService;
@@ -21,20 +22,26 @@ public class ExceptionMiddleware
         }
         catch (Exception ex)
         {
-            _exceptionLoggingService.Log(
-                context,
-                ex);
+            _exceptionLoggingService.Log(context, ex);
 
-            await HandleExceptionAsync(
-                context,
-                ex);
+            if (!context.Request.Path.StartsWithSegments("/api"))
+            {
+                throw;
+            }
+
+            await HandleApiExceptionAsync(context, ex);
         }
     }
 
-    private static async Task HandleExceptionAsync(
+    private static async Task HandleApiExceptionAsync(
         HttpContext context,
         Exception exception)
     {
+        if (context.Response.HasStarted)
+        {
+            throw exception;
+        }
+
         if (exception is IApplicationException applicationException)
         {
             int statusCode = MapStatusCode(applicationException.Code);
@@ -52,9 +59,8 @@ public class ExceptionMiddleware
             context,
             StatusCodes.Status500InternalServerError,
             ErrorCode.InternalError,
-            "Ocurrió un error inesperado.");
+            "Ocurrió un error inesperado - Exception.");
     }
-
 
     private static int MapStatusCode(ErrorCode code)
     {

@@ -1,63 +1,49 @@
-namespace AGPTUG.Web.Services.Layout;
+using AGPTUG.Web.Services.Security.Auth;
 
 public sealed class LayoutPageViewModelFactory
     : ILayoutPageViewModelFactory
 {
-    private readonly IAuthorizationService _authorizationService;
+    private readonly ICurrentUserAuthorization _userAuthorization;
     private readonly ICurrentRouteService _currentRouteService;
-    private readonly ICurrentPrincipal _currentPrincipal;
+    private readonly IAuthenticatedUser _authenticatedUser;
 
     public LayoutPageViewModelFactory(
-        IAuthorizationService authorizationService,
+        ICurrentUserAuthorization userAuthorization,
         ICurrentRouteService currentRouteService,
-        ICurrentPrincipal currentPrincipal)
+        IAuthenticatedUser authenticatedUser)
     {
-        _authorizationService = authorizationService;
+        _userAuthorization = userAuthorization;
         _currentRouteService = currentRouteService;
-        _currentPrincipal = currentPrincipal;
+        _authenticatedUser = authenticatedUser;
     }
 
     public async Task<LayoutPageViewModel> CreateForCurrentRequestAsync()
     {
-        var user = _currentPrincipal.User;
+        var esTecnico = false;
+        var esSupervisor = false;
+
+        if (_authenticatedUser.IsAuthenticated)
+        {
+            esTecnico =
+                await _userAuthorization.IsAuthorizedAsync(
+                    AppPolicies.UsuarioAutenticado)
+                && _authenticatedUser.RolUsuario == Role.Docente;
+
+            esSupervisor =
+                await _userAuthorization.IsAuthorizedAsync(
+                    AppPolicies.AdministradorOSupervisor);
+        }
 
         return new LayoutPageViewModel
         {
             CurrentController = _currentRouteService.GetController(),
             CurrentAction = _currentRouteService.GetAction(),
-            UserName = ObtenerNombreUsuario(user),
-            UserRole = ObtenerRolPrincipal(user),
-            EsTecnico = await EsTecnicoAutenticadoAsync(user),
-            EsSupervisor = await EsSupervisorOAdministradorAsync(user)
+            UserName = _authenticatedUser.Nombre,
+            UserRole = _authenticatedUser.IsAuthenticated
+                ? _authenticatedUser.RolUsuario.ToString()
+                : "Usuario",
+            EsTecnico = esTecnico,
+            EsSupervisor = esSupervisor
         };
-    }
-
-    
-    private async Task<bool> EsTecnicoAutenticadoAsync(ClaimsPrincipal user)
-    {
-        var authResult = await _authorizationService.AuthorizeAsync(
-            user,
-            AppPolicies.UsuarioAutenticado);
-
-        return authResult.Succeeded && user.IsInRole("Tecnico");
-    }
-
-    private async Task<bool> EsSupervisorOAdministradorAsync(ClaimsPrincipal user)
-    {
-        var authResult = await _authorizationService.AuthorizeAsync(
-            user,
-            AppPolicies.AdministradorOSupervisor);
-
-        return authResult.Succeeded;
-    }
-
-    private static string ObtenerNombreUsuario(ClaimsPrincipal user)
-    {
-        return user.Identity?.Name ?? "Usuario";
-    }
-
-    private static string ObtenerRolPrincipal(ClaimsPrincipal user)
-    {
-        return user.FindFirstValue(ClaimTypes.Role) ?? "Usuario";
     }
 }

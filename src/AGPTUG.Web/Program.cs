@@ -1,5 +1,4 @@
 
-
 var builder = WebApplication.CreateBuilder(args);
 
 // Registro de dependencias
@@ -8,6 +7,14 @@ builder.Services.AddBusinessServices();
 builder.Services.AddDataServices(builder.Configuration);
 
 var app = builder.Build();
+
+// 1. Manejo global de excepciones
+app.UseExceptionHandler("/Error");
+
+// 2. Captura y clasificación de excepciones
+app.UseMiddleware<ExceptionMiddleware>();
+
+// 3. Manejo de códigos HTTP sin contenido (MVC)
 app.UseWhen(
     context => !context.Request.Path.StartsWithSegments("/api"),
     branch =>
@@ -15,31 +22,23 @@ app.UseWhen(
         branch.UseStatusCodePagesWithReExecute("/Error/{0}");
     });
 
-// Configuración de errores
-if (!app.Environment.IsDevelopment())
-{
-    app.UseExceptionHandler("/Home/Error");
-    app.UseHsts();
-}
-
-// Pipeline HTTP
+// 4. Redirección HTTPS
 app.UseHttpsRedirection();
 
-// Manejo global de excepciones
-app.UseMiddleware<ExceptionMiddleware>();
-
+// 5. Enrutamiento
 app.UseRouting();
 
+// 6. Archivos estáticos
+app.MapStaticAssets();
+
+// 7. Autenticación y autorización
 app.UseAuthentication();
 app.UseAuthorization();
 
-// Archivos estáticos
-app.MapStaticAssets();
-
-// Controladores con rutas por atributos
+// 8. Endpoints
 app.MapControllers();
 
-// Ruta para errores
+// 9. Rutas convencionales
 app.ConfigureRoutes();
 
 app.Run();

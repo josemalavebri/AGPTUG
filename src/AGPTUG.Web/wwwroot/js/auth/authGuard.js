@@ -5,7 +5,7 @@ const init = () => {
     return true;
   }
 
-  window.location.href = "/Account/Login";
+  window.location.href = "/Account/Index";
 
   return false;
 };

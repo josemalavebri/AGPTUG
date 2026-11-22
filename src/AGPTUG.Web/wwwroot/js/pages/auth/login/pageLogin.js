@@ -17,7 +17,7 @@ const init = async () => {
 
     try {
       await authService.login({ correo, password });
-      window.location.href = "/Home/Index";
+      window.location.href = "/Usuario/Index";
     } catch (error) {
       const mensaje = error?.userMessage || "Correo o contraseña incorrectos.";
 

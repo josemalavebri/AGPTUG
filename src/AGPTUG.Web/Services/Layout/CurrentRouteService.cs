@@ -1,5 +1,3 @@
-namespace AGPTUG.Web.Services.Layout;
-
 public sealed class CurrentRouteService : ICurrentRouteService
 {
     private readonly ICurrentHttpContext _currentHttpContext;
@@ -10,19 +8,9 @@ public sealed class CurrentRouteService : ICurrentRouteService
         _currentHttpContext = currentHttpContext;
     }
 
-    public string GetController()
-    {
-        return _currentHttpContext.HttpContext?
-            .GetRouteValue("controller")?
-            .ToString()
-            ?? string.Empty;
-    }
+    public string GetController() =>
+        _currentHttpContext.GetRouteValue("controller");
 
-    public string GetAction()
-    {
-        return _currentHttpContext.HttpContext?
-            .GetRouteValue("action")?
-            .ToString()
-            ?? string.Empty;
-    }
+    public string GetAction() =>
+        _currentHttpContext.GetRouteValue("action");
 }

@@ -29,7 +29,6 @@ global using AGPTUG.Web.Models;
 global using AGPTUG.Web.Models.Api;
 global using AGPTUG.Web.Models.View;
 global using AGPTUG.Web.Services.Auth;
-global using AGPTUG.Web.Services.Context;
 global using AGPTUG.Web.Services.Layout;
 global using AGPTUG.Web.Services.Log;
 global using AGPTUG.Web.Services.Security;

@@ -1,0 +1,42 @@
+@{
+  Layout = "_LayoutPublic";
+  ViewData["Title"] = "Ha ocurrido un error";
+}
+
+<div id="app" data-page="pageError" class="text-center py-2">
+
+  <!-- Código del error -->
+  <div class="mb-3">
+    <div class="display-1 fw-extrabold text-danger lh-1">500</div>
+
+    <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-3 py-1 fs-6 mt-2">
+      <i class="bi bi-exclamation-triangle-fill me-1"></i>
+      Error interno del servidor
+    </span>
+  </div>
+
+  <!-- Mensaje descriptivo -->
+  <div class="mb-4">
+    <h2 class="h4 fw-bold text-dark mb-2">
+      ¡Vaya! Algo salió mal
+    </h2>
+
+    <p class="text-secondary small mb-3">
+      No pudimos completar tu solicitud debido a un problema inesperado.
+    </p>
+
+    <p class="text-muted small mb-0">
+      Nuestro equipo ha sido notificado del inconveniente.
+      Por favor, intenta nuevamente más tarde.
+    </p>
+  </div>
+
+  <!-- Acciones -->
+  <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+    <button type="button" onclick="location.reload()" class="btn btn-outline-secondary btn-lg fs-6 px-4">
+      <i class="bi bi-arrow-clockwise me-2"></i>
+      Intentar nuevamente
+    </button>
+  </div>
+
+</div>

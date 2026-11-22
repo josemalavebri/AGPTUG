@@ -1,4 +1,7 @@
 
+using AGPTUG.Web.Services.Security.Auth;
+using AGPTUG.Web.Services.Security.Provider;
+
 namespace AGPTUG.Web;
 
 public static class WebDependencyInjection
@@ -44,10 +47,10 @@ public static class WebDependencyInjection
     private static IServiceCollection AddWebContext(
         this IServiceCollection services)
     {
-
         services.AddScoped<ICurrentHttpContext, CurrentHttpContext>();
-        services.AddScoped<ICurrentPrincipal, CurrentPrincipal>();
-        services.AddScoped<CurrentUser>();
+        services.AddScoped<IHttpContextUserProvider, HttpContextUserProvider>();
+        services.AddScoped<IAuthenticatedUser, AuthenticatedUser>();
+        services.AddScoped<ICurrentUserAuthorization, CurrentUserAuthorization>();
 
         return services;
     }
@@ -56,7 +59,6 @@ public static class WebDependencyInjection
         this IServiceCollection services)
     {
         services.AddCookieAuthentication();
-
         services.AddScoped<ICookieAuthenticationService, CookieAuthenticationService>();
         services.AddScoped<IWebAuthenticationService, WebAuthenticationService>();
 
@@ -151,8 +153,8 @@ public static class WebDependencyInjection
                 options.Cookie.IsEssential = true;
 
                 //Retroalimentar
-                options.LoginPath = "/Auth/Login";
-                options.AccessDeniedPath = "/Auth/AccessDenied";
+                options.LoginPath = "/Account";
+                options.AccessDeniedPath = "/Account/AccessDenied";
 
                 options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
                 options.SlidingExpiration = true;

@@ -3,9 +3,8 @@ namespace AGPTUG.Web.Controllers.View;
 [AllowAnonymous]
 public class AccountController : BaseViewController
 {
-    [HttpGet]
-    [RedirectIfAuthAttributeFilter]
-    public IActionResult Login()
+    [RedirectIfAuth]
+    public IActionResult Index()
     {
         return View();
     }
