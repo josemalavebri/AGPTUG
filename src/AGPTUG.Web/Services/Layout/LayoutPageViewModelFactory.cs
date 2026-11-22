@@ -1,4 +1,4 @@
-using AGPTUG.Web.Services.Security.Auth;
+namespace AGPTUG.Web.Services.Layout;
 
 public sealed class LayoutPageViewModelFactory
     : ILayoutPageViewModelFactory

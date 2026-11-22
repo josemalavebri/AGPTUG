@@ -1,3 +1,6 @@
+
+namespace AGPTUG.Web.Services.Security;
+
 public sealed class CurrentUserAuthorization
     : ICurrentUserAuthorization
 {

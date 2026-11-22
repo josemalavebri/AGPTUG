@@ -1,7 +1,3 @@
-
-using AGPTUG.Web.Services.Security.Auth;
-using AGPTUG.Web.Services.Security.Provider;
-
 namespace AGPTUG.Web;
 
 public static class WebDependencyInjection

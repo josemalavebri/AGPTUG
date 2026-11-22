@@ -1,4 +1,3 @@
-
 namespace AGPTUG.Web.Infrastructure.Middleware;
 
 public sealed class ExceptionMiddleware

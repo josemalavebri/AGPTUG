@@ -1,3 +1,5 @@
+namespace AGPTUG.Web.Services.Layout;
+
 public sealed class CurrentRouteService : ICurrentRouteService
 {
     private readonly ICurrentHttpContext _currentHttpContext;

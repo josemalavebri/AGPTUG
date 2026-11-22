@@ -1,4 +1,4 @@
-namespace AGPTUG.Web.Services.Security.Provider;
+namespace AGPTUG.Web.Services.Security;
 
 public interface IHttpContextUserProvider
 {

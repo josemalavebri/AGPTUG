@@ -1,3 +1,5 @@
+namespace AGPTUG.Web.Services.Context;
+
 public sealed class CurrentHttpContext : ICurrentHttpContext
 {
     private readonly IHttpContextAccessor _httpContextAccessor;

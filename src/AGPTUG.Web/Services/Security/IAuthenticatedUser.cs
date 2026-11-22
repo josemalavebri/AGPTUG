@@ -1,4 +1,4 @@
-namespace AGPTUG.Web.Services.Security.Auth;
+namespace AGPTUG.Web.Services.Security;
 
 public interface IAuthenticatedUser
 {

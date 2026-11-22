@@ -1,4 +1,4 @@
-using AGPTUG.Web.Services.Security.Provider;
+namespace AGPTUG.Web.Services.Security;
 
 public sealed class HttpContextUserProvider : IHttpContextUserProvider
 {
@@ -10,15 +10,11 @@ public sealed class HttpContextUserProvider : IHttpContextUserProvider
         _currentHttpContext = currentHttpContext;
     }
 
-    private ClaimsPrincipal User =>
-        _currentHttpContext.User ?? new ClaimsPrincipal();
+    private ClaimsPrincipal User => _currentHttpContext.User ?? new ClaimsPrincipal();
 
-    public string? GetClaim(string claimType) =>
-        User.FindFirstValue(claimType);
+    public string? GetClaim(string claimType) => User.FindFirstValue(claimType);
 
-    public bool IsAuthenticated =>
-        User.Identity?.IsAuthenticated == true;
+    public bool IsAuthenticated => User.Identity?.IsAuthenticated == true;
 
-    public string? Name =>
-        User.Identity?.Name;
+    public string? Name => User.Identity?.Name;
 }

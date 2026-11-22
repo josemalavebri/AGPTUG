@@ -1,5 +1,3 @@
-using AGPTUG.Web.Services.Security.Auth;
-
 namespace AGPTUG.Web.Infrastructure.Filters;
 
 public class RedirectIfAuthAttributeFilter : ActionFilterAttribute

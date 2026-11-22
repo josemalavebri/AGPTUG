@@ -1,3 +1,5 @@
+namespace AGPTUG.Web.Services.Auth;
+
 public sealed class CookieAuthenticationService(
     ICurrentHttpContext currentHttpContext)
     : ICookieAuthenticationService

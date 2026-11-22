@@ -1,3 +1,5 @@
+namespace AGPTUG.Web.Services.Context;
+
 public interface ICurrentHttpContext
 {
     ClaimsPrincipal? User { get; }

@@ -1,6 +1,4 @@
-using AGPTUG.Web.Services.Security.Provider;
-
-namespace AGPTUG.Web.Services.Security.Auth;
+namespace AGPTUG.Web.Services.Security;
 
 public sealed class AuthenticatedUser : IAuthenticatedUser
 {

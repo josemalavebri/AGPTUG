@@ -32,6 +32,7 @@ global using AGPTUG.Web.Services.Auth;
 global using AGPTUG.Web.Services.Layout;
 global using AGPTUG.Web.Services.Log;
 global using AGPTUG.Web.Services.Security;
+global using AGPTUG.Web.Services.Context;
 
 // AGPTUG - Business
 global using AGPTUG.Business;

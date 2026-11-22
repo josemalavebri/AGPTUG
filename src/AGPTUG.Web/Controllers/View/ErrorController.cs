@@ -1,37 +1,18 @@
-
 namespace AGPTUG.Web.Controllers.View;
 
 [AllowAnonymous]
-public class ErrorController : BaseViewController
+public sealed class ErrorController : Controller
 {
-    // Excepciones no controladas
-    [HttpGet("Error")]
-    public IActionResult Error()
-    {
-        Response.StatusCode = StatusCodes.Status500InternalServerError;
-
-        return View("Error");
-    }
-
-    // Errores HTTP
     [HttpGet("Error/{statusCode:int}")]
     public IActionResult Index(int statusCode)
     {
-        if (HttpContext.Request.Path.StartsWithSegments("/api") ||
-            Request.Headers["Accept"].ToString().Contains("application/json"))
+        if (statusCode == StatusCodes.Status404NotFound)
         {
-            return StatusCode(statusCode);
-        }
+            var reExecuteFeature = HttpContext.Features.Get<IStatusCodeReExecuteFeature>();
 
-        if (statusCode == 404)
-        {
-            var reExecuteFeature =
-                HttpContext.Features.Get<IStatusCodeReExecuteFeature>();
+            ViewBag.OriginalPath = reExecuteFeature?.OriginalPath ?? "Recurso solicitado";
 
-            ViewBag.OriginalPath =
-                reExecuteFeature?.OriginalPath ?? "Recurso solicitado";
-
-            Response.StatusCode = 404;
+            Response.StatusCode = StatusCodes.Status404NotFound;
 
             return View("NotFound");
         }
