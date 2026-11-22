@@ -23,6 +23,7 @@ global using AGPTUG.Web.Controllers.Base;
 global using AGPTUG.Web.Infrastructure.Filters;
 global using AGPTUG.Web.Infrastructure.Validations;
 global using AGPTUG.Web.Infrastructure.Middleware;
+global using AGPTUG.Web.Infrastructure.Routes;
 global using AGPTUG.Web.Mappers;
 global using AGPTUG.Web.Models;
 global using AGPTUG.Web.Models.Api;

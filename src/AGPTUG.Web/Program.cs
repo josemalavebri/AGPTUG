@@ -8,6 +8,12 @@ builder.Services.AddBusinessServices();
 builder.Services.AddDataServices(builder.Configuration);
 
 var app = builder.Build();
+app.UseWhen(
+    context => !context.Request.Path.StartsWithSegments("/api"),
+    branch =>
+    {
+        branch.UseStatusCodePagesWithReExecute("/Error/{0}");
+    });
 
 // Configuración de errores
 if (!app.Environment.IsDevelopment())
@@ -34,28 +40,6 @@ app.MapStaticAssets();
 app.MapControllers();
 
 // Ruta para errores
-app.MapControllerRoute(
-    name: "error",
-    pattern: "Error/{statusCode:int}",
-    defaults: new
-    {
-        controller = "Error",
-        action = "Index"
-    });
-
-// Ruta de autenticación
-app.MapControllerRoute(
-    name: "auth",
-    pattern: "Auth/{action=Login}",
-    defaults: new
-    {
-        controller = "Account"
-    });
-
-// Ruta convencional predeterminada
-app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
-    .WithStaticAssets();
+app.ConfigureRoutes();
 
 app.Run();
