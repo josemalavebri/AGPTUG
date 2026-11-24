@@ -1,7 +1,7 @@
 namespace AGPTUG.Web.Controllers.View;
 
 [AllowAnonymous]
-public sealed class ErrorController : Controller
+public sealed class ErrorController : BaseViewController
 {
     [HttpGet("Error/{statusCode:int}")]
     public IActionResult Index(int statusCode)

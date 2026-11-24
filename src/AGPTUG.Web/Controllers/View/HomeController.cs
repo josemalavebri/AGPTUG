@@ -1,7 +1,7 @@
 namespace AGPTUG.Web.Controllers.View;
 
 [Authorize]
-public class HomeController : Controller
+public class HomeController : BaseViewController
 {
     public IActionResult Index()
     {
