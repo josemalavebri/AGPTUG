@@ -9,7 +9,7 @@ builder.Services.AddDataServices(builder.Configuration);
 var app = builder.Build();
 
 // 1. Manejo global de excepciones
-app.UseExceptionHandler("/Error");
+app.UseExceptionHandler("/Error/500");
 
 // 2. Captura y clasificación de excepciones
 app.UseMiddleware<ExceptionMiddleware>();

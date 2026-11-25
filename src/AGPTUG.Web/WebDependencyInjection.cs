@@ -38,8 +38,6 @@ public static class WebDependencyInjection
         return services;
     }
 
-
-
     private static IServiceCollection AddWebContext(
         this IServiceCollection services)
     {

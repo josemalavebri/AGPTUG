@@ -17,8 +17,9 @@ public sealed class ErrorController : BaseViewController
             return View("NotFound");
         }
 
-        Response.StatusCode = statusCode;
 
-        return View(statusCode);
+        return View();
     }
+
+
 }

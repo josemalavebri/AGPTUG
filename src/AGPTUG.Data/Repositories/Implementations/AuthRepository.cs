@@ -16,9 +16,7 @@ public class AuthRepository : IAuthRepository
         _passwordHasher = passwordHasher;
     }
 
-    public async Task<bool> VerifyCredentialsAsync(
-        string correo,
-        string password)
+    public async Task<bool> VerifyCredentialsAsync(string correo, string password)
     {
         return await _persistenceService.ExecuteAsync(async () =>
         {
@@ -41,8 +39,7 @@ public class AuthRepository : IAuthRepository
         });
     }
 
-    public async Task<AuthUserResponseDto?> GetAuthUserByCorreoAsync(
-        string correo)
+    public async Task<AuthUserResponseDto?> GetAuthUserByCorreoAsync(string correo)
     {
         return await _persistenceService.ExecuteAsync(async () =>
         {

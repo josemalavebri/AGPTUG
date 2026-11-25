@@ -6,6 +6,7 @@ public class AccountController : BaseViewController
     [RedirectIfAuth]
     public IActionResult Index()
     {
+
         return View();
     }
 
