@@ -1,8 +1,12 @@
-/* Pie de página de la aplicación */
+/* ==========================================
+   APP FOOTER
+   ========================================== */
 
 .app-footer {
   background-color: var(--color-bg);
+
   border-top: 1px solid var(--color-border);
+
   color: var(--color-text-tertiary);
   font-size: var(--font-size-sm);
 }

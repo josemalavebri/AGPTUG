@@ -1,17 +1,26 @@
-/* 1. Base y Tokens */
+/* ==========================================
+    BASE
+   ========================================== */
+
 @import "base/variables.css";
 @import "base/reset.css";
 @import "base/bootstrap-overrides.css";
 @import "base/typography.css";
 @import "base/utilities.css";
 
-/* 2. Layout */
+/* ==========================================
+    LAYOUT
+   ========================================== */
+
 @import "layout/app-shell.css";
 @import "layout/header.css";
 @import "layout/sidebar.css";
 @import "layout/footer.css";
 
-/* 3. Componentes UI */
+/* ==========================================
+    COMPONENTS
+   ========================================== */
+
 @import "components/alerts.css";
 @import "components/avatars.css";
 @import "components/badges.css";
@@ -26,7 +35,12 @@
 @import "components/modals.css";
 @import "components/pagination.css";
 @import "components/priority.css";
+@import "components/sweet-alert.css";
 @import "components/tables.css";
 @import "components/tabs.css";
 @import "components/toasts.css";
 @import "components/tooltips.css";
+
+/* ==========================================
+    PAGES
+   ========================================== */

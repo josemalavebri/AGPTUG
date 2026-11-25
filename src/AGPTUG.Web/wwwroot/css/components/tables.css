@@ -1,32 +1,63 @@
-/* Estilizado cromático de tablas */
+/* ==========================================
+   TABLES
+   ========================================== */
 
 .table {
   color: var(--color-text);
   border-color: var(--color-border);
+
   font-size: var(--font-size-sm);
 }
 
-.table> :not(caption)>*>* {
+/* ==========================================
+   CELDAS
+   ========================================== */
+
+.table > :not(caption) > * > * {
+  color: inherit;
   background-color: transparent;
   border-bottom-color: var(--color-border);
 }
 
+/* ==========================================
+   ENCABEZADOS
+   ========================================== */
+
 .table thead th {
-  font-family: var(--font-heading);
-  font-weight: 600;
   color: var(--color-text-secondary);
   background-color: var(--color-bg-soft);
+
   border-bottom: 2px solid var(--color-border-strong);
+
+  font-family: var(--font-heading);
   font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
 
-.table-hover tbody tr:hover {
-  background-color: var(--color-brand-light) !important;
-  color: var(--color-brand-active);
+/* ==========================================
+   FILAS ALTERNADAS
+   ========================================== */
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+  background-color: var(--color-bg-soft);
 }
 
-.table-striped>tbody>tr:nth-of-type(odd)>* {
-  background-color: var(--color-bg-soft);
+/* ==========================================
+   HOVER
+   ========================================== */
+
+.table-hover > tbody > tr:hover > * {
+  color: var(--color-brand-active);
+  background-color: var(--color-brand-light);
+}
+
+/* ==========================================
+   TABLAS RESPONSIVAS
+   ========================================== */
+
+.table-responsive {
+  border-radius: var(--radius-md);
 }

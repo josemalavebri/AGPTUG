@@ -1,10 +1,20 @@
-/* Ventanas modales y capas de fondo */
+
+/* ==========================================
+   MODALS
+   ========================================== */
 
 .modal-content {
   background-color: var(--color-bg);
+
   border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+
   box-shadow: var(--shadow-lg);
 }
+
+/* ==========================================
+   HEADER
+   ========================================== */
 
 .modal-header {
   background-color: var(--color-bg);
@@ -12,18 +22,30 @@
 }
 
 .modal-title {
-  font-family: var(--font-heading);
-  font-weight: 600;
   color: var(--color-text);
+
+  font-family: var(--font-heading);
   font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
 }
+
+/* ==========================================
+   FOOTER
+   ========================================== */
 
 .modal-footer {
   background-color: var(--color-bg-soft);
   border-top: 1px solid var(--color-border);
 }
 
+/* ==========================================
+   BACKDROP
+   ========================================== */
+
 .modal-backdrop {
   background-color: #000000;
-  opacity: 0.4 !important;
+}
+
+.modal-backdrop.show {
+  opacity: 0.4;
 }

@@ -1,109 +1,122 @@
 /* ==========================================
-   PAGE: AUTH / LOGIN
+   LOGIN PAGE
    ========================================== */
 
-/* Asegura que el body no tape el gradiente en esta vista */
-
-body {
-  background-color: transparent !important;
-}
-
 /* ==========================================
-   CONTENEDOR PRINCIPAL
+   LOGIN BACKGROUND
    ========================================== */
 
 .login-page {
-  position: relative;
-  z-index: 1;
-  overflow: hidden;
-  background-color: #0f2b48 !important;
+  min-height: 100vh;
+
+  background-color: #eef4fb;
+
   background-image:
-    radial-gradient(circle at 15% 20%,
-      rgba(59, 130, 246, 0.35) 0%,
-      transparent 45%),
-    radial-gradient(circle at 85% 80%,
-      rgba(99, 102, 241, 0.35) 0%,
-      transparent 45%),
-    linear-gradient(135deg,
-      #0f2b48 0%,
-      #0067b8 50%,
-      #0b1a2d 100%) !important;
-}
-
-/* Esferas decorativas abstractas de fondo */
-
-.login-page::before,
-.login-page::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: -1;
-}
-
-.login-page::before {
-  top: -180px;
-  left: -150px;
-  width: 420px;
-  height: 420px;
-  background-color: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(4px);
-}
-
-.login-page::after {
-  right: -200px;
-  bottom: -220px;
-  width: 500px;
-  height: 500px;
-  background-color: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(4px);
+    radial-gradient(
+      ellipse at 10% 15%,
+      rgba(37, 99, 235, 0.16),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 90% 85%,
+      rgba(14, 116, 144, 0.13),
+      transparent 40%
+    ),
+    linear-gradient(135deg, #f8fafc 0%, #eaf1fb 50%, #edf5f8 100%);
 }
 
 /* ==========================================
-   CONTENEDOR Y TARJETA
+   LOGIN CARD
    ========================================== */
-
-.login-container {
-  max-width: 420px;
-  z-index: 2;
-}
 
 .login-card {
   background-color: var(--color-bg);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
 }
 
 /* ==========================================
-   BRAND / ENCABEZADO
+   BRAND
    ========================================== */
 
 .brand-icon {
-  width: 58px;
-  height: 58px;
-  border-radius: var(--radius-md);
-  background-color: var(--color-brand);
+  width: 68px;
+  height: 68px;
+
   color: var(--color-text-inverse);
-  box-shadow: 0 8px 20px rgba(0, 103, 184, 0.3);
+  background: linear-gradient(
+    135deg,
+    var(--color-brand),
+    var(--color-brand-hover)
+  );
+
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 20px rgba(29, 78, 216, 0.22);
 }
 
 .brand-title {
   color: var(--color-text);
   font-family: var(--font-heading);
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-bold);
 }
 
 .brand-subtitle {
   color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
 }
 
 /* ==========================================
-   RECUPERACIÓN DE CONTRASEÑA
+   FORM
+   ========================================== */
+
+.login-card .form-label {
+  color: var(--color-text-secondary);
+}
+
+.login-card .input-group-text {
+  color: var(--color-text-tertiary);
+  background-color: var(--color-bg-soft);
+  border-color: var(--color-border-strong);
+}
+
+.login-card .form-control {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.login-card .form-control::placeholder {
+  color: var(--color-text-tertiary);
+  opacity: 0.75;
+}
+
+/* ==========================================
+   PASSWORD TOGGLE
+   ========================================== */
+
+.password-toggle {
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.password-toggle:hover {
+  color: var(--color-brand);
+  background-color: var(--color-bg-subtle);
+}
+
+/* ==========================================
+   FORGOT PASSWORD
    ========================================== */
 
 .forgot-link {
   color: var(--color-brand);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
   transition: color var(--transition-fast);
 }
 
@@ -113,88 +126,99 @@ body {
 }
 
 /* ==========================================
-   CONTRASEÑA
+   LOGIN BUTTON
    ========================================== */
 
-.btn-toggle-password {
-  border-color: var(--color-border-strong);
-  color: var(--color-text-tertiary);
-  background-color: var(--color-bg);
-}
-
-.btn-toggle-password:hover,
-.btn-toggle-password:focus {
-  background-color: var(--color-bg-subtle);
-  color: var(--color-brand);
-  border-color: var(--color-border-strong);
+.btn-login {
+  font-weight: var(--font-weight-semibold);
 }
 
 /* ==========================================
-   PIE DE TARJETA
+   FOOTER
    ========================================== */
 
 .system-name {
   color: var(--color-text-tertiary);
-  font-size: var(--font-size-sm);
-  font-weight: 500;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
 }
 
 /* ==========================================
-   PANEL DE ACCESOS DE PRUEBA
+   TEST ACCESS PANEL
    ========================================== */
 
 .test-access-panel {
-  width: 300px;
-  background-color: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 1rem;
-  box-shadow: var(--shadow-lg);
-  z-index: 2;
-}
-
-.test-access-header {
-  color: var(--color-text-secondary);
-  border-bottom-color: var(--color-border) !important;
-}
-
-.test-access-item {
   background-color: var(--color-bg);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  transition:
-    border-color var(--transition-fast),
-    box-shadow var(--transition-fast);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
 }
 
-.test-access-item:hover {
-  border-color: var(--color-border-strong);
-  box-shadow: var(--shadow-sm);
+/* ==========================================
+   TEST ACCESS HEADER
+   ========================================== */
+
+.test-access-header {
+  border-bottom: 1px solid var(--color-border);
 }
 
-.test-access-item code {
-  color: var(--color-brand-active);
-  background-color: var(--color-brand-light);
-  padding: 0.15rem 0.35rem;
-  border-radius: var(--radius-sm);
+.test-access-title {
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.test-access-subtitle {
+  color: var(--color-text-tertiary);
   font-size: var(--font-size-xs);
 }
 
 /* ==========================================
-   BOTÓN ICONO
+   TEST ACCESS ITEMS
    ========================================== */
 
-.btn-icon {
-  padding: 0.15rem 0.35rem;
-  font-size: var(--font-size-xs);
-  line-height: 1;
-  color: var(--color-text-tertiary);
-  border-color: transparent;
-  background: transparent;
+.test-access-item {
+  background-color: var(--color-bg-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
-.btn-icon:hover {
-  color: var(--color-brand);
+.test-access-item:hover {
   background-color: var(--color-bg-subtle);
+  border-color: var(--color-border-strong);
+}
+
+.test-access-name {
+  color: var(--color-text);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.test-access-value {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.test-access-item > div > i {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+}
+
+/* ==========================================
+   COPY BUTTON
+   ========================================== */
+
+.test-access-item .copy-credential {
+  color: var(--color-text-secondary);
+  background-color: var(--color-bg);
+  border-color: var(--color-border-strong);
+}
+
+.test-access-item .copy-credential:hover {
+  color: var(--color-brand);
+  background-color: var(--color-brand-light);
+  border-color: var(--color-brand);
 }

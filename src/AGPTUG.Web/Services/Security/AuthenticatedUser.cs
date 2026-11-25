@@ -9,8 +9,7 @@ public sealed class AuthenticatedUser : IAuthenticatedUser
         httpContextUserProvider = currentUserContext;
     }
 
-    public bool IsAuthenticated =>
-        httpContextUserProvider.IsAuthenticated;
+    public bool IsAuthenticated => httpContextUserProvider.IsAuthenticated;
 
     public int IdUsuario
     {

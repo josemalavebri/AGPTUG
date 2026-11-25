@@ -1,28 +1,48 @@
-/* Tooltips y Popovers informativos */
+/* ==========================================
+   TOOLTIPS
+   ========================================== */
 
 .tooltip .tooltip-inner {
-  background-color: var(--color-text);
   color: var(--color-text-inverse);
-  font-size: var(--font-size-xs);
+  background-color: var(--color-text);
+
   border-radius: var(--radius-sm);
+
+  font-size: var(--font-size-xs);
+
   box-shadow: var(--shadow-sm);
 }
 
+/* ==========================================
+   POPOVERS
+   ========================================== */
+
 .popover {
   background-color: var(--color-bg);
+
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
+
   box-shadow: var(--shadow-md);
 }
 
+/* ==========================================
+   HEADER
+   ========================================== */
+
 .popover-header {
+  color: var(--color-text);
   background-color: var(--color-bg-soft);
+
   border-bottom: 1px solid var(--color-border);
 
   font-family: var(--font-heading);
-  font-weight: 600;
-  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
 }
+
+/* ==========================================
+   BODY
+   ========================================== */
 
 .popover-body {
   color: var(--color-text-secondary);

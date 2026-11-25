@@ -6,8 +6,7 @@ public class ErrorTestController : BaseViewController
     [HttpGet("TestError/Exception")]
     public IActionResult Exception()
     {
-        throw new InvalidOperationException(
-            "Excepción de prueba MVC");
+        throw new InvalidOperationException("Excepción de prueba MVC");
     }
 
     [HttpGet("TestError/NotFound")]
@@ -19,7 +18,6 @@ public class ErrorTestController : BaseViewController
     [HttpGet("TestError/ApiException")]
     public IActionResult ApiException()
     {
-        throw new InvalidOperationException(
-            "Excepción de prueba API");
+        throw new InvalidOperationException("Excepción de prueba API");
     }
 }

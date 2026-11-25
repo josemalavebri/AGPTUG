@@ -1,21 +1,35 @@
-/* Notificaciones flotantes / Toasts */
+/* ==========================================
+   TOASTS
+   ========================================== */
 
 .toast {
   background-color: var(--color-bg);
+
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
+
   box-shadow: var(--shadow-md);
+
   font-size: var(--font-size-sm);
 }
+
+/* ==========================================
+   HEADER
+   ========================================== */
 
 .toast-header {
   background-color: var(--color-bg);
   color: var(--color-text);
+
   border-bottom: 1px solid var(--color-border);
 
   font-family: var(--font-heading);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
+
+/* ==========================================
+   BODY
+   ========================================== */
 
 .toast-body {
   color: var(--color-text-secondary);

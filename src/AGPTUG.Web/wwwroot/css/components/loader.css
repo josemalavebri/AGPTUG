@@ -1,35 +1,49 @@
-/* Loader global */
+/* ==========================================
+   GLOBAL LOADER
+   ========================================== */
+
 .global-loader {
   position: fixed;
   inset: 0;
 
-  width: 100vw;
-  height: 100vh;
+  z-index: 9999;
 
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
 
-  background-color: rgba(0, 0, 0, 0.5);
+  width: 100%;
+  height: 100%;
 
-  z-index: 9999;
+  background-color: rgba(15, 23, 42, 0.5);
 }
 
+/* ==========================================
+   SPINNER
+   ========================================== */
 
-/* Spinners y esqueletos de carga */
 .spinner-custom {
   color: var(--color-brand);
   border-right-color: transparent !important;
 }
 
+/* ==========================================
+   SKELETON
+   ========================================== */
+
 .skeleton-loader {
-  background: linear-gradient(90deg,
-      var(--color-bg-subtle) 25%,
-      var(--color-bg-soft) 37%,
-      var(--color-bg-subtle) 63%);
+  background: linear-gradient(
+    90deg,
+    var(--color-bg-subtle) 25%,
+    var(--color-bg-soft) 37%,
+    var(--color-bg-subtle) 63%
+  );
+
   background-size: 400% 100%;
-  animation: skeleton-loading 1.4s ease infinite;
+
   border-radius: var(--radius-sm);
+
+  animation: skeleton-loading 1.4s ease infinite;
 }
 
 @keyframes skeleton-loading {
@@ -39,5 +53,13 @@
 
   100% {
     background-position: 0 50%;
+  }
+}
+
+/* Respetar preferencias de movimiento */
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-loader {
+    animation: none;
   }
 }

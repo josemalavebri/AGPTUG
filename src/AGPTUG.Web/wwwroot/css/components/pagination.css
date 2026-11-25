@@ -1,15 +1,22 @@
-/* Paginación de tablas y exploradores */
+/* ==========================================
+   PAGINATION
+   ========================================== */
 
 .page-link {
   color: var(--color-text-secondary);
   background-color: var(--color-bg);
+
   border: 1px solid var(--color-border);
+
   font-size: var(--font-size-sm);
 
   transition:
+    color var(--transition-fast),
     background-color var(--transition-fast),
-    color var(--transition-fast);
+    border-color var(--transition-fast);
 }
+
+/* Hover */
 
 .page-link:hover {
   color: var(--color-brand-active);
@@ -17,11 +24,15 @@
   border-color: var(--color-border-strong);
 }
 
+/* Active */
+
 .page-item.active .page-link {
   color: var(--color-text-inverse);
   background-color: var(--color-brand);
   border-color: var(--color-brand);
 }
+
+/* Disabled */
 
 .page-item.disabled .page-link {
   color: var(--color-text-tertiary);

@@ -1,3 +1,12 @@
+const swalClasses = {
+  popup: "agptug-swal-popup",
+  title: "agptug-swal-title",
+  htmlContainer: "agptug-swal-message",
+  confirmButton: "agptug-swal-confirm",
+  cancelButton: "agptug-swal-cancel",
+  icon: "agptug-swal-icon",
+  timerProgressBar: "agptug-swal-progress",
+};
 
 const showSuccess = (message, title = "Éxito") => {
   return Swal.fire({
@@ -5,6 +14,8 @@ const showSuccess = (message, title = "Éxito") => {
     text: message,
     icon: "success",
     confirmButtonText: "Aceptar",
+    customClass: swalClasses,
+    buttonsStyling: false,
   });
 };
 
@@ -14,6 +25,8 @@ const showError = (message, title = "Error") => {
     text: message,
     icon: "error",
     confirmButtonText: "Aceptar",
+    customClass: swalClasses,
+    buttonsStyling: false,
   });
 };
 
@@ -24,8 +37,15 @@ const showToast = (message, icon = "success") => {
     toast: true,
     position: "top-end",
     showConfirmButton: false,
-    timer: 2000,
+    timer: 2500,
     timerProgressBar: true,
+    customClass: {
+      popup: "agptug-swal-toast",
+      title: "agptug-swal-title",
+      htmlContainer: "agptug-swal-message",
+      icon: "agptug-swal-icon",
+      timerProgressBar: "agptug-swal-progress",
+    },
   });
 };
 
@@ -42,6 +62,9 @@ const showConfirm = ({
     showCancelButton: true,
     confirmButtonText: confirmText,
     cancelButtonText: cancelText,
+    customClass: swalClasses,
+    buttonsStyling: false,
+    reverseButtons: true,
   }).then((result) => result.isConfirmed);
 };
 

@@ -1,21 +1,11 @@
-/* Estilos visuales para tipografía */
 
+/* ==========================================
+   TIPOGRAFÍA
+   ========================================== */
 
-/* ==============================
-   Base
-   ============================== */
-
-body {
-  font-family: var(--font-body);
-  font-size: var(--font-size-md);
-  line-height: var(--line-height-normal);
-  color: var(--color-text);
-}
-
-
-/* ==============================
-   Headings
-   ============================== */
+/* ==========================================
+   ENCABEZADOS
+   ========================================== */
 
 h1,
 h2,
@@ -29,11 +19,14 @@ h6,
 .h4,
 .h5,
 .h6 {
+  margin-top: 0;
+
   font-family: var(--font-heading);
-  color: var(--color-text);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   letter-spacing: -0.02em;
   line-height: var(--line-height-tight);
+
+  color: var(--color-text);
 }
 
 h1,
@@ -56,10 +49,9 @@ h4,
   font-size: var(--font-size-h4);
 }
 
-
-/* ==============================
-   Texto
-   ============================== */
+/* ==========================================
+   UTILIDADES TIPOGRÁFICAS
+   ========================================== */
 
 .text-xs {
   font-size: var(--font-size-xs);
@@ -77,10 +69,9 @@ h4,
   font-size: var(--font-size-lg);
 }
 
-
-/* ==============================
-   Colores de texto
-   ============================== */
+/* ==========================================
+   COLORES DE TEXTO
+   ========================================== */
 
 .text-secondary-custom {
   color: var(--color-text-secondary);
@@ -94,13 +85,13 @@ h4,
   color: var(--color-text-accent);
 }
 
-
-/* ==============================
-   Código
-   ============================== */
+/* ==========================================
+   CÓDIGO
+   ========================================== */
 
 code,
 pre,
-kbd {
+kbd,
+samp {
   font-family: var(--font-code);
 }

@@ -49,4 +49,3 @@ global using AGPTUG.Models.Usuario.Request;
 global using AGPTUG.Shared.Constants;
 global using AGPTUG.Shared.Enums;
 global using AGPTUG.Shared.Exceptions;
-

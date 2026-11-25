@@ -18,28 +18,22 @@ public static class WebDependencyInjection
     }
 
 
-    private static IServiceCollection AddWebValidation(
-        this IServiceCollection services)
+    private static IServiceCollection AddWebValidation(this IServiceCollection services)
     {
-        services.AddValidatorsFromAssemblyContaining<
-            ValidatorUsuarioCreateRequest>();
-
+        services.AddValidatorsFromAssemblyContaining<ValidatorUsuarioCreateRequest>();
         return services;
     }
 
 
-    private static IServiceCollection AddWebInfrastructure(
-        this IServiceCollection services)
+    private static IServiceCollection AddWebInfrastructure(this IServiceCollection services)
     {
         services.AddSingleton<ExceptionLoggingService>();
-
         services.AddHttpContextAccessor();
 
         return services;
     }
 
-    private static IServiceCollection AddWebContext(
-        this IServiceCollection services)
+    private static IServiceCollection AddWebContext(this IServiceCollection services)
     {
         services.AddScoped<ICurrentHttpContext, CurrentHttpContext>();
         services.AddScoped<IHttpContextUserProvider, HttpContextUserProvider>();
@@ -49,8 +43,7 @@ public static class WebDependencyInjection
         return services;
     }
 
-    private static IServiceCollection AddWebAuthentication(
-        this IServiceCollection services)
+    private static IServiceCollection AddWebAuthentication(this IServiceCollection services)
     {
         services.AddCookieAuthentication();
         services.AddScoped<ICookieAuthenticationService, CookieAuthenticationService>();
@@ -59,8 +52,7 @@ public static class WebDependencyInjection
         return services;
     }
 
-    private static IServiceCollection AddWebAuthorization(
-    this IServiceCollection services)
+    private static IServiceCollection AddWebAuthorization(this IServiceCollection services)
     {
         services.AddAuthorization(options =>
         {
@@ -88,8 +80,7 @@ public static class WebDependencyInjection
         return services;
     }
 
-    private static IServiceCollection AddWebLayout(
-        this IServiceCollection services)
+    private static IServiceCollection AddWebLayout(this IServiceCollection services)
     {
         services.AddScoped<ILayoutPageViewModelFactory, LayoutPageViewModelFactory>();
         services.AddScoped<ICurrentRouteService, CurrentRouteService>();
@@ -121,8 +112,7 @@ public static class WebDependencyInjection
         return services;
     }
 
-    private static IServiceCollection AddCookieAuthentication(
-        this IServiceCollection services)
+    private static IServiceCollection AddCookieAuthentication(this IServiceCollection services)
     {
         services
             .AddAuthentication(options =>

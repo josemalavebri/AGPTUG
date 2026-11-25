@@ -1,26 +1,40 @@
-/* Estilos estéticos de paneles para estado vacío */
+/* ==========================================
+   EMPTY STATE
+   ========================================== */
 
 .empty-state {
   background-color: var(--color-bg);
+
   border: 1px dashed var(--color-border-strong);
   border-radius: var(--radius-lg);
 }
 
+/* ==========================================
+   ICONO
+   ========================================== */
+
 .empty-state-icon {
   border-radius: 50%;
+
   background-color: var(--color-brand-light);
   color: var(--color-brand);
+
   font-size: var(--font-size-h3);
 }
 
+/* ==========================================
+   CONTENIDO
+   ========================================== */
+
 .empty-state-title {
+  color: var(--color-text);
+
   font-family: var(--font-heading);
   font-size: var(--font-size-lg);
-  font-weight: 600;
-  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
 }
 
 .empty-state-description {
-  font-size: var(--font-size-sm);
   color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
 }

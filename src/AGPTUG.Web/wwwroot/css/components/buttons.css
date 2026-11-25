@@ -1,22 +1,24 @@
-/* Aspecto visual de botones e interacciones */
+/* ==========================================
+   BUTTONS
+   ========================================== */
 
 .btn {
   font-family: var(--font-body);
-  font-weight: 500;
   font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
 
   border-radius: var(--radius-md);
 
   transition:
+    color var(--transition-fast),
     background-color var(--transition-fast),
     border-color var(--transition-fast),
     box-shadow var(--transition-fast);
 }
 
-
-/* ==============================
-  Primary
-  ============================== */
+/* ==========================================
+   PRIMARY
+   ========================================== */
 
 .btn-primary {
   background-color: var(--color-brand);
@@ -24,41 +26,43 @@
   color: var(--color-text-inverse);
 }
 
-.btn-primary:hover,
-.btn-primary:active {
-  background-color: var(--color-brand-hover) !important;
-  border-color: var(--color-brand-hover) !important;
-  color: var(--color-text-inverse) !important;
+.btn-primary:hover {
+  background-color: var(--color-brand-hover);
+  border-color: var(--color-brand-hover);
+  color: var(--color-text-inverse);
 }
 
 .btn-primary:active {
-  background-color: var(--color-brand-active) !important;
-  border-color: var(--color-brand-active) !important;
+  background-color: var(--color-brand-active);
+  border-color: var(--color-brand-active);
 }
 
+/* ==========================================
+   SECONDARY
+   ========================================== */
 
-/* ==============================
-  Secondary
-  ============================== */
-
-.btn-outline-secondary,
-.btn-secondary {
+.btn-secondary,
+.btn-outline-secondary {
   background-color: var(--color-bg);
   border: 1px solid var(--color-border-strong);
   color: var(--color-text);
 }
 
-.btn-outline-secondary:hover,
-.btn-secondary:hover {
-  background-color: var(--color-bg-subtle) !important;
-  border-color: var(--color-border-strong) !important;
-  color: var(--color-text) !important;
+.btn-secondary:hover,
+.btn-outline-secondary:hover {
+  background-color: var(--color-bg-subtle);
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
 }
 
+.btn-secondary:active,
+.btn-outline-secondary:active {
+  background-color: var(--color-bg-soft);
+}
 
-/* ==============================
-  Ghost
-  ============================== */
+/* ==========================================
+   GHOST
+   ========================================== */
 
 .btn-ghost {
   background-color: transparent;
@@ -71,10 +75,13 @@
   color: var(--color-text);
 }
 
+.btn-ghost:active {
+  background-color: var(--color-border);
+}
 
-/* ==============================
-  Tamaños
-  ============================== */
+/* ==========================================
+   TAMAÑOS
+   ========================================== */
 
 .btn-sm {
   font-size: var(--font-size-xs);
@@ -84,4 +91,14 @@
 .btn-lg {
   font-size: var(--font-size-md);
   border-radius: var(--radius-lg);
+}
+
+/* ==========================================
+   ESTADO DESHABILITADO
+   ========================================== */
+
+.btn:disabled,
+.btn.disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
 }

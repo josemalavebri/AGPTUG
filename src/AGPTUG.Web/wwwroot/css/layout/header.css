@@ -1,25 +1,36 @@
 /* ==========================================
-   CAPA VISUAL DE DISEÑO: PAGE HEADER
+   PAGE HEADER
+   ENCABEZADOS DE VISTAS
    ========================================== */
 
-/* Tipografía de Títulos */
+/* ==========================================
+   TÍTULOS
+   ========================================== */
 
 .page-title {
+  margin: 0;
+
   color: var(--color-text);
   font-family: var(--font-heading);
+  font-weight: var(--font-weight-semibold);
   letter-spacing: -0.01em;
 }
 
 .page-subtitle {
+  margin: 0;
+
   color: var(--color-text-secondary);
   font-size: var(--font-size-sm);
 }
 
-/* Identidad del Usuario */
+/* ==========================================
+   IDENTIDAD DEL USUARIO
+   ========================================== */
 
 .user-name {
   color: var(--color-text);
   font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
 }
 
 .user-role {
@@ -27,16 +38,29 @@
   font-size: var(--font-size-xs);
 }
 
-/* Avatar de Usuario */
+/* ==========================================
+   AVATAR
+   ========================================== */
 
 .user-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 40px;
+
   width: 40px;
   height: 40px;
-  min-width: 40px;
+
   background-color: var(--color-brand);
+  color: var(--color-text-inverse);
+
   font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
   letter-spacing: 0.5px;
+
   user-select: none;
+
   transition:
     transform var(--transition-fast),
     box-shadow var(--transition-fast);
@@ -44,5 +68,5 @@
 
 .user-avatar:hover {
   transform: scale(1.04);
-  box-shadow: var(--shadow-md) !important;
+  box-shadow: var(--shadow-md);
 }

@@ -1,4 +1,11 @@
-/* Clases de utilidad puramente visuales */
+/* ==========================================
+   UTILIDADES VISUALES PERSONALIZADAS
+   ========================================== */
+
+/* ==========================================
+   SOMBRAS
+   ========================================== */
+
 .shadow-custom-sm {
   box-shadow: var(--shadow-sm) !important;
 }
@@ -11,14 +18,9 @@
   box-shadow: var(--shadow-lg) !important;
 }
 
-.hover-elevation {
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
-}
-
-.hover-elevation:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md) !important;
-}
+/* ==========================================
+   SUPERFICIES
+   ========================================== */
 
 .bg-surface {
   background-color: var(--color-bg) !important;
@@ -32,10 +34,29 @@
   background-color: var(--color-brand-light) !important;
 }
 
+/* ==========================================
+   BORDES
+   ========================================== */
+
 .border-custom {
   border: 1px solid var(--color-border) !important;
 }
 
 .border-strong {
   border: 1px solid var(--color-border-strong) !important;
+}
+
+/* ==========================================
+   INTERACCIONES
+   ========================================== */
+
+.hover-elevation {
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.hover-elevation:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }

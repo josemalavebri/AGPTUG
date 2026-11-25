@@ -1,16 +1,23 @@
- /* Pintado de badges e indicadores */
+/* ==========================================
+   BADGES
+   ========================================== */
 
 .badge {
-  font-size: var(--font-size-xs);
-  font-weight: 600;
   border-radius: var(--radius-sm);
+
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
   letter-spacing: 0.01em;
 }
+
+/* ==========================================
+   VARIANTES
+   ========================================== */
 
 .badge-primary {
   background-color: var(--color-brand-light);
   color: var(--color-brand-active);
-  border: 1px solid rgba(0, 103, 184, 0.2);
+  border: 1px solid rgba(29, 78, 216, 0.2);
 }
 
 .badge-secondary {
@@ -22,20 +29,24 @@
 .badge-success {
   background-color: var(--color-success-bg);
   color: var(--color-success);
-  border: 1px solid rgba(16, 124, 16, 0.2);
+  border: 1px solid rgba(21, 128, 61, 0.2);
 }
 
 .badge-warning {
   background-color: var(--color-warning-bg);
   color: var(--color-warning);
-  border: 1px solid rgba(157, 103, 0, 0.2);
+  border: 1px solid rgba(180, 83, 9, 0.2);
 }
 
 .badge-danger {
   background-color: var(--color-danger-bg);
   color: var(--color-danger);
-  border: 1px solid rgba(209, 52, 56, 0.2);
+  border: 1px solid rgba(185, 28, 28, 0.2);
 }
+
+/* ==========================================
+   INDICADOR
+   ========================================== */
 
 .badge-dot {
   border-radius: 50%;

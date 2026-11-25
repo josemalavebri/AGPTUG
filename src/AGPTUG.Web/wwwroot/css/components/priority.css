@@ -1,28 +1,45 @@
 /* ==========================================
-   INDICADORES DE PRIORIDAD
+   PRIORITY INDICATORS
    ========================================== */
 
 .priority-indicator {
   border-left: 3px solid transparent;
 }
 
+/* ==========================================
+   LOW
+   ========================================== */
+
 .priority-low {
   border-left-color: var(--color-priority-low);
   color: var(--color-priority-low);
 }
+
+/* ==========================================
+   MEDIUM
+   ========================================== */
 
 .priority-medium {
   border-left-color: var(--color-priority-medium);
   color: var(--color-priority-medium);
 }
 
+/* ==========================================
+   HIGH
+   ========================================== */
+
 .priority-high {
   border-left-color: var(--color-priority-high);
   color: var(--color-priority-high);
 }
 
+/* ==========================================
+   URGENT
+   ========================================== */
+
 .priority-urgent {
   border-left-color: var(--color-priority-urgent);
   color: var(--color-priority-urgent);
+
   font-weight: var(--font-weight-semibold);
 }

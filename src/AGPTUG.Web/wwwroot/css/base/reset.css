@@ -1,6 +1,20 @@
+/* ==========================================
+   RESET Y CONFIGURACIÓN GLOBAL
+   ========================================== */
 
+html {
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
 
 body {
+  margin: 0;
+
   background-color: var(--color-bg-soft);
   color: var(--color-text);
 
@@ -10,9 +24,32 @@ body {
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
- }
+}
 
- :focus-visible {
-  outline: none !important;
-  box-shadow: var(--focus-ring-shadow) !important;
- }
+/* ==========================================
+   ELEMENTOS INTERACTIVOS
+   ========================================== */
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* ==========================================
+   ACCESIBILIDAD: INDICADOR DE FOCO
+   ========================================== */
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 2px;
+}
+/* Los elementos que ya tienen un anillo personalizado
+   pueden definir su propio indicador de foco. */
+
+.form-control:focus-visible,
+.form-select:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+}
