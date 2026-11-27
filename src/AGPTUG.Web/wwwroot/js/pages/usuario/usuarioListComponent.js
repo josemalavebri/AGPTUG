@@ -1,3 +1,5 @@
+// Archivo: usuarioListComponent.js
+
 import emptyStateUI from "../../components/ui/emptyState.js";
 
 const usuarioContainer = document.querySelector("#usuarioContainer");

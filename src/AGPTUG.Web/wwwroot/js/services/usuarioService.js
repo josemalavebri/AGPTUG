@@ -1,3 +1,5 @@
+// Archivo: usuarioService.js
+
 import apiClient from "../infrastructure/apiClient.js";
 import { API_ROUTES } from "../constants/apiRoutes.js";
 

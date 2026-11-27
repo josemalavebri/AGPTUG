@@ -8,7 +8,9 @@
       @ViewData["Title"]
     </h4>
     <small class="page-subtitle text-body-secondary">
-      Aplicacion y gestion de proyectos de titulacion de la Universidad de Guayaquil
+      @(string.IsNullOrWhiteSpace(ViewData["Description"]?.ToString())
+          ? "Aplicación y gestión de proyectos de titulación de la Universidad de Guayaquil"
+          : ViewData["Description"])
     </small>
   </div>
 
