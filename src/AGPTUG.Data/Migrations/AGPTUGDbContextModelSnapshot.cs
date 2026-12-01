@@ -22,6 +22,228 @@ namespace AGPTUG.Data.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.Asignacion", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("PropuestaId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PropuestaId")
+                        .IsUnique();
+
+                    b.HasIndex("UsuarioId");
+
+                    b.ToTable("Asignaciones", (string)null);
+                });
+
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.Estudiante", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Activo")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<string>("Apellidos")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Cedula")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<string>("Correo")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("Nombres")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Telefono")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Estudiantes", (string)null);
+                });
+
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.Fase", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Fases", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Nombre = "Título"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Nombre = "Objetivo general"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Nombre = "Objetivos específicos"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Nombre = "Alcance"
+                        });
+                });
+
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.FaseRevision", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("FaseId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("FechaInicio")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("SYSUTCDATETIME()");
+
+                    b.Property<int>("RevisionId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FaseId");
+
+                    b.HasIndex("RevisionId", "FaseId")
+                        .IsUnique();
+
+                    b.ToTable("FasesRevisiones", (string)null);
+                });
+
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.Linea", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Lineas", (string)null);
+                });
+
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.Propuesta", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Alcance")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Documento")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("Estudiante1Id")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Estudiante2Id")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ObjetivoGeneral")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ObjetivosEspecificos")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Titulo")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Estudiante1Id");
+
+                    b.HasIndex("Estudiante2Id");
+
+                    b.ToTable("Propuestas", (string)null);
+                });
+
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.Revision", b =>
+                {
+                    b.Property<int>("AsignacionId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)")
+                        .HasDefaultValue("Pendiente");
+
+                    b.Property<string>("Observacion")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("AsignacionId");
+
+                    b.ToTable("Revisiones", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Revisiones_Estado", "[Estado] IN ('Pendiente', 'En proceso', 'Con observaciones', 'Aprobada', 'Rechazada')");
+                        });
+                });
+
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.Rol", b =>
                 {
                     b.Property<int>("Id")
@@ -95,6 +317,9 @@ namespace AGPTUG.Data.Migrations
                         .HasColumnType("datetime2")
                         .HasDefaultValueSql("SYSUTCDATETIME()");
 
+                    b.Property<int>("LineaId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Nombres")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -113,45 +338,9 @@ namespace AGPTUG.Data.Migrations
                     b.HasIndex("Correo")
                         .IsUnique();
 
-                    b.ToTable("Usuarios", (string)null);
+                    b.HasIndex("LineaId");
 
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Activo = true,
-                            Apellidos = "Mendoza Vera",
-                            Cedula = "0901234567",
-                            ContrasenaHash = "AQAAAAIAAYagAAAAEIar9NM2Slog3UcfM1PqQk4J8oKADYi0sztIeq4sIXSCa9r/8mHXHAJLb9m6cmlGPA==",
-                            Correo = "carlos.mendoza@example.com",
-                            FechaCreacion = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Utc),
-                            Nombres = "Carlos Alberto",
-                            Telefono = "0991234567"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Activo = true,
-                            Apellidos = "Torres Ruiz",
-                            Cedula = "0912345678",
-                            ContrasenaHash = "HAQAAAAIAAYagAAAAENzyv2KXfnz+tWJhYliovFSwOsYQEnkoGz841V5O/sNyTCt2yjWrEMRjttoK92fr7Q==",
-                            Correo = "maria.torres@example.com",
-                            FechaCreacion = new DateTime(2026, 1, 11, 10, 0, 0, 0, DateTimeKind.Utc),
-                            Nombres = "María Fernanda",
-                            Telefono = "0982345678"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Activo = true,
-                            Apellidos = "Castro López",
-                            Cedula = "0923456789",
-                            ContrasenaHash = "AQAAAAIAAYagAAAAEK36ETluH2mk2ZUfMtZu1LFrcea8HnjelzXQZgm2SkdmO1TxRvJPd1XEtcopLv4hvA==",
-                            Correo = "andres.castro@example.com",
-                            FechaCreacion = new DateTime(2026, 1, 12, 10, 0, 0, 0, DateTimeKind.Utc),
-                            Nombres = "Andrés Felipe",
-                            Telefono = "0973456789"
-                        });
+                    b.ToTable("Usuarios", (string)null);
                 });
 
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.UsuarioRol", b =>
@@ -163,43 +352,94 @@ namespace AGPTUG.Data.Migrations
                         .HasColumnType("int");
 
                     b.Property<bool>("Activo")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bit")
-                        .HasDefaultValue(true);
+                        .HasColumnType("bit");
 
                     b.Property<DateTime>("FechaAsignacion")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime2")
-                        .HasDefaultValueSql("SYSUTCDATETIME()");
+                        .HasColumnType("datetime2");
 
                     b.HasKey("UsuarioId", "RolId");
 
                     b.HasIndex("RolId");
 
                     b.ToTable("UsuariosRoles", (string)null);
+                });
 
-                    b.HasData(
-                        new
-                        {
-                            UsuarioId = 1,
-                            RolId = 3,
-                            Activo = true,
-                            FechaAsignacion = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Utc)
-                        },
-                        new
-                        {
-                            UsuarioId = 2,
-                            RolId = 1,
-                            Activo = true,
-                            FechaAsignacion = new DateTime(2026, 1, 11, 10, 0, 0, 0, DateTimeKind.Utc)
-                        },
-                        new
-                        {
-                            UsuarioId = 3,
-                            RolId = 2,
-                            Activo = true,
-                            FechaAsignacion = new DateTime(2026, 1, 12, 10, 0, 0, 0, DateTimeKind.Utc)
-                        });
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.Asignacion", b =>
+                {
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.Propuesta", "Propuesta")
+                        .WithOne("Asignacion")
+                        .HasForeignKey("AGPTUG.Data.Persistence.Entities.Asignacion", "PropuestaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.Usuario", "Usuario")
+                        .WithMany("Asignaciones")
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Propuesta");
+
+                    b.Navigation("Usuario");
+                });
+
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.FaseRevision", b =>
+                {
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.Fase", "Fase")
+                        .WithMany("Revisiones")
+                        .HasForeignKey("FaseId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.Revision", "Revision")
+                        .WithMany("Fases")
+                        .HasForeignKey("RevisionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Fase");
+
+                    b.Navigation("Revision");
+                });
+
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.Propuesta", b =>
+                {
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.Estudiante", "Estudiante1")
+                        .WithMany("PropuestasComoEstudiante1")
+                        .HasForeignKey("Estudiante1Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.Estudiante", "Estudiante2")
+                        .WithMany("PropuestasComoEstudiante2")
+                        .HasForeignKey("Estudiante2Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Estudiante1");
+
+                    b.Navigation("Estudiante2");
+                });
+
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.Revision", b =>
+                {
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.Asignacion", "Asignacion")
+                        .WithOne("Revision")
+                        .HasForeignKey("AGPTUG.Data.Persistence.Entities.Revision", "AsignacionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Asignacion");
+                });
+
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.Usuario", b =>
+                {
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.Linea", "Linea")
+                        .WithMany("Usuarios")
+                        .HasForeignKey("LineaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Linea");
                 });
 
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.UsuarioRol", b =>
@@ -221,6 +461,40 @@ namespace AGPTUG.Data.Migrations
                     b.Navigation("Usuario");
                 });
 
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.Asignacion", b =>
+                {
+                    b.Navigation("Revision")
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.Estudiante", b =>
+                {
+                    b.Navigation("PropuestasComoEstudiante1");
+
+                    b.Navigation("PropuestasComoEstudiante2");
+                });
+
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.Fase", b =>
+                {
+                    b.Navigation("Revisiones");
+                });
+
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.Linea", b =>
+                {
+                    b.Navigation("Usuarios");
+                });
+
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.Propuesta", b =>
+                {
+                    b.Navigation("Asignacion")
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.Revision", b =>
+                {
+                    b.Navigation("Fases");
+                });
+
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.Rol", b =>
                 {
                     b.Navigation("Usuarios");
@@ -228,6 +502,8 @@ namespace AGPTUG.Data.Migrations
 
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.Usuario", b =>
                 {
+                    b.Navigation("Asignaciones");
+
                     b.Navigation("Roles");
                 });
 #pragma warning restore 612, 618
