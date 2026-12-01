@@ -7,7 +7,4 @@ public class UsuarioRol
 
     public int RolId { get; set; }
     public Rol Rol { get; set; } = null!;
-
-    public bool Activo { get; set; } = true;
-    public DateTime FechaAsignacion { get; set; }
 }
