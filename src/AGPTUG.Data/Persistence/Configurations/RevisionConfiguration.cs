@@ -1,33 +1,28 @@
-using AGPTUG.Data.Persistence.Entities;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
-
 namespace AGPTUG.Data.Persistence.Configurations;
 
 public class RevisionConfiguration : IEntityTypeConfiguration<Revision>
 {
     public void Configure(EntityTypeBuilder<Revision> builder)
     {
-        builder.ToTable("Revisiones", table =>
-        {
-            table.HasCheckConstraint(
-                "CK_Revisiones_Estado",
-                "[Estado] IN ('Pendiente', 'En proceso', 'Con observaciones', 'Aprobada', 'Rechazada')"
-            );
-        });
+        builder.ToTable("Revisiones");
 
         builder.HasKey(r => r.AsignacionId);
 
-        builder.Property(r => r.Estado)
+        builder.Property(r => r.EstadoRevisionId)
             .IsRequired()
-            .HasMaxLength(30)
-            .HasDefaultValue("Pendiente");
+            .HasDefaultValue(1);
 
-        builder.Property(r => r.Observacion);
+        builder.Property(r => r.Observacion)
+            .IsRequired(false);
 
         builder.HasOne(r => r.Asignacion)
             .WithOne(a => a.Revision)
             .HasForeignKey<Revision>(r => r.AsignacionId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        builder.HasOne(r => r.EstadoRevision)
+            .WithMany(e => e.Revisiones)
+            .HasForeignKey(r => r.EstadoRevisionId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

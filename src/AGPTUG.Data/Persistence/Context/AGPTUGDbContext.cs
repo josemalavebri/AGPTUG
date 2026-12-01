@@ -24,6 +24,7 @@ public class AGPTUGDbContext(DbContextOptions<AGPTUGDbContext> options)
     public DbSet<Revision> Revisiones { get; set; }
     public DbSet<Fase> Fases { get; set; }
     public DbSet<FaseRevision> FasesRevisiones { get; set; }
+    public DbSet<EstadoRevision> EstadosRevisiones => Set<EstadoRevision>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
