@@ -21,5 +21,29 @@ public class UsuarioRolConfiguration : IEntityTypeConfiguration<UsuarioRol>
             .WithMany(r => r.Usuarios)
             .HasForeignKey(ur => ur.RolId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasData(
+                new UsuarioRol
+                {
+                    UsuarioId = 1,
+                    RolId = 3,
+                    Activo = true,
+                    FechaAsignacion = new DateTime(2026, 1, 10, 10, 0, 0, DateTimeKind.Utc)
+                },
+                new UsuarioRol
+                {
+                    UsuarioId = 2,
+                    RolId = 1,
+                    Activo = true,
+                    FechaAsignacion = new DateTime(2026, 1, 11, 10, 0, 0, DateTimeKind.Utc)
+                },
+                new UsuarioRol
+                {
+                    UsuarioId = 3,
+                    RolId = 2,
+                    Activo = true,
+                    FechaAsignacion = new DateTime(2026, 1, 12, 10, 0, 0, DateTimeKind.Utc)
+                }
+            );
     }
 }

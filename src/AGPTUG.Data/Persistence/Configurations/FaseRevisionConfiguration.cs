@@ -32,5 +32,7 @@ public class FaseRevisionConfiguration : IEntityTypeConfiguration<FaseRevision>
             .WithMany(f => f.Revisiones)
             .HasForeignKey(fr => fr.FaseId)
             .OnDelete(DeleteBehavior.Restrict);
+
+
     }
 }
