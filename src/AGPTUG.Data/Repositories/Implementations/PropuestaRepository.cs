@@ -22,6 +22,7 @@ public class PropuestaRepository : IPropuestaRepository
                 {
                     Id = p.Id,
                     Titulo = p.Titulo,
+                    FechaRegistro = p.FechaRegistro.ToString("yyyy-MM-dd HH:mm:ss"),
 
                     Estudiante1 = new PropuestaEstudianteResponseDto
                     {
@@ -103,7 +104,8 @@ public class PropuestaRepository : IPropuestaRepository
             ObjetivoGeneral = request.ObjetivoGeneral,
             ObjetivosEspecificos = request.ObjetivosEspecificos,
             Alcance = request.Alcance,
-            Documento = request.Documento
+            Documento = request.Documento,
+            Piloto = request.Piloto,
         };
 
         _context.Propuestas.Add(propuesta);

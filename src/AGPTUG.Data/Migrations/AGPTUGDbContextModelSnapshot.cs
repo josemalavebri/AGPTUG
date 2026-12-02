@@ -30,6 +30,9 @@ namespace AGPTUG.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("EstadoAsignacionId")
+                        .HasColumnType("int");
+
                     b.Property<int>("PropuestaId")
                         .HasColumnType("int");
 
@@ -38,12 +41,52 @@ namespace AGPTUG.Data.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("EstadoAsignacionId");
+
                     b.HasIndex("PropuestaId")
                         .IsUnique();
 
                     b.HasIndex("UsuarioId");
 
                     b.ToTable("Asignaciones", (string)null);
+                });
+
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.EstadoAsignacion", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Nombre")
+                        .IsUnique();
+
+                    b.ToTable("EstadosAsignaciones", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Nombre = "Pendiente"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Nombre = "Asignado"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Nombre = "CambioSugerido"
+                        });
                 });
 
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.EstadoRevision", b =>
@@ -244,6 +287,11 @@ namespace AGPTUG.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<bool>("Activo")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
                     b.Property<string>("Alcance")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -259,6 +307,11 @@ namespace AGPTUG.Data.Migrations
                     b.Property<int?>("Estudiante2Id")
                         .HasColumnType("int");
 
+                    b.Property<DateTime>("FechaRegistro")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETUTCDATE()");
+
                     b.Property<string>("ObjetivoGeneral")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -266,6 +319,11 @@ namespace AGPTUG.Data.Migrations
                     b.Property<string>("ObjetivosEspecificos")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Piloto")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
 
                     b.Property<string>("Titulo")
                         .IsRequired()
@@ -287,16 +345,20 @@ namespace AGPTUG.Data.Migrations
                         .HasColumnType("int");
 
                     b.Property<int>("EstadoRevisionId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasDefaultValue(1);
+                        .HasColumnType("int");
+
+                    b.Property<int?>("EstadoRevisionId1")
+                        .HasColumnType("int");
 
                     b.Property<string>("Observacion")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.HasKey("AsignacionId");
 
                     b.HasIndex("EstadoRevisionId");
+
+                    b.HasIndex("EstadoRevisionId1");
 
                     b.ToTable("Revisiones", (string)null);
                 });
@@ -487,6 +549,12 @@ namespace AGPTUG.Data.Migrations
 
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.Asignacion", b =>
                 {
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.EstadoAsignacion", "EstadoAsignacion")
+                        .WithMany()
+                        .HasForeignKey("EstadoAsignacionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("AGPTUG.Data.Persistence.Entities.Propuesta", "Propuesta")
                         .WithOne("Asignacion")
                         .HasForeignKey("AGPTUG.Data.Persistence.Entities.Asignacion", "PropuestaId")
@@ -498,6 +566,8 @@ namespace AGPTUG.Data.Migrations
                         .HasForeignKey("UsuarioId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("EstadoAsignacion");
 
                     b.Navigation("Propuesta");
 
@@ -550,10 +620,14 @@ namespace AGPTUG.Data.Migrations
                         .IsRequired();
 
                     b.HasOne("AGPTUG.Data.Persistence.Entities.EstadoRevision", "EstadoRevision")
-                        .WithMany("Revisiones")
+                        .WithMany()
                         .HasForeignKey("EstadoRevisionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.EstadoRevision", null)
+                        .WithMany("Revisiones")
+                        .HasForeignKey("EstadoRevisionId1");
 
                     b.Navigation("Asignacion");
 

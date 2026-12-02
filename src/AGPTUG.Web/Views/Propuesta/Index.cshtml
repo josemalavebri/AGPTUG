@@ -1,0 +1,213 @@
+@{
+  ViewData["Title"] = "Nueva propuesta";
+}
+
+<div id="app" class="propuestas-page" data-page="pagePropuesta">
+
+  <!-- ENCABEZADO -->
+  <div class="mb-4">
+    <h5 class="mb-1">
+      Nueva propuesta
+    </h5>
+
+    <small class="text-muted">
+      Registra una propuesta de trabajo de titulación o integración curricular.
+    </small>
+  </div>
+
+  <form id="propuestaForm" novalidate>
+
+    <!-- ESTUDIANTES PARTICIPANTES -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+
+        <div class="d-flex align-items-center gap-3 mb-4">
+
+          <div class="rounded bg-primary-subtle text-primary
+            d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+            <i class="bi bi-people fs-5"></i>
+          </div>
+
+          <div>
+            <h6 class="mb-1 fw-semibold">
+              Estudiantes participantes
+            </h6>
+
+            <small class="text-muted">
+              Selecciona los estudiantes que integrarán la propuesta.
+            </small>
+          </div>
+
+        </div>
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <label for="estudiante1" class="form-label small fw-semibold">
+              Estudiante principal <span class="text-danger">*</span>
+            </label>
+
+            <select id="estudiante1" name="Estudiante1Id" class="form-select" required>
+
+              <option value="">Seleccionar estudiante</option>
+
+            </select>
+
+            <div class="invalid-feedback">
+              Selecciona el estudiante principal.
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <label for="estudiante2" class="form-label small fw-semibold">
+              Segundo estudiante
+              <span class="text-muted fw-normal">(Opcional)</span>
+            </label>
+
+            <select id="estudiante2" name="Estudiante2Id" class="form-select">
+
+              <option value="">Sin segundo estudiante</option>
+
+            </select>
+
+            <div class="form-text">
+              Puedes registrar la propuesta con uno o dos estudiantes.
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- INFORMACIÓN DE LA PROPUESTA -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+
+        <div class="d-flex align-items-center gap-3 mb-4">
+
+          <div class="rounded bg-primary-subtle text-primary
+            d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+            <i class="bi bi-file-earmark-text fs-5"></i>
+          </div>
+
+          <div>
+            <h6 class="mb-1 fw-semibold">
+              Información de la propuesta
+            </h6>
+
+            <small class="text-muted">
+              Describe los elementos principales del trabajo propuesto.
+            </small>
+          </div>
+
+        </div>
+
+        <!-- PROPUESTA PILOTO -->
+        <div class="mb-4">
+
+          <div class="form-check form-switch">
+
+            <input type="checkbox" id="piloto" name="Piloto" class="form-check-input" role="switch" />
+
+            <label for="piloto" class="form-check-label small fw-semibold">
+              Propuesta piloto
+            </label>
+
+          </div>
+
+          <div class="form-text">
+            Indica si esta propuesta pertenece al proceso piloto.
+          </div>
+
+        </div>
+
+        <div class="mb-4">
+
+          <label for="titulo" class="form-label small fw-semibold">
+            Título de la propuesta <span class="text-danger">*</span>
+          </label>
+
+          <input type="text" id="titulo" name="Titulo" class="form-control"
+                 placeholder="Ingresa el título de la propuesta" required />
+
+          <div class="invalid-feedback">
+            Ingresa el título de la propuesta.
+          </div>
+
+        </div>
+
+        <div class="mb-4">
+
+          <label for="objetivoGeneral" class="form-label small fw-semibold">
+            Objetivo general <span class="text-danger">*</span>
+          </label>
+
+          <textarea id="objetivoGeneral" name="ObjetivoGeneral" class="form-control" rows="4"
+                    placeholder="Describe el objetivo general de la propuesta..." required></textarea>
+
+          <div class="invalid-feedback">
+            Ingresa el objetivo general.
+          </div>
+
+        </div>
+
+        <div class="mb-4">
+
+          <label for="objetivosEspecificos" class="form-label small fw-semibold">
+            Objetivos específicos <span class="text-danger">*</span>
+          </label>
+
+          <textarea id="objetivosEspecificos" name="ObjetivosEspecificos" class="form-control" rows="4"
+                    placeholder="Describe los objetivos específicos de la propuesta..." required></textarea>
+
+          <div class="invalid-feedback">
+            Ingresa los objetivos específicos.
+          </div>
+
+        </div>
+
+        <div>
+
+          <label for="alcance" class="form-label small fw-semibold">
+            Alcance <span class="text-danger">*</span>
+          </label>
+
+          <textarea id="alcance" name="Alcance" class="form-control" rows="4"
+                    placeholder="Describe el alcance y los límites del trabajo..." required></textarea>
+
+          <div class="invalid-feedback">
+            Ingresa el alcance de la propuesta.
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ACCIONES -->
+    <div class="d-flex justify-content-end gap-2 mb-4">
+
+      <button type="reset" id="resetPropuestaButton" class="btn btn-outline-secondary">
+
+        <i class="bi bi-arrow-counterclockwise me-1"></i>
+        Limpiar formulario
+
+      </button>
+
+      <button type="submit" id="savePropuestaButton" class="btn btn-primary">
+
+        <i class="bi bi-check-lg me-1"></i>
+        Registrar propuesta
+
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

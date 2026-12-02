@@ -21,6 +21,7 @@ public class AGPTUGDbContext(DbContextOptions<AGPTUGDbContext> options)
     // ASIGNACIONES Y REVISIONES
 
     public DbSet<Asignacion> Asignaciones { get; set; }
+    public DbSet<EstadoAsignacion> EstadosAsignaciones { get; set; }
     public DbSet<Revision> Revisiones { get; set; }
     public DbSet<Fase> Fases { get; set; }
     public DbSet<FaseRevision> FasesRevisiones { get; set; }

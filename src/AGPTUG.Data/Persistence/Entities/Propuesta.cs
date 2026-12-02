@@ -10,6 +10,9 @@ public class Propuesta
     public string ObjetivosEspecificos { get; set; } = null!;
     public string Alcance { get; set; } = null!;
     public string Documento { get; set; } = null!;
+    public bool Piloto { get; set; }
+    public bool Activo { get; set; }
+    public DateTime FechaRegistro { get; set; }
 
     public Estudiante Estudiante1 { get; set; } = null!;
     public Estudiante? Estudiante2 { get; set; }

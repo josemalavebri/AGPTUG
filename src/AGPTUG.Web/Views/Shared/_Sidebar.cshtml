@@ -27,11 +27,18 @@
       <i class="bi bi-person" aria-hidden="true"></i>
       <span>Estudiantes</span>
     </a>
-    <a asp-controller="Propuestas" asp-action="Index"
-       class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("Propuestas", "Index")">
+    <a asp-controller="Propuesta" asp-action="Index"
+       class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("Propuesta", "Index")">
 
       <i class="bi bi-person" aria-hidden="true"></i>
       <span>Propuestas</span>
+    </a>
+
+    <a asp-controller="Asignacion" asp-action="Index"
+       class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("Asignacion", "Index")">
+
+      <i class="bi bi-person" aria-hidden="true"></i>
+      <span>Asignacions</span>
     </a>
 
   </nav>

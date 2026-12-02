@@ -1,0 +1,207 @@
+@{
+  ViewData["Title"] = "Asignación de propuestas";
+}
+
+<div id="app" class="asignaciones-page" data-page="pageAsignacion">
+
+  <main class="page-container">
+
+
+    <!-- CONTENIDO -->
+    <section class="content-card">
+
+      <!-- BARRA DE HERRAMIENTAS -->
+      <div class="toolbar">
+
+        <div>
+          <strong>
+            Propuestas registradas
+          </strong>
+
+          <p class="text-muted small mb-0 mt-1">
+            Consulta las propuestas y asigna un docente revisor.
+          </p>
+        </div>
+
+        <div class="search-box">
+          <i class="bi bi-search"></i>
+
+          <input type="search" id="searchInput" class="form-control" placeholder="Buscar propuesta o estudiante..."
+                 autocomplete="off" />
+        </div>
+
+      </div>
+
+      <!-- TABLA -->
+      <div class="table-responsive">
+
+        <table class="table table-hover align-middle mb-0">
+
+          <thead>
+            <tr>
+              <th>PROPUESTA</th>
+              <th>ESTUDIANTES</th>
+              <th>FECHA DE REGISTRO</th>
+              <th>ESTADO</th>
+              <th class="text-center">ACCIÓN</th>
+            </tr>
+          </thead>
+
+          <tbody id="proposalTable">
+            <!-- Datos cargados desde la API -->
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <!-- PIE DE TABLA -->
+      <div class="table-footer">
+        <span id="recordCount">
+          0 propuestas
+        </span>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- MODAL: ASIGNAR DOCENTE -->
+  <div class="modal fade" id="assignmentModal" tabindex="-1" aria-labelledby="assignmentModalTitle" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+      <div class="modal-content">
+
+        <form id="assignmentForm" novalidate>
+
+          <!-- ENCABEZADO -->
+          <div class="modal-header">
+
+            <div>
+              <h5 class="modal-title" id="assignmentModalTitle">
+                Asignar docente revisor
+              </h5>
+
+              <small class="text-muted">
+                Selecciona el docente responsable de revisar la propuesta.
+              </small>
+            </div>
+
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar">
+            </button>
+
+          </div>
+
+          <!-- CUERPO -->
+          <div class="modal-body">
+
+            <!-- INFORMACIÓN DE LA PROPUESTA -->
+            <div class="proposal-summary mb-4">
+
+              <div class="text-muted small mb-2">
+                PROPUESTA SELECCIONADA
+              </div>
+
+              <h6 class="proposal-summary-title mb-2" id="selectedTitle">
+                Título de la propuesta
+              </h6>
+
+              <div class="proposal-summary-students text-muted small" id="selectedStudents">
+                Estudiantes participantes
+              </div>
+
+            </div>
+
+            <!-- IDENTIFICADOR DE PROPUESTA -->
+            <input type="hidden" id="proposalId" name="propuestaId" />
+
+            <!-- DOCENTE REVISOR -->
+            <div>
+
+              <label for="reviewer" class="form-label">
+                Docente revisor
+                <span class="text-danger">*</span>
+              </label>
+
+              <select id="reviewer" name="usuarioId" class="form-select" required>
+
+                <option value="">
+                  Seleccionar docente
+                </option>
+
+              </select>
+
+              <div class="invalid-feedback">
+                Selecciona un docente revisor.
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- PIE -->
+          <div class="modal-footer">
+
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+              Cancelar
+            </button>
+
+            <button type="submit" id="saveAssignmentButton" class="btn btn-primary">
+              <i class="bi bi-check-lg me-1"></i>
+              Continuar
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- MODAL: CONFIRMACIÓN -->
+  <div class="modal fade" id="confirmationModal" tabindex="-1" aria-labelledby="confirmationModalTitle"
+       aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+
+      <div class="modal-content">
+
+        <div class="modal-body text-center p-4">
+
+          <div class="text-primary mb-3">
+            <i class="bi bi-person-check" style="font-size: 36px;"></i>
+          </div>
+
+          <h5 class="fw-semibold fs-6" id="confirmationModalTitle">
+            ¿Confirmar asignación?
+          </h5>
+
+          <p class="text-muted small mb-4">
+            Se asignará la propuesta al docente seleccionado.
+          </p>
+
+          <div class="d-flex justify-content-center gap-2">
+
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">
+              Cancelar
+            </button>
+
+            <button type="button" class="btn btn-primary btn-sm" id="confirmAssignment">
+              Confirmar
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

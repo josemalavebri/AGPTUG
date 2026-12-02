@@ -26,7 +26,9 @@ public class AsignacionRepository : IAsignacionRepository
                     UsuarioId = a.UsuarioId,
                     Revisor = a.Usuario.Nombres + " " + a.Usuario.Apellidos,
                     EstadoRevisionId = a.Revision.EstadoRevisionId,
-                    EstadoRevision = a.Revision.EstadoRevision.Nombre
+                    EstadoRevision = a.Revision.EstadoRevision.Nombre,
+                    EstadoAsignacionId = a.EstadoAsignacionId,
+                    EstadoAsignacion = a.EstadoAsignacion.Nombre
                 })
                 .ToListAsync());
     }

@@ -10,4 +10,5 @@ public class PropuestaCreateRequestDto
     public string ObjetivosEspecificos { get; set; } = null!;
     public string Alcance { get; set; } = null!;
     public string Documento { get; set; } = null!;
+    public bool Piloto { get; set; }
 }

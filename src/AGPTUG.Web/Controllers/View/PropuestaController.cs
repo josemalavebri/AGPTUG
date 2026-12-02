@@ -1,6 +1,6 @@
 namespace AGPTUG.Web.Controllers.View;
 
-public class PropuestasController : BaseViewController
+public class PropuestaController : BaseViewController
 {
     public IActionResult Index()
     {

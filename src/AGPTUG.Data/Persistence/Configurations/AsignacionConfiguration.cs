@@ -1,7 +1,3 @@
-using AGPTUG.Data.Persistence.Entities;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
-
 namespace AGPTUG.Data.Persistence.Configurations;
 
 public class AsignacionConfiguration : IEntityTypeConfiguration<Asignacion>
@@ -24,5 +20,15 @@ public class AsignacionConfiguration : IEntityTypeConfiguration<Asignacion>
             .WithMany(u => u.Asignaciones)
             .HasForeignKey(a => a.UsuarioId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasOne(a => a.EstadoAsignacion)
+            .WithMany()
+            .HasForeignKey(a => a.EstadoAsignacionId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasOne(a => a.Revision)
+            .WithOne(r => r.Asignacion)
+            .HasForeignKey<Revision>(r => r.AsignacionId)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

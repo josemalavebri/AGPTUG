@@ -8,20 +8,11 @@ public class RevisionConfiguration : IEntityTypeConfiguration<Revision>
 
         builder.HasKey(r => r.AsignacionId);
 
-        builder.Property(r => r.EstadoRevisionId)
-            .IsRequired()
-            .HasDefaultValue(1);
-
         builder.Property(r => r.Observacion)
-            .IsRequired(false);
-
-        builder.HasOne(r => r.Asignacion)
-            .WithOne(a => a.Revision)
-            .HasForeignKey<Revision>(r => r.AsignacionId)
-            .OnDelete(DeleteBehavior.Cascade);
+            .HasMaxLength(500);
 
         builder.HasOne(r => r.EstadoRevision)
-            .WithMany(e => e.Revisiones)
+            .WithMany()
             .HasForeignKey(r => r.EstadoRevisionId)
             .OnDelete(DeleteBehavior.Restrict);
     }

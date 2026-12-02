@@ -1,7 +1,3 @@
-using AGPTUG.Data.Persistence.Entities;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
-
 namespace AGPTUG.Data.Persistence.Configurations;
 
 public class PropuestaConfiguration : IEntityTypeConfiguration<Propuesta>
@@ -29,6 +25,14 @@ public class PropuestaConfiguration : IEntityTypeConfiguration<Propuesta>
             .IsRequired()
             .HasMaxLength(500);
 
+        builder.Property(p => p.Piloto)
+            .IsRequired()
+            .HasDefaultValue(false);
+
+        builder.Property(p => p.Activo)
+            .IsRequired()
+            .HasDefaultValue(true);
+
         builder.HasOne(p => p.Estudiante1)
             .WithMany(e => e.PropuestasComoEstudiante1)
             .HasForeignKey(p => p.Estudiante1Id)
@@ -38,5 +42,9 @@ public class PropuestaConfiguration : IEntityTypeConfiguration<Propuesta>
             .WithMany(e => e.PropuestasComoEstudiante2)
             .HasForeignKey(p => p.Estudiante2Id)
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Property(p => p.FechaRegistro)
+            .IsRequired()
+            .HasDefaultValueSql("GETUTCDATE()");
     }
 }

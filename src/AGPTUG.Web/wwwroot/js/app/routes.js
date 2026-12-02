@@ -4,6 +4,8 @@ const pages = {
   pageUsuario: () => import("../pages/usuario/usuariosPage.js"),
   pageRol: () => import("../pages/rol/rolesPage.js"),
   pageEstudiante: () => import("../pages/estudiante/estudiantesPage.js"),
+  pagePropuesta: () => import("../pages/propuesta/propuestasPage.js"),
+  pageAsignacion: () => import("../pages/asignacion/asignacionesPage.js"),
 };
 
 const publicPages = [

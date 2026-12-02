@@ -11,4 +11,9 @@ public class AsignacionBusinessValidator
     {
         // Validaciones de datos de creación.
     }
+
+    public void ValidateUpdate()
+    {
+        // Validaciones de datos de actualización.
+    }
 }
