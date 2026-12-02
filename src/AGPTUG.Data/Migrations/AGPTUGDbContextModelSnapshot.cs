@@ -46,6 +46,54 @@ namespace AGPTUG.Data.Migrations
                     b.ToTable("Asignaciones", (string)null);
                 });
 
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.EstadoRevision", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Nombre")
+                        .IsUnique();
+
+                    b.ToTable("EstadosRevisiones", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Nombre = "Pendiente"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Nombre = "En proceso"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Nombre = "Con observaciones"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Nombre = "Aprobada"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Nombre = "Rechazada"
+                        });
+                });
+
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.Estudiante", b =>
                 {
                     b.Property<int>("Id")
@@ -174,6 +222,18 @@ namespace AGPTUG.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Lineas", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Nombre = "Desarrollo"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Nombre = "Investigación"
+                        });
                 });
 
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.Propuesta", b =>
@@ -226,22 +286,19 @@ namespace AGPTUG.Data.Migrations
                     b.Property<int>("AsignacionId")
                         .HasColumnType("int");
 
-                    b.Property<string>("Estado")
-                        .IsRequired()
+                    b.Property<int>("EstadoRevisionId")
                         .ValueGeneratedOnAdd()
-                        .HasMaxLength(30)
-                        .HasColumnType("nvarchar(30)")
-                        .HasDefaultValue("Pendiente");
+                        .HasColumnType("int")
+                        .HasDefaultValue(1);
 
                     b.Property<string>("Observacion")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("AsignacionId");
 
-                    b.ToTable("Revisiones", null, t =>
-                        {
-                            t.HasCheckConstraint("CK_Revisiones_Estado", "[Estado] IN ('Pendiente', 'En proceso', 'Con observaciones', 'Aprobada', 'Rechazada')");
-                        });
+                    b.HasIndex("EstadoRevisionId");
+
+                    b.ToTable("Revisiones", (string)null);
                 });
 
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.Rol", b =>
@@ -341,6 +398,47 @@ namespace AGPTUG.Data.Migrations
                     b.HasIndex("LineaId");
 
                     b.ToTable("Usuarios", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Activo = true,
+                            Apellidos = "Mendoza Vera",
+                            Cedula = "0901234567",
+                            ContrasenaHash = "AQAAAAIAAYagAAAAEIar9NM2Slog3UcfM1PqQk4J8oKADYi0sztIeq4sIXSCa9r/8mHXHAJLb9m6cmlGPA==",
+                            Correo = "carlos.mendoza@example.com",
+                            FechaCreacion = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Utc),
+                            LineaId = 1,
+                            Nombres = "Carlos Alberto",
+                            Telefono = "0991234567"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Activo = true,
+                            Apellidos = "Torres Ruiz",
+                            Cedula = "0912345678",
+                            ContrasenaHash = "AQAAAAIAAYagAAAAEO0XAUvsiVhzc8ru8wSbQ1QHRhex9wHvwToLYlk4emO+uADjpdaXOgd7wl3POMOhlA==",
+                            Correo = "maria.torres@example.com",
+                            FechaCreacion = new DateTime(2026, 1, 11, 10, 0, 0, 0, DateTimeKind.Utc),
+                            LineaId = 1,
+                            Nombres = "María Fernanda",
+                            Telefono = "0982345678"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Activo = true,
+                            Apellidos = "Castro López",
+                            Cedula = "0923456789",
+                            ContrasenaHash = "AQAAAAIAAYagAAAAEK36ETluH2mk2ZUfMtZu1LFrcea8HnjelzXQZgm2SkdmO1TxRvJPd1XEtcopLv4hvA==",
+                            Correo = "andres.castro@example.com",
+                            FechaCreacion = new DateTime(2026, 1, 12, 10, 0, 0, 0, DateTimeKind.Utc),
+                            LineaId = 1,
+                            Nombres = "Andrés Felipe",
+                            Telefono = "0973456789"
+                        });
                 });
 
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.UsuarioRol", b =>
@@ -362,6 +460,29 @@ namespace AGPTUG.Data.Migrations
                     b.HasIndex("RolId");
 
                     b.ToTable("UsuariosRoles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            UsuarioId = 1,
+                            RolId = 3,
+                            Activo = true,
+                            FechaAsignacion = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            UsuarioId = 2,
+                            RolId = 1,
+                            Activo = true,
+                            FechaAsignacion = new DateTime(2026, 1, 11, 10, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            UsuarioId = 3,
+                            RolId = 2,
+                            Activo = true,
+                            FechaAsignacion = new DateTime(2026, 1, 12, 10, 0, 0, 0, DateTimeKind.Utc)
+                        });
                 });
 
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.Asignacion", b =>
@@ -428,7 +549,15 @@ namespace AGPTUG.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.EstadoRevision", "EstadoRevision")
+                        .WithMany("Revisiones")
+                        .HasForeignKey("EstadoRevisionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.Navigation("Asignacion");
+
+                    b.Navigation("EstadoRevision");
                 });
 
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.Usuario", b =>
@@ -465,6 +594,11 @@ namespace AGPTUG.Data.Migrations
                 {
                     b.Navigation("Revision")
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.EstadoRevision", b =>
+                {
+                    b.Navigation("Revisiones");
                 });
 
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.Estudiante", b =>

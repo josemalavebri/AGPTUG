@@ -15,6 +15,11 @@ public static class DependencyInjection
         services.AddScoped<IAuthRepository, AuthRepository>();
         services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
 
+        services.AddScoped<IEstudianteRepository, EstudianteRepository>();
+        services.AddScoped<IPropuestaRepository, PropuestaRepository>();
+        services.AddScoped<IAsignacionRepository, AsignacionRepository>();
+        services.AddScoped<IRevisionRepository, RevisionRepository>();
+
         var connectionString =
             configuration.GetConnectionString("DefaultConnection")
             ?? throw new InvalidOperationException(

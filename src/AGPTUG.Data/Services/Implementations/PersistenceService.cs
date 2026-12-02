@@ -78,7 +78,7 @@ public class PersistenceService : IPersistenceService
         DbUpdateConcurrencyException ex)
     {
         return new PersistenceException(
-            ErrorCode.Conflict,
+            ErrorCode.PersistenceWrite,
             PersistenceMessages.ERROR_CONCURRENCIA,
             ex);
     }

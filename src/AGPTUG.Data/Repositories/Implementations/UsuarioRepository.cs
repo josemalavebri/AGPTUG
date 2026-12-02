@@ -104,7 +104,8 @@ public class UsuarioRepository : IUsuarioRepository
             Cedula = request.Cedula,
             Correo = request.Correo,
             Telefono = request.Telefono,
-            Activo = true
+            Activo = true,
+            LineaId = 1
         };
 
         usuario.ContrasenaHash = _passwordHasher.HashPassword(

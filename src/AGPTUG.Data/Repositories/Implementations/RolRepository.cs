@@ -14,18 +14,16 @@ public class RolRepository : IRolRepository
         _persistenceService = persistenceService;
     }
 
-    public async Task<List<RolResponseDto>> GetAllAsync()
+    public async Task<List<RolListResponseDto>> GetAllAsync()
     {
         return await _persistenceService.ExecuteAsync(async () =>
-        {
-            return await _context.Roles
+            await _context.Roles
                 .AsNoTracking()
-                .Select(rol => new RolResponseDto
+                .Select(r => new RolListResponseDto
                 {
-                    Id = rol.Id,
-                    Nombre = rol.Nombre
+                    Id = r.Id,
+                    Nombre = r.Nombre
                 })
-                .ToListAsync();
-        });
+                .ToListAsync());
     }
 }

@@ -22,11 +22,24 @@ global using AGPTUG.Data.Repositories.Interfaces;
 global using AGPTUG.Data.Services.Interfaces;
 global using AGPTUG.Data.Services.Implementations;
 
-// AGPTUG - Models
+// AGPTUG - Models - Response
 global using AGPTUG.Models.Usuario.Request;
 global using AGPTUG.Models.Usuario.Response;
 global using AGPTUG.Models.Rol.Response;
 global using AGPTUG.Models.Auth;
+global using AGPTUG.Models.Estudiante.Response;
+global using AGPTUG.Models.Estudiante.Request;
+global using AGPTUG.Models.Propuesta.Request;
+global using AGPTUG.Models.Propuesta.Response;
+global using AGPTUG.Models.Linea.Response;
+global using AGPTUG.Models.FaseRevision.Response;
+global using AGPTUG.Models.FaseRevision.Request;
+global using AGPTUG.Models.Revision.Response;
+global using AGPTUG.Models.Revision.Request;
+global using AGPTUG.Models.Fase.Response;
+global using AGPTUG.Models.Asignacion.Response;
+global using AGPTUG.Models.Asignacion.Request;
+
 
 // AGPTUG - Shared
 global using AGPTUG.Shared.Enums;
