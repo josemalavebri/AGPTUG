@@ -2,5 +2,5 @@ namespace AGPTUG.Business.Services.Interfaces;
 
 public interface IRolService
 {
-    Task<List<RolResponseDto>> GetAllAsync();
+    Task<List<RolListResponseDto>> GetAllAsync();
 }

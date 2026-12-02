@@ -1,4 +1,3 @@
-
 namespace AGPTUG.Business.Services.Implementations;
 
 public class UsuarioService : IUsuarioService
@@ -50,7 +49,7 @@ public class UsuarioService : IUsuarioService
     public async Task DeleteAsync(int id)
     {
         var deleted = await _usuarioRepository.DeleteAsync(id);
-
         _usuarioBusinessValidator.ValidateDeleteResult(deleted);
+
     }
 }

@@ -1,4 +1,3 @@
-
 namespace AGPTUG.Business.Services.Implementations;
 
 public class RolService : IRolService
@@ -10,7 +9,7 @@ public class RolService : IRolService
         _rolRepository = rolRepository;
     }
 
-    public async Task<List<RolResponseDto>> GetAllAsync()
+    public async Task<List<RolListResponseDto>> GetAllAsync()
     {
         return await _rolRepository.GetAllAsync();
     }
