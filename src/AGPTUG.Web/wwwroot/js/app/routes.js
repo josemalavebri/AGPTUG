@@ -3,6 +3,7 @@ const pages = {
   pageLogin: () => import("../pages/auth/login/pageLogin.js"),
   pageUsuario: () => import("../pages/usuario/usuariosPage.js"),
   pageRol: () => import("../pages/rol/rolesPage.js"),
+  pageEstudiante: () => import("../pages/estudiante/estudiantesPage.js"),
 };
 
 const publicPages = [

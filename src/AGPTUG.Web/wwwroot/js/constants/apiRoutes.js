@@ -17,4 +17,11 @@ export const API_ROUTES = {
     update: (id) => `/rol/${id}`,
     delete: (id) => `/rol/${id}`,
   },
+  estudiante: {
+    getAll: "/Estudiantes",
+    getById: (id) => `/Estudiantes/${id}`,
+    create: "/Estudiantes",
+    update: (id) => `/Estudiantes/${id}`,
+    delete: (id) => `/Estudiantes/${id}`,
+  },
 };
