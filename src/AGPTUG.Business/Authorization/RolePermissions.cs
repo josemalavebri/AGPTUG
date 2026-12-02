@@ -9,16 +9,16 @@ public static class RolePermissions
         return permission switch
         {
             Permission.VerDashboardTecnicos =>
-                rol is Role.Docente
-                    or Role.Supervisor
+                rol is Role.Revisor
+                    or Role.Coordinador
                     or Role.Administrador,
 
             Permission.EditarTicketPropio =>
                 true,
 
             Permission.EditarTicketGlobal =>
-                rol is Role.Docente
-                    or Role.Supervisor
+                rol is Role.Revisor
+                    or Role.Coordinador
                     or Role.Administrador,
 
             Permission.EliminarTicketPropio =>

@@ -3,6 +3,6 @@ namespace AGPTUG.Shared.Enums;
 public enum Role
 {
     Administrador = 1,
-    Supervisor = 2,
-    Docente = 3
+    Revisor = 2,
+    Coordinador = 3
 }

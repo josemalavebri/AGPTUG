@@ -1,4 +1,4 @@
-namespace AGPTUG.Infrastructure.Word;
+/* namespace AGPTUG.Infrastructure.Word;
 
 public sealed class WordReaderService : IWordReaderService
 {
@@ -92,4 +92,4 @@ public sealed class WordReaderService : IWordReaderService
 
     private static string ObtenerValor(Dictionary<string, string> datos, string tag) =>
         datos.GetValueOrDefault(tag, string.Empty);
-}
+} */

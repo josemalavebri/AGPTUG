@@ -19,19 +19,19 @@ public sealed class LayoutPageViewModelFactory
 
     public async Task<LayoutPageViewModel> CreateForCurrentRequestAsync()
     {
-        var esTecnico = false;
-        var esSupervisor = false;
+        var esCoordinador = false;
+        var esRevisor = false;
 
         if (_authenticatedUser.IsAuthenticated)
         {
-            esTecnico =
+            esRevisor =
                 await _userAuthorization.IsAuthorizedAsync(
                     AppPolicies.UsuarioAutenticado)
-                && _authenticatedUser.RolUsuario == Role.Docente;
+                && _authenticatedUser.RolUsuario == Role.Revisor;
 
-            esSupervisor =
+            esCoordinador =
                 await _userAuthorization.IsAuthorizedAsync(
-                    AppPolicies.AdministradorOSupervisor);
+                    AppPolicies.AdministradorCoordinador);
         }
 
         return new LayoutPageViewModel
@@ -42,8 +42,8 @@ public sealed class LayoutPageViewModelFactory
             UserRole = _authenticatedUser.IsAuthenticated
                 ? _authenticatedUser.RolUsuario.ToString()
                 : "Usuario",
-            EsTecnico = esTecnico,
-            EsSupervisor = esSupervisor
+            EsCoordinador = esCoordinador,
+            EsRevisor = esRevisor
         };
     }
 }
