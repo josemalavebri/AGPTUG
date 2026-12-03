@@ -12,36 +12,40 @@
     </a>
   </header>
 
+
   @* Navegación principal *@
   <nav class="nav nav-pills flex-column gap-1 flex-grow-1 overflow-y-auto pe-1" aria-label="Navegación principal">
 
     <a asp-controller="Usuario" asp-action="Index"
        class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("Usuario", "Index")">
 
-      <i class="bi bi-person" aria-hidden="true"></i>
+      <i class="bi bi-people" aria-hidden="true"></i>
       <span>Usuarios</span>
     </a>
+
     <a asp-controller="Estudiante" asp-action="Index"
        class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("Estudiante", "Index")">
 
-      <i class="bi bi-person" aria-hidden="true"></i>
+      <i class="bi bi-mortarboard" aria-hidden="true"></i>
       <span>Estudiantes</span>
     </a>
+
     <a asp-controller="Propuesta" asp-action="Index"
        class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("Propuesta", "Index")">
 
-      <i class="bi bi-person" aria-hidden="true"></i>
+      <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
       <span>Propuestas</span>
     </a>
 
     <a asp-controller="Asignacion" asp-action="Index"
        class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("Asignacion", "Index")">
 
-      <i class="bi bi-person" aria-hidden="true"></i>
-      <span>Asignacions</span>
+      <i class="bi bi-clipboard-check" aria-hidden="true"></i>
+      <span>Asignaciones</span>
     </a>
 
   </nav>
+
 
   @* Acciones de usuario *@
   <footer class="mt-auto pt-3 border-top border-secondary border-opacity-25 flex-shrink-0">

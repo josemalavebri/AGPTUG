@@ -12,7 +12,7 @@ public class AsignacionListResponseDto
 
     public int EstadoRevisionId { get; set; }
     public string EstadoRevision { get; set; } = null!;
-
+    
     public int EstadoAsignacionId { get; set; }
     public string EstadoAsignacion { get; set; } = null!;
 }

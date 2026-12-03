@@ -24,6 +24,14 @@ public class PropuestaRepository : IPropuestaRepository
                     Titulo = p.Titulo,
                     FechaRegistro = p.FechaRegistro.ToString("yyyy-MM-dd HH:mm:ss"),
 
+                    EstadoAsignacionId = p.Asignacion != null
+                        ? p.Asignacion.EstadoAsignacionId
+                        : null,
+
+                    EstadoAsignacion = p.Asignacion != null
+                        ? p.Asignacion.EstadoAsignacion.Nombre
+                        : null,
+
                     Estudiante1 = new PropuestaEstudianteResponseDto
                     {
                         Id = p.Estudiante1.Id,
@@ -106,6 +114,7 @@ public class PropuestaRepository : IPropuestaRepository
             Alcance = request.Alcance,
             Documento = request.Documento,
             Piloto = request.Piloto,
+            Activo = true,
         };
 
         _context.Propuestas.Add(propuesta);

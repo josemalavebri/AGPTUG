@@ -33,6 +33,7 @@ public class AsignacionRepository : IAsignacionRepository
                 .ToListAsync());
     }
 
+
     public async Task<AsignacionDetailResponseDto?> GetByIdAsync(int id)
     {
         return await _persistenceService.ExecuteAsync(async () =>
@@ -74,11 +75,14 @@ public class AsignacionRepository : IAsignacionRepository
         {
             PropuestaId = request.PropuestaId,
             UsuarioId = request.UsuarioId,
+            EstadoAsignacionId = 2,
 
             Revision = new Revision
             {
                 EstadoRevisionId = 1
             }
+
+
         };
 
         _context.Asignaciones.Add(asignacion);

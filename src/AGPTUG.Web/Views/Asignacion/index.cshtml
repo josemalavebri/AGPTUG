@@ -6,80 +6,99 @@
 
   <main class="page-container">
 
+    <!-- BUSCADOR -->
+    <div class="d-flex justify-content-end mb-3">
 
-    <!-- CONTENIDO -->
-    <section class="content-card">
+      <div class="position-relative" style="width: 100%; max-width: 340px;">
 
-      <!-- BARRA DE HERRAMIENTAS -->
-      <div class="toolbar">
+        <i class="bi bi-search position-absolute top-50 translate-middle-y text-muted" style="left: 12px;"></i>
 
-        <div>
-          <strong>
-            Propuestas registradas
-          </strong>
-
-          <p class="text-muted small mb-0 mt-1">
-            Consulta las propuestas y asigna un docente revisor.
-          </p>
-        </div>
-
-        <div class="search-box">
-          <i class="bi bi-search"></i>
-
-          <input type="search" id="searchInput" class="form-control" placeholder="Buscar propuesta o estudiante..."
-                 autocomplete="off" />
-        </div>
+        <input type="search" id="searchInput" class="form-control ps-5"
+               placeholder="Buscar propuesta, estudiante o revisor..." autocomplete="off" />
 
       </div>
 
-      <!-- TABLA -->
-      <div class="table-responsive">
+    </div>
 
-        <table class="table table-hover align-middle mb-0">
+    <!-- TABLA DE PROPUESTAS -->
+    <div class="card shadow-sm">
 
-          <thead>
-            <tr>
-              <th>PROPUESTA</th>
-              <th>ESTUDIANTES</th>
-              <th>FECHA DE REGISTRO</th>
-              <th>ESTADO</th>
-              <th class="text-center">ACCIÓN</th>
-            </tr>
-          </thead>
+      <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
 
-          <tbody id="proposalTable">
-            <!-- Datos cargados desde la API -->
-          </tbody>
+        <h6 class="mb-0 fw-semibold">
+          Listado de propuestas
+        </h6>
 
-        </table>
-
-      </div>
-
-      <!-- PIE DE TABLA -->
-      <div class="table-footer">
-        <span id="recordCount">
-          0 propuestas
+        <span class="badge bg-primary-subtle text-primary">
+          <span id="proposalCount">0</span> propuestas
         </span>
+
       </div>
 
-    </section>
+      <div class="card-body p-0">
+
+        <div class="table-responsive">
+
+          <table class="table table-hover align-middle mb-0">
+
+            <thead class="table-light">
+              <tr>
+                <th scope="col" class="ps-4">Propuesta</th>
+                <th scope="col">Estudiantes</th>
+                <th scope="col">Fecha de registro</th>
+                <th scope="col">Docente revisor</th>
+                <th scope="col">Estado de asignación</th>
+                <th scope="col">Estado de revisión</th>
+                <th scope="col" class="text-center pe-4">Acción</th>
+              </tr>
+            </thead>
+
+            <tbody id="proposalTable">
+              <!-- Datos cargados desde la API -->
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <!-- ESTADO VACÍO -->
+        <div id="proposalEmptyState" class="text-center py-5 d-none">
+
+          <i class="bi bi-file-earmark-text text-muted fs-1"></i>
+
+          <p class="text-muted mt-3 mb-0">
+            No se encontraron propuestas.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- CONTADOR -->
+    <div class="mt-2">
+      <small class="text-muted" id="recordCount">
+        0 propuestas
+      </small>
+    </div>
 
   </main>
+
 
   <!-- MODAL: ASIGNAR DOCENTE -->
   <div class="modal fade" id="assignmentModal" tabindex="-1" aria-labelledby="assignmentModalTitle" aria-hidden="true">
 
     <div class="modal-dialog modal-dialog-centered">
 
-      <div class="modal-content">
+      <div class="modal-content border-0 shadow">
 
         <form id="assignmentForm" novalidate>
 
-          <!-- ENCABEZADO -->
-          <div class="modal-header">
+          <div class="modal-header px-4 py-3">
 
             <div>
-              <h5 class="modal-title" id="assignmentModalTitle">
+              <h5 class="modal-title fw-semibold" id="assignmentModalTitle">
                 Asignar docente revisor
               </h5>
 
@@ -93,33 +112,43 @@
 
           </div>
 
-          <!-- CUERPO -->
-          <div class="modal-body">
+          <div class="modal-body p-4">
 
-            <!-- INFORMACIÓN DE LA PROPUESTA -->
-            <div class="proposal-summary mb-4">
+            <!-- PROPUESTA SELECCIONADA -->
+            <div class="border rounded-3 p-3 mb-4 bg-light">
 
-              <div class="text-muted small mb-2">
-                PROPUESTA SELECCIONADA
+              <div class="d-flex align-items-center gap-2 mb-3">
+
+                <i class="bi bi-file-earmark-text text-primary"></i>
+
+                <span class="text-muted small fw-semibold">
+                  PROPUESTA SELECCIONADA
+                </span>
+
               </div>
 
-              <h6 class="proposal-summary-title mb-2" id="selectedTitle">
+              <h6 class="fw-semibold mb-2" id="selectedTitle">
                 Título de la propuesta
               </h6>
 
-              <div class="proposal-summary-students text-muted small" id="selectedStudents">
-                Estudiantes participantes
+              <div class="d-flex align-items-start gap-2 text-muted small">
+
+                <i class="bi bi-people mt-1"></i>
+
+                <span id="selectedStudents">
+                  Estudiantes participantes
+                </span>
+
               </div>
 
             </div>
 
-            <!-- IDENTIFICADOR DE PROPUESTA -->
             <input type="hidden" id="proposalId" name="propuestaId" />
 
             <!-- DOCENTE REVISOR -->
             <div>
 
-              <label for="reviewer" class="form-label">
+              <label for="reviewer" class="form-label fw-medium">
                 Docente revisor
                 <span class="text-danger">*</span>
               </label>
@@ -140,15 +169,14 @@
 
           </div>
 
-          <!-- PIE -->
-          <div class="modal-footer">
+          <div class="modal-footer px-4 py-3">
 
             <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
               Cancelar
             </button>
 
             <button type="submit" id="saveAssignmentButton" class="btn btn-primary">
-              <i class="bi bi-check-lg me-1"></i>
+              <i class="bi bi-arrow-right me-1"></i>
               Continuar
             </button>
 
@@ -162,26 +190,30 @@
 
   </div>
 
+
   <!-- MODAL: CONFIRMACIÓN -->
   <div class="modal fade" id="confirmationModal" tabindex="-1" aria-labelledby="confirmationModalTitle"
        aria-hidden="true">
 
     <div class="modal-dialog modal-dialog-centered modal-sm">
 
-      <div class="modal-content">
+      <div class="modal-content border-0 shadow">
 
         <div class="modal-body text-center p-4">
 
-          <div class="text-primary mb-3">
-            <i class="bi bi-person-check" style="font-size: 36px;"></i>
+          <div class="rounded-circle bg-primary-subtle text-primary d-inline-flex
+            align-items-center justify-content-center mb-3" style="width: 56px; height: 56px;">
+
+            <i class="bi bi-person-check fs-3"></i>
+
           </div>
 
-          <h5 class="fw-semibold fs-6" id="confirmationModalTitle">
+          <h6 class="fw-semibold mb-2" id="confirmationModalTitle">
             ¿Confirmar asignación?
-          </h5>
+          </h6>
 
           <p class="text-muted small mb-4">
-            Se asignará la propuesta al docente seleccionado.
+            La propuesta será asignada al docente revisor seleccionado.
           </p>
 
           <div class="d-flex justify-content-center gap-2">
@@ -191,7 +223,7 @@
             </button>
 
             <button type="button" class="btn btn-primary btn-sm" id="confirmAssignment">
-              Confirmar
+              Confirmar asignación
             </button>
 
           </div>
