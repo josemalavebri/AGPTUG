@@ -1,8 +1,4 @@
 
-using AGPTUG.Data.Persistence.Entities.Usuarios;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
-
 namespace AGPTUG.Data.Persistence.Configurations.Usuarios;
 
 public class UsuarioRolConfiguracion

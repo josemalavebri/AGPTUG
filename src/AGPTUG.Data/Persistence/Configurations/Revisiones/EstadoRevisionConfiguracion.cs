@@ -52,13 +52,13 @@ public class EstadoRevisionConfiguracion
             },
             new EstadoRevision
             {
-                Id = 6,
+                Id = 5,
                 Nombre = "Aprobado",
                 EsFinal = true
             },
             new EstadoRevision
             {
-                Id = 7,
+                Id = 6,
                 Nombre = "Rechazado",
                 EsFinal = true
             }

@@ -15,11 +15,16 @@ public class VersionPropuestaConfiguracion
         builder.ToTable("VersionesPropuestas", table =>
         {
             table.HasCheckConstraint(
-                "CK_VersionesPropuestas_NumeroVersion",
-                "[NumeroVersion] > 0");
+                "CK_VersionesPropuestas_VersionAnterior",
+                "([NumeroVersion] = 1 AND [VersionAnteriorId] IS NULL) OR " +
+                "([NumeroVersion] = 2 AND [VersionAnteriorId] IS NOT NULL)");
         });
 
         builder.HasKey(e => e.Id);
+
+        builder.HasIndex(e => e.VersionAnteriorId)
+            .IsUnique()
+            .HasFilter("[VersionAnteriorId] IS NOT NULL");
 
         builder.Property(e => e.PropuestaId)
             .IsRequired();
@@ -88,7 +93,6 @@ public class VersionPropuestaConfiguracion
             .IsUnique()
             .HasFilter("[EsActual] = 1");
 
-        builder.HasIndex(e => e.VersionAnteriorId);
 
         builder.HasIndex(e => e.SublineaInvestigacionId);
 
@@ -107,14 +111,5 @@ public class VersionPropuestaConfiguracion
             .HasForeignKey(e => e.SublineaInvestigacionId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasOne(e => e.Piloto)
-            .WithOne(e => e.VersionAprobada)
-            .HasForeignKey<Piloto>(e => e.VersionAprobadaId)
-            .OnDelete(DeleteBehavior.Restrict);
-
-        builder.HasOne(e => e.Revision)
-            .WithOne(e => e.VersionPropuesta)
-            .HasForeignKey<Revision>(e => e.VersionPropuestaId)
-            .OnDelete(DeleteBehavior.Restrict);
     }
 }

@@ -52,7 +52,7 @@ public class PropuestaRepository : IPropuestaRepository
             if (query.Activa.HasValue)
             {
                 propuestas = propuestas.Where(p =>
-                    p.Activa == query.Activa.Value);
+                    p.Activo == query.Activa.Value);
             }
 
             if (query.FechaDesde.HasValue)
@@ -87,7 +87,7 @@ public class PropuestaRepository : IPropuestaRepository
                 {
                     Id = p.Id,
                     FechaRegistro = p.FechaRegistro,
-                    Activa = p.Activa,
+                    Activa = p.Activo,
                     CicloAcademicoId = p.CicloAcademicoId,
                     CicloAcademico = p.CicloAcademico.Nombre,
                     PilotoId = p.PilotoId,
@@ -103,6 +103,8 @@ public class PropuestaRepository : IPropuestaRepository
                         .FirstOrDefault(),
 
                     Participantes = p.Participaciones
+                        .Where(participacion =>
+                            participacion.CicloAcademicoId == p.CicloAcademicoId)
                         .Select(participacion =>
                             new PropuestaParticipanteResponseDto
                             {
@@ -129,12 +131,14 @@ public class PropuestaRepository : IPropuestaRepository
                 {
                     Id = p.Id,
                     FechaRegistro = p.FechaRegistro,
-                    Activa = p.Activa,
+                    Activa = p.Activo,
                     CicloAcademicoId = p.CicloAcademicoId,
                     CicloAcademico = p.CicloAcademico.Nombre,
                     PilotoId = p.PilotoId,
 
                     Participantes = p.Participaciones
+                        .Where(participacion =>
+                            participacion.CicloAcademicoId == p.CicloAcademicoId)
                         .Select(participacion =>
                             new PropuestaParticipanteResponseDto
                             {
@@ -196,13 +200,14 @@ public class PropuestaRepository : IPropuestaRepository
         {
             CicloAcademicoId = cicloAcademicoId,
             PilotoId = request.PilotoId,
-            Activa = true,
+            Activo = true,
 
             Participaciones = request.EstudiantesIds
                 .Distinct()
                 .Select(estudianteId => new ParticipacionPropuesta
                 {
-                    EstudianteId = estudianteId
+                    EstudianteId = estudianteId,
+                    CicloAcademicoId = cicloAcademicoId
                 })
                 .ToList(),
 
@@ -236,7 +241,7 @@ public class PropuestaRepository : IPropuestaRepository
                 {
                     Id = p.Id,
                     FechaRegistro = p.FechaRegistro,
-                    Activa = p.Activa,
+                    Activa = p.Activo,
                     CicloAcademicoId = p.CicloAcademicoId,
                     PilotoId = p.PilotoId,
 
@@ -246,6 +251,8 @@ public class PropuestaRepository : IPropuestaRepository
                         .FirstOrDefault(),
 
                     Participantes = p.Participaciones
+                        .Where(participacion =>
+                            participacion.CicloAcademicoId == p.CicloAcademicoId)
                         .Select(participacion =>
                             new PropuestaParticipanteResponseDto
                             {
@@ -274,7 +281,7 @@ public class PropuestaRepository : IPropuestaRepository
         if (propuesta is null)
             return false;
 
-        propuesta.Activa = request.Activa;
+        propuesta.Activo = request.Activa;
 
         await _persistenceService.SaveChangesAsync();
 

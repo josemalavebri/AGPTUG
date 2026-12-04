@@ -1,5 +1,3 @@
-using AGPTUG.Data.Persistence.Entities.Personas;
-
 namespace AGPTUG.Data.Persistence.Entities.Usuarios;
 
 public class TipoTrabajoTitulacion

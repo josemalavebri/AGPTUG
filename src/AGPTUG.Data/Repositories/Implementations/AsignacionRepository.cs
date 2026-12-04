@@ -11,8 +11,6 @@ namespace AGPTUG.Data.Repositories.Implementations;
 
 public class AsignacionRepository : IAsignacionRepository
 {
-    private const int EstadoAsignadoId = 2;
-
     private readonly AGPTUGDbContext _context;
     private readonly IPersistenceService _persistenceService;
 
@@ -42,8 +40,7 @@ public class AsignacionRepository : IAsignacionRepository
             if (query.EstadoAsignacionId.HasValue)
             {
                 asignaciones = asignaciones.Where(a =>
-                    a.EstadoAsignacionId ==
-                    query.EstadoAsignacionId.Value);
+                    a.EstadoAsignacionId == query.EstadoAsignacionId.Value);
             }
 
             if (query.CicloAcademicoId.HasValue)
@@ -54,7 +51,7 @@ public class AsignacionRepository : IAsignacionRepository
             }
 
             return await asignaciones
-                .OrderByDescending(a => a.Fecha)
+                .OrderByDescending(a => a.FechaAsignacion)
                 .Select(a => new AsignacionListResponseDto
                 {
                     Id = a.Id,
@@ -72,14 +69,13 @@ public class AsignacionRepository : IAsignacionRepository
 
                     EstadoAsignacionId = a.EstadoAsignacionId,
                     EstadoAsignacion = a.EstadoAsignacion.Nombre,
-                    FechaAsignacion = a.Fecha
+                    FechaAsignacion = a.FechaAsignacion
                 })
                 .ToListAsync();
         });
     }
 
-    public async Task<AsignacionDetailResponseDto?> GetByIdAsync(
-        int id)
+    public async Task<AsignacionDetailResponseDto?> GetByIdAsync(int id)
     {
         return await _persistenceService.ExecuteAsync(async () =>
         {
@@ -103,10 +99,10 @@ public class AsignacionRepository : IAsignacionRepository
 
                     EstadoAsignacionId = a.EstadoAsignacionId,
                     EstadoAsignacion = a.EstadoAsignacion.Nombre,
-                    FechaAsignacion = a.Fecha,
+                    FechaAsignacion = a.FechaAsignacion,
 
                     Revisiones = a.Revisiones
-                        .OrderByDescending(r => r.Fecha)
+                        .OrderByDescending(r => r.FechaRevision)
                         .Select(r => new RevisionResponseDto
                         {
                             Id = r.Id,
@@ -115,16 +111,16 @@ public class AsignacionRepository : IAsignacionRepository
                             AsignacionId = r.AsignacionId,
                             EstadoRevisionId = r.EstadoRevisionId,
                             EstadoRevision = r.EstadoRevision.Nombre,
-                            Fecha = r.Fecha,
+                            Fecha = r.FechaRevision,
 
                             Observaciones = r.Observaciones
-                                .OrderBy(o => o.Fecha)
+                                .OrderBy(o => o.FechaObservacion)
                                 .Select(o => new ObservacionResponseDto
                                 {
                                     Id = o.Id,
                                     RevisionId = o.RevisionId,
                                     Contenido = o.Contenido,
-                                    Fecha = o.Fecha
+                                    Fecha = o.FechaObservacion
                                 })
                                 .ToList()
                         })
@@ -139,18 +135,21 @@ public class AsignacionRepository : IAsignacionRepository
     {
         return await _persistenceService.ExecuteAsync(async () =>
         {
-            var asignacionId = await _context.Asignaciones
+            var asignacionVigenteId = await _context.Asignaciones
                 .AsNoTracking()
-                .Where(a => a.PropuestaId == propuestaId)
+                .Where(a =>
+                    a.PropuestaId == propuestaId &&
+                    a.FechaFinalizacion == null)
+                .OrderByDescending(a => a.FechaAsignacion)
                 .Select(a => (int?)a.Id)
                 .FirstOrDefaultAsync();
 
-            if (!asignacionId.HasValue)
+            if (!asignacionVigenteId.HasValue)
                 return null;
 
             return await _context.Asignaciones
                 .AsNoTracking()
-                .Where(a => a.Id == asignacionId.Value)
+                .Where(a => a.Id == asignacionVigenteId.Value)
                 .Select(a => new AsignacionDetailResponseDto
                 {
                     Id = a.Id,
@@ -168,10 +167,10 @@ public class AsignacionRepository : IAsignacionRepository
 
                     EstadoAsignacionId = a.EstadoAsignacionId,
                     EstadoAsignacion = a.EstadoAsignacion.Nombre,
-                    FechaAsignacion = a.Fecha,
+                    FechaAsignacion = a.FechaAsignacion,
 
                     Revisiones = a.Revisiones
-                        .OrderByDescending(r => r.Fecha)
+                        .OrderByDescending(r => r.FechaRevision)
                         .Select(r => new RevisionResponseDto
                         {
                             Id = r.Id,
@@ -180,16 +179,16 @@ public class AsignacionRepository : IAsignacionRepository
                             AsignacionId = r.AsignacionId,
                             EstadoRevisionId = r.EstadoRevisionId,
                             EstadoRevision = r.EstadoRevision.Nombre,
-                            Fecha = r.Fecha,
+                            Fecha = r.FechaRevision,
 
                             Observaciones = r.Observaciones
-                                .OrderBy(o => o.Fecha)
+                                .OrderBy(o => o.FechaObservacion)
                                 .Select(o => new ObservacionResponseDto
                                 {
                                     Id = o.Id,
                                     RevisionId = o.RevisionId,
                                     Contenido = o.Contenido,
-                                    Fecha = o.Fecha
+                                    Fecha = o.FechaObservacion
                                 })
                                 .ToList()
                         })
@@ -206,7 +205,7 @@ public class AsignacionRepository : IAsignacionRepository
         {
             PropuestaId = request.PropuestaId,
             UsuarioId = request.UsuarioId,
-            EstadoAsignacionId = EstadoAsignadoId
+            EstadoAsignacionId = 2
         };
 
         _context.Asignaciones.Add(asignacion);

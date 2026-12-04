@@ -1,5 +1,3 @@
-using AGPTUG.Data.Persistence.Entities.Usuarios;
-
 namespace AGPTUG.Data.Persistence.Entities.Personas;
 
 public class Persona

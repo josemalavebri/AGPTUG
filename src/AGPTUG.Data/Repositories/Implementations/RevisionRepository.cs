@@ -42,19 +42,17 @@ public class RevisionRepository : IRevisionRepository
             if (query.VersionPropuestaId.HasValue)
             {
                 revisiones = revisiones.Where(r =>
-                    r.VersionPropuestaId ==
-                    query.VersionPropuestaId.Value);
+                    r.VersionPropuestaId == query.VersionPropuestaId.Value);
             }
 
             if (query.EstadoRevisionId.HasValue)
             {
                 revisiones = revisiones.Where(r =>
-                    r.EstadoRevisionId ==
-                    query.EstadoRevisionId.Value);
+                    r.EstadoRevisionId == query.EstadoRevisionId.Value);
             }
 
             return await revisiones
-                .OrderByDescending(r => r.Fecha)
+                .OrderByDescending(r => r.FechaRevision)
                 .Select(r => new RevisionResponseDto
                 {
                     Id = r.Id,
@@ -63,16 +61,16 @@ public class RevisionRepository : IRevisionRepository
                     AsignacionId = r.AsignacionId,
                     EstadoRevisionId = r.EstadoRevisionId,
                     EstadoRevision = r.EstadoRevision.Nombre,
-                    Fecha = r.Fecha,
+                    Fecha = r.FechaRevision,
 
                     Observaciones = r.Observaciones
-                        .OrderBy(o => o.Fecha)
+                        .OrderBy(o => o.FechaObservacion)
                         .Select(o => new ObservacionResponseDto
                         {
                             Id = o.Id,
                             RevisionId = o.RevisionId,
                             Contenido = o.Contenido,
-                            Fecha = o.Fecha
+                            Fecha = o.FechaObservacion
                         })
                         .ToList()
                 })
@@ -95,16 +93,16 @@ public class RevisionRepository : IRevisionRepository
                     AsignacionId = r.AsignacionId,
                     EstadoRevisionId = r.EstadoRevisionId,
                     EstadoRevision = r.EstadoRevision.Nombre,
-                    Fecha = r.Fecha,
+                    Fecha = r.FechaRevision,
 
                     Observaciones = r.Observaciones
-                        .OrderBy(o => o.Fecha)
+                        .OrderBy(o => o.FechaObservacion)
                         .Select(o => new ObservacionResponseDto
                         {
                             Id = o.Id,
                             RevisionId = o.RevisionId,
                             Contenido = o.Contenido,
-                            Fecha = o.Fecha
+                            Fecha = o.FechaObservacion
                         })
                         .ToList()
                 })
@@ -177,13 +175,13 @@ public class RevisionRepository : IRevisionRepository
             return await _context.Observaciones
                 .AsNoTracking()
                 .Where(o => o.RevisionId == revisionId)
-                .OrderBy(o => o.Fecha)
+                .OrderBy(o => o.FechaObservacion)
                 .Select(o => new ObservacionResponseDto
                 {
                     Id = o.Id,
                     RevisionId = o.RevisionId,
                     Contenido = o.Contenido,
-                    Fecha = o.Fecha
+                    Fecha = o.FechaObservacion
                 })
                 .ToListAsync();
         });
@@ -212,7 +210,7 @@ public class RevisionRepository : IRevisionRepository
                     Id = o.Id,
                     RevisionId = o.RevisionId,
                     Contenido = o.Contenido,
-                    Fecha = o.Fecha
+                    Fecha = o.FechaObservacion
                 })
                 .FirstOrDefaultAsync();
         });

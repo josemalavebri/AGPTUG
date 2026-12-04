@@ -38,11 +38,13 @@ public class EstudianteRepository : IEstudianteRepository
 
             if (!string.IsNullOrWhiteSpace(query.Buscar))
             {
+                var termino = query.Buscar.Trim();
+
                 consulta = consulta.Where(e =>
-                    e.Cedula.Contains(query.Buscar) ||
-                    e.Nombres.Contains(query.Buscar) ||
-                    e.Apellidos.Contains(query.Buscar) ||
-                    e.Correo.Contains(query.Buscar));
+                    e.Cedula.Contains(termino) ||
+                    e.Nombres.Contains(termino) ||
+                    e.Apellidos.Contains(termino) ||
+                    e.Correo.Contains(termino));
             }
 
             return await consulta
@@ -156,14 +158,15 @@ public class EstudianteRepository : IEstudianteRepository
     public async Task<bool> ExistsAsync(int id)
     {
         return await _persistenceService.ExecuteAsync(
-            () => _context.Estudiantes.AnyAsync(e => e.Id == id));
+            () => _context.Estudiantes
+                .AnyAsync(e => e.Id == id));
     }
 
     public async Task<bool> ExistsByCedulaAsync(string cedula)
     {
         return await _persistenceService.ExecuteAsync(
-            () => _context.Estudiantes.AnyAsync(
-                e => e.Cedula == cedula));
+            () => _context.Estudiantes
+                .AnyAsync(e => e.Cedula == cedula));
     }
 
     public async Task<bool> HasParticipationInCycleAsync(
@@ -173,6 +176,6 @@ public class EstudianteRepository : IEstudianteRepository
         return await _persistenceService.ExecuteAsync(
             () => _context.ParticipacionesPropuestas.AnyAsync(p =>
                 p.EstudianteId == estudianteId &&
-                p.Propuesta.CicloAcademicoId == cicloAcademicoId));
+                p.CicloAcademicoId == cicloAcademicoId));
     }
 }

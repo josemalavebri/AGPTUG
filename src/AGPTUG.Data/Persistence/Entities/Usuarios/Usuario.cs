@@ -1,6 +1,3 @@
-using AGPTUG.Data.Persistence.Entities.Personas;
-using AGPTUG.Data.Persistence.Entities.Revisiones;
-
 namespace AGPTUG.Data.Persistence.Entities.Usuarios;
 
 public class Usuario

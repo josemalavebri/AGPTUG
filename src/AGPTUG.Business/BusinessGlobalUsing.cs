@@ -12,23 +12,28 @@ global using AGPTUG.Data.Repositories.Interfaces;
 
 // AGPTUG - Models
 
-global using AGPTUG.Models.Usuario.Request;
-global using AGPTUG.Models.Usuario.Response;
-global using AGPTUG.Models.Rol.Response;
+global using AGPTUG.Models.Asignaciones.Request;
+global using AGPTUG.Models.Asignaciones.Response;
+global using AGPTUG.Models.Auth.Request;
 global using AGPTUG.Models.Auth.Response;
-global using AGPTUG.Models.Auth.Response;
-global using AGPTUG.Models.Estudiante.Response;
-global using AGPTUG.Models.Estudiante.Request;
-global using AGPTUG.Models.Propuesta.Request;
-global using AGPTUG.Models.Propuesta.Response;
-global using AGPTUG.Models.Linea.Response;
-global using AGPTUG.Models.FaseRevision.Response;
-global using AGPTUG.Models.FaseRevision.Request;
-global using AGPTUG.Models.Revision.Response;
-global using AGPTUG.Models.Revision.Request;
-global using AGPTUG.Models.Fase.Response;
-global using AGPTUG.Models.Asignacion.Response;
-global using AGPTUG.Models.Asignacion.Request;
+global using AGPTUG.Models.Catalogos.TiposTrabajoTitulacion.Request;
+global using AGPTUG.Models.Catalogos.TiposTrabajoTitulacion.Response;
+global using AGPTUG.Models.CiclosAcademicos.Request;
+global using AGPTUG.Models.CiclosAcademicos.Response;
+global using AGPTUG.Models.Estudiantes.Request;
+global using AGPTUG.Models.Estudiantes.Response;
+global using AGPTUG.Models.Investigacion.Request;
+global using AGPTUG.Models.Investigacion.Response;
+global using AGPTUG.Models.Pilotos.Request;
+global using AGPTUG.Models.Pilotos.Response;
+global using AGPTUG.Models.Propuestas.Request;
+global using AGPTUG.Models.Propuestas.Response;
+global using AGPTUG.Models.Query;
+global using AGPTUG.Models.Query.DTOs;
+global using AGPTUG.Models.Revisiones.Request;
+global using AGPTUG.Models.Revisiones.Response;
+global using AGPTUG.Models.Usuarios.Request;
+global using AGPTUG.Models.Usuarios.Response;
 
 // AGPTUG - Shared
 global using AGPTUG.Shared.Enums;
