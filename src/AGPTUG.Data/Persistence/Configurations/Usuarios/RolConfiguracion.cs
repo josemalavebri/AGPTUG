@@ -1,0 +1,28 @@
+using AGPTUG.Data.Persistence.Entities.Usuarios;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace AGPTUG.Data.Persistence.Configurations.Usuarios;
+
+public class RolConfiguracion : IEntityTypeConfiguration<Rol>
+{
+    public void Configure(EntityTypeBuilder<Rol> builder)
+    {
+        builder.ToTable("Roles");
+
+        builder.HasKey(e => e.Id);
+
+        builder.Property(e => e.Nombre)
+            .HasMaxLength(50)
+            .IsRequired();
+
+        builder.HasIndex(e => e.Nombre)
+            .IsUnique();
+
+        builder.HasData(
+            new Rol { Id = 1, Nombre = "Administrador" },
+            new Rol { Id = 2, Nombre = "Coordinador" },
+            new Rol { Id = 3, Nombre = "Revisor" }
+        );
+    }
+}

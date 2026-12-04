@@ -1,3 +1,7 @@
+using AGPTUG.Data.Persistence.Entities.Usuarios;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+
 namespace AGPTUG.Data.Repositories.Implementations;
 
 public class AuthRepository : IAuthRepository
@@ -16,15 +20,19 @@ public class AuthRepository : IAuthRepository
         _passwordHasher = passwordHasher;
     }
 
-    public async Task<bool> VerifyCredentialsAsync(string correo, string password)
+    public async Task<bool> VerifyCredentialsAsync(
+        string correo,
+        string password)
     {
         return await _persistenceService.ExecuteAsync(async () =>
         {
             var usuario = await _context.Usuarios
                 .AsNoTracking()
-                .FirstOrDefaultAsync(usuario =>
-                    usuario.Correo == correo &&
-                    usuario.Activo);
+                .Include(u => u.Persona)
+                .FirstOrDefaultAsync(u =>
+                    u.Persona.CorreoInstitucional == correo &&
+                    u.Activo &&
+                    u.Persona.Activo);
 
             if (usuario is null)
                 return false;
@@ -39,23 +47,25 @@ public class AuthRepository : IAuthRepository
         });
     }
 
-    public async Task<AuthUserResponseDto?> GetAuthUserByCorreoAsync(string correo)
+    public async Task<AuthUserResponseDto?> GetAuthUserByCorreoAsync(
+        string correo)
     {
         return await _persistenceService.ExecuteAsync(async () =>
         {
             return await _context.Usuarios
                 .AsNoTracking()
-                .Where(usuario =>
-                    usuario.Correo == correo &&
-                    usuario.Activo)
-                .Select(usuario => new AuthUserResponseDto
+                .Where(u =>
+                    u.Persona.CorreoInstitucional == correo &&
+                    u.Activo &&
+                    u.Persona.Activo)
+                .Select(u => new AuthUserResponseDto
                 {
-                    IdUsuario = usuario.Id,
-                    Nombres = usuario.Nombres,
-                    Apellidos = usuario.Apellidos,
-                    Correo = usuario.Correo,
+                    IdUsuario = u.Id,
+                    Nombres = u.Persona.Nombres,
+                    Apellidos = u.Persona.Apellidos,
+                    Correo = u.Persona.CorreoInstitucional,
 
-                    Roles = usuario.Roles
+                    Roles = u.UsuariosRoles
                         .Where(ur => ur.Activo)
                         .Select(ur => ur.Rol.Nombre)
                         .Distinct()

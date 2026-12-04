@@ -1,40 +1,65 @@
-using AGPTUG.Data.Persistence.Entities;
-using Microsoft.EntityFrameworkCore;
+using AGPTUG.Data.Persistence.Entities.Academico;
+using AGPTUG.Data.Persistence.Entities.Estudiantes;
+using AGPTUG.Data.Persistence.Entities.Investigacion;
+using AGPTUG.Data.Persistence.Entities.Personas;
+using AGPTUG.Data.Persistence.Entities.Pilotos;
+using AGPTUG.Data.Persistence.Entities.Propuestas;
+using AGPTUG.Data.Persistence.Entities.Revisiones;
+using AGPTUG.Data.Persistence.Entities.Usuarios;
 
 namespace AGPTUG.Data.Persistence.Context;
 
-public class AGPTUGDbContext(DbContextOptions<AGPTUGDbContext> options)
-    : DbContext(options)
+public class AGPTUGDbContext : DbContext
 {
-    // USUARIOS Y SEGURIDAD
+    public AGPTUGDbContext(
+        DbContextOptions<AGPTUGDbContext> options)
+        : base(options)
+    {
+    }
 
-    public DbSet<Usuario> Usuarios { get; set; }
-    public DbSet<Rol> Roles { get; set; }
-    public DbSet<UsuarioRol> UsuariosRoles { get; set; }
-    public DbSet<Linea> Lineas { get; set; }
+    // Gestión académica
+    public DbSet<CicloAcademico> CiclosAcademicos => Set<CicloAcademico>();
+    public DbSet<EstadoCiclo> EstadosCiclo => Set<EstadoCiclo>();
 
-    // ESTUDIANTES Y PROPUESTAS
+    // Usuarios y permisos
+    public DbSet<Persona> Personas => Set<Persona>();
 
-    public DbSet<Estudiante> Estudiantes { get; set; }
-    public DbSet<Propuesta> Propuestas { get; set; }
+    public DbSet<Usuario> Usuarios => Set<Usuario>();
+    public DbSet<Rol> Roles => Set<Rol>();
+    public DbSet<UsuarioRol> UsuariosRoles => Set<UsuarioRol>();
+    public DbSet<TipoTrabajoTitulacion> TiposTrabajosTitulacion => Set<TipoTrabajoTitulacion>();
 
-    // ASIGNACIONES Y REVISIONES
+    // Investigación
+    public DbSet<LineaInvestigacion> LineasInvestigacion => Set<LineaInvestigacion>();
+    public DbSet<SublineaInvestigacion> SublineasInvestigacion => Set<SublineaInvestigacion>();
 
-    public DbSet<Asignacion> Asignaciones { get; set; }
-    public DbSet<EstadoAsignacion> EstadosAsignaciones { get; set; }
-    public DbSet<Revision> Revisiones { get; set; }
-    public DbSet<Fase> Fases { get; set; }
-    public DbSet<FaseRevision> FasesRevisiones { get; set; }
-    public DbSet<EstadoRevision> EstadosRevisiones => Set<EstadoRevision>();
+    // Estudiantes
+    public DbSet<Estudiante> Estudiantes => Set<Estudiante>();
+
+    // Propuestas y versiones
+    public DbSet<Propuesta> Propuestas => Set<Propuesta>();
+    public DbSet<ParticipacionPropuesta> ParticipacionesPropuestas => Set<ParticipacionPropuesta>();
+    public DbSet<VersionPropuesta> VersionesPropuestas => Set<VersionPropuesta>();
+
+    // Pilotos
+    public DbSet<Piloto> Pilotos => Set<Piloto>();
+
+    // Asignaciones y revisiones
+    public DbSet<EstadoAsignacion> EstadosAsignacion => Set<EstadoAsignacion>();
+    public DbSet<Asignacion> Asignaciones => Set<Asignacion>();
+    public DbSet<EstadoRevision> EstadosRevision => Set<EstadoRevision>();
+    public DbSet<Revision> Revisiones => Set<Revision>();
+    public DbSet<Observacion> Observaciones => Set<Observacion>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
 
+        // Aplicar automáticamente las configuraciones
+        // IEntityTypeConfiguration<TEntity>
+        // pertenecientes al ensamblado de AGPTUG.Data.
         modelBuilder.ApplyConfigurationsFromAssembly(
             typeof(AGPTUGDbContext).Assembly
         );
-
-        modelBuilder.ApplyGlobalQueryFilters();
     }
 }

@@ -2,6 +2,7 @@ namespace AGPTUG.Models.Usuario.Request;
 
 public class UsuarioUpdateRequestDto
 {
+    public int TipoTrabajoTitulacionId { get; set; }
     public string Nombres { get; set; } = null!;
     public string Apellidos { get; set; } = null!;
     public string Cedula { get; set; } = null!;

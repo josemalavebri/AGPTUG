@@ -1,0 +1,13 @@
+namespace AGPTUG.Data.Persistence.Entities.Investigacion;
+
+public class LineaInvestigacion
+{
+    public int Id { get; set; }
+
+    public string Nombre { get; set; } = string.Empty;
+
+    public string? Descripcion { get; set; }
+
+    public ICollection<SublineaInvestigacion> Sublineas { get; set; }
+        = new List<SublineaInvestigacion>();
+}

@@ -8,6 +8,6 @@ public class UsuarioCreateRequestDto
     public string Correo { get; set; } = null!;
     public string Telefono { get; set; } = null!;
     public string Contrasena { get; set; } = null!;
-
+    public int TipoTrabajoTitulacionId { get; set; }
     public List<int> IdsRoles { get; set; } = [];
 }
