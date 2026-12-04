@@ -1,10 +1,12 @@
+
 using AGPTUG.Data.Persistence.Entities.Usuarios;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace AGPTUG.Data.Persistence.Configurations.Usuarios;
 
-public class RolConfiguracion : IEntityTypeConfiguration<Rol>
+public class RolConfiguracion
+    : IEntityTypeConfiguration<Rol>
 {
     public void Configure(EntityTypeBuilder<Rol> builder)
     {
@@ -16,13 +18,32 @@ public class RolConfiguracion : IEntityTypeConfiguration<Rol>
             .HasMaxLength(50)
             .IsRequired();
 
+        builder.Property(e => e.Activo)
+            .HasDefaultValue(true)
+            .IsRequired();
+
         builder.HasIndex(e => e.Nombre)
             .IsUnique();
-        
+
         builder.HasData(
-            new Rol { Id = 1, Nombre = "Revisor" },
-            new Rol { Id = 2, Nombre = "Coordinador" },
-            new Rol { Id = 3, Nombre = "Administrador" }
+            new Rol
+            {
+                Id = 1,
+                Nombre = "Revisor",
+                Activo = true
+            },
+            new Rol
+            {
+                Id = 2,
+                Nombre = "Coordinador",
+                Activo = true
+            },
+            new Rol
+            {
+                Id = 3,
+                Nombre = "Administrador",
+                Activo = true
+            }
         );
     }
 }

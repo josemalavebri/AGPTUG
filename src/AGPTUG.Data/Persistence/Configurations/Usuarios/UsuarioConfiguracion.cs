@@ -1,10 +1,12 @@
+
 using AGPTUG.Data.Persistence.Entities.Usuarios;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace AGPTUG.Data.Persistence.Configurations.Usuarios;
 
-public class UsuarioConfiguracion : IEntityTypeConfiguration<Usuario>
+public class UsuarioConfiguracion
+    : IEntityTypeConfiguration<Usuario>
 {
     public void Configure(EntityTypeBuilder<Usuario> builder)
     {
@@ -24,13 +26,14 @@ public class UsuarioConfiguracion : IEntityTypeConfiguration<Usuario>
             .IsRequired();
 
         builder.Property(e => e.FechaCreacion)
+            .HasColumnType("datetime2")
             .HasDefaultValueSql("SYSUTCDATETIME()")
             .IsRequired();
 
         builder.Property(e => e.UltimoAcceso)
+            .HasColumnType("datetime2")
             .IsRequired(false);
 
-        // Una persona solamente puede tener una cuenta.
         builder.HasIndex(e => e.PersonaId)
             .IsUnique();
 

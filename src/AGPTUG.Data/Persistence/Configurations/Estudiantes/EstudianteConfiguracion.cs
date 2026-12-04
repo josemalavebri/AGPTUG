@@ -1,3 +1,4 @@
+
 using AGPTUG.Data.Persistence.Entities.Estudiantes;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -11,10 +12,8 @@ public class EstudianteConfiguracion
     {
         builder.ToTable("Estudiantes");
 
-        // Clave primaria
         builder.HasKey(e => e.Id);
 
-        // Propiedades
         builder.Property(e => e.Cedula)
             .HasMaxLength(10)
             .IsRequired();
@@ -39,11 +38,9 @@ public class EstudianteConfiguracion
             .HasDefaultValue(true)
             .IsRequired();
 
-        // Índices
         builder.HasIndex(e => e.Cedula)
             .IsUnique();
 
-        // Relaciones
         builder.HasMany(e => e.Participaciones)
             .WithOne(e => e.Estudiante)
             .HasForeignKey(e => e.EstudianteId)

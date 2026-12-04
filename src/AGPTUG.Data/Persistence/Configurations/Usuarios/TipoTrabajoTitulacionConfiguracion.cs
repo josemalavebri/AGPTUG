@@ -1,3 +1,4 @@
+
 using AGPTUG.Data.Persistence.Entities.Usuarios;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -15,6 +16,10 @@ public class TipoTrabajoTitulacionConfiguracion
 
         builder.Property(e => e.Nombre)
             .HasMaxLength(100)
+            .IsRequired();
+
+        builder.Property(e => e.Activo)
+            .HasDefaultValue(true)
             .IsRequired();
 
         builder.HasIndex(e => e.Nombre)

@@ -1,9 +1,13 @@
 
 using AGPTUG.Data.Persistence.Entities.Propuestas;
+using AGPTUG.Data.Persistence.Entities.Revisiones;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace AGPTUG.Data.Persistence.Configurations.Propuestas;
 
-public class PropuestaConfiguracion : IEntityTypeConfiguration<Propuesta>
+public class PropuestaConfiguracion
+    : IEntityTypeConfiguration<Propuesta>
 {
     public void Configure(EntityTypeBuilder<Propuesta> builder)
     {
@@ -22,7 +26,7 @@ public class PropuestaConfiguracion : IEntityTypeConfiguration<Propuesta>
             .HasDefaultValueSql("SYSUTCDATETIME()")
             .IsRequired();
 
-        builder.Property(e => e.Activa)
+        builder.Property(e => e.Activo)
             .HasDefaultValue(true)
             .IsRequired();
 
@@ -40,9 +44,9 @@ public class PropuestaConfiguracion : IEntityTypeConfiguration<Propuesta>
             .HasForeignKey(e => e.PilotoId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasOne(e => e.Asignacion)
+        builder.HasMany(e => e.Asignaciones)
             .WithOne(e => e.Propuesta)
-            .HasForeignKey<Entities.Revisiones.Asignacion>(e => e.PropuestaId)
+            .HasForeignKey(e => e.PropuestaId)
             .OnDelete(DeleteBehavior.Restrict);
     }
 }

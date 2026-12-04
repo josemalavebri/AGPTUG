@@ -2,6 +2,8 @@
 using AGPTUG.Data.Persistence.Entities.Pilotos;
 using AGPTUG.Data.Persistence.Entities.Propuestas;
 using AGPTUG.Data.Persistence.Entities.Revisiones;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace AGPTUG.Data.Persistence.Configurations.Propuestas;
 
@@ -31,6 +33,22 @@ public class VersionPropuestaConfiguracion
         builder.Property(e => e.SublineaInvestigacionId)
             .IsRequired();
 
+        builder.Property(e => e.DocenteAuspicia)
+            .HasMaxLength(150)
+            .IsRequired();
+
+        builder.Property(e => e.TieneDocenteAuspiciante)
+            .HasDefaultValue(false)
+            .IsRequired();
+
+        builder.Property(e => e.EsProyectoFci)
+            .HasDefaultValue(false)
+            .IsRequired();
+
+        builder.Property(e => e.NombreFci)
+            .HasMaxLength(200)
+            .IsRequired(false);
+
         builder.Property(e => e.Titulo)
             .HasMaxLength(250)
             .IsRequired();
@@ -57,7 +75,7 @@ public class VersionPropuestaConfiguracion
             .IsRequired();
 
         builder.Property(e => e.EsActual)
-            .HasDefaultValue(true)
+            .HasDefaultValue(false)
             .IsRequired();
 
         builder.HasIndex(e => new
@@ -91,14 +109,12 @@ public class VersionPropuestaConfiguracion
 
         builder.HasOne(e => e.Piloto)
             .WithOne(e => e.VersionAprobada)
-            .HasForeignKey<Piloto>(
-                e => e.VersionAprobadaId)
+            .HasForeignKey<Piloto>(e => e.VersionAprobadaId)
             .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasOne(e => e.Revision)
             .WithOne(e => e.VersionPropuesta)
-            .HasForeignKey<Revision>(
-                e => e.VersionPropuestaId)
+            .HasForeignKey<Revision>(e => e.VersionPropuestaId)
             .OnDelete(DeleteBehavior.Restrict);
     }
 }

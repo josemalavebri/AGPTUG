@@ -1,3 +1,4 @@
+
 using AGPTUG.Data.Persistence.Entities.Academico;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -11,25 +12,20 @@ public class EstadoCicloConfiguracion
     {
         builder.ToTable("EstadosCiclo");
 
-        // Clave primaria
         builder.HasKey(e => e.Id);
 
-        // Propiedades
         builder.Property(e => e.Nombre)
             .HasMaxLength(50)
             .IsRequired();
 
-        // Índices
         builder.HasIndex(e => e.Nombre)
             .IsUnique();
 
-        // Relaciones
         builder.HasMany(e => e.CiclosAcademicos)
             .WithOne(e => e.EstadoCiclo)
             .HasForeignKey(e => e.EstadoCicloId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        // Datos iniciales
         builder.HasData(
             new EstadoCiclo
             {

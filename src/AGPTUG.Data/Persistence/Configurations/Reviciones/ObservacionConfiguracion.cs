@@ -1,3 +1,4 @@
+
 using AGPTUG.Data.Persistence.Entities.Revisiones;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -20,7 +21,7 @@ public class ObservacionConfiguracion
             .HasMaxLength(4000)
             .IsRequired();
 
-        builder.Property(e => e.Fecha)
+        builder.Property(e => e.FechaObservacion)
             .HasColumnType("datetime2")
             .HasDefaultValueSql("SYSUTCDATETIME()")
             .IsRequired();

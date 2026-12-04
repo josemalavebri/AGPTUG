@@ -1,10 +1,12 @@
+
 using AGPTUG.Data.Persistence.Entities.Personas;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace AGPTUG.Data.Persistence.Configurations.Personas;
 
-public class PersonaConfiguracion : IEntityTypeConfiguration<Persona>
+public class PersonaConfiguracion
+    : IEntityTypeConfiguration<Persona>
 {
     public void Configure(EntityTypeBuilder<Persona> builder)
     {
@@ -24,6 +26,9 @@ public class PersonaConfiguracion : IEntityTypeConfiguration<Persona>
             .HasMaxLength(100)
             .IsRequired();
 
+        builder.Property(e => e.CorreoPersonal)
+            .HasMaxLength(150)
+            .IsRequired();
 
         builder.Property(e => e.Telefono)
             .HasMaxLength(15)
@@ -33,11 +38,18 @@ public class PersonaConfiguracion : IEntityTypeConfiguration<Persona>
             .HasDefaultValue(true)
             .IsRequired();
 
+        builder.Property(e => e.TipoTrabajoTitulacionId)
+            .IsRequired();
+
         builder.HasIndex(e => e.Cedula)
             .IsUnique();
-    
 
         builder.HasIndex(e => e.CorreoPersonal)
             .IsUnique();
+
+        builder.HasOne(e => e.TipoTrabajoTitulacion)
+            .WithMany(e => e.Personas)
+            .HasForeignKey(e => e.TipoTrabajoTitulacionId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

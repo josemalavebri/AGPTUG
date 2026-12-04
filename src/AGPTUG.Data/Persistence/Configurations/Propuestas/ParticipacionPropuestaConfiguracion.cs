@@ -1,4 +1,4 @@
-using AGPTUG.Data.Persistence.Entities.Estudiantes;
+
 using AGPTUG.Data.Persistence.Entities.Propuestas;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -20,13 +20,21 @@ public class ParticipacionPropuestaConfiguracion
         builder.Property(e => e.EstudianteId)
             .IsRequired();
 
+        builder.Property(e => e.CicloAcademicoId)
+            .IsRequired();
+
         builder.HasIndex(e => new
         {
             e.PropuestaId,
-            e.EstudianteId
+            e.EstudianteId,
+            e.CicloAcademicoId
         }).IsUnique();
 
-        builder.HasIndex(e => e.EstudianteId);
+        builder.HasIndex(e => new
+        {
+            e.EstudianteId,
+            e.CicloAcademicoId
+        });
 
         builder.HasOne(e => e.Propuesta)
             .WithMany(e => e.Participaciones)
@@ -36,6 +44,11 @@ public class ParticipacionPropuestaConfiguracion
         builder.HasOne(e => e.Estudiante)
             .WithMany(e => e.Participaciones)
             .HasForeignKey(e => e.EstudianteId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasOne(e => e.CicloAcademico)
+            .WithMany(e => e.Participaciones)
+            .HasForeignKey(e => e.CicloAcademicoId)
             .OnDelete(DeleteBehavior.Restrict);
     }
 }

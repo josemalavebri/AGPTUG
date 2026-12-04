@@ -1,3 +1,4 @@
+
 using AGPTUG.Data.Persistence.Entities.Academico;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -16,12 +17,14 @@ public class CicloAcademicoConfiguracion
             table.HasCheckConstraint(
                 "CK_CiclosAcademicos_Fechas",
                 "[FechaFin] > [FechaInicio]");
+
+            table.HasCheckConstraint(
+                "CK_CiclosAcademicos_Orden",
+                "[Orden] > 0");
         });
 
-        // Clave primaria
         builder.HasKey(e => e.Id);
 
-        // Propiedades
         builder.Property(e => e.Nombre)
             .HasMaxLength(100)
             .IsRequired();
@@ -34,13 +37,12 @@ public class CicloAcademicoConfiguracion
             .HasColumnType("date")
             .IsRequired();
 
-        builder.Property(e => e.Orden)  
+        builder.Property(e => e.Orden)
             .IsRequired();
 
         builder.Property(e => e.EstadoCicloId)
             .IsRequired();
 
-        // Índices
         builder.HasIndex(e => e.Nombre)
             .IsUnique();
 
@@ -51,7 +53,6 @@ public class CicloAcademicoConfiguracion
             .IsUnique()
             .HasFilter($"[EstadoCicloId] = {EstadoVigenteId}");
 
-        // Relaciones
         builder.HasOne(e => e.EstadoCiclo)
             .WithMany(e => e.CiclosAcademicos)
             .HasForeignKey(e => e.EstadoCicloId)

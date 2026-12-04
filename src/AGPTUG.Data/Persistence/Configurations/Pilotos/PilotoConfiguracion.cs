@@ -1,12 +1,12 @@
 
-using AGPTUG.Data.Persistence.Entities.Academico;
 using AGPTUG.Data.Persistence.Entities.Pilotos;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace AGPTUG.Data.Persistence.Configurations.Pilotos;
 
-public class PilotoConfiguracion : IEntityTypeConfiguration<Piloto>
+public class PilotoConfiguracion
+    : IEntityTypeConfiguration<Piloto>
 {
     public void Configure(EntityTypeBuilder<Piloto> builder)
     {
@@ -22,6 +22,11 @@ public class PilotoConfiguracion : IEntityTypeConfiguration<Piloto>
 
         builder.Property(e => e.Activo)
             .HasDefaultValue(true)
+            .IsRequired();
+
+        builder.Property(e => e.FechaCreacion)
+            .HasColumnType("datetime2")
+            .HasDefaultValueSql("SYSUTCDATETIME()")
             .IsRequired();
 
         builder.HasIndex(e => e.VersionAprobadaId)

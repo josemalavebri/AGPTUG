@@ -1,3 +1,4 @@
+
 using AGPTUG.Data.Persistence.Entities.Revisiones;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -22,7 +23,7 @@ public class RevisionConfiguracion
         builder.Property(e => e.EstadoRevisionId)
             .IsRequired();
 
-        builder.Property(e => e.Fecha)
+        builder.Property(e => e.FechaRevision)
             .HasColumnType("datetime2")
             .HasDefaultValueSql("SYSUTCDATETIME()")
             .IsRequired();

@@ -1,3 +1,4 @@
+
 using AGPTUG.Data.Persistence.Entities.Investigacion;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -11,10 +12,8 @@ public class SublineaInvestigacionConfiguracion
     {
         builder.ToTable("SublineasInvestigacion");
 
-        // Clave primaria
         builder.HasKey(e => e.Id);
 
-        // Propiedades
         builder.Property(e => e.Nombre)
             .HasMaxLength(150)
             .IsRequired();
@@ -25,14 +24,16 @@ public class SublineaInvestigacionConfiguracion
         builder.Property(e => e.LineaInvestigacionId)
             .IsRequired();
 
-        // Índices
+        builder.Property(e => e.Activo)
+            .HasDefaultValue(true)
+            .IsRequired();
+
         builder.HasIndex(e => new
         {
             e.LineaInvestigacionId,
             e.Nombre
         }).IsUnique();
 
-        // Relaciones
         builder.HasOne(e => e.LineaInvestigacion)
             .WithMany(e => e.Sublineas)
             .HasForeignKey(e => e.LineaInvestigacionId)
