@@ -1,19 +1,20 @@
+using AGPTUG.Models.Usuarios.Request;
+using AGPTUG.Models.Usuarios.Response;
+
 namespace AGPTUG.Data.Repositories.Interfaces;
 
 public interface IUsuarioRepository
 {
     Task<List<UsuarioListResponseDto>> GetAllAsync();
 
-    Task<UsuarioByIdResponseDto?> GetByIdAsync(int id);
+    Task<UsuarioDetailResponseDto?> GetByIdAsync(int id);
 
-    Task<UsuarioResponseDto> CreateAsync(
-        UsuarioCreateRequestDto request
-    );
+    Task<UsuarioResponseDto?> CreateAsync(
+        UsuarioCreateRequestDto request);
 
-    Task<bool> UpdateAsync(
+    Task<UsuarioResponseDto?> UpdateAsync(
         int id,
-        UsuarioUpdateRequestDto request
-    );
+        UsuarioUpdateRequestDto request);
 
-    Task<bool> DeleteAsync(int id);
+    Task<bool> ExistsAsync(int id);
 }

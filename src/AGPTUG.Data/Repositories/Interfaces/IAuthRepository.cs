@@ -1,13 +1,13 @@
+using AGPTUG.Models.Auth.Response;
+
 namespace AGPTUG.Data.Repositories.Interfaces;
 
 public interface IAuthRepository
 {
     Task<bool> VerifyCredentialsAsync(
-        string correo,
-        string password
-    );
+        string identificador,
+        string password);
 
-    Task<AuthUserResponseDto?> GetAuthUserByCorreoAsync(
-        string correo
-    );
+    Task<AuthUserResponseDto?> GetAuthUserByIdentificadorAsync(
+        string identificador);
 }

@@ -38,5 +38,14 @@ public class UsuarioRolConfiguracion : IEntityTypeConfiguration<UsuarioRol>
             .WithMany(e => e.UsuariosRoles)
             .HasForeignKey(e => e.RolId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Property(e => e.Activo)
+            .IsRequired()
+            .HasDefaultValue(true);
+
+        builder.Property(e => e.FechaAsignacion)
+            .IsRequired()
+            .HasColumnType("datetime2")
+            .HasDefaultValueSql("SYSUTCDATETIME()");
     }
 }

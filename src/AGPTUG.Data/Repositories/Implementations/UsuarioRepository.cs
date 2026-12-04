@@ -1,5 +1,12 @@
+using AGPTUG.Data.Persistence.Context;
 using AGPTUG.Data.Persistence.Entities.Personas;
 using AGPTUG.Data.Persistence.Entities.Usuarios;
+using AGPTUG.Data.Repositories.Interfaces;
+using AGPTUG.Data.Services.Interfaces;
+using AGPTUG.Models.Usuarios.Request;
+using AGPTUG.Models.Usuarios.Response;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace AGPTUG.Data.Repositories.Implementations;
 
@@ -13,7 +20,7 @@ public class UsuarioRepository : IUsuarioRepository
         AGPTUGDbContext context,
         IPersistenceService persistenceService,
         IPasswordHasher<Usuario> passwordHasher)
-    {
+    {   
         _context = context;
         _persistenceService = persistenceService;
         _passwordHasher = passwordHasher;
@@ -22,99 +29,92 @@ public class UsuarioRepository : IUsuarioRepository
     public async Task<List<UsuarioListResponseDto>> GetAllAsync()
     {
         return await _persistenceService.ExecuteAsync(async () =>
-        {
-            return await _context.Usuarios
+            await _context.Usuarios
                 .AsNoTracking()
-                .Select(usuario => new UsuarioListResponseDto
+                .Select(u => new UsuarioListResponseDto
                 {
-                    Id = usuario.Id,
-                    Nombres = usuario.Persona.Nombres,
-                    Apellidos = usuario.Persona.Apellidos,
-                    Cedula = usuario.Persona.Cedula,
-                    Correo = usuario.Persona.CorreoInstitucional,
-                    Activo = usuario.Activo,
-
-                    Roles = usuario.UsuariosRoles
-                        .Select(ur => new UsuarioRolResponseDto
-                        {
-                            RolId = ur.RolId,
-                            Nombre = ur.Rol.Nombre,
-                            Activo = ur.Activo,
-                            FechaAsignacion = ur.FechaAsignacion
-                        })
+                    Id = u.Id,
+                    Cedula = u.Persona.Cedula,
+                    Nombres = u.Persona.Nombres,
+                    Apellidos = u.Persona.Apellidos,
+                    Correo = u.Persona.CorreoPersonal,
+                    Activo = u.Activo,
+                    TipoTrabajoTitulacion =
+                        u.Persona.TipoTrabajoTitulacion.Nombre,
+                    Roles = u.UsuariosRoles
+                        .Where(ur => ur.Activo)
+                        .Select(ur => ur.Rol.Nombre)
                         .ToList()
                 })
-                .ToListAsync();
-        });
+                .ToListAsync());
     }
 
-    public async Task<UsuarioByIdResponseDto?> GetByIdAsync(int id)
+    public async Task<UsuarioDetailResponseDto?> GetByIdAsync(int id)
     {
         return await _persistenceService.ExecuteAsync(async () =>
-        {
-            return await _context.Usuarios
+            await _context.Usuarios
                 .AsNoTracking()
-                .Where(usuario => usuario.Id == id)
-                .Select(usuario => new UsuarioByIdResponseDto
+                .Where(u => u.Id == id)
+                .Select(u => new UsuarioDetailResponseDto
                 {
-                    Id = usuario.Id,
-                    Nombres = usuario.Persona.Nombres,
-                    Apellidos = usuario.Persona.Apellidos,
-                    Cedula = usuario.Persona.Cedula,
-                    Correo = usuario.Persona.CorreoInstitucional,
-                    Telefono = usuario.Persona.Telefono,
-                    Activo = usuario.Activo,
-                    FechaCreacion = usuario.FechaCreacion,
-
-                    Roles = usuario.UsuariosRoles
+                    Id = u.Id,
+                    Cedula = u.Persona.Cedula,
+                    Nombres = u.Persona.Nombres,
+                    Apellidos = u.Persona.Apellidos,
+                    Correo = u.Persona.CorreoPersonal,
+                    Telefono = u.Persona.Telefono,
+                    Activo = u.Activo,
+                    TipoTrabajoTitulacionId =
+                        u.Persona.TipoTrabajoTitulacionId,
+                    TipoTrabajoTitulacion =
+                        u.Persona.TipoTrabajoTitulacion.Nombre,
+                    Roles = u.UsuariosRoles
+                        .Where(ur => ur.Activo)
                         .Select(ur => new UsuarioRolResponseDto
                         {
-                            RolId = ur.RolId,
-                            Nombre = ur.Rol.Nombre,
-                            Activo = ur.Activo,
-                            FechaAsignacion = ur.FechaAsignacion
+                            Id = ur.RolId,
+                            Nombre = ur.Rol.Nombre
                         })
                         .ToList()
                 })
-                .FirstOrDefaultAsync();
-        });
+                .FirstOrDefaultAsync());
     }
 
-    public async Task<UsuarioResponseDto> CreateAsync(
+    public async Task<UsuarioResponseDto?> CreateAsync(
         UsuarioCreateRequestDto request)
     {
-        var fechaAsignacion = DateTime.UtcNow;
+        var persona = new Persona
+        {
+            Cedula = request.Cedula,
+            Nombres = request.Nombres,
+            Apellidos = request.Apellidos,
+            CorreoPersonal = request.CorreoPersonal,
+            Telefono = request.Telefono,
+            TipoTrabajoTitulacionId =
+                request.TipoTrabajoTitulacionId,
+            Activo = true
+        };
 
         var usuario = new Usuario
         {
+            Persona = persona,
             Activo = true,
-
-            Persona = new Persona
-            {
-                Nombres = request.Nombres,
-                Apellidos = request.Apellidos,
-                Cedula = request.Cedula,
-                CorreoInstitucional = request.Correo,
-                Telefono = request.Telefono,
-                Activo = true,
-                TipoTrabajoTitulacionId = request.TipoTrabajoTitulacionId
-            }
+            FechaCreacion = DateTime.UtcNow
         };
 
         usuario.ContrasenaHash = _passwordHasher.HashPassword(
             usuario,
-            request.Contrasena
-        );
+            request.Password);
 
-        usuario.UsuariosRoles = request.IdsRoles
-            .Distinct()
-            .Select(rolId => new UsuarioRol
+        foreach (var rolId in request.RolesIds.Distinct())
+        {
+            usuario.UsuariosRoles.Add(new UsuarioRol
             {
                 RolId = rolId,
                 Activo = true,
-                FechaAsignacion = fechaAsignacion
-            })
-            .ToList();
+                FechaAsignacion = DateTime.UtcNow
+            });
+        }
 
         _context.Usuarios.Add(usuario);
 
@@ -123,114 +123,84 @@ public class UsuarioRepository : IUsuarioRepository
         return new UsuarioResponseDto
         {
             Id = usuario.Id,
-            Nombres = usuario.Persona.Nombres,
-            Apellidos = usuario.Persona.Apellidos,
-            Correo = usuario.Persona.CorreoInstitucional,
+            NombreCompleto =
+                $"{persona.Nombres} {persona.Apellidos}",
+            Correo = persona.CorreoPersonal,
             Activo = usuario.Activo
         };
     }
 
-    public async Task<bool> UpdateAsync(
+    public async Task<UsuarioResponseDto?> UpdateAsync(
         int id,
         UsuarioUpdateRequestDto request)
     {
-        var usuario = await _persistenceService.ExecuteAsync(async () =>
-        {
-            return await _context.Usuarios
-                .Include(u => u.Persona)
-                .FirstOrDefaultAsync(u => u.Id == id);
-        });
+        var usuario = await _context.Usuarios
+            .Include(u => u.Persona)
+            .Include(u => u.UsuariosRoles)
+            .FirstOrDefaultAsync(u => u.Id == id);
 
         if (usuario is null)
-            return false;
+            return null;
 
         usuario.Persona.Nombres = request.Nombres;
         usuario.Persona.Apellidos = request.Apellidos;
-        usuario.Persona.Cedula = request.Cedula;
-        usuario.Persona.CorreoInstitucional = request.Correo;
+        usuario.Persona.CorreoPersonal = request.CorreoPersonal;
         usuario.Persona.Telefono = request.Telefono;
-
         usuario.Persona.TipoTrabajoTitulacionId =
             request.TipoTrabajoTitulacionId;
 
-        var idsRoles = request.IdsRoles
+        usuario.Activo = request.Activo;
+        usuario.Persona.Activo = request.Activo;
+
+        var rolesSolicitados = request.RolesIds
             .Distinct()
             .ToHashSet();
 
-        var asignacionesActuales = await _persistenceService.ExecuteAsync(
-            async () =>
-            {
-                return await _context.UsuariosRoles
-                    .Where(ur => ur.UsuarioId == id)
-                    .ToListAsync();
-            });
-
-        var fechaActual = DateTime.UtcNow;
-
-        foreach (var asignacion in asignacionesActuales)
+        foreach (var usuarioRol in usuario.UsuariosRoles)
         {
-            var debeEstarAsignado = idsRoles.Contains(asignacion.RolId);
+            var debeEstarActivo =
+                rolesSolicitados.Contains(usuarioRol.RolId);
 
-            if (debeEstarAsignado && !asignacion.Activo)
+            if (usuarioRol.Activo && !debeEstarActivo)
+                usuarioRol.Activo = false;
+
+            if (!usuarioRol.Activo && debeEstarActivo)
             {
-                asignacion.Activo = true;
-                asignacion.FechaAsignacion = fechaActual;
-            }
-            else if (!debeEstarAsignado && asignacion.Activo)
-            {
-                asignacion.Activo = false;
+                usuarioRol.Activo = true;
+                usuarioRol.FechaAsignacion = DateTime.UtcNow;
             }
         }
 
-        var idsRolesExistentes = asignacionesActuales
+        var rolesExistentes = usuario.UsuariosRoles
             .Select(ur => ur.RolId)
             .ToHashSet();
 
-        var nuevasAsignaciones = idsRoles
-            .Where(rolId => !idsRolesExistentes.Contains(rolId))
-            .Select(rolId => new UsuarioRol
+        foreach (var rolId in rolesSolicitados.Except(rolesExistentes))
+        {
+            usuario.UsuariosRoles.Add(new UsuarioRol
             {
-                UsuarioId = id,
+                UsuarioId = usuario.Id,
                 RolId = rolId,
                 Activo = true,
-                FechaAsignacion = fechaActual
+                FechaAsignacion = DateTime.UtcNow
             });
-
-        _context.UsuariosRoles.AddRange(nuevasAsignaciones);
-
-        await _persistenceService.SaveChangesAsync();
-
-        return true;
-    }
-
-    public async Task<bool> DeleteAsync(int id)
-    {
-        var usuario = await _persistenceService.ExecuteAsync(async () =>
-        {
-            return await _context.Usuarios
-                .FirstOrDefaultAsync(u => u.Id == id);
-        });
-
-        if (usuario is null)
-            return false;
-
-        usuario.Activo = false;
-
-        var asignaciones = await _persistenceService.ExecuteAsync(
-            async () =>
-            {
-                return await _context.UsuariosRoles
-                    .Where(ur => ur.UsuarioId == id && ur.Activo)
-                    .ToListAsync();
-            });
-
-        foreach (var asignacion in asignaciones)
-        {
-            asignacion.Activo = false;
         }
 
         await _persistenceService.SaveChangesAsync();
 
-        return true;
+        return new UsuarioResponseDto
+        {
+            Id = usuario.Id,
+            NombreCompleto =
+                $"{usuario.Persona.Nombres} {usuario.Persona.Apellidos}",
+            Correo = usuario.Persona.CorreoPersonal,
+            Activo = usuario.Activo
+        };
+    }
+
+    public async Task<bool> ExistsAsync(int id)
+    {
+        return await _persistenceService.ExecuteAsync(
+            () => _context.Usuarios.AnyAsync(u => u.Id == id));
     }
 }

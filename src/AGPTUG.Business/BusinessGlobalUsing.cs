@@ -11,10 +11,12 @@ global using AGPTUG.Business.Validations;
 global using AGPTUG.Data.Repositories.Interfaces;
 
 // AGPTUG - Models
+
 global using AGPTUG.Models.Usuario.Request;
 global using AGPTUG.Models.Usuario.Response;
 global using AGPTUG.Models.Rol.Response;
-global using AGPTUG.Models.Auth;
+global using AGPTUG.Models.Auth.Response;
+global using AGPTUG.Models.Auth.Response;
 global using AGPTUG.Models.Estudiante.Response;
 global using AGPTUG.Models.Estudiante.Request;
 global using AGPTUG.Models.Propuesta.Request;

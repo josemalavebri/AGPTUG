@@ -1,3 +1,11 @@
+using AGPTUG.Data.Persistence.Context;
+using AGPTUG.Data.Persistence.Entities.Propuestas;
+using AGPTUG.Data.Repositories.Interfaces;
+using AGPTUG.Data.Services.Interfaces;
+using AGPTUG.Models.Propuestas.Request;
+using AGPTUG.Models.Propuestas.Response;
+using Microsoft.EntityFrameworkCore;
+
 namespace AGPTUG.Data.Repositories.Implementations;
 
 public class PropuestaRepository : IPropuestaRepository
@@ -13,119 +21,244 @@ public class PropuestaRepository : IPropuestaRepository
         _persistenceService = persistenceService;
     }
 
-    public async Task<List<PropuestaListResponseDto>> GetAllAsync()
+    public async Task<List<PropuestaListResponseDto>> GetAllAsync(
+        PropuestaQueryDto query)
     {
         return await _persistenceService.ExecuteAsync(async () =>
-            await _context.Propuestas
+        {
+            var propuestas = _context.Propuestas
                 .AsNoTracking()
+                .AsQueryable();
+
+            if (query.CicloAcademicoId.HasValue)
+            {
+                propuestas = propuestas.Where(p =>
+                    p.CicloAcademicoId == query.CicloAcademicoId.Value);
+            }
+
+            if (query.EstudianteId.HasValue)
+            {
+                propuestas = propuestas.Where(p =>
+                    p.Participaciones.Any(participacion =>
+                        participacion.EstudianteId == query.EstudianteId.Value));
+            }
+
+            if (query.PilotoId.HasValue)
+            {
+                propuestas = propuestas.Where(p =>
+                    p.PilotoId == query.PilotoId.Value);
+            }
+
+            if (query.Activa.HasValue)
+            {
+                propuestas = propuestas.Where(p =>
+                    p.Activa == query.Activa.Value);
+            }
+
+            if (query.FechaDesde.HasValue)
+            {
+                propuestas = propuestas.Where(p =>
+                    p.FechaRegistro >= query.FechaDesde.Value);
+            }
+
+            if (query.FechaHasta.HasValue)
+            {
+                propuestas = propuestas.Where(p =>
+                    p.FechaRegistro <= query.FechaHasta.Value);
+            }
+
+            if (!string.IsNullOrWhiteSpace(query.Buscar))
+            {
+                var termino = query.Buscar.Trim();
+
+                propuestas = propuestas.Where(p =>
+                    p.Versiones.Any(v =>
+                        v.EsActual &&
+                        v.Titulo.Contains(termino)) ||
+                    p.Participaciones.Any(participacion =>
+                        participacion.Estudiante.Cedula.Contains(termino) ||
+                        participacion.Estudiante.Nombres.Contains(termino) ||
+                        participacion.Estudiante.Apellidos.Contains(termino)));
+            }
+
+            return await propuestas
+                .OrderByDescending(p => p.FechaRegistro)
                 .Select(p => new PropuestaListResponseDto
                 {
                     Id = p.Id,
-                    Titulo = p.Titulo,
-                    FechaRegistro = p.FechaRegistro.ToString("yyyy-MM-dd HH:mm:ss"),
+                    FechaRegistro = p.FechaRegistro,
+                    Activa = p.Activa,
+                    CicloAcademicoId = p.CicloAcademicoId,
+                    CicloAcademico = p.CicloAcademico.Nombre,
+                    PilotoId = p.PilotoId,
 
-                    EstadoAsignacionId = p.Asignacion != null
-                        ? p.Asignacion.EstadoAsignacionId
-                        : null,
+                    Titulo = p.Versiones
+                        .Where(v => v.EsActual)
+                        .Select(v => v.Titulo)
+                        .FirstOrDefault()!,
 
-                    EstadoAsignacion = p.Asignacion != null
-                        ? p.Asignacion.EstadoAsignacion.Nombre
-                        : null,
+                    NumeroVersionActual = p.Versiones
+                        .Where(v => v.EsActual)
+                        .Select(v => v.NumeroVersion)
+                        .FirstOrDefault(),
 
-                    Estudiante1 = new PropuestaEstudianteResponseDto
-                    {
-                        Id = p.Estudiante1.Id,
-                        Cedula = p.Estudiante1.Cedula,
-                        Nombres = p.Estudiante1.Nombres,
-                        Apellidos = p.Estudiante1.Apellidos
-                    },
-
-                    Estudiante2 = p.Estudiante2 == null
-                        ? null
-                        : new PropuestaEstudianteResponseDto
-                        {
-                            Id = p.Estudiante2.Id,
-                            Cedula = p.Estudiante2.Cedula,
-                            Nombres = p.Estudiante2.Nombres,
-                            Apellidos = p.Estudiante2.Apellidos
-                        }
+                    Participantes = p.Participaciones
+                        .Select(participacion =>
+                            new PropuestaParticipanteResponseDto
+                            {
+                                EstudianteId = participacion.EstudianteId,
+                                Cedula = participacion.Estudiante.Cedula,
+                                Nombres = participacion.Estudiante.Nombres,
+                                Apellidos = participacion.Estudiante.Apellidos,
+                                Correo = participacion.Estudiante.Correo
+                            })
+                        .ToList()
                 })
-                .ToListAsync());
+                .ToListAsync();
+        });
     }
 
     public async Task<PropuestaDetailResponseDto?> GetByIdAsync(int id)
     {
         return await _persistenceService.ExecuteAsync(async () =>
-            await _context.Propuestas
+        {
+            return await _context.Propuestas
                 .AsNoTracking()
                 .Where(p => p.Id == id)
                 .Select(p => new PropuestaDetailResponseDto
                 {
                     Id = p.Id,
-                    Titulo = p.Titulo,
-                    ObjetivoGeneral = p.ObjetivoGeneral,
-                    ObjetivosEspecificos = p.ObjetivosEspecificos,
-                    Alcance = p.Alcance,
-                    Documento = p.Documento,
+                    FechaRegistro = p.FechaRegistro,
+                    Activa = p.Activa,
+                    CicloAcademicoId = p.CicloAcademicoId,
+                    CicloAcademico = p.CicloAcademico.Nombre,
+                    PilotoId = p.PilotoId,
 
-                    Estudiante1 = new PropuestaEstudianteResponseDto
-                    {
-                        Id = p.Estudiante1.Id,
-                        Cedula = p.Estudiante1.Cedula,
-                        Nombres = p.Estudiante1.Nombres,
-                        Apellidos = p.Estudiante1.Apellidos
-                    },
+                    Participantes = p.Participaciones
+                        .Select(participacion =>
+                            new PropuestaParticipanteResponseDto
+                            {
+                                EstudianteId = participacion.EstudianteId,
+                                Cedula = participacion.Estudiante.Cedula,
+                                Nombres = participacion.Estudiante.Nombres,
+                                Apellidos = participacion.Estudiante.Apellidos,
+                                Correo = participacion.Estudiante.Correo
+                            })
+                        .ToList(),
 
-                    Estudiante2 = p.Estudiante2 == null
-                        ? null
-                        : new PropuestaEstudianteResponseDto
+                    VersionActual = p.Versiones
+                        .Where(v => v.EsActual)
+                        .Select(v => new VersionPropuestaResponseDto
                         {
-                            Id = p.Estudiante2.Id,
-                            Cedula = p.Estudiante2.Cedula,
-                            Nombres = p.Estudiante2.Nombres,
-                            Apellidos = p.Estudiante2.Apellidos
-                        },
+                            Id = v.Id,
+                            NumeroVersion = v.NumeroVersion,
+                            VersionAnteriorId = v.VersionAnteriorId,
+                            SublineaInvestigacionId = v.SublineaInvestigacionId,
+                            SublineaInvestigacion = v.SublineaInvestigacion.Nombre,
+                            Titulo = v.Titulo,
+                            ObjetivoGeneral = v.ObjetivoGeneral,
+                            ObjetivosEspecificos = v.ObjetivosEspecificos,
+                            Alcance = v.Alcance,
+                            Documento = v.Documento,
+                            FechaCreacion = v.FechaCreacion,
+                            EsActual = v.EsActual
+                        })
+                        .FirstOrDefault(),
 
-                    Asignacion = p.Asignacion == null
-                        ? null
-                        : new PropuestaAsignacionResponseDto
+                    Versiones = p.Versiones
+                        .OrderByDescending(v => v.NumeroVersion)
+                        .Select(v => new VersionPropuestaResponseDto
                         {
-                            Id = p.Asignacion.Id,
-                            UsuarioId = p.Asignacion.UsuarioId,
-                            Revisor = p.Asignacion.Usuario.Nombres
-                                + " " + p.Asignacion.Usuario.Apellidos,
-                            EstadoRevisionId = p.Asignacion.Revision.EstadoRevisionId,
-                            EstadoRevision = p.Asignacion.Revision.EstadoRevision.Nombre
-                        }
+                            Id = v.Id,
+                            NumeroVersion = v.NumeroVersion,
+                            VersionAnteriorId = v.VersionAnteriorId,
+                            SublineaInvestigacionId = v.SublineaInvestigacionId,
+                            SublineaInvestigacion = v.SublineaInvestigacion.Nombre,
+                            Titulo = v.Titulo,
+                            ObjetivoGeneral = v.ObjetivoGeneral,
+                            ObjetivosEspecificos = v.ObjetivosEspecificos,
+                            Alcance = v.Alcance,
+                            Documento = v.Documento,
+                            FechaCreacion = v.FechaCreacion,
+                            EsActual = v.EsActual
+                        })
+                        .ToList()
                 })
-                .FirstOrDefaultAsync());
+                .FirstOrDefaultAsync();
+        });
     }
 
-    public async Task<PropuestaResponseDto> CreateAsync(
+    public async Task<PropuestaResponseDto?> CreateAsync(
+        int cicloAcademicoId,
         PropuestaCreateRequestDto request)
     {
         var propuesta = new Propuesta
         {
-            Estudiante1Id = request.Estudiante1Id,
-            Estudiante2Id = request.Estudiante2Id,
-            Titulo = request.Titulo,
-            ObjetivoGeneral = request.ObjetivoGeneral,
-            ObjetivosEspecificos = request.ObjetivosEspecificos,
-            Alcance = request.Alcance,
-            Documento = request.Documento,
-            Piloto = request.Piloto,
-            Activo = true,
+            CicloAcademicoId = cicloAcademicoId,
+            PilotoId = request.PilotoId,
+            Activa = true,
+
+            Participaciones = request.EstudiantesIds
+                .Distinct()
+                .Select(estudianteId => new ParticipacionPropuesta
+                {
+                    EstudianteId = estudianteId
+                })
+                .ToList(),
+
+            Versiones =
+            [
+                new VersionPropuesta
+                {
+                    NumeroVersion = 1,
+                    VersionAnteriorId = null,
+                    SublineaInvestigacionId = request.SublineaInvestigacionId,
+                    Titulo = request.Titulo,
+                    ObjetivoGeneral = request.ObjetivoGeneral,
+                    ObjetivosEspecificos = request.ObjetivosEspecificos,
+                    Alcance = request.Alcance,
+                    Documento = request.Documento,
+                    EsActual = true
+                }
+            ]
         };
 
         _context.Propuestas.Add(propuesta);
 
         await _persistenceService.SaveChangesAsync();
 
-        return new PropuestaResponseDto
+        return await _persistenceService.ExecuteAsync(async () =>
         {
-            Id = propuesta.Id,
-            Titulo = propuesta.Titulo
-        };
+            return await _context.Propuestas
+                .AsNoTracking()
+                .Where(p => p.Id == propuesta.Id)
+                .Select(p => new PropuestaResponseDto
+                {
+                    Id = p.Id,
+                    FechaRegistro = p.FechaRegistro,
+                    Activa = p.Activa,
+                    CicloAcademicoId = p.CicloAcademicoId,
+                    PilotoId = p.PilotoId,
+
+                    NumeroVersionActual = p.Versiones
+                        .Where(v => v.EsActual)
+                        .Select(v => v.NumeroVersion)
+                        .FirstOrDefault(),
+
+                    Participantes = p.Participaciones
+                        .Select(participacion =>
+                            new PropuestaParticipanteResponseDto
+                            {
+                                EstudianteId = participacion.EstudianteId,
+                                Cedula = participacion.Estudiante.Cedula,
+                                Nombres = participacion.Estudiante.Nombres,
+                                Apellidos = participacion.Estudiante.Apellidos,
+                                Correo = participacion.Estudiante.Correo
+                            })
+                        .ToList()
+                })
+                .FirstOrDefaultAsync();
+        });
     }
 
     public async Task<bool> UpdateAsync(
@@ -133,22 +266,27 @@ public class PropuestaRepository : IPropuestaRepository
         PropuestaUpdateRequestDto request)
     {
         var propuesta = await _persistenceService.ExecuteAsync(async () =>
-            await _context.Propuestas
-                .FirstOrDefaultAsync(p => p.Id == id));
+        {
+            return await _context.Propuestas
+                .FirstOrDefaultAsync(p => p.Id == id);
+        });
 
         if (propuesta is null)
             return false;
 
-        propuesta.Estudiante1Id = request.Estudiante1Id;
-        propuesta.Estudiante2Id = request.Estudiante2Id;
-        propuesta.Titulo = request.Titulo;
-        propuesta.ObjetivoGeneral = request.ObjetivoGeneral;
-        propuesta.ObjetivosEspecificos = request.ObjetivosEspecificos;
-        propuesta.Alcance = request.Alcance;
-        propuesta.Documento = request.Documento;
+        propuesta.Activa = request.Activa;
 
         await _persistenceService.SaveChangesAsync();
 
         return true;
+    }
+
+    public async Task<bool> ExistsAsync(int id)
+    {
+        return await _persistenceService.ExecuteAsync(async () =>
+        {
+            return await _context.Propuestas
+                .AnyAsync(p => p.Id == id);
+        });
     }
 }

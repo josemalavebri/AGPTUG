@@ -5,17 +5,14 @@ public class PersistenceService : IPersistenceService
     private readonly AGPTUGDbContext _context;
     private readonly ILogger<PersistenceService> _logger;
 
-    public PersistenceService(
-        AGPTUGDbContext context,
-        ILogger<PersistenceService> logger)
+    public PersistenceService(AGPTUGDbContext context, ILogger<PersistenceService> logger)
     {
         _context = context;
         _logger = logger;
     }
 
     // READ
-    public async Task<T> ExecuteAsync<T>(
-        Func<Task<T>> operation)
+    public async Task<T> ExecuteAsync<T>(Func<Task<T>> operation)
     {
         try
         {

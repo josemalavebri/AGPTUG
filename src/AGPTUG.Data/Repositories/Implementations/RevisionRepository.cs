@@ -1,7 +1,18 @@
+using AGPTUG.Data.Persistence.Context;
+using AGPTUG.Data.Persistence.Entities.Revisiones;
+using AGPTUG.Data.Repositories.Interfaces;
+using AGPTUG.Data.Services.Interfaces;
+using AGPTUG.Models.DTOs.Revisiones.Request;
+using AGPTUG.Models.Revisiones.Request;
+using AGPTUG.Models.Revisiones.Response;
+using Microsoft.EntityFrameworkCore;
+
 namespace AGPTUG.Data.Repositories.Implementations;
 
 public class RevisionRepository : IRevisionRepository
 {
+    private const int EstadoRevisionPendienteId = 1;
+
     private readonly AGPTUGDbContext _context;
     private readonly IPersistenceService _persistenceService;
 
@@ -13,66 +24,197 @@ public class RevisionRepository : IRevisionRepository
         _persistenceService = persistenceService;
     }
 
-    public async Task<List<RevisionListResponseDto>> GetAllAsync()
+    public async Task<List<RevisionResponseDto>> GetAllAsync(
+        RevisionQueryDto query)
     {
         return await _persistenceService.ExecuteAsync(async () =>
-            await _context.Revisiones
+        {
+            var revisiones = _context.Revisiones
                 .AsNoTracking()
-                .Select(r => new RevisionListResponseDto
+                .AsQueryable();
+
+            if (query.AsignacionId.HasValue)
+            {
+                revisiones = revisiones.Where(r =>
+                    r.AsignacionId == query.AsignacionId.Value);
+            }
+
+            if (query.VersionPropuestaId.HasValue)
+            {
+                revisiones = revisiones.Where(r =>
+                    r.VersionPropuestaId ==
+                    query.VersionPropuestaId.Value);
+            }
+
+            if (query.EstadoRevisionId.HasValue)
+            {
+                revisiones = revisiones.Where(r =>
+                    r.EstadoRevisionId ==
+                    query.EstadoRevisionId.Value);
+            }
+
+            return await revisiones
+                .OrderByDescending(r => r.Fecha)
+                .Select(r => new RevisionResponseDto
                 {
+                    Id = r.Id,
+                    VersionPropuestaId = r.VersionPropuestaId,
+                    NumeroVersion = r.VersionPropuesta.NumeroVersion,
                     AsignacionId = r.AsignacionId,
-                    PropuestaId = r.Asignacion.PropuestaId,
-                    TituloPropuesta = r.Asignacion.Propuesta.Titulo,
                     EstadoRevisionId = r.EstadoRevisionId,
                     EstadoRevision = r.EstadoRevision.Nombre,
-                    Observacion = r.Observacion
-                })
-                .ToListAsync());
-    }
+                    Fecha = r.Fecha,
 
-    public async Task<RevisionDetailResponseDto?> GetByAsignacionIdAsync(
-        int asignacionId)
-    {
-        return await _persistenceService.ExecuteAsync(async () =>
-            await _context.Revisiones
-                .AsNoTracking()
-                .Where(r => r.AsignacionId == asignacionId)
-                .Select(r => new RevisionDetailResponseDto
-                {
-                    AsignacionId = r.AsignacionId,
-                    EstadoRevisionId = r.EstadoRevisionId,
-                    EstadoRevision = r.EstadoRevision.Nombre,
-                    Observacion = r.Observacion,
-
-                    Fases = r.Fases
-                        .Select(fr => new RevisionFaseResponseDto
+                    Observaciones = r.Observaciones
+                        .OrderBy(o => o.Fecha)
+                        .Select(o => new ObservacionResponseDto
                         {
-                            Id = fr.Id,
-                            FaseId = fr.FaseId,
-                            Nombre = fr.Fase.Nombre,
-                            FechaInicio = fr.FechaInicio
+                            Id = o.Id,
+                            RevisionId = o.RevisionId,
+                            Contenido = o.Contenido,
+                            Fecha = o.Fecha
                         })
                         .ToList()
                 })
-                .FirstOrDefaultAsync());
+                .ToListAsync();
+        });
+    }
+
+    public async Task<RevisionResponseDto?> GetByIdAsync(int id)
+    {
+        return await _persistenceService.ExecuteAsync(async () =>
+        {
+            return await _context.Revisiones
+                .AsNoTracking()
+                .Where(r => r.Id == id)
+                .Select(r => new RevisionResponseDto
+                {
+                    Id = r.Id,
+                    VersionPropuestaId = r.VersionPropuestaId,
+                    NumeroVersion = r.VersionPropuesta.NumeroVersion,
+                    AsignacionId = r.AsignacionId,
+                    EstadoRevisionId = r.EstadoRevisionId,
+                    EstadoRevision = r.EstadoRevision.Nombre,
+                    Fecha = r.Fecha,
+
+                    Observaciones = r.Observaciones
+                        .OrderBy(o => o.Fecha)
+                        .Select(o => new ObservacionResponseDto
+                        {
+                            Id = o.Id,
+                            RevisionId = o.RevisionId,
+                            Contenido = o.Contenido,
+                            Fecha = o.Fecha
+                        })
+                        .ToList()
+                })
+                .FirstOrDefaultAsync();
+        });
+    }
+
+    public async Task<RevisionResponseDto?> CreateAsync(
+        RevisionCreateRequestDto request)
+    {
+        var revision = new Revision
+        {
+            VersionPropuestaId = request.VersionPropuestaId,
+            AsignacionId = request.AsignacionId,
+            EstadoRevisionId = EstadoRevisionPendienteId
+        };
+
+        _context.Revisiones.Add(revision);
+
+        await _persistenceService.SaveChangesAsync();
+
+        return await GetByIdAsync(revision.Id);
     }
 
     public async Task<bool> UpdateAsync(
-        int asignacionId,
+        int id,
         RevisionUpdateRequestDto request)
     {
         var revision = await _persistenceService.ExecuteAsync(async () =>
-            await _context.Revisiones
-                .FirstOrDefaultAsync(r => r.AsignacionId == asignacionId));
+        {
+            return await _context.Revisiones
+                .FirstOrDefaultAsync(r => r.Id == id);
+        });
 
         if (revision is null)
             return false;
 
         revision.EstadoRevisionId = request.EstadoRevisionId;
-        revision.Observacion = request.Observacion;
 
         await _persistenceService.SaveChangesAsync();
 
         return true;
+    }
+
+    public async Task<bool> ExistsAsync(int id)
+    {
+        return await _persistenceService.ExecuteAsync(async () =>
+        {
+            return await _context.Revisiones
+                .AnyAsync(r => r.Id == id);
+        });
+    }
+
+    public async Task<bool> ExistsByVersionAsync(
+        int versionPropuestaId)
+    {
+        return await _persistenceService.ExecuteAsync(async () =>
+        {
+            return await _context.Revisiones
+                .AnyAsync(r =>
+                    r.VersionPropuestaId == versionPropuestaId);
+        });
+    }
+
+    public async Task<List<ObservacionResponseDto>> GetObservacionesAsync(
+        int revisionId)
+    {
+        return await _persistenceService.ExecuteAsync(async () =>
+        {
+            return await _context.Observaciones
+                .AsNoTracking()
+                .Where(o => o.RevisionId == revisionId)
+                .OrderBy(o => o.Fecha)
+                .Select(o => new ObservacionResponseDto
+                {
+                    Id = o.Id,
+                    RevisionId = o.RevisionId,
+                    Contenido = o.Contenido,
+                    Fecha = o.Fecha
+                })
+                .ToListAsync();
+        });
+    }
+
+    public async Task<ObservacionResponseDto?> CreateObservacionAsync(
+        ObservacionCreateRequestDto request)
+    {
+        var observacion = new Observacion
+        {
+            RevisionId = request.RevisionId,
+            Contenido = request.Contenido
+        };
+
+        _context.Observaciones.Add(observacion);
+
+        await _persistenceService.SaveChangesAsync();
+
+        return await _persistenceService.ExecuteAsync(async () =>
+        {
+            return await _context.Observaciones
+                .AsNoTracking()
+                .Where(o => o.Id == observacion.Id)
+                .Select(o => new ObservacionResponseDto
+                {
+                    Id = o.Id,
+                    RevisionId = o.RevisionId,
+                    Contenido = o.Contenido,
+                    Fecha = o.Fecha
+                })
+                .FirstOrDefaultAsync();
+        });
     }
 }

@@ -18,11 +18,11 @@ public class RolConfiguracion : IEntityTypeConfiguration<Rol>
 
         builder.HasIndex(e => e.Nombre)
             .IsUnique();
-
+        
         builder.HasData(
-            new Rol { Id = 1, Nombre = "Administrador" },
+            new Rol { Id = 1, Nombre = "Revisor" },
             new Rol { Id = 2, Nombre = "Coordinador" },
-            new Rol { Id = 3, Nombre = "Revisor" }
+            new Rol { Id = 3, Nombre = "Administrador" }
         );
     }
 }

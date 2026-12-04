@@ -46,19 +46,13 @@ public class EstadoRevisionConfiguracion
             new EstadoRevision
             {
                 Id = 4,
-                Nombre = "Pendiente del envío del estudiante",
+                Nombre = "Pendiente-Estudiante",
                 EsFinal = false
             },
             new EstadoRevision
             {
-                Id = 5,
-                Nombre = "Aprobado sin observaciones",
-                EsFinal = true
-            },
-            new EstadoRevision
-            {
                 Id = 6,
-                Nombre = "Aprobado con observaciones",
+                Nombre = "Aprobado",
                 EsFinal = true
             },
             new EstadoRevision

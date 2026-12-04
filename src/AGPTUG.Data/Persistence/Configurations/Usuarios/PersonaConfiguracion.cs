@@ -24,13 +24,6 @@ public class PersonaConfiguracion : IEntityTypeConfiguration<Persona>
             .HasMaxLength(100)
             .IsRequired();
 
-        builder.Property(e => e.CorreoInstitucional)
-            .HasMaxLength(150)
-            .IsRequired();
-
-        builder.Property(e => e.CorreoPersonal)
-            .HasMaxLength(150)
-            .IsRequired();
 
         builder.Property(e => e.Telefono)
             .HasMaxLength(15)
@@ -42,9 +35,7 @@ public class PersonaConfiguracion : IEntityTypeConfiguration<Persona>
 
         builder.HasIndex(e => e.Cedula)
             .IsUnique();
-
-        builder.HasIndex(e => e.CorreoInstitucional)
-            .IsUnique();
+    
 
         builder.HasIndex(e => e.CorreoPersonal)
             .IsUnique();

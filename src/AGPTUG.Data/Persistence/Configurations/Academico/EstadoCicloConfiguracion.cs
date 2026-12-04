@@ -44,7 +44,7 @@ public class EstadoCicloConfiguracion
             new EstadoCiclo
             {
                 Id = 3,
-                Nombre = "Próximo"
+                Nombre = "Planificado"
             }
         );
     }

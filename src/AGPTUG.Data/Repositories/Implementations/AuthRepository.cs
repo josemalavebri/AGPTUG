@@ -1,4 +1,8 @@
+using AGPTUG.Data.Persistence.Context;
 using AGPTUG.Data.Persistence.Entities.Usuarios;
+using AGPTUG.Data.Repositories.Interfaces;
+using AGPTUG.Data.Services.Interfaces;
+using AGPTUG.Models.Auth.Response;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -21,7 +25,7 @@ public class AuthRepository : IAuthRepository
     }
 
     public async Task<bool> VerifyCredentialsAsync(
-        string correo,
+        string identificador,
         string password)
     {
         return await _persistenceService.ExecuteAsync(async () =>
@@ -30,48 +34,46 @@ public class AuthRepository : IAuthRepository
                 .AsNoTracking()
                 .Include(u => u.Persona)
                 .FirstOrDefaultAsync(u =>
-                    u.Persona.CorreoInstitucional == correo &&
                     u.Activo &&
-                    u.Persona.Activo);
+                    u.Persona.Activo &&
+                    (u.Persona.Cedula == identificador ||
+                     u.Persona.CorreoPersonal == identificador));
 
             if (usuario is null)
                 return false;
 
-            var resultado = _passwordHasher.VerifyHashedPassword(
+            var result = _passwordHasher.VerifyHashedPassword(
                 usuario,
                 usuario.ContrasenaHash,
-                password
-            );
+                password);
 
-            return resultado != PasswordVerificationResult.Failed;
+            return result != PasswordVerificationResult.Failed;
         });
     }
 
-    public async Task<AuthUserResponseDto?> GetAuthUserByCorreoAsync(
-        string correo)
+    public async Task<AuthUserResponseDto?> GetAuthUserByIdentificadorAsync(
+        string identificador)
     {
         return await _persistenceService.ExecuteAsync(async () =>
-        {
-            return await _context.Usuarios
+            await _context.Usuarios
                 .AsNoTracking()
                 .Where(u =>
-                    u.Persona.CorreoInstitucional == correo &&
                     u.Activo &&
-                    u.Persona.Activo)
+                    u.Persona.Activo &&
+                    (u.Persona.Cedula == identificador ||
+                     u.Persona.CorreoPersonal == identificador))
                 .Select(u => new AuthUserResponseDto
                 {
-                    IdUsuario = u.Id,
+                    UsuarioId = u.Id,
+                    Cedula = u.Persona.Cedula,
                     Nombres = u.Persona.Nombres,
                     Apellidos = u.Persona.Apellidos,
-                    Correo = u.Persona.CorreoInstitucional,
-
+                    Correo = u.Persona.CorreoPersonal,
                     Roles = u.UsuariosRoles
                         .Where(ur => ur.Activo)
                         .Select(ur => ur.Rol.Nombre)
-                        .Distinct()
                         .ToList()
                 })
-                .FirstOrDefaultAsync();
-        });
+                .FirstOrDefaultAsync());
     }
 }

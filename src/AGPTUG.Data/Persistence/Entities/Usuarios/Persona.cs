@@ -12,7 +12,6 @@ public class Persona
 
     public string Apellidos { get; set; } = string.Empty;
 
-    public string CorreoInstitucional { get; set; } = string.Empty;
 
     public string CorreoPersonal { get; set; } = string.Empty;
 

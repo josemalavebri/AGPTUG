@@ -1,0 +1,18 @@
+namespace AGPTUG.Models.Propuestas.Request;
+
+public class PropuestaQueryDto
+{
+    public int? CicloAcademicoId { get; set; }
+
+    public int? EstudianteId { get; set; }
+
+    public int? PilotoId { get; set; }
+
+    public bool? Activa { get; set; }
+
+    public DateTime? FechaDesde { get; set; }
+
+    public DateTime? FechaHasta { get; set; }
+
+    public string? Buscar { get; set; }
+}
