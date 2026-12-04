@@ -1,3 +1,9 @@
+using AGPTUG.Business.Services.Interfaces;
+using AGPTUG.Models.Usuarios.Request;
+using AGPTUG.Web.Controllers.Base;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
 namespace AGPTUG.Web.Controllers.Api;
 
 [Authorize]
@@ -27,12 +33,11 @@ public class UsuariosController : BaseApiController
     }
 
     [HttpPost]
-    public async Task<IActionResult> Create(
-        UsuarioCreateRequestDto request)
+    public async Task<IActionResult> Create(UsuarioCreateRequestDto request)
     {
-        await _usuarioService.CreateAsync(request);
+        var usuario = await _usuarioService.CreateAsync(request);
 
-        return SuccessNoContent();
+        return SuccessCreate(usuario);
     }
 
     [HttpPut("{id:int}")]
@@ -40,16 +45,8 @@ public class UsuariosController : BaseApiController
         int id,
         UsuarioUpdateRequestDto request)
     {
-        await _usuarioService.UpdateAsync(id, request);
+        var usuario = await _usuarioService.UpdateAsync(id, request);
 
-        return SuccessNoContent();
-    }
-
-    [HttpDelete("{id:int}")]
-    public async Task<IActionResult> Delete(int id)
-    {
-        await _usuarioService.DeleteAsync(id);
-
-        return SuccessNoContent();
+        return Success(usuario);
     }
 }

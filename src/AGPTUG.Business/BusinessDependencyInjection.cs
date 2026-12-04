@@ -7,29 +7,30 @@ public static class BusinessDependencyInjection
     {
         // Servicios
         services.AddScoped<IUsuarioService, UsuarioService>();
+        services.AddScoped<ICicloAcademicoService, CicloAcademicoService>();
         services.AddScoped<IEstudianteService, EstudianteService>();
+        services.AddScoped<ILineaInvestigacionService, LineaInvestigacionService>();
+        services.AddScoped<IPilotoService, PilotoService>();
         services.AddScoped<IPropuestaService, PropuestaService>();
-        services.AddScoped<IAsignacionService, AsignacionService>();
+        services.AddScoped<IVersionPropuestaService, VersionPropuestaService>();
         services.AddScoped<IRevisionService, RevisionService>();
-        services.AddScoped<IFaseRevisionService, FaseRevisionService>();
-
-        // Servicio de autenticación
+        services.AddScoped<IAsignacionService, AsignacionService>();
         services.AddScoped<IAuthService, AuthService>();
-
-        // Servicios de catálogos
-        services.AddScoped<IEstadoRevisionService, EstadoRevisionService>();
-        services.AddScoped<IFaseService, FaseService>();
-        services.AddScoped<ILineaService, LineaService>();
         services.AddScoped<IRolService, RolService>();
+        services.AddScoped<ITipoTrabajoTitulacionService, TipoTrabajoTitulacionService>();
 
-        // Validadores de negocio
         services.AddScoped<UsuarioBusinessValidator>();
+        services.AddScoped<CicloAcademicoBusinessValidator>();
         services.AddScoped<EstudianteBusinessValidator>();
+        services.AddScoped<LineaInvestigacionBusinessValidator>();
+        services.AddScoped<PilotoBusinessValidator>();
         services.AddScoped<PropuestaBusinessValidator>();
-        services.AddScoped<AsignacionBusinessValidator>();
+        services.AddScoped<VersionPropuestaBusinessValidator>();
         services.AddScoped<RevisionBusinessValidator>();
-        services.AddScoped<FaseRevisionBusinessValidator>();
-
+        services.AddScoped<AsignacionBusinessValidator>();
+        services.AddScoped<AuthBusinessValidator>();
+        services.AddScoped<RolBusinessValidator>();
+        services.AddScoped<TipoTrabajoTitulacionBusinessValidator>();
 
         return services;
     }

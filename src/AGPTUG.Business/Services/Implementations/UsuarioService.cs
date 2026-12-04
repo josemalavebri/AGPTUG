@@ -1,0 +1,69 @@
+using AGPTUG.Business.Services.Interfaces;
+using AGPTUG.Business.Validations;
+using AGPTUG.Data.Repositories.Interfaces;
+using AGPTUG.Models.Usuarios.Request;
+using AGPTUG.Models.Usuarios.Response;
+
+namespace AGPTUG.Business.Services.Implementations;
+
+public class UsuarioService : IUsuarioService
+{
+    private readonly IUsuarioRepository _usuarioRepository;
+    private readonly UsuarioBusinessValidator _validator;
+
+    public UsuarioService(
+        IUsuarioRepository usuarioRepository,
+        UsuarioBusinessValidator validator)
+    {
+        _usuarioRepository = usuarioRepository;
+        _validator = validator;
+    }
+
+    public async Task<List<UsuarioListResponseDto>> GetAllAsync()
+    {
+        return await _usuarioRepository.GetAllAsync();
+    }
+
+    public async Task<UsuarioDetailResponseDto?> GetByIdAsync(int id)
+    {
+        var usuario = await _usuarioRepository.GetByIdAsync(id);
+
+        _validator.ValidateExists(usuario);
+
+        return usuario;
+    }
+
+    public async Task<UsuarioResponseDto?> CreateAsync(
+        UsuarioCreateRequestDto request)
+    {
+        _validator.ValidateCreate(request);
+
+        var usuario = await _usuarioRepository.CreateAsync(request);
+
+        _validator.ValidateCreateResult(usuario);
+
+        return usuario;
+    }
+
+    public async Task<UsuarioResponseDto?> UpdateAsync(
+        int id,
+        UsuarioUpdateRequestDto request)
+    {
+        var usuarioExistente = await _usuarioRepository.GetByIdAsync(id);
+
+        _validator.ValidateExists(usuarioExistente);
+        _validator.ValidateUpdate(request);
+
+        var usuarioActualizado =
+            await _usuarioRepository.UpdateAsync(id, request);
+
+        _validator.ValidateUpdateResult(usuarioActualizado);
+
+        return usuarioActualizado;
+    }
+
+    public async Task<bool> ExistsAsync(int id)
+    {
+        return await _usuarioRepository.ExistsAsync(id);
+    }
+}
