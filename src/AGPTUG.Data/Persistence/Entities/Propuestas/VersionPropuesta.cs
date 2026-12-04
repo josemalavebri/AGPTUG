@@ -12,6 +12,12 @@ public class VersionPropuesta
 
     public int SublineaInvestigacionId { get; set; }
 
+    public string DocenteAuspicia { get; set; } = string.Empty;
+    public bool TieneDocenteAuspiciante { get; set; } = false;
+
+    public bool EsProyectoFci { get; set; } = false;
+    public string? NombreFci { get; set; }
+
     public string Titulo { get; set; } = string.Empty;
 
     public string ObjetivoGeneral { get; set; } = string.Empty;

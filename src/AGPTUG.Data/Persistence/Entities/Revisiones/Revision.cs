@@ -10,7 +10,7 @@ public class Revision
 
     public int EstadoRevisionId { get; set; }
 
-    public DateTime Fecha { get; set; }
+    public DateTime FechaRevision { get; set; }
 
     public Propuestas.VersionPropuesta VersionPropuesta { get; set; } = null!;
 

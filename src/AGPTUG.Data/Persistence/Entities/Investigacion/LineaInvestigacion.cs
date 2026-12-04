@@ -8,6 +8,8 @@ public class LineaInvestigacion
 
     public string? Descripcion { get; set; }
 
+    public bool Activo { get; set; } = true;
+
     public ICollection<SublineaInvestigacion> Sublineas { get; set; }
         = new List<SublineaInvestigacion>();
 }

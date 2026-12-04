@@ -34,7 +34,7 @@ public class CicloAcademicoConfiguracion
             .HasColumnType("date")
             .IsRequired();
 
-        builder.Property(e => e.Orden)
+        builder.Property(e => e.Orden)  
             .IsRequired();
 
         builder.Property(e => e.EstadoCicloId)

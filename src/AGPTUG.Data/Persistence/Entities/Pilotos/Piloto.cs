@@ -10,6 +10,8 @@ public class Piloto
 
     public bool Activo { get; set; } = true;
 
+    public DateTime FechaCreacion { get; set; }
+
     public Propuestas.VersionPropuesta VersionAprobada { get; set; } = null!;
 
     public Academico.CicloAcademico CicloInicio { get; set; } = null!;

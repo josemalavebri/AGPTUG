@@ -8,6 +8,8 @@ public class SublineaInvestigacion
 
     public string? Descripcion { get; set; }
 
+    public bool Activo { get; set; } = true;
+
     public int LineaInvestigacionId { get; set; }
 
     public LineaInvestigacion LineaInvestigacion { get; set; } = null!;

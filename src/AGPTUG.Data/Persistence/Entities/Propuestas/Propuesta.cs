@@ -10,13 +10,14 @@ public class Propuesta
 
     public DateTime FechaRegistro { get; set; }
 
-    public bool Activa { get; set; } = true;
+    public bool Activo { get; set; } = true;
 
     public Academico.CicloAcademico CicloAcademico { get; set; } = null!;
 
     public Pilotos.Piloto? Piloto { get; set; }
 
-    public Revisiones.Asignacion? Asignacion { get; set; }
+    public ICollection<Revisiones.Asignacion> Asignaciones { get; set; }
+        = new List<Revisiones.Asignacion>();
 
     public ICollection<ParticipacionPropuesta> Participaciones { get; set; }
         = new List<ParticipacionPropuesta>();

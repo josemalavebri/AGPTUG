@@ -10,7 +10,9 @@ public class Asignacion
 
     public int EstadoAsignacionId { get; set; }
 
-    public DateTime Fecha { get; set; }
+    public DateTime FechaAsignacion { get; set; }
+
+    public DateTime? FechaFinalizacion { get; set; }
 
     public Propuestas.Propuesta Propuesta { get; set; } = null!;
 

@@ -6,6 +6,8 @@ public class Rol
 
     public string Nombre { get; set; } = string.Empty;
 
+    public bool Activo { get; set; } = true;
+
     public ICollection<UsuarioRol> UsuariosRoles { get; set; }
         = new List<UsuarioRol>();
 }

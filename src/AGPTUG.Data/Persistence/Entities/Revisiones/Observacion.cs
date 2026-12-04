@@ -8,7 +8,7 @@ public class Observacion
 
     public string Contenido { get; set; } = string.Empty;
 
-    public DateTime Fecha { get; set; }
+    public DateTime FechaObservacion { get; set; }
 
     public Revision Revision { get; set; } = null!;
 }

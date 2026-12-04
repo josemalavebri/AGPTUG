@@ -1,3 +1,4 @@
+
 namespace AGPTUG.Data.Persistence.Entities.Academico;
 
 public class CicloAcademico
@@ -18,6 +19,9 @@ public class CicloAcademico
 
     public ICollection<Propuestas.Propuesta> Propuestas { get; set; }
         = new List<Propuestas.Propuesta>();
+
+    public ICollection<Propuestas.ParticipacionPropuesta> Participaciones { get; set; }
+        = new List<Propuestas.ParticipacionPropuesta>();
 
     public ICollection<Pilotos.Piloto> Pilotos { get; set; }
         = new List<Pilotos.Piloto>();

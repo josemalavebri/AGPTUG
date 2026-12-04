@@ -30,6 +30,11 @@ public class EstadoAsignacionConfiguracion
             {
                 Id = 2,
                 Nombre = "Asignado"
+            },
+            new EstadoAsignacion
+            {
+                Id = 3,
+                Nombre = "Pendiente-Cambio-Asignacion"
             }
         );
     }
