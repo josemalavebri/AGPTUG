@@ -1,6 +1,3 @@
-using AGPTUG.Models.Estudiantes.Request;
-using AGPTUG.Models.Estudiantes.Response;
-
 namespace AGPTUG.Business.Validations;
 
 public class EstudianteBusinessValidator

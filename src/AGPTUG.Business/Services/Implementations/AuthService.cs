@@ -1,8 +1,3 @@
-using AGPTUG.Business.Services.Interfaces;
-using AGPTUG.Business.Validations;
-using AGPTUG.Data.Repositories.Interfaces;
-using AGPTUG.Models.Auth.Response;
-
 namespace AGPTUG.Business.Services.Implementations;
 
 public class AuthService : IAuthService

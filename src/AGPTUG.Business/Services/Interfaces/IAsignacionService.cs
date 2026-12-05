@@ -1,6 +1,3 @@
-using AGPTUG.Models.Asignaciones.Request;
-using AGPTUG.Models.Asignaciones.Response;
-
 namespace AGPTUG.Business.Services.Interfaces;
 
 public interface IAsignacionService

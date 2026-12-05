@@ -1,6 +1,3 @@
-using AGPTUG.Models.Investigacion.Request;
-using AGPTUG.Models.Investigacion.Response;
-
 namespace AGPTUG.Business.Services.Interfaces;
 
 public interface ILineaInvestigacionService

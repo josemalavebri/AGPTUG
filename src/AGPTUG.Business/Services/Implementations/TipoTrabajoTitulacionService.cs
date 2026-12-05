@@ -1,9 +1,3 @@
-using AGPTUG.Business.Services.Interfaces;
-using AGPTUG.Business.Validations;
-using AGPTUG.Data.Repositories.Interfaces;
-using AGPTUG.Models.Catalogos.TiposTrabajoTitulacion.Request;
-using AGPTUG.Models.Catalogos.TiposTrabajoTitulacion.Response;
-
 namespace AGPTUG.Business.Services.Implementations;
 
 public class TipoTrabajoTitulacionService : ITipoTrabajoTitulacionService

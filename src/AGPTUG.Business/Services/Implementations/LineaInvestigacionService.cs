@@ -1,9 +1,3 @@
-using AGPTUG.Business.Services.Interfaces;
-using AGPTUG.Business.Validations;
-using AGPTUG.Data.Repositories.Interfaces;
-using AGPTUG.Models.Investigacion.Request;
-using AGPTUG.Models.Investigacion.Response;
-
 namespace AGPTUG.Business.Services.Implementations;
 
 public class LineaInvestigacionService : ILineaInvestigacionService

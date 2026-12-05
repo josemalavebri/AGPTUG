@@ -1,6 +1,3 @@
-using AGPTUG.Models.Propuestas.Request;
-using AGPTUG.Models.Propuestas.Response;
-
 namespace AGPTUG.Business.Validations;
 
 public class PropuestaBusinessValidator

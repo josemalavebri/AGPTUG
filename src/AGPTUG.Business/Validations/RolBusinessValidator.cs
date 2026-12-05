@@ -1,5 +1,3 @@
-using AGPTUG.Models.Usuarios.Response;
-
 namespace AGPTUG.Business.Validations;
 
 public class RolBusinessValidator

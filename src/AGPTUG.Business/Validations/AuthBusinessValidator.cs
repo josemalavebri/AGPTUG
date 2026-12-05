@@ -1,4 +1,3 @@
-using AGPTUG.Models.Auth.Response;
 
 namespace AGPTUG.Business.Validations;
 

@@ -1,6 +1,3 @@
-using AGPTUG.Models.Usuarios.Request;
-using AGPTUG.Models.Usuarios.Response;
-
 namespace AGPTUG.Business.Validations;
 
 public class UsuarioBusinessValidator

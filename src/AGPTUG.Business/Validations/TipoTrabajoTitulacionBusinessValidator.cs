@@ -1,6 +1,3 @@
-using AGPTUG.Models.Catalogos.TiposTrabajoTitulacion.Request;
-using AGPTUG.Models.Catalogos.TiposTrabajoTitulacion.Response;
-
 namespace AGPTUG.Business.Validations;
 
 public class TipoTrabajoTitulacionBusinessValidator

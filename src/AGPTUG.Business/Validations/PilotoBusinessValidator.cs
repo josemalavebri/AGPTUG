@@ -1,6 +1,3 @@
-using AGPTUG.Models.Pilotos.Request;
-using AGPTUG.Models.Pilotos.Response;
-
 namespace AGPTUG.Business.Validations;
 
 public class PilotoBusinessValidator

@@ -1,5 +1,3 @@
-using AGPTUG.Models.CiclosAcademicos.Request;
-using AGPTUG.Models.CiclosAcademicos.Response;
 
 namespace AGPTUG.Business.Validations;
 
