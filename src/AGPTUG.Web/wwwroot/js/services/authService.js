@@ -2,8 +2,11 @@ import apiClient from "../infrastructure/apiClient.js";
 import authStorage from "../auth/authStorage.js";
 import { API_ROUTES } from "../constants/apiRoutes.js";
 
-const login = async (credentials) => {
-  const response = await apiClient.post(API_ROUTES.auth.login, credentials);
+const login = async ({ correo, password }) => {
+  const response = await apiClient.post(API_ROUTES.auth.login, {
+    identificador: correo,
+    password,
+  });
 
   authStorage.setUser(response.data);
 

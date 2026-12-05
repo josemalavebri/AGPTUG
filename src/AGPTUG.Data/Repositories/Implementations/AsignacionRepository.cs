@@ -1,12 +1,3 @@
-using AGPTUG.Data.Persistence.Context;
-using AGPTUG.Data.Persistence.Entities.Revisiones;
-using AGPTUG.Data.Repositories.Interfaces;
-using AGPTUG.Data.Services.Interfaces;
-using AGPTUG.Models.Asignaciones.Request;
-using AGPTUG.Models.Asignaciones.Response;
-using AGPTUG.Models.Revisiones.Response;
-using Microsoft.EntityFrameworkCore;
-
 namespace AGPTUG.Data.Repositories.Implementations;
 
 public class AsignacionRepository : IAsignacionRepository

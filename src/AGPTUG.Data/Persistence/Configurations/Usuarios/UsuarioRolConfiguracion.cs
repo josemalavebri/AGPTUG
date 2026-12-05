@@ -1,4 +1,3 @@
-
 namespace AGPTUG.Data.Persistence.Configurations.Usuarios;
 
 public class UsuarioRolConfiguracion

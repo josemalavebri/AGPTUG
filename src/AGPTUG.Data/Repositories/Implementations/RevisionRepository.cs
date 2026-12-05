@@ -1,12 +1,3 @@
-using AGPTUG.Data.Persistence.Context;
-using AGPTUG.Data.Persistence.Entities.Revisiones;
-using AGPTUG.Data.Repositories.Interfaces;
-using AGPTUG.Data.Services.Interfaces;
-using AGPTUG.Models.DTOs.Revisiones.Request;
-using AGPTUG.Models.Revisiones.Request;
-using AGPTUG.Models.Revisiones.Response;
-using Microsoft.EntityFrameworkCore;
-
 namespace AGPTUG.Data.Repositories.Implementations;
 
 public class RevisionRepository : IRevisionRepository

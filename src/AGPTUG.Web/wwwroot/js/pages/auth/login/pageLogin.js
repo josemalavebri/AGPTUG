@@ -10,16 +10,19 @@ const init = async () => {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    if (errorAlert) errorAlert.classList.add("d-none");
+    if (errorAlert) {
+      errorAlert.classList.add("d-none");
+    }
 
     const correo = document.getElementById("correo").value;
     const password = document.getElementById("password").value;
 
     try {
       await authService.login({ correo, password });
+
       window.location.href = "/Usuario/Index";
     } catch (error) {
-      const mensaje = error?.userMessage || "Correo o contraseña incorrectos.";
+      const mensaje = "Credenciales incorrectas o no autorizado.";
 
       if (errorAlert) {
         errorAlert.textContent = mensaje;

@@ -1,7 +1,3 @@
-using AGPTUG.Models.DTOs.Revisiones.Request;
-using AGPTUG.Models.Revisiones.Request;
-using AGPTUG.Models.Revisiones.Response;
-
 namespace AGPTUG.Data.Repositories.Interfaces;
 
 public interface IRevisionRepository

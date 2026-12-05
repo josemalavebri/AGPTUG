@@ -1,8 +1,3 @@
-
-using AGPTUG.Data.Persistence.Entities.Academico;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
-
 namespace AGPTUG.Data.Persistence.Configurations.Academico;
 
 public class EstadoCicloConfiguracion

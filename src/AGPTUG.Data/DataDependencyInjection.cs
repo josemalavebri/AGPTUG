@@ -1,10 +1,14 @@
-
 namespace AGPTUG.Data;
 
 public static class DependencyInjection
 {
     public static IServiceCollection AddDataServices(this IServiceCollection services, IConfiguration configuration)
     {
+        // Password hasher
+        services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
+
+        // Auth resitorio
+        services.AddScoped<IAuthRepository, AuthRepository>();
         // Persistence servicio
         services.AddScoped<IPersistenceService, PersistenceService>();
 
@@ -24,7 +28,8 @@ public static class DependencyInjection
         services.AddScoped<IRevisionRepository, RevisionRepository>();
         services.AddScoped<IAsignacionRepository, AsignacionRepository>();
         services.AddScoped<IRolRepository, RolRepository>();
-
+        services.AddScoped<ITipoTrabajoTitulacionRepository, TipoTrabajoTitulacionRepository>();
+        
         var connectionString =
             configuration.GetConnectionString("DefaultConnection")
             ?? throw new InvalidOperationException(

@@ -1,6 +1,3 @@
-using AGPTUG.Models.Estudiantes.Request;
-using AGPTUG.Models.Estudiantes.Response;
-
 namespace AGPTUG.Data.Repositories.Interfaces;
 
 public interface IEstudianteRepository

@@ -1,5 +1,3 @@
-using AGPTUG.Models.Usuarios.Response;
-
 namespace AGPTUG.Data.Repositories.Interfaces;
 
 public interface IRolRepository

@@ -1,11 +1,3 @@
-using AGPTUG.Data.Persistence.Context;
-using AGPTUG.Data.Persistence.Entities.Academico;
-using AGPTUG.Data.Repositories.Interfaces;
-using AGPTUG.Data.Services.Interfaces;
-using AGPTUG.Models.CiclosAcademicos.Request;
-using AGPTUG.Models.CiclosAcademicos.Response;
-using Microsoft.EntityFrameworkCore;
-
 namespace AGPTUG.Data.Repositories.Implementations;
 
 public class CicloAcademicoRepository : ICicloAcademicoRepository

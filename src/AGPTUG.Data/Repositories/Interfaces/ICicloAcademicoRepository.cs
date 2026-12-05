@@ -1,6 +1,3 @@
-using AGPTUG.Models.CiclosAcademicos.Request;
-using AGPTUG.Models.CiclosAcademicos.Response;
-
 namespace AGPTUG.Data.Repositories.Interfaces;
 
 public interface ICicloAcademicoRepository

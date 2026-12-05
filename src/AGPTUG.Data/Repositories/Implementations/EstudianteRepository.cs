@@ -1,11 +1,3 @@
-using AGPTUG.Data.Persistence.Context;
-using AGPTUG.Data.Persistence.Entities.Estudiantes;
-using AGPTUG.Data.Repositories.Interfaces;
-using AGPTUG.Data.Services.Interfaces;
-using AGPTUG.Models.Estudiantes.Request;
-using AGPTUG.Models.Estudiantes.Response;
-using Microsoft.EntityFrameworkCore;
-
 namespace AGPTUG.Data.Repositories.Implementations;
 
 public class EstudianteRepository : IEstudianteRepository

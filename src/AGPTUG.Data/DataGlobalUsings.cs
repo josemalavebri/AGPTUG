@@ -19,7 +19,6 @@ global using AGPTUG.Data.Repositories.Interfaces;
 global using AGPTUG.Data.Services.Interfaces;
 global using AGPTUG.Data.Services.Implementations;
 global using AGPTUG.Data.Persistence.Context;
-global using AGPTUG.Data.Persistence.Extension;
 global using AGPTUG.Data.Persistence.Entities.Academico;
 global using AGPTUG.Data.Persistence.Entities.Estudiantes;
 global using AGPTUG.Data.Persistence.Entities.Investigacion;
@@ -32,7 +31,6 @@ global using AGPTUG.Data.Persistence.Entities.Usuarios;
 // AGPTUG - Models - Response
 global using AGPTUG.Models.Asignaciones.Request;
 global using AGPTUG.Models.Asignaciones.Response;
-global using AGPTUG.Models.Auth.Request;
 global using AGPTUG.Models.Auth.Response;
 global using AGPTUG.Models.Catalogos.TiposTrabajoTitulacion.Request;
 global using AGPTUG.Models.Catalogos.TiposTrabajoTitulacion.Response;
@@ -52,7 +50,6 @@ global using AGPTUG.Models.Revisiones.Request;
 global using AGPTUG.Models.Revisiones.Response;
 global using AGPTUG.Models.Usuarios.Request;
 global using AGPTUG.Models.Usuarios.Response;
-
 
 // AGPTUG - Shared
 global using AGPTUG.Shared.Enums;

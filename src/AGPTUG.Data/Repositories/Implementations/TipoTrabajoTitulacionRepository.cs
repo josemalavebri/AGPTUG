@@ -1,11 +1,3 @@
-using AGPTUG.Data.Persistence.Context;
-using AGPTUG.Data.Persistence.Entities.Usuarios;
-using AGPTUG.Data.Repositories.Interfaces;
-using AGPTUG.Data.Services.Interfaces;
-using AGPTUG.Models.Catalogos.TiposTrabajoTitulacion.Request;
-using AGPTUG.Models.Catalogos.TiposTrabajoTitulacion.Response;
-using Microsoft.EntityFrameworkCore;
-
 namespace AGPTUG.Data.Repositories.Implementations;
 
 public class TipoTrabajoTitulacionRepository

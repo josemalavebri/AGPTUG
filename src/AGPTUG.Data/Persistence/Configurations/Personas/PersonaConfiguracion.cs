@@ -1,8 +1,3 @@
-
-using AGPTUG.Data.Persistence.Entities.Personas;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
-
 namespace AGPTUG.Data.Persistence.Configurations.Personas;
 
 public class PersonaConfiguracion

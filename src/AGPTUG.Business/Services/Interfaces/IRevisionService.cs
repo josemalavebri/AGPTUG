@@ -1,4 +1,4 @@
-using AGPTUG.Models.DTOs.Revisiones.Request;
+using AGPTUG.Models.Revisiones.Request;
 using AGPTUG.Models.Revisiones.Request;
 using AGPTUG.Models.Revisiones.Response;
 

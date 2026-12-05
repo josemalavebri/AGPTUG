@@ -1,5 +1,4 @@
-using AGPTUG.Models.Asignaciones.Request;
-using AGPTUG.Models.Asignaciones.Response;
+
 
 namespace AGPTUG.Data.Repositories.Interfaces;
 

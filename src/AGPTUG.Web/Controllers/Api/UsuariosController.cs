@@ -1,9 +1,3 @@
-using AGPTUG.Business.Services.Interfaces;
-using AGPTUG.Models.Usuarios.Request;
-using AGPTUG.Web.Controllers.Base;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-
 namespace AGPTUG.Web.Controllers.Api;
 
 [Authorize]

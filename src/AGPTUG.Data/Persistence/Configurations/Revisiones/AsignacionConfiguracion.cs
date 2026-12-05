@@ -1,8 +1,3 @@
-
-using AGPTUG.Data.Persistence.Entities.Revisiones;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
-
 namespace AGPTUG.Data.Persistence.Configurations.Revisiones;
 
 public class AsignacionConfiguracion

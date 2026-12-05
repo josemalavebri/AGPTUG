@@ -1,10 +1,3 @@
-
-using AGPTUG.Data.Persistence.Entities.Pilotos;
-using AGPTUG.Data.Persistence.Entities.Propuestas;
-using AGPTUG.Data.Persistence.Entities.Revisiones;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
-
 namespace AGPTUG.Data.Persistence.Configurations.Propuestas;
 
 public class VersionPropuestaConfiguracion

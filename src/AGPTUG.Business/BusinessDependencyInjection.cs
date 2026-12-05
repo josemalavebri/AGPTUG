@@ -5,6 +5,10 @@ public static class BusinessDependencyInjection
     public static IServiceCollection AddBusinessServices(
         this IServiceCollection services)
     {
+
+        // Auth servicio
+        services.AddScoped<IAuthService, AuthService>();
+
         // Servicios
         services.AddScoped<IUsuarioService, UsuarioService>();
         services.AddScoped<ICicloAcademicoService, CicloAcademicoService>();

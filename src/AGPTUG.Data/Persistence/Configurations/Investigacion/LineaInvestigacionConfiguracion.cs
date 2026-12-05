@@ -1,8 +1,3 @@
-
-using AGPTUG.Data.Persistence.Entities.Investigacion;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
-
 namespace AGPTUG.Data.Persistence.Configurations.Investigacion;
 
 public class LineaInvestigacionConfiguracion

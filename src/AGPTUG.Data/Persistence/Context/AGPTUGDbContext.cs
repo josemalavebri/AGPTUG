@@ -1,12 +1,3 @@
-using AGPTUG.Data.Persistence.Entities.Academico;
-using AGPTUG.Data.Persistence.Entities.Estudiantes;
-using AGPTUG.Data.Persistence.Entities.Investigacion;
-using AGPTUG.Data.Persistence.Entities.Personas;
-using AGPTUG.Data.Persistence.Entities.Pilotos;
-using AGPTUG.Data.Persistence.Entities.Propuestas;
-using AGPTUG.Data.Persistence.Entities.Revisiones;
-using AGPTUG.Data.Persistence.Entities.Usuarios;
-
 namespace AGPTUG.Data.Persistence.Context;
 
 public class AGPTUGDbContext : DbContext

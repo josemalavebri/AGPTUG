@@ -1,8 +1,3 @@
-
-using AGPTUG.Data.Persistence.Entities.Pilotos;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
-
 namespace AGPTUG.Data.Persistence.Configurations.Pilotos;
 
 public class PilotoConfiguracion

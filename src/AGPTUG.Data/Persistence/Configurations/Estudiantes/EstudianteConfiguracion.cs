@@ -1,8 +1,3 @@
-
-using AGPTUG.Data.Persistence.Entities.Estudiantes;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
-
 namespace AGPTUG.Data.Persistence.Configurations.Estudiantes;
 
 public class EstudianteConfiguracion

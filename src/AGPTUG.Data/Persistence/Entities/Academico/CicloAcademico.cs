@@ -1,4 +1,3 @@
-
 namespace AGPTUG.Data.Persistence.Entities.Academico;
 
 public class CicloAcademico

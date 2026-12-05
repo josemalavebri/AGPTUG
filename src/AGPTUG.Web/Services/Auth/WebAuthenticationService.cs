@@ -1,3 +1,11 @@
+
+using AGPTUG.Web.Common.Exceptions;
+using AGPTUG.Business.Services.Interfaces;
+using AGPTUG.Models.Auth.Response;
+using AGPTUG.Models.Auth.Request;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authentication.Cookies;
+
 namespace AGPTUG.Web.Services.Auth;
 
 public sealed class WebAuthenticationService(
@@ -11,20 +19,21 @@ public sealed class WebAuthenticationService(
     public async Task<AuthUserResponseDto> LoginAsync(
         AuthLoginRequestDto request)
     {
-
         var identificador = request.Identificador;
         var password = request.Password;
-        var isVerified = await _authService.VerifyCredentialsAsync(identificador, password);
+
+        var isVerified = await _authService.VerifyCredentialsAsync(
+            identificador,
+            password);
 
         if (!isVerified)
         {
-            throw new UnauthorizedAccessException(
-                "Credenciales inválidas. Por favor, verifica tu identificador y contraseña."
-            );
+            throw new UnauthorizedWebException(
+                "Correo o contraseña incorrectos.");
         }
 
-
-        var user = await _authService.GetAuthUserByIdentificadorAsync(identificador);
+        var user = await _authService.GetAuthUserByIdentificadorAsync(
+            identificador);
 
         var claims = new List<Claim>
         {

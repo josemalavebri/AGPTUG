@@ -1,5 +1,3 @@
-
-
 namespace AGPTUG.Data.Persistence.Configurations.Academico;
 
 public class CicloAcademicoConfiguracion
