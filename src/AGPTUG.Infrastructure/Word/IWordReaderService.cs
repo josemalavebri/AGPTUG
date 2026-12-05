@@ -1,6 +1,6 @@
 namespace AGPTUG.Infrastructure.Word;
 
-public interface IWordReaderService
+/* public interface IWordReaderService
 {
     PropuestaResponseDto Leer(Stream documento);
-}
+} */

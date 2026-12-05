@@ -13,7 +13,7 @@ public class AuthController : BaseApiController
     [HttpPost]
     [AllowAnonymous]
     public async Task<IActionResult> Login(
-        AuthUserRequestDto dto)
+        AuthLoginRequestDto dto)
     {
         var authResponse =
             await _webAuthenticationService.LoginAsync(dto);

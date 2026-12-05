@@ -1,4 +1,4 @@
-namespace AGPTUG.Web.Infrastructure.Validations;
+/* namespace AGPTUG.Web.Infrastructure.Validations;
 
 public sealed class ValidatorUsuarioCreateRequest : AbstractValidator<UsuarioCreateRequestDto>
 {
@@ -69,3 +69,4 @@ public sealed class ValidatorUsuarioCreateRequest : AbstractValidator<UsuarioCre
                 .WithMessage("Los identificadores de roles deben ser mayores que cero.");
     }
 }
+ */

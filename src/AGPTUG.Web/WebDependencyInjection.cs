@@ -20,7 +20,7 @@ public static class WebDependencyInjection
 
     private static IServiceCollection AddWebValidation(this IServiceCollection services)
     {
-        services.AddValidatorsFromAssemblyContaining<ValidatorUsuarioCreateRequest>();
+        //services.AddValidatorsFromAssemblyContaining<ValidatorUsuarioCreateRequest>();
         return services;
     }
 

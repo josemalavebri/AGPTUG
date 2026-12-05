@@ -9,15 +9,28 @@ public sealed class WebAuthenticationService(
     private readonly ICookieAuthenticationService _cookieService = cookieService;
 
     public async Task<AuthUserResponseDto> LoginAsync(
-        AuthUserRequestDto request)
+        AuthLoginRequestDto request)
     {
-        var user = await _authService.LoginAsync(request);
+
+        var identificador = request.Identificador;
+        var password = request.Password;
+        var isVerified = await _authService.VerifyCredentialsAsync(identificador, password);
+
+        if (!isVerified)
+        {
+            throw new UnauthorizedAccessException(
+                "Credenciales inválidas. Por favor, verifica tu identificador y contraseña."
+            );
+        }
+
+
+        var user = await _authService.GetAuthUserByIdentificadorAsync(identificador);
 
         var claims = new List<Claim>
         {
             new(
                 ClaimTypes.NameIdentifier,
-                user.IdUsuario.ToString()
+                user.UsuarioId.ToString()
             ),
             new(
                 ClaimTypes.Name,
