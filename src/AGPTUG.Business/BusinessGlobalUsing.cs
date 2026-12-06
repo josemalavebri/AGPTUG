@@ -11,7 +11,6 @@ global using AGPTUG.Business.Validations;
 global using AGPTUG.Data.Repositories.Interfaces;
 
 // AGPTUG - Models
-
 global using AGPTUG.Models.Asignaciones.Request;
 global using AGPTUG.Models.Asignaciones.Response;
 global using AGPTUG.Models.Auth.Request;
@@ -34,6 +33,8 @@ global using AGPTUG.Models.Revisiones.Request;
 global using AGPTUG.Models.Revisiones.Response;
 global using AGPTUG.Models.Usuarios.Request;
 global using AGPTUG.Models.Usuarios.Response;
+global using AGPTUG.Models.Dashboard;
+global using AGPTUG.Models.Revisores;
 
 // AGPTUG - Shared
 global using AGPTUG.Shared.Enums;

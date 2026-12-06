@@ -1,0 +1,64 @@
+<section class="card border-0 shadow-sm">
+
+  <div class="card-header bg-transparent border-bottom py-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div>
+        <h2 class="h6 fw-bold mb-0">Docentes revisores</h2>
+        <small class="text-secondary">
+          Seguimiento de asignaciones y revisiones del ciclo vigente.
+        </small>
+      </div>
+
+      <span class="badge bg-primary-subtle text-primary-emphasis" id="revisoresCount">
+        0 revisores
+      </span>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th class="ps-3">Docente</th>
+          <th>Asignaciones</th>
+          <th>Pendientes</th>
+          <th>En proceso</th>
+          <th>Finalizadas</th>
+          <th class="text-end pe-3">Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody id="revisoresTableBody">
+        <tr>
+          <td colspan="6" class="text-center py-5">
+            <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+            <span class="small text-secondary ms-2">
+              Cargando revisores...
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="revisoresEmptyState" class="text-center py-5 d-none">
+    <i class="bi bi-people fs-1 text-secondary"></i>
+    <h3 class="h6 fw-semibold mt-3">No se encontraron revisores</h3>
+    <p class="text-secondary small mb-0">
+      No existen revisores que coincidan con los criterios de búsqueda.
+    </p>
+  </div>
+
+  <div id="revisoresErrorState" class="text-center py-5 d-none">
+    <i class="bi bi-exclamation-circle fs-1 text-danger"></i>
+    <h3 class="h6 fw-semibold mt-3">No fue posible cargar los revisores</h3>
+    <p class="text-secondary small mb-3" id="revisoresErrorMessage">
+      Ocurrió un error al consultar la información.
+    </p>
+    <button class="btn btn-outline-primary btn-sm" id="retryRevisores">
+      <i class="bi bi-arrow-clockwise me-1"></i>
+      Reintentar
+    </button>
+  </div>
+
+</section>

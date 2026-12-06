@@ -29,6 +29,7 @@ global using AGPTUG.Data.Persistence.Entities.Revisiones;
 global using AGPTUG.Data.Persistence.Entities.Usuarios;
 
 // AGPTUG - Models - Response
+global using AGPTUG.Models.Revisores;
 global using AGPTUG.Models.Asignaciones.Request;
 global using AGPTUG.Models.Asignaciones.Response;
 global using AGPTUG.Models.Auth.Response;
@@ -50,6 +51,8 @@ global using AGPTUG.Models.Revisiones.Request;
 global using AGPTUG.Models.Revisiones.Response;
 global using AGPTUG.Models.Usuarios.Request;
 global using AGPTUG.Models.Usuarios.Response;
+global using AGPTUG.Models.Dashboard;
+
 
 // AGPTUG - Shared
 global using AGPTUG.Shared.Enums;

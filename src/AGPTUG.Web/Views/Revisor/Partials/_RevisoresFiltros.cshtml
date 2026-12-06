@@ -1,0 +1,32 @@
+<section class="card border-0 shadow-sm mb-3">
+  <div class="card-body">
+    <div class="row g-3 align-items-end">
+
+      <div class="col-12 col-md-8">
+        <label for="revisorSearch" class="form-label small fw-semibold">
+          Buscar revisor
+        </label>
+        <div class="input-group">
+          <span class="input-group-text bg-body">
+            <i class="bi bi-search"></i>
+          </span>
+          <input type="search" class="form-control" id="revisorSearch" placeholder="Nombre, cédula o correo..."
+                 autocomplete="off">
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <label for="revisorCargaFilter" class="form-label small fw-semibold">
+          Carga de trabajo
+        </label>
+        <select class="form-select" id="revisorCargaFilter">
+          <option value="">Todas las cargas</option>
+          <option value="pendientes">Con revisiones pendientes</option>
+          <option value="proceso">Con revisiones en proceso</option>
+          <option value="finalizadas">Con revisiones finalizadas</option>
+        </select>
+      </div>
+
+    </div>
+  </div>
+</section>

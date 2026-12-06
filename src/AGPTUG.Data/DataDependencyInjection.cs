@@ -29,7 +29,8 @@ public static class DependencyInjection
         services.AddScoped<IAsignacionRepository, AsignacionRepository>();
         services.AddScoped<IRolRepository, RolRepository>();
         services.AddScoped<ITipoTrabajoTitulacionRepository, TipoTrabajoTitulacionRepository>();
-        
+        services.AddScoped<IDashboardRepository, DashboardRepository>();
+        services.AddScoped<IRevisorRepository, RevisorRepository>();
         var connectionString =
             configuration.GetConnectionString("DefaultConnection")
             ?? throw new InvalidOperationException(

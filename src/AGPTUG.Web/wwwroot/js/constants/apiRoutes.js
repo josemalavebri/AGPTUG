@@ -44,4 +44,11 @@ export const API_ROUTES = {
     update: (id) => `/CiclosAcademicos/${id}`,
     delete: (id) => `/CiclosAcademicos/${id}`,
   },
+  dashboard: {
+    getDashboard: "/Dashboard",
+  },
+  revisor: {
+    getAll: "/api/Revisores",
+    getById: (id) => `/api/Revisores/${id}`,
+  },
 };

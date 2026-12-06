@@ -22,7 +22,9 @@ public static class BusinessDependencyInjection
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IRolService, RolService>();
         services.AddScoped<ITipoTrabajoTitulacionService, TipoTrabajoTitulacionService>();
-
+        services.AddScoped<IDashboardService, DashboardService>();
+        services.AddScoped<IRevisorService, RevisorService>();
+        
         services.AddScoped<UsuarioBusinessValidator>();
         services.AddScoped<CicloAcademicoBusinessValidator>();
         services.AddScoped<EstudianteBusinessValidator>();

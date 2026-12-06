@@ -13,9 +13,6 @@ public class CicloAcademicoConfiguracion
                 "CK_CiclosAcademicos_Fechas",
                 "[FechaFin] > [FechaInicio]");
 
-            table.HasCheckConstraint(
-                "CK_CiclosAcademicos_Orden",
-                "[Orden] > 0");
         });
 
         builder.HasKey(e => e.Id);

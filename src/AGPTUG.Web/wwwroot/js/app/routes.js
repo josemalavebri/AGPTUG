@@ -6,7 +6,10 @@ const pages = {
   pageEstudiante: () => import("../pages/estudiante/estudiantesPage.js"),
   pagePropuesta: () => import("../pages/propuesta/propuestasPage.js"),
   pageAsignacion: () => import("../pages/asignacion/asignacionesPage.js"),
-  pageCicloAcademico: () => import("../pages/ciclosAcademicos/ciclosAcademicosPage.js"),
+  pageCicloAcademico: () =>
+    import("../pages/ciclosAcademicos/ciclosAcademicosPage.js"),
+  pageDashboard: () => import("../pages/dashboard/dashboardPage.js"),
+  pageRevisor: () => import("../pages/revisor/revisoresPage.js"),
 };
 
 const publicPages = [
