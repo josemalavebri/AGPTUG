@@ -48,7 +48,7 @@ export const API_ROUTES = {
     getDashboard: "/Dashboard",
   },
   revisor: {
-    getAll: "/api/Revisores",
-    getById: (id) => `/api/Revisores/${id}`,
+    getAll: "/Revisores",
+    getById: (id) => `/Revisores/${id}`,
   },
 };

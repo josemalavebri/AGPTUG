@@ -5,279 +5,240 @@
 <div id="app" class="dashboard-page" data-page="pageDashboard">
 
   <!-- ENCABEZADO -->
-  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  
+  <!-- DISTRIBUCIÓN PRINCIPAL -->
+  <div class="row g-4">
 
-    <div>
-      <h5 class="fw-semibold mb-1">Panel de coordinación</h5>
-      <p class="text-muted small mb-0">
-        Resumen de la actividad académica del ciclo vigente.
-      </p>
-    </div>
+    <!-- COLUMNA IZQUIERDA: INDICADORES -->
+    <aside class="col-12 col-xl-3">
+      <header class="d-flex flex-wrap align-items-center">
+        <div class="text-end">
+          <span class="badge bg-primary-subtle text-primary px-3 py-2">
+            <i class="bi bi-calendar3 me-1"></i>
+            <span id="cicloNombre">Cargando ciclo...</span>
+          </span>
+          <div class="text-muted small mt-1" id="cicloFechas"></div>
+        </div>
+      </header>
 
-    <div class="text-end">
-      <span class="badge bg-primary-subtle text-primary px-3 py-2">
-        <i class="bi bi-calendar3 me-1"></i>
-        <span id="cicloNombre">Cargando ciclo...</span>
-      </span>
-      <div class="text-muted small mt-1" id="cicloFechas"></div>
-    </div>
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h6 class="fw-semibold mb-0">Indicadores</h6>
+        <span class="text-muted small">Ciclo vigente</span>
+      </div>
 
-  </div>
+      <div class="d-flex flex-column gap-3">
 
-  <!-- INDICADORES -->
-  <section class="mb-4">
+        <!-- PROPUESTAS -->
+        <section class="card shadow-sm">
+          <div class="card-body p-3">
 
-    <div class="d-flex align-items-center justify-content-between mb-3">
-      <h6 class="fw-semibold mb-0">Resumen general</h6>
-      <span class="text-muted small">Ciclo vigente</span>
-    </div>
-
-    <div class="row g-3">
-
-      <div class="col-6 col-xl-3">
-        <div class="card shadow-sm h-100">
-          <div class="card-body">
-            <div class="d-flex justify-content-between align-items-start">
-              <span class="text-muted small">Propuestas</span>
+            <div class="d-flex align-items-center gap-2 mb-2">
               <i class="bi bi-file-earmark-text text-primary"></i>
+              <span class="small fw-semibold">Propuestas</span>
             </div>
-            <h3 class="fw-semibold mb-0 mt-2" id="totalPropuestas">0</h3>
+
+            <h3 class="fw-semibold mb-0" id="totalPropuestas">0</h3>
             <small class="text-muted">Registradas en el ciclo</small>
-          </div>
-        </div>
-      </div>
 
-      <div class="col-6 col-xl-3">
-        <div class="card shadow-sm h-100">
-          <div class="card-body">
-            <div class="d-flex justify-content-between align-items-start">
-              <span class="text-muted small">Sin revisor</span>
-              <i class="bi bi-person-exclamation text-danger"></i>
+          </div>
+        </section>
+
+        <!-- ASIGNACIONES -->
+        <section class="card shadow-sm">
+          <div class="card-body p-3">
+
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <i class="bi bi-person-check text-primary"></i>
+              <span class="small fw-semibold">Asignaciones</span>
             </div>
-            <h3 class="fw-semibold mb-0 mt-2" id="propuestasSinRevisor">0</h3>
-            <small class="text-muted">Requieren asignación</small>
-          </div>
-        </div>
-      </div>
 
-      <div class="col-6 col-xl-3">
-        <div class="card shadow-sm h-100">
-          <div class="card-body">
-            <div class="d-flex justify-content-between align-items-start">
-              <span class="text-muted small">Asignaciones pendientes</span>
-              <i class="bi bi-hourglass-split text-warning"></i>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="small text-muted">Sin revisor</span>
+              <span class="fw-semibold text-danger" id="propuestasSinRevisor">0</span>
             </div>
-            <h3 class="fw-semibold mb-0 mt-2" id="asignacionesPendientes">0</h3>
-            <small class="text-muted">Pendientes de atención</small>
-          </div>
-        </div>
-      </div>
 
-      <div class="col-6 col-xl-3">
-        <div class="card shadow-sm h-100">
-          <div class="card-body">
-            <div class="d-flex justify-content-between align-items-start">
-              <span class="text-muted small">Cambios de asignación</span>
-              <i class="bi bi-arrow-repeat text-danger"></i>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="small text-muted">Pendientes</span>
+              <span class="fw-semibold text-warning" id="asignacionesPendientes">0</span>
             </div>
-            <h3 class="fw-semibold mb-0 mt-2" id="asignacionesCambio">0</h3>
-            <small class="text-muted">Requieren nuevo revisor</small>
-          </div>
-        </div>
-      </div>
 
-      <div class="col-6 col-xl-3">
-        <div class="card shadow-sm h-100">
-          <div class="card-body">
-            <div class="d-flex justify-content-between align-items-start">
-              <span class="text-muted small">Revisiones pendientes</span>
-              <i class="bi bi-clock text-warning"></i>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="small text-muted">Cambios de asignación</span>
+              <span class="fw-semibold text-danger" id="asignacionesCambio">0</span>
             </div>
-            <h3 class="fw-semibold mb-0 mt-2" id="revisionesPendientes">0</h3>
-            <small class="text-muted">Esperando revisión</small>
-          </div>
-        </div>
-      </div>
 
-      <div class="col-6 col-xl-3">
-        <div class="card shadow-sm h-100">
-          <div class="card-body">
-            <div class="d-flex justify-content-between align-items-start">
-              <span class="text-muted small">En proceso</span>
-              <i class="bi bi-arrow-repeat text-primary"></i>
+          </div>
+        </section>
+
+        <!-- REVISIONES -->
+        <section class="card shadow-sm">
+          <div class="card-body p-3">
+
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <i class="bi bi-clipboard-check text-primary"></i>
+              <span class="small fw-semibold">Revisiones</span>
             </div>
-            <h3 class="fw-semibold mb-0 mt-2" id="revisionesEnProceso">0</h3>
-            <small class="text-muted">En evaluación</small>
-          </div>
-        </div>
-      </div>
 
-      <div class="col-6 col-xl-3">
-        <div class="card shadow-sm h-100">
-          <div class="card-body">
-            <div class="d-flex justify-content-between align-items-start">
-              <span class="text-muted small">Pendientes de estudiante</span>
-              <i class="bi bi-person-clock text-warning"></i>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="small text-muted">Pendientes</span>
+              <span class="fw-semibold" id="revisionesPendientes">0</span>
             </div>
-            <h3 class="fw-semibold mb-0 mt-2" id="revisionesEstudiante">0</h3>
-            <small class="text-muted">Esperando respuesta</small>
-          </div>
-        </div>
-      </div>
 
-      <div class="col-6 col-xl-3">
-        <div class="card shadow-sm h-100">
-          <div class="card-body">
-            <div class="d-flex justify-content-between align-items-start">
-              <span class="text-muted small">Revisiones finalizadas</span>
-              <i class="bi bi-check-circle text-success"></i>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="small text-muted">En proceso</span>
+              <span class="fw-semibold" id="revisionesEnProceso">0</span>
             </div>
-            <h3 class="fw-semibold mb-0 mt-2" id="revisionesFinalizadas">0</h3>
-            <small class="text-muted">Decisiones finales</small>
-          </div>
-        </div>
-      </div>
 
-      <div class="col-6 col-xl-3">
-        <div class="card shadow-sm h-100">
-          <div class="card-body">
-            <div class="d-flex justify-content-between align-items-start">
-              <span class="text-muted small">Pilotos activos</span>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="small text-muted">Pendientes de estudiante</span>
+              <span class="fw-semibold" id="revisionesEstudiante">0</span>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="small text-muted">Finalizadas</span>
+              <span class="fw-semibold text-success" id="revisionesFinalizadas">0</span>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- PILOTOS -->
+        <section class="card shadow-sm">
+          <div class="card-body p-3">
+
+            <div class="d-flex align-items-center gap-2 mb-3">
               <i class="bi bi-lightbulb text-primary"></i>
+              <span class="small fw-semibold">Pilotos</span>
             </div>
-            <h3 class="fw-semibold mb-0 mt-2" id="pilotosActivos">0</h3>
-            <small class="text-muted">Dentro de su vigencia</small>
-          </div>
-        </div>
-      </div>
 
-      <div class="col-6 col-xl-3">
-        <div class="card shadow-sm h-100">
-          <div class="card-body">
-            <div class="d-flex justify-content-between align-items-start">
-              <span class="text-muted small">Pilotos por vencer</span>
-              <i class="bi bi-exclamation-circle text-warning"></i>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="small text-muted">Activos</span>
+              <span class="fw-semibold" id="pilotosActivos">0</span>
             </div>
-            <h3 class="fw-semibold mb-0 mt-2" id="pilotosPorVencer">0</h3>
-            <small class="text-muted">Próximos a finalizar vigencia</small>
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="small text-muted">Por vencer</span>
+              <span class="fw-semibold text-warning" id="pilotosPorVencer">0</span>
+            </div>
+
           </div>
+        </section>
+
+      </div>
+    </aside>
+
+    <!-- COLUMNA DERECHA: ACTIVIDAD -->
+    <main class="col-12 col-xl-9">
+
+      <!-- NOVEDADES -->
+      <section class="card shadow-sm mb-4">
+
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+          <div>
+            <h6 class="fw-semibold mb-0">Novedades</h6>
+            <small class="text-muted">Situaciones que requieren atención</small>
+          </div>
+
+          <span class="badge bg-primary-subtle text-primary" id="novedadesCount">
+            0
+          </span>
         </div>
-      </div>
 
-    </div>
+        <div class="card-body p-0">
 
-  </section>
+          <div id="novedadesContainer"></div>
 
-  <!-- NOVEDADES -->
-  <section class="card shadow-sm mb-4">
+          <div id="novedadesEmptyState" class="text-center py-5 d-none">
+            <i class="bi bi-check-circle text-success fs-2"></i>
+            <p class="text-muted small mt-2 mb-0">
+              No hay novedades pendientes de atención.
+            </p>
+          </div>
 
-    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-      <div>
-        <h6 class="fw-semibold mb-0">Novedades</h6>
-        <small class="text-muted">Situaciones que requieren atención</small>
-      </div>
+        </div>
+      </section>
 
-      <span class="badge bg-primary-subtle text-primary" id="novedadesCount">
-        0
-      </span>
-    </div>
+      <!-- SEGUIMIENTO DE REVISIONES -->
+      <section class="card shadow-sm mb-4">
 
-    <div class="card-body p-0">
+        <div class="card-header bg-white py-3">
+          <h6 class="fw-semibold mb-0">Seguimiento de revisiones</h6>
+          <small class="text-muted">
+            Actividad de las propuestas del ciclo vigente
+          </small>
+        </div>
 
-      <div id="novedadesContainer"></div>
+        <div class="card-body p-0">
 
-      <div id="novedadesEmptyState" class="text-center py-5 d-none">
-        <i class="bi bi-check-circle text-success fs-2"></i>
-        <p class="text-muted small mt-2 mb-0">
-          No hay novedades pendientes de atención.
-        </p>
-      </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
 
-    </div>
+              <thead class="table-light">
+                <tr>
+                  <th class="ps-4">Propuesta</th>
+                  <th>Versión</th>
+                  <th>Revisor</th>
+                  <th>Estado</th>
+                  <th class="pe-4">Fecha</th>
+                </tr>
+              </thead>
 
-  </section>
+              <tbody id="revisionesContainer"></tbody>
 
-  <!-- SEGUIMIENTO DE REVISIONES -->
-  <section class="card shadow-sm mb-4">
+            </table>
+          </div>
 
-    <div class="card-header bg-white py-3">
-      <h6 class="fw-semibold mb-0">Seguimiento de revisiones</h6>
-      <small class="text-muted">Actividad de las propuestas del ciclo vigente</small>
-    </div>
+          <div id="revisionesEmptyState" class="text-center py-5 d-none">
+            <i class="bi bi-inbox text-muted fs-2"></i>
+            <p class="text-muted small mt-2 mb-0">
+              No hay revisiones registradas en este ciclo.
+            </p>
+          </div>
 
-    <div class="card-body p-0">
+        </div>
+      </section>
 
-      <div class="table-responsive">
+      <!-- CARGA DE REVISORES -->
+      <section class="card shadow-sm mb-4">
 
-        <table class="table table-hover align-middle mb-0">
+        <div class="card-header bg-white py-3">
+          <h6 class="fw-semibold mb-0">Carga de trabajo de revisores</h6>
+          <small class="text-muted">
+            Asignaciones vigentes del ciclo académico
+          </small>
+        </div>
 
-          <thead class="table-light">
-            <tr>
-              <th class="ps-4">Propuesta</th>
-              <th>Versión</th>
-              <th>Revisor</th>
-              <th>Estado</th>
-              <th class="pe-4">Fecha</th>
-            </tr>
-          </thead>
+        <div class="card-body p-0">
 
-          <tbody id="revisionesContainer"></tbody>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
 
-        </table>
+              <thead class="table-light">
+                <tr>
+                  <th class="ps-4">Revisor</th>
+                  <th class="text-center">Asignaciones</th>
+                  <th class="text-center">Pendientes</th>
+                  <th class="text-center">En proceso</th>
+                  <th class="text-center">Estudiante</th>
+                  <th class="text-center pe-4">Finalizadas</th>
+                </tr>
+              </thead>
 
-      </div>
+              <tbody id="revisoresContainer"></tbody>
 
-      <div id="revisionesEmptyState" class="text-center py-5 d-none">
-        <i class="bi bi-inbox text-muted fs-2"></i>
-        <p class="text-muted small mt-2 mb-0">
-          No hay revisiones registradas en este ciclo.
-        </p>
-      </div>
+            </table>
+          </div>
 
-    </div>
+          <div id="revisoresEmptyState" class="text-center py-5 d-none">
+            <i class="bi bi-people text-muted fs-2"></i>
+            <p class="text-muted small mt-2 mb-0">
+              No hay revisores con asignaciones vigentes.
+            </p>
+          </div>
 
-  </section>
+        </div>
+      </section>
 
-  <!-- CARGA DE REVISORES -->
-  <section class="card shadow-sm mb-4">
-
-    <div class="card-header bg-white py-3">
-      <h6 class="fw-semibold mb-0">Carga de trabajo de revisores</h6>
-      <small class="text-muted">Asignaciones vigentes del ciclo académico</small>
-    </div>
-
-    <div class="card-body p-0">
-
-      <div class="table-responsive">
-
-        <table class="table table-hover align-middle mb-0">
-
-          <thead class="table-light">
-            <tr>
-              <th class="ps-4">Revisor</th>
-              <th class="text-center">Asignaciones</th>
-              <th class="text-center">Pendientes</th>
-              <th class="text-center">En proceso</th>
-              <th class="text-center">Estudiante</th>
-              <th class="text-center pe-4">Finalizadas</th>
-            </tr>
-          </thead>
-
-          <tbody id="revisoresContainer"></tbody>
-
-        </table>
-
-      </div>
-
-      <div id="revisoresEmptyState" class="text-center py-5 d-none">
-        <i class="bi bi-people text-muted fs-2"></i>
-        <p class="text-muted small mt-2 mb-0">
-          No hay revisores con asignaciones vigentes.
-        </p>
-      </div>
-
-    </div>
-
-  </section>
-
+    </main>
+  </div>
 </div>
