@@ -1,3 +1,4 @@
+
 namespace AGPTUG.Models.CiclosAcademicos.Response;
 
 public class CicloAcademicoListResponseDto
@@ -9,8 +10,6 @@ public class CicloAcademicoListResponseDto
     public DateOnly FechaInicio { get; set; }
 
     public DateOnly FechaFin { get; set; }
-
-    public int Orden { get; set; }
 
     public string EstadoCiclo { get; set; } = string.Empty;
 }

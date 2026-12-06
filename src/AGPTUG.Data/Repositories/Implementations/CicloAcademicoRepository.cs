@@ -1,3 +1,4 @@
+
 namespace AGPTUG.Data.Repositories.Implementations;
 
 public class CicloAcademicoRepository : ICicloAcademicoRepository
@@ -36,12 +37,6 @@ public class CicloAcademicoRepository : ICicloAcademicoRepository
                     c.EstadoCicloId == query.EstadoCicloId.Value);
             }
 
-            if (query.Orden.HasValue)
-            {
-                consulta = consulta.Where(c =>
-                    c.Orden == query.Orden.Value);
-            }
-
             if (query.FechaInicioDesde.HasValue)
             {
                 consulta = consulta.Where(c =>
@@ -55,14 +50,13 @@ public class CicloAcademicoRepository : ICicloAcademicoRepository
             }
 
             return await consulta
-                .OrderBy(c => c.Orden)
+                .OrderBy(c => c.FechaInicio)
                 .Select(c => new CicloAcademicoListResponseDto
                 {
                     Id = c.Id,
                     Nombre = c.Nombre,
                     FechaInicio = c.FechaInicio,
                     FechaFin = c.FechaFin,
-                    Orden = c.Orden,
                     EstadoCiclo = c.EstadoCiclo.Nombre
                 })
                 .ToListAsync();
@@ -82,7 +76,6 @@ public class CicloAcademicoRepository : ICicloAcademicoRepository
                     Nombre = c.Nombre,
                     FechaInicio = c.FechaInicio,
                     FechaFin = c.FechaFin,
-                    Orden = c.Orden,
                     Estado = new EstadoCicloResponseDto
                     {
                         Id = c.EstadoCiclo.Id,
@@ -104,7 +97,6 @@ public class CicloAcademicoRepository : ICicloAcademicoRepository
                     Nombre = c.Nombre,
                     FechaInicio = c.FechaInicio,
                     FechaFin = c.FechaFin,
-                    Orden = c.Orden,
                     Estado = new EstadoCicloResponseDto
                     {
                         Id = c.EstadoCiclo.Id,
@@ -135,7 +127,6 @@ public class CicloAcademicoRepository : ICicloAcademicoRepository
             Nombre = request.Nombre,
             FechaInicio = request.FechaInicio,
             FechaFin = request.FechaFin,
-            Orden = request.Orden,
             EstadoCicloId = request.EstadoCicloId
         };
 
@@ -157,7 +148,6 @@ public class CicloAcademicoRepository : ICicloAcademicoRepository
         ciclo.Nombre = request.Nombre;
         ciclo.FechaInicio = request.FechaInicio;
         ciclo.FechaFin = request.FechaFin;
-        ciclo.Orden = request.Orden;
         ciclo.EstadoCicloId = request.EstadoCicloId;
 
         await _persistenceService.SaveChangesAsync();
@@ -170,5 +160,20 @@ public class CicloAcademicoRepository : ICicloAcademicoRepository
         return await _persistenceService.ExecuteAsync(
             () => _context.CiclosAcademicos
                 .AnyAsync(c => c.Id == id));
+    }
+
+    public async Task<bool> DeleteAsync(int id)
+    {
+        var ciclo = await _context.CiclosAcademicos
+            .FirstOrDefaultAsync(c => c.Id == id);
+
+        if (ciclo is null)
+            return false;
+
+        _context.CiclosAcademicos.Remove(ciclo);
+
+        await _persistenceService.SaveChangesAsync();
+
+        return true;
     }
 }

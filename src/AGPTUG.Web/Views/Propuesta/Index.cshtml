@@ -1,202 +1,119 @@
 @{
-  ViewData["Title"] = "Nueva propuesta";
+  ViewData["Title"] = "Gestión de Propuestas";
 }
 
 <div id="app" class="propuestas-page" data-page="pagePropuesta">
 
-  <form id="propuestaForm" novalidate>
+  <!-- ENCABEZADO Y ACCIONES -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
 
-    <!-- ESTUDIANTES PARTICIPANTES -->
-    <div class="card shadow-sm mb-4">
-      <div class="card-body">
+    <button type="button" id="createPropuestaButton" class="btn btn-primary">
+      <i class="bi bi-plus-lg me-1"></i>
+      Nueva propuesta
+    </button>
+  </div>
 
-        <div class="d-flex align-items-center gap-3 mb-4">
+  <!-- FILTROS -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <div class="row g-3 align-items-end">
 
-          <div class="rounded bg-primary-subtle text-primary
-            d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
-            <i class="bi bi-people fs-5"></i>
+        <div class="col-lg-8">
+          <label for="searchInput" class="form-label small fw-semibold">
+            Buscar propuesta
+          </label>
+
+          <div class="input-group">
+            <span class="input-group-text">
+              <i class="bi bi-search"></i>
+            </span>
+
+            <input type="text" id="searchInput" class="form-control"
+                   placeholder="Buscar por título, estudiante o ciclo académico..." />
           </div>
-
-          <div>
-            <h6 class="mb-1 fw-semibold">
-              Estudiantes participantes
-            </h6>
-
-            <small class="text-muted">
-              Selecciona los estudiantes que integrarán la propuesta.
-            </small>
-          </div>
-
         </div>
 
-        <div class="row g-3">
+        <div class="col-lg-2">
+          <label for="estadoFilter" class="form-label small fw-semibold">
+            Estado
+          </label>
 
-          <div class="col-md-6">
+          <select id="estadoFilter" class="form-select">
+            <option value="">Todos</option>
+            <option value="true">Activas</option>
+            <option value="false">Inactivas</option>
+          </select>
+        </div>
 
-            <label for="estudiante1" class="form-label small fw-semibold">
-              Estudiante principal <span class="text-danger">*</span>
-            </label>
+        <div class="col-lg-2">
+          <button type="button" id="resetFiltersButton" class="btn btn-outline-secondary w-100">
 
-            <select id="estudiante1" name="Estudiante1Id" class="form-select" required>
-
-              <option value="">Seleccionar estudiante</option>
-
-            </select>
-
-            <div class="invalid-feedback">
-              Selecciona el estudiante principal.
-            </div>
-
-          </div>
-
-          <div class="col-md-6">
-
-            <label for="estudiante2" class="form-label small fw-semibold">
-              Segundo estudiante
-              <span class="text-muted fw-normal">(Opcional)</span>
-            </label>
-
-            <select id="estudiante2" name="Estudiante2Id" class="form-select">
-
-              <option value="">Sin segundo estudiante</option>
-
-            </select>
-
-            <div class="form-text">
-              Puedes registrar la propuesta con uno o dos estudiantes.
-            </div>
-
-          </div>
-
+            <i class="bi bi-arrow-counterclockwise me-1"></i>
+            Limpiar
+          </button>
         </div>
 
       </div>
     </div>
+  </div>
 
-    <!-- INFORMACIÓN DE LA PROPUESTA -->
-    <div class="card shadow-sm mb-4">
-      <div class="card-body">
+  <!-- LISTADO DE PROPUESTAS -->
+  <div class="card shadow-sm">
+    <div class="card-header bg-white py-3">
+      <div class="d-flex justify-content-between align-items-center">
+        <span class="fw-semibold small">Propuestas registradas</span>
 
-        <div class="d-flex align-items-center gap-3 mb-4">
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge text-bg-primary" id="propuestasCount">
+            0 propuestas
+          </span>
 
-          <div class="rounded bg-primary-subtle text-primary
-            d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
-            <i class="bi bi-file-earmark-text fs-5"></i>
-          </div>
+          <button type="button" id="refreshPropuestasButton" class="btn btn-sm btn-outline-secondary"
+                  title="Actualizar listado">
 
-          <div>
-            <h6 class="mb-1 fw-semibold">
-              Información de la propuesta
-            </h6>
-
-            <small class="text-muted">
-              Describe los elementos principales del trabajo propuesto.
-            </small>
-          </div>
-
+            <i class="bi bi-arrow-clockwise"></i>
+          </button>
         </div>
-
-        <!-- PROPUESTA PILOTO -->
-        <div class="mb-4">
-
-          <div class="form-check form-switch">
-
-            <input type="checkbox" id="piloto" name="Piloto" class="form-check-input" role="switch" />
-
-            <label for="piloto" class="form-check-label small fw-semibold">
-              Propuesta piloto
-            </label>
-
-          </div>
-
-          <div class="form-text">
-            Indica si esta propuesta pertenece al proceso piloto.
-          </div>
-
-        </div>
-
-        <div class="mb-4">
-
-          <label for="titulo" class="form-label small fw-semibold">
-            Título de la propuesta <span class="text-danger">*</span>
-          </label>
-
-          <input type="text" id="titulo" name="Titulo" class="form-control"
-                 placeholder="Ingresa el título de la propuesta" required />
-
-          <div class="invalid-feedback">
-            Ingresa el título de la propuesta.
-          </div>
-
-        </div>
-
-        <div class="mb-4">
-
-          <label for="objetivoGeneral" class="form-label small fw-semibold">
-            Objetivo general <span class="text-danger">*</span>
-          </label>
-
-          <textarea id="objetivoGeneral" name="ObjetivoGeneral" class="form-control" rows="4"
-                    placeholder="Describe el objetivo general de la propuesta..." required></textarea>
-
-          <div class="invalid-feedback">
-            Ingresa el objetivo general.
-          </div>
-
-        </div>
-
-        <div class="mb-4">
-
-          <label for="objetivosEspecificos" class="form-label small fw-semibold">
-            Objetivos específicos <span class="text-danger">*</span>
-          </label>
-
-          <textarea id="objetivosEspecificos" name="ObjetivosEspecificos" class="form-control" rows="4"
-                    placeholder="Describe los objetivos específicos de la propuesta..." required></textarea>
-
-          <div class="invalid-feedback">
-            Ingresa los objetivos específicos.
-          </div>
-
-        </div>
-
-        <div>
-
-          <label for="alcance" class="form-label small fw-semibold">
-            Alcance <span class="text-danger">*</span>
-          </label>
-
-          <textarea id="alcance" name="Alcance" class="form-control" rows="4"
-                    placeholder="Describe el alcance y los límites del trabajo..." required></textarea>
-
-          <div class="invalid-feedback">
-            Ingresa el alcance de la propuesta.
-          </div>
-
-        </div>
-
       </div>
     </div>
 
-    <!-- ACCIONES -->
-    <div class="d-flex justify-content-end gap-2 mb-4">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th scope="col" class="ps-4">Propuesta</th>
+              <th scope="col">Participantes</th>
+              <th scope="col">Ciclo académico</th>
+              <th scope="col">Registro</th>
+              <th scope="col">Piloto</th>
+              <th scope="col" class="text-center pe-4">Estado</th>
+            </tr>
+          </thead>
 
-      <button type="reset" id="resetPropuestaButton" class="btn btn-outline-secondary">
+          <tbody id="propuestasTableBody">
+            <tr>
+              <td colspan="6" class="text-center py-4 text-muted">
+                Cargando propuestas...
+              </td>
+            </tr>
+          </tbody>
 
-        <i class="bi bi-arrow-counterclockwise me-1"></i>
-        Limpiar formulario
+        </table>
+      </div>
 
-      </button>
+      <!-- ESTADO VACÍO -->
+      <div id="emptyState" class="text-center py-5 d-none">
+        <i class="bi bi-folder2-open text-muted fs-1"></i>
 
-      <button type="submit" id="savePropuestaButton" class="btn btn-primary">
-
-        <i class="bi bi-check-lg me-1"></i>
-        Registrar propuesta
-
-      </button>
-
+        <p class="text-muted mt-3 mb-0">
+          No se encontraron propuestas.
+        </p>
+      </div>
     </div>
-
-  </form>
+  </div>
 
 </div>
+
+<partial name="./Partials/_PropuestaItem.cshtml" />
+<partial name="./Partials/_PropuestaForm.cshtml" />

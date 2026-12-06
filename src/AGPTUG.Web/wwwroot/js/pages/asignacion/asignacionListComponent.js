@@ -31,6 +31,14 @@ export function createAsignacionListComponent({ onAssign }) {
     );
   }
 
+  function getEstudiantes(propuesta) {
+    return (propuesta.participantes ?? [])
+      .map((estudiante) =>
+        `${estudiante.nombres ?? ""} ${estudiante.apellidos ?? ""}`.trim(),
+      )
+      .filter(Boolean);
+  }
+
   function createCell(content, className = "") {
     const cell = document.createElement("td");
 
@@ -46,7 +54,7 @@ export function createAsignacionListComponent({ onAssign }) {
   // ESTADO DE ASIGNACIÓN
   // 1 = Pendiente
   // 2 = Asignado
-  // 3 = CambioSugerido
+  // 3 = Cambio sugerido
   function createAssignmentBadge(asignacion) {
     const badge = document.createElement("span");
 
@@ -168,18 +176,20 @@ export function createAsignacionListComponent({ onAssign }) {
   // FILA DE PROPUESTA
   function renderRow(propuesta) {
     const asignacion = getAsignacion(propuesta.id);
-
     const row = document.createElement("tr");
 
     // PROPUESTA
-    const titleCell = createCell(propuesta.titulo, "ps-4 fw-semibold");
+    const titleCell = createCell(
+      propuesta.titulo || "Sin título",
+      "ps-4 fw-semibold",
+    );
 
     // ESTUDIANTES
-    const estudiantes = [propuesta.estudiante1, propuesta.estudiante2]
-      .filter(Boolean)
-      .map((estudiante) => `${estudiante.nombres} ${estudiante.apellidos}`);
+    const estudiantes = getEstudiantes(propuesta);
 
-    const studentsCell = createCell(estudiantes.join(" / ") || "—");
+    const studentsCell = createCell(
+      estudiantes.join(" / ") || "Sin estudiantes",
+    );
 
     // FECHA DE REGISTRO
     const dateCell = createCell(formatDate(propuesta.fechaRegistro));
@@ -192,19 +202,15 @@ export function createAsignacionListComponent({ onAssign }) {
 
     // ESTADO DE ASIGNACIÓN
     const assignmentCell = document.createElement("td");
-
     assignmentCell.append(createAssignmentBadge(asignacion));
 
     // ESTADO DE REVISIÓN
     const revisionCell = document.createElement("td");
-
     revisionCell.append(createRevisionBadge(asignacion));
 
     // ACCIÓN
     const actionCell = document.createElement("td");
-
     actionCell.className = "text-center pe-4";
-
     actionCell.append(createActionButton(propuesta, asignacion));
 
     row.append(
@@ -222,15 +228,11 @@ export function createAsignacionListComponent({ onAssign }) {
 
   // RENDERIZAR TABLA
   function render() {
-    const search = searchInput.value.trim().toLowerCase();
+    const search = searchInput?.value.trim().toLowerCase() || "";
 
     const filteredPropuestas = propuestas.filter((propuesta) => {
       const asignacion = getAsignacion(propuesta.id);
-
-      const estudiantes = [propuesta.estudiante1, propuesta.estudiante2]
-        .filter(Boolean)
-        .map((estudiante) => `${estudiante.nombres} ${estudiante.apellidos}`)
-        .join(" ");
+      const estudiantes = getEstudiantes(propuesta).join(" ");
 
       const contenido = [
         propuesta.titulo,
@@ -253,23 +255,28 @@ export function createAsignacionListComponent({ onAssign }) {
     });
 
     // ESTADO VACÍO
-    emptyState.classList.toggle("d-none", filteredPropuestas.length > 0);
+    emptyState?.classList.toggle("d-none", filteredPropuestas.length > 0);
 
     // CONTADORES
-    proposalCount.textContent = filteredPropuestas.length;
+    if (proposalCount) {
+      proposalCount.textContent = filteredPropuestas.length;
+    }
 
-    countElement.textContent = `Mostrando ${filteredPropuestas.length} de ${propuestas.length} propuestas`;
+    if (countElement) {
+      countElement.textContent = `Mostrando ${filteredPropuestas.length} de ${propuestas.length} propuestas`;
+    }
   }
 
   // ACTUALIZAR DATOS
   function setData(nuevasPropuestas = [], nuevasAsignaciones = []) {
-    propuestas = nuevasPropuestas;
-    asignaciones = nuevasAsignaciones;
+    propuestas = Array.isArray(nuevasPropuestas) ? nuevasPropuestas : [];
+
+    asignaciones = Array.isArray(nuevasAsignaciones) ? nuevasAsignaciones : [];
 
     render();
   }
 
-  searchInput.addEventListener("input", render);
+  searchInput?.addEventListener("input", render);
 
   return {
     setData,

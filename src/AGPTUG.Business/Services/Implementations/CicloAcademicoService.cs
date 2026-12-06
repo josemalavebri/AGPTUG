@@ -71,4 +71,9 @@ public class CicloAcademicoService : ICicloAcademicoService
     {
         return await _cicloRepository.ExistsAsync(id);
     }
+
+    public async Task<bool> DeleteAsync(int id)
+    {
+        return await _cicloRepository.DeleteAsync(id);
+    }
 }

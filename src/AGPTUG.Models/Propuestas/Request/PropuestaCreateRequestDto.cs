@@ -4,32 +4,38 @@ namespace AGPTUG.Models.Propuestas.Request;
 
 public class PropuestaCreateRequestDto
 {
-    public int? PilotoId { get; set; }
-
-    [Range(1, int.MaxValue)]
-    public int SublineaInvestigacionId { get; set; }
-
     [Required]
     [MinLength(1)]
     [MaxLength(2)]
     public List<int> EstudiantesIds { get; set; } = [];
 
+    public bool EsPiloto { get; set; }
+
+    public int? PilotoId { get; set; }
+
+    [Range(1, int.MaxValue)]
+    public int SublineaInvestigacionId { get; set; }
+
+    public bool TieneDocenteAuspiciante { get; set; }
+
+    public string DocenteAuspicia { get; set; } = string.Empty;
+
+    public bool EsProyectoFci { get; set; }
+
+    public string? NombreFci { get; set; }
+
     [Required]
-    [StringLength(250)]
+    [StringLength(500)]
     public string Titulo { get; set; } = string.Empty;
 
     [Required]
-    [StringLength(2000)]
     public string ObjetivoGeneral { get; set; } = string.Empty;
 
     [Required]
-    [StringLength(4000)]
     public string ObjetivosEspecificos { get; set; } = string.Empty;
 
     [Required]
-    [StringLength(4000)]
     public string Alcance { get; set; } = string.Empty;
 
-    [StringLength(500)]
     public string? Documento { get; set; }
 }

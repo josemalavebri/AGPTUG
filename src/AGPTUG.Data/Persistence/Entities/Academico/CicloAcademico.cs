@@ -10,8 +10,6 @@ public class CicloAcademico
 
     public DateOnly FechaFin { get; set; }
 
-    public int Orden { get; set; }
-
     public int EstadoCicloId { get; set; }
 
     public EstadoCiclo EstadoCiclo { get; set; } = null!;

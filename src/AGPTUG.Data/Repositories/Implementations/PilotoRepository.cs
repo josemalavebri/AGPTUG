@@ -14,7 +14,7 @@ public class PilotoRepository : IPilotoRepository
     }
 
     public async Task<List<PilotoListResponseDto>> GetAllAsync(
-        PilotoQueryDto query)
+     PilotoQueryDto query)
     {
         return await _persistenceService.ExecuteAsync(async () =>
         {
@@ -43,7 +43,7 @@ public class PilotoRepository : IPilotoRepository
             }
 
             return await pilotos
-                .OrderByDescending(p => p.CicloInicio.Orden)
+                .OrderByDescending(p => p.CicloInicio.FechaInicio)
                 .Select(p => new PilotoListResponseDto
                 {
                     Id = p.Id,
@@ -56,7 +56,6 @@ public class PilotoRepository : IPilotoRepository
                 .ToListAsync();
         });
     }
-
     public async Task<PilotoDetailResponseDto?> GetByIdAsync(int id)
     {
         return await _persistenceService.ExecuteAsync(async () =>
@@ -73,7 +72,7 @@ public class PilotoRepository : IPilotoRepository
                     CicloInicio = p.CicloInicio.Nombre,
                     Activo = p.Activo,
                     NumeroVersion = p.VersionAprobada.NumeroVersion,
-                   // PropuestasDerivadas = p.PropuestasDerivadas.Count()
+                    // PropuestasDerivadas = p.PropuestasDerivadas.Count()
                 })
                 .FirstOrDefaultAsync();
         });

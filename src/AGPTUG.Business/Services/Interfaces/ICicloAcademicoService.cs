@@ -18,4 +18,5 @@ public interface ICicloAcademicoService
         CicloAcademicoUpdateRequestDto request);
 
     Task<bool> ExistsAsync(int id);
+    Task<bool> DeleteAsync(int id);
 }

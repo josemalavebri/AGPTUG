@@ -1,0 +1,221 @@
+<div class="modal fade" id="propuestaModal" tabindex="-1" aria-labelledby="propuestaModalLabel" aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-propuesta-dialog">
+    <div class="modal-content border-0 shadow">
+
+      <form id="propuestaForm" novalidate>
+
+        <div class="modal-header px-4 py-3">
+          <div>
+            <h5 class="modal-title fw-semibold" id="propuestaModalLabel">
+              Nueva propuesta
+            </h5>
+            <p class="text-muted small mb-0">
+              Registra la información académica de la propuesta.
+            </p>
+          </div>
+
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+
+        <div class="modal-body p-4">
+
+          <!-- PARTICIPANTES -->
+          <section class="mb-4">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <i class="bi bi-people text-primary"></i>
+              <h6 class="fw-semibold mb-0">Participantes</h6>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="estudiante1" class="form-label small fw-semibold">
+                  Estudiante 1
+                </label>
+                <select id="estudiante1" class="form-select" required>
+                  <option value="">Seleccione un estudiante</option>
+                </select>
+                <div class="invalid-feedback">
+                  Seleccione el primer estudiante.
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="estudiante2" class="form-label small fw-semibold">
+                  Estudiante 2 <span class="text-muted fw-normal">(opcional)</span>
+                </label>
+                <select id="estudiante2" class="form-select">
+                  <option value="">Sin segundo estudiante</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <hr class="border-light">
+
+          <!-- INFORMACIÓN ACADÉMICA -->
+          <section class="mb-4">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <i class="bi bi-journal-text text-primary"></i>
+              <h6 class="fw-semibold mb-0">Información académica</h6>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-5">
+                <label for="sublineaInvestigacion" class="form-label small fw-semibold">
+                  Sublínea de investigación
+                </label>
+                <select id="sublineaInvestigacion" class="form-select" required>
+                  <option value="">Seleccione una sublínea</option>
+                </select>
+                <div class="invalid-feedback">
+                  Seleccione una sublínea.
+                </div>
+              </div>
+
+              <div class="col-md-7">
+                <label for="propuestaTitulo" class="form-label small fw-semibold">
+                  Título de la propuesta
+                </label>
+                <input id="propuestaTitulo" name="Titulo" class="form-control" maxlength="500" required>
+                <div class="invalid-feedback">
+                  Ingrese el título de la propuesta.
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="objetivoGeneral" class="form-label small fw-semibold">
+                  Objetivo general
+                </label>
+                <textarea id="objetivoGeneral" name="ObjetivoGeneral" class="form-control" rows="4" required></textarea>
+                <div class="invalid-feedback">
+                  Ingrese el objetivo general.
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="objetivosEspecificos" class="form-label small fw-semibold">
+                  Objetivos específicos
+                </label>
+                <textarea id="objetivosEspecificos" name="ObjetivosEspecificos" class="form-control" rows="4"
+                          required></textarea>
+                <div class="invalid-feedback">
+                  Ingrese los objetivos específicos.
+                </div>
+              </div>
+
+              <div class="col-12">
+                <label for="alcance" class="form-label small fw-semibold">
+                  Alcance
+                </label>
+                <textarea id="alcance" name="Alcance" class="form-control" rows="3" required></textarea>
+                <div class="invalid-feedback">
+                  Ingrese el alcance.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <hr class="border-light">
+
+          <!-- INFORMACIÓN COMPLEMENTARIA -->
+          <section class="mb-4">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <i class="bi bi-info-circle text-primary"></i>
+              <h6 class="fw-semibold mb-0">Información complementaria</h6>
+            </div>
+
+            <div class="row g-3">
+
+              <div class="col-md-6">
+                <div class="border rounded-3 p-3 h-100">
+                  <div class="form-check form-switch mb-2">
+                    <input id="tieneDocenteAuspiciante" class="form-check-input" type="checkbox">
+                    <label class="form-check-label fw-medium" for="tieneDocenteAuspiciante">
+                      Tiene docente auspiciante
+                    </label>
+                  </div>
+
+                  <div id="docenteAuspicianteGroup" class="d-none mt-3">
+                    <label for="docenteAuspicia" class="form-label small fw-semibold">
+                      Nombre del docente
+                    </label>
+                    <input id="docenteAuspicia" class="form-control" placeholder="Nombre completo">
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="border rounded-3 p-3 h-100">
+                  <div class="form-check form-switch mb-2">
+                    <input id="esProyectoFci" class="form-check-input" type="checkbox">
+                    <label class="form-check-label fw-medium" for="esProyectoFci">
+                      Es proyecto FCI
+                    </label>
+                  </div>
+
+                  <div id="nombreFciGroup" class="d-none mt-3">
+                    <label for="nombreFci" class="form-label small fw-semibold">
+                      Nombre del proyecto FCI
+                    </label>
+                    <input id="nombreFci" class="form-control" placeholder="Nombre del proyecto">
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          <hr class="border-light">
+
+          <!-- CONTINUIDAD ACADÉMICA -->
+          <section>
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <i class="bi bi-diagram-3 text-primary"></i>
+              <h6 class="fw-semibold mb-0">Continuidad académica</h6>
+            </div>
+
+            <div class="border rounded-3 p-3">
+              <div class="form-check form-switch mb-3">
+                <input id="esPiloto" class="form-check-input" type="checkbox">
+                <label class="form-check-label fw-medium" for="esPiloto">
+                  La propuesta inicia un piloto
+                </label>
+              </div>
+
+              <div id="pilotoAnteriorGroup">
+                <label for="pilotoAnterior" class="form-label small fw-semibold">
+                  Piloto anterior
+                </label>
+                <select id="pilotoAnterior" class="form-select">
+                  <option value="">No continúa un piloto anterior</option>
+                </select>
+                <div class="form-text">
+                  Seleccione un piloto si la propuesta continúa un trabajo anterior.
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <div class="modal-footer px-4 py-3">
+          <button id="resetPropuestaButton" type="reset" class="btn btn-outline-secondary">
+            <i class="bi bi-eraser me-1"></i>
+            Limpiar
+          </button>
+
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+            Cancelar
+          </button>
+
+          <button id="savePropuestaButton" type="submit" class="btn btn-primary px-4">
+            <i class="bi bi-check-lg me-1"></i>
+            Guardar propuesta
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

@@ -6,13 +6,13 @@ public class PropuestaListResponseDto
 
     public DateTime FechaRegistro { get; set; }
 
-    public bool Activa { get; set; }
-
     public int CicloAcademicoId { get; set; }
 
     public string CicloAcademico { get; set; } = string.Empty;
 
-    public int? PilotoId { get; set; }
+    public bool EsPiloto { get; set; }
+
+    public bool Vigente { get; set; }
 
     public string Titulo { get; set; } = string.Empty;
 

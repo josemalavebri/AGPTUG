@@ -62,4 +62,15 @@ public class CiclosAcademicosController : BaseApiController
 
         return SuccessNoContent();
     }
+
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var deleted = await _cicloService.DeleteAsync(id);
+
+        if (!deleted)
+            return NotFound();
+
+        return SuccessNoContent();
+    }
 }

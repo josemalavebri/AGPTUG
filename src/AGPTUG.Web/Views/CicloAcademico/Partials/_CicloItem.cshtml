@@ -1,0 +1,52 @@
+<template id="cicloTemplate">
+
+  <tr class="ciclo-item">
+
+    <!-- CICLO ACADÉMICO -->
+    <td class="ps-4">
+
+      <div class="fw-semibold ciclo-name"></div>
+      <small class="text-muted ciclo-id"></small>
+
+    </td>
+
+    <!-- FECHA DE INICIO -->
+    <td>
+      <span class="ciclo-fecha-inicio"></span>
+    </td>
+
+    <!-- FECHA DE FINALIZACIÓN -->
+    <td>
+      <span class="ciclo-fecha-fin"></span>
+    </td>
+
+    <!-- ESTADO -->
+    <td>
+      <span class="badge ciclo-estado"></span>
+    </td>
+
+    <!-- ACCIONES -->
+    <td class="text-end pe-4">
+
+      <div class="btn-group">
+
+        <button type="button" class="btn btn-sm btn-outline-primary ciclo-edit" data-action="edit" title="Editar ciclo">
+
+          <i class="bi bi-pencil"></i>
+
+        </button>
+
+        <button type="button" class="btn btn-sm btn-outline-danger ciclo-delete" data-action="delete"
+                title="Eliminar ciclo">
+
+          <i class="bi bi-trash"></i>
+
+        </button>
+
+      </div>
+
+    </td>
+
+  </tr>
+
+</template>

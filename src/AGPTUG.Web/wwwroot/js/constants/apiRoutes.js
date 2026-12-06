@@ -11,7 +11,7 @@ export const API_ROUTES = {
     delete: (id) => `/usuarios/${id}`,
   },
   rol: {
-    getAll: "/rol",
+    getAll: "/roles",
     getById: (id) => `/rol/${id}`,
     create: "/rol",
     update: (id) => `/rol/${id}`,
@@ -34,5 +34,14 @@ export const API_ROUTES = {
     getAll: "/Asignaciones",
     getById: (id) => `/Asignaciones/${id}`,
     create: "/Asignaciones",
+  },
+
+  cicloAcademico: {
+    getAll: "/CiclosAcademicos",
+    getById: (id) => `/CiclosAcademicos/${id}`,
+    getEstados: "/CiclosAcademicos/estados",
+    create: "/CiclosAcademicos",
+    update: (id) => `/CiclosAcademicos/${id}`,
+    delete: (id) => `/CiclosAcademicos/${id}`,
   },
 };

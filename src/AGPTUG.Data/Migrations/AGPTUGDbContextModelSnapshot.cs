@@ -44,9 +44,6 @@ namespace AGPTUG.Data.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.Property<int>("Orden")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
 
                     b.HasIndex("EstadoCicloId")
@@ -54,9 +51,6 @@ namespace AGPTUG.Data.Migrations
                         .HasFilter("[EstadoCicloId] = 1");
 
                     b.HasIndex("Nombre")
-                        .IsUnique();
-
-                    b.HasIndex("Orden")
                         .IsUnique();
 
                     b.ToTable("CiclosAcademicos", null, t =>

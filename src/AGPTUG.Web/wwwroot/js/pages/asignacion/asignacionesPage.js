@@ -42,7 +42,9 @@ export default {
         const revisores = (usuarios ?? []).filter(
           (usuario) =>
             usuario.activo &&
-            usuario.roles?.some((rol) => rol.rolId === 1 && rol.activo),
+            usuario.roles?.some(
+              (rol) => rol.trim().toLowerCase() === "revisor",
+            ),
         );
 
         asignacionForm.setReviewers(revisores);

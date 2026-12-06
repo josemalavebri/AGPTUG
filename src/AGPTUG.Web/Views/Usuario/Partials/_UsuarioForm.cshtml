@@ -10,7 +10,7 @@
         <!-- HEADER -->
         <div class="modal-header py-2">
           <h5 class="modal-title" id="usuarioModalLabel">
-            Nuevo Revisor
+            Nuevo usuario
           </h5>
 
           <button type="button" class="btn-close"
@@ -33,7 +33,7 @@
 
               <input type="text" id="nombresInput"
                      class="form-control" maxlength="100"
-                     autocomplete="given-name" />
+                     autocomplete="given-name" required />
 
               <div class="invalid-feedback"></div>
             </div>
@@ -46,7 +46,7 @@
 
               <input type="text" id="apellidosInput"
                      class="form-control" maxlength="100"
-                     autocomplete="family-name" />
+                     autocomplete="family-name" required />
 
               <div class="invalid-feedback"></div>
             </div>
@@ -59,7 +59,8 @@
 
               <input type="text" id="cedulaInput"
                      class="form-control" maxlength="10"
-                     inputmode="numeric" autocomplete="off" />
+                     inputmode="numeric" autocomplete="off"
+                     required />
 
               <div class="invalid-feedback"></div>
             </div>
@@ -85,7 +86,23 @@
 
               <input type="email" id="correoInput"
                      class="form-control" maxlength="150"
-                     autocomplete="email" />
+                     autocomplete="email" required />
+
+              <div class="invalid-feedback"></div>
+            </div>
+
+            <!-- TIPO DE TRABAJO -->
+            <div class="col-12">
+              <label for="tipoTrabajoSelect" class="form-label mb-1">
+                Tipo de trabajo de titulación
+              </label>
+
+              <select id="tipoTrabajoSelect"
+                      class="form-select" required>
+                <option value="">Seleccione un tipo</option>
+                <option value="1">Desarrollo</option>
+                <option value="2">Investigación</option>
+              </select>
 
               <div class="invalid-feedback"></div>
             </div>
@@ -97,8 +114,8 @@
               </label>
 
               <input type="password" id="contrasenaInput"
-                     class="form-control"
-                     autocomplete="new-password" />
+                     class="form-control" minlength="8"
+                     autocomplete="new-password" required />
 
               <div class="invalid-feedback"></div>
             </div>
@@ -109,7 +126,8 @@
                 Roles
               </label>
 
-              <select id="rolesSelect" class="form-select" multiple>
+              <select id="rolesSelect" class="form-select"
+                      multiple required>
               </select>
 
               <div class="invalid-feedback"></div>

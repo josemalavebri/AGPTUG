@@ -32,16 +32,10 @@ public class CicloAcademicoConfiguracion
             .HasColumnType("date")
             .IsRequired();
 
-        builder.Property(e => e.Orden)
-            .IsRequired();
-
         builder.Property(e => e.EstadoCicloId)
             .IsRequired();
 
         builder.HasIndex(e => e.Nombre)
-            .IsUnique();
-
-        builder.HasIndex(e => e.Orden)
             .IsUnique();
 
         builder.HasIndex(e => e.EstadoCicloId)

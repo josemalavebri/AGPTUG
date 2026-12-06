@@ -12,6 +12,8 @@ const cedulaInput = document.querySelector("#cedulaInput");
 const correoInput = document.querySelector("#correoInput");
 const telefonoInput = document.querySelector("#telefonoInput");
 
+const tipoTrabajoSelect = document.querySelector("#tipoTrabajoSelect");
+
 const contrasenaInput = document.querySelector("#contrasenaInput");
 const passwordGroup = document.querySelector("#passwordGroup");
 
@@ -46,9 +48,9 @@ const renderRoles = (roles = [], selectedIds = []) => {
   roles.forEach((role) => {
     const option = document.createElement("option");
 
-    option.value = role.id;
+    option.value = Number(role.id);
     option.textContent = role.nombre;
-    option.selected = selectedIds.includes(role.id);
+    option.selected = selectedIds.includes(Number(role.id));
 
     rolesSelect.appendChild(option);
   });
@@ -129,10 +131,21 @@ const validationRules = {
   telefono: {
     input: telefonoInput,
     validate: (value) => {
-      if (!value) return "El teléfono es obligatorio.";
+      if (!value) return null;
 
-      if (!/^[0-9]{10}$/.test(value)) {
-        return "El teléfono debe contener exactamente 10 dígitos.";
+      if (!/^[0-9]{10,20}$/.test(value)) {
+        return "El teléfono debe contener entre 10 y 20 dígitos.";
+      }
+
+      return null;
+    },
+  },
+
+  tipoTrabajo: {
+    input: tipoTrabajoSelect,
+    validate: (value) => {
+      if (!["1", "2"].includes(value)) {
+        return "Seleccione un tipo de trabajo válido.";
       }
 
       return null;
@@ -199,8 +212,8 @@ const validateRoles = () => {
 
   if (ids.length === 0) {
     error = "Debe asignar al menos un rol.";
-  } else if (ids.some((id) => id <= 0)) {
-    error = "Los identificadores de roles deben ser mayores que cero.";
+  } else if (ids.some((id) => !Number.isInteger(id) || id <= 0)) {
+    error = "Los identificadores de roles no son válidos.";
   } else if (new Set(ids).size !== ids.length) {
     error = "No se permiten roles duplicados.";
   }
@@ -214,7 +227,6 @@ const validateForm = () => {
   let isValid = true;
 
   Object.entries(validationRules).forEach(([key, rule]) => {
-    // La contraseña solo es obligatoria al crear.
     if (key === "contrasena" && contrasenaInput.disabled) return;
 
     if (!validateField(rule)) {
@@ -236,6 +248,10 @@ const validateForm = () => {
 const initializeLiveValidation = () => {
   Object.values(validationRules).forEach((rule) => {
     rule.input?.addEventListener("input", () => {
+      validateField(rule);
+    });
+
+    rule.input?.addEventListener("change", () => {
       validateField(rule);
     });
   });
@@ -266,7 +282,7 @@ const reset = () => {
 };
 
 const configureCreateMode = () => {
-  modalTitle.textContent = "Nuevo Revisor";
+  modalTitle.textContent = "Nuevo usuario";
 
   passwordGroup?.classList.remove("d-none");
 
@@ -299,15 +315,17 @@ const openEdit = (usuario, roles = []) => {
 
   usuarioIdInput.value = usuario.id;
 
-  nombresInput.value = usuario.nombres;
-  apellidosInput.value = usuario.apellidos;
-  cedulaInput.value = usuario.cedula;
-  correoInput.value = usuario.correo;
-  telefonoInput.value = usuario.telefono;
+  nombresInput.value = usuario.nombres ?? "";
+  apellidosInput.value = usuario.apellidos ?? "";
+  cedulaInput.value = usuario.cedula ?? "";
+  correoInput.value = usuario.correoPersonal ?? "";
+  telefonoInput.value = usuario.telefono ?? "";
+
+  tipoTrabajoSelect.value = String(usuario.tipoTrabajoTitulacionId ?? "");
 
   const selectedIds = (usuario.roles ?? [])
     .filter((role) => role.activo)
-    .map((role) => role.rolId);
+    .map((role) => Number(role.rolId));
 
   renderRoles(roles, selectedIds);
 
@@ -326,16 +344,17 @@ const getFormData = () => {
   const id = usuarioIdInput.value ? Number(usuarioIdInput.value) : null;
 
   const request = {
+    cedula: cedulaInput.value.trim(),
     nombres: nombresInput.value.trim(),
     apellidos: apellidosInput.value.trim(),
-    cedula: cedulaInput.value.trim(),
-    correo: correoInput.value.trim(),
-    telefono: telefonoInput.value.trim(),
-    idsRoles: getSelectedRoleIds(),
+    correoPersonal: correoInput.value.trim(),
+    telefono: telefonoInput.value.trim() || null,
+    tipoTrabajoTitulacionId: Number(tipoTrabajoSelect.value),
+    rolesIds: getSelectedRoleIds(),
   };
 
   if (id === null) {
-    request.contrasena = contrasenaInput.value;
+    request.password = contrasenaInput.value;
   }
 
   return { id, request };
@@ -365,7 +384,6 @@ const init = (onSubmit) => {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    // Validar todos los campos antes de enviar.
     if (!validateForm()) return;
 
     const { id, request } = getFormData();

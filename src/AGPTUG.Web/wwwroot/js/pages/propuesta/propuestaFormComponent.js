@@ -1,131 +1,261 @@
 export function createPropuestaFormComponent() {
   const form = document.querySelector("#propuestaForm");
 
-  const estudiante1Select = document.querySelector("#estudiante1");
-  const estudiante2Select = document.querySelector("#estudiante2");
+  if (!form) return null;
 
-  const pilotoCheckbox = document.querySelector("#piloto");
+  const fields = {
+    estudiante1: document.querySelector("#estudiante1"),
+    estudiante2: document.querySelector("#estudiante2"),
+
+    sublineaInvestigacion: document.querySelector("#sublineaInvestigacion"),
+
+    titulo: document.querySelector("#propuestaTitulo"),
+    objetivoGeneral: document.querySelector("#objetivoGeneral"),
+    objetivosEspecificos: document.querySelector("#objetivosEspecificos"),
+    alcance: document.querySelector("#alcance"),
+
+    tieneDocenteAuspiciante: document.querySelector("#tieneDocenteAuspiciante"),
+    docenteAuspicia: document.querySelector("#docenteAuspicia"),
+
+    esProyectoFci: document.querySelector("#esProyectoFci"),
+    nombreFci: document.querySelector("#nombreFci"),
+
+    esPiloto: document.querySelector("#esPiloto"),
+    pilotoAnterior: document.querySelector("#pilotoAnterior"),
+  };
+
+  const groups = {
+    docenteAuspiciante: document.querySelector("#docenteAuspicianteGroup"),
+    nombreFci: document.querySelector("#nombreFciGroup"),
+    pilotoAnterior: document.querySelector("#pilotoAnteriorGroup"),
+  };
 
   const saveButton = document.querySelector("#savePropuestaButton");
 
-  function setStudents(estudiantes = []) {
-    estudiante1Select.replaceChildren(new Option("Seleccionar estudiante", ""));
+  // FORMULARIO
 
-    estudiante2Select.replaceChildren(new Option("Sin segundo estudiante", ""));
+  function reset() {
+    form.reset();
+    form.classList.remove("was-validated");
 
-    estudiantes.forEach((estudiante) => {
-      const nombreCompleto = `${estudiante.nombres} ${estudiante.apellidos}`;
-
-      const texto = `${estudiante.cedula} - ${nombreCompleto}`;
-
-      estudiante1Select.add(new Option(texto, estudiante.id));
-      estudiante2Select.add(new Option(texto, estudiante.id));
-    });
-
+    setSubmitting(false);
+    updateConditionalFields();
     updateStudentOptions();
-  }
-
-  function updateStudentOptions(changedSelect = null) {
-    const estudiante1Id = estudiante1Select.value;
-    const estudiante2Id = estudiante2Select.value;
-
-    if (estudiante1Id && estudiante1Id === estudiante2Id) {
-      if (changedSelect === estudiante1Select) {
-        estudiante2Select.value = "";
-      } else {
-        estudiante1Select.value = "";
-      }
-    }
-
-    const selected1 = estudiante1Select.value;
-    const selected2 = estudiante2Select.value;
-
-    Array.from(estudiante1Select.options).forEach((option) => {
-      option.disabled = option.value !== "" && option.value === selected2;
-    });
-
-    Array.from(estudiante2Select.options).forEach((option) => {
-      option.disabled = option.value !== "" && option.value === selected1;
-    });
-  }
-
-  function getFormData() {
-    return {
-      estudiante1Id: Number(estudiante1Select.value),
-
-      estudiante2Id: estudiante2Select.value
-        ? Number(estudiante2Select.value)
-        : null,
-
-      titulo: form.elements["Titulo"].value.trim(),
-
-      objetivoGeneral: form.elements["ObjetivoGeneral"].value.trim(),
-
-      objetivosEspecificos: form.elements["ObjetivosEspecificos"].value.trim(),
-
-      alcance: form.elements["Alcance"].value.trim(),
-
-      documento: "",
-
-      piloto: pilotoCheckbox.checked,
-    };
   }
 
   function validate() {
     form.classList.add("was-validated");
 
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return false;
-    }
+    const estudiantesValidos =
+      fields.estudiante1.value !== "" &&
+      (fields.estudiante2.value === "" ||
+        fields.estudiante1.value !== fields.estudiante2.value);
 
-    if (
-      estudiante1Select.value &&
-      estudiante1Select.value === estudiante2Select.value
-    ) {
-      estudiante2Select.setCustomValidity(
-        "Los estudiantes deben ser diferentes.",
-      );
+    const docenteValido =
+      !fields.tieneDocenteAuspiciante.checked ||
+      fields.docenteAuspicia.value.trim() !== "";
 
-      estudiante2Select.reportValidity();
-      estudiante2Select.setCustomValidity("");
+    const fciValido =
+      !fields.esProyectoFci.checked || fields.nombreFci.value.trim() !== "";
 
-      return false;
-    }
-
-    return true;
+    return (
+      form.checkValidity() && estudiantesValidos && docenteValido && fciValido
+    );
   }
 
-  function reset() {
-    form.reset();
+  function getFormData() {
+    const estudiantesIds = [
+      Number(fields.estudiante1.value),
+      fields.estudiante2.value ? Number(fields.estudiante2.value) : null,
+    ].filter((id) => id !== null);
 
-    form.classList.remove("was-validated");
+    return {
+      estudiantesIds,
+
+      esPiloto: fields.esPiloto.checked,
+
+      pilotoId:
+        !fields.esPiloto.checked && fields.pilotoAnterior.value
+          ? Number(fields.pilotoAnterior.value)
+          : null,
+
+      sublineaInvestigacionId: Number(fields.sublineaInvestigacion.value),
+
+      tieneDocenteAuspiciante: fields.tieneDocenteAuspiciante.checked,
+
+      docenteAuspicia: fields.tieneDocenteAuspiciante.checked
+        ? fields.docenteAuspicia.value.trim()
+        : "",
+
+      esProyectoFci: fields.esProyectoFci.checked,
+
+      nombreFci: fields.esProyectoFci.checked
+        ? fields.nombreFci.value.trim()
+        : null,
+
+      titulo: fields.titulo.value.trim(),
+      objetivoGeneral: fields.objetivoGeneral.value.trim(),
+      objetivosEspecificos: fields.objetivosEspecificos.value.trim(),
+      alcance: fields.alcance.value.trim(),
+
+      documento: null,
+    };
+  }
+
+  // CARGA DE OPCIONES
+
+  function populateSelect(select, items, placeholder, getLabel) {
+    select.replaceChildren();
+
+    const defaultOption = document.createElement("option");
+    defaultOption.value = "";
+    defaultOption.textContent = placeholder;
+
+    select.appendChild(defaultOption);
+
+    items.forEach((item) => {
+      const option = document.createElement("option");
+
+      option.value = item.id;
+      option.textContent = getLabel(item);
+
+      select.appendChild(option);
+    });
+  }
+
+  function setStudents(estudiantes = []) {
+    populateSelect(
+      fields.estudiante1,
+      estudiantes,
+      "Seleccione un estudiante",
+      (estudiante) =>
+        `${estudiante.cedula} - ${estudiante.nombres} ${estudiante.apellidos}`,
+    );
+
+    populateSelect(
+      fields.estudiante2,
+      estudiantes,
+      "Sin segundo estudiante",
+      (estudiante) =>
+        `${estudiante.cedula} - ${estudiante.nombres} ${estudiante.apellidos}`,
+    );
 
     updateStudentOptions();
   }
 
-  function setSubmitting(isSubmitting) {
-    saveButton.disabled = isSubmitting;
+  function setSublineas(sublineas = []) {
+    const sublineasActivas = sublineas.filter((sublinea) => sublinea.activo);
 
-    saveButton.innerHTML = isSubmitting
-      ? '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Registrando...'
-      : '<i class="bi bi-check-lg me-1"></i>Registrar propuesta';
+    populateSelect(
+      fields.sublineaInvestigacion,
+      sublineasActivas,
+      "Seleccione una sublínea",
+      (sublinea) => sublinea.nombre,
+    );
   }
 
-  estudiante1Select.addEventListener("change", () => {
-    updateStudentOptions(estudiante1Select);
+  function setPilotos(pilotos = []) {
+    populateSelect(
+      fields.pilotoAnterior,
+      pilotos.filter((piloto) => piloto.activo),
+      "No continúa un piloto anterior",
+      (piloto) => piloto.nombre,
+    );
+  }
+
+  // PARTICIPANTES
+
+  function updateStudentOptions() {
+    const estudiante1Id = fields.estudiante1.value;
+
+    Array.from(fields.estudiante2.options).forEach((option) => {
+      if (!option.value) return;
+
+      option.disabled = option.value === estudiante1Id;
+    });
+
+    if (
+      fields.estudiante2.value &&
+      fields.estudiante2.value === estudiante1Id
+    ) {
+      fields.estudiante2.value = "";
+    }
+  }
+
+  // CAMPOS CONDICIONALES
+
+  function updateConditionalFields() {
+    groups.docenteAuspiciante.classList.toggle(
+      "d-none",
+      !fields.tieneDocenteAuspiciante.checked,
+    );
+
+    groups.nombreFci.classList.toggle("d-none", !fields.esProyectoFci.checked);
+
+    groups.pilotoAnterior.classList.toggle("d-none", fields.esPiloto.checked);
+
+    fields.docenteAuspicia.required = fields.tieneDocenteAuspiciante.checked;
+
+    fields.nombreFci.required = fields.esProyectoFci.checked;
+
+    if (!fields.tieneDocenteAuspiciante.checked) {
+      fields.docenteAuspicia.value = "";
+    }
+
+    if (!fields.esProyectoFci.checked) {
+      fields.nombreFci.value = "";
+    }
+
+    if (fields.esPiloto.checked) {
+      fields.pilotoAnterior.value = "";
+    }
+  }
+
+  // ENVÍO
+
+  function setSubmitting(submitting) {
+    saveButton.disabled = submitting;
+
+    saveButton.textContent = submitting ? "Guardando..." : "Guardar propuesta";
+  }
+
+  function close() {
+    reset();
+  }
+
+  // EVENTOS
+
+  fields.estudiante1.addEventListener("change", updateStudentOptions);
+
+  fields.estudiante2.addEventListener("change", updateStudentOptions);
+
+  fields.tieneDocenteAuspiciante.addEventListener(
+    "change",
+    updateConditionalFields,
+  );
+
+  fields.esProyectoFci.addEventListener("change", updateConditionalFields);
+
+  fields.esPiloto.addEventListener("change", updateConditionalFields);
+
+  form.addEventListener("reset", () => {
+    requestAnimationFrame(() => {
+      updateConditionalFields();
+      updateStudentOptions();
+    });
   });
 
-  estudiante2Select.addEventListener("change", () => {
-    updateStudentOptions(estudiante2Select);
-  });
+  updateConditionalFields();
 
   return {
     form,
-    setStudents,
-    getFormData,
-    validate,
     reset,
+    validate,
+    getFormData,
+    setStudents,
+    setSublineas,
+    setPilotos,
     setSubmitting,
+    close,
   };
 }
