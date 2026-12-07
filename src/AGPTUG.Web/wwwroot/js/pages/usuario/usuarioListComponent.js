@@ -21,9 +21,7 @@ const renderRoles = (container, roles = []) => {
 
   rolesContainer.replaceChildren();
 
-  const activeRoles = roles.filter((role) => role.activo);
-
-  if (!activeRoles.length) {
+  if (!Array.isArray(roles) || roles.length === 0) {
     const emptyRole = document.createElement("span");
 
     emptyRole.className = "text-muted small";
@@ -33,11 +31,11 @@ const renderRoles = (container, roles = []) => {
     return;
   }
 
-  activeRoles.forEach((role) => {
+  roles.forEach((role) => {
     const badge = document.createElement("span");
 
     badge.className = "badge text-bg-light border";
-    badge.textContent = role.nombre;
+    badge.textContent = typeof role === "string" ? role : role.nombre;
 
     rolesContainer.appendChild(badge);
   });

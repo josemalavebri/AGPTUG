@@ -277,14 +277,14 @@ namespace AGPTUG.Data.Migrations
                         .HasColumnType("datetime2")
                         .HasDefaultValueSql("SYSUTCDATETIME()");
 
-                    b.Property<int>("VersionAprobadaId")
+                    b.Property<int>("VersionPropuestaId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
                     b.HasIndex("CicloInicioId");
 
-                    b.HasIndex("VersionAprobadaId")
+                    b.HasIndex("VersionPropuestaId")
                         .IsUnique();
 
                     b.ToTable("Pilotos", (string)null);
@@ -691,6 +691,12 @@ namespace AGPTUG.Data.Migrations
                             Id = 3,
                             Activo = true,
                             Nombre = "Administrador"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Activo = true,
+                            Nombre = "Dev"
                         });
                 });
 
@@ -718,6 +724,20 @@ namespace AGPTUG.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("TiposTrabajosTitulacion", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Activo = true,
+                            Nombre = "Desarrollo"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Activo = true,
+                            Nombre = "Investigación"
+                        });
                 });
 
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.Usuarios.Usuario", b =>
@@ -829,15 +849,15 @@ namespace AGPTUG.Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("AGPTUG.Data.Persistence.Entities.Propuestas.VersionPropuesta", "VersionAprobada")
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.Propuestas.VersionPropuesta", "VersionPropuesta")
                         .WithOne("Piloto")
-                        .HasForeignKey("AGPTUG.Data.Persistence.Entities.Pilotos.Piloto", "VersionAprobadaId")
+                        .HasForeignKey("AGPTUG.Data.Persistence.Entities.Pilotos.Piloto", "VersionPropuestaId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("CicloInicio");
 
-                    b.Navigation("VersionAprobada");
+                    b.Navigation("VersionPropuesta");
                 });
 
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.Propuestas.ParticipacionPropuesta", b =>

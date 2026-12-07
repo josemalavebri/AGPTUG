@@ -47,8 +47,8 @@ public class PilotoRepository : IPilotoRepository
                 .Select(p => new PilotoListResponseDto
                 {
                     Id = p.Id,
-                    VersionAprobadaId = p.VersionAprobadaId,
-                    Titulo = p.VersionAprobada.Titulo,
+                    VersionPropuestaId = p.VersionPropuestaId,
+                    Titulo = p.VersionPropuesta.Titulo,
                     CicloInicioId = p.CicloInicioId,
                     CicloInicio = p.CicloInicio.Nombre,
                     Activo = p.Activo
@@ -88,8 +88,8 @@ public class PilotoRepository : IPilotoRepository
                 .Select(p => new
                 {
                     p.Id,
-                    p.VersionAprobadaId,
-                    Titulo = p.VersionAprobada.Titulo,
+                    p.VersionPropuestaId,
+                    Titulo = p.VersionPropuesta.Titulo,
                     p.CicloInicioId,
                     CicloInicio = p.CicloInicio.Nombre,
                     p.FechaCreacion,
@@ -108,7 +108,7 @@ public class PilotoRepository : IPilotoRepository
                 resultado.Add(new PilotoListResponseDto
                 {
                     Id = piloto.Id,
-                    VersionAprobadaId = piloto.VersionAprobadaId,
+                    VersionPropuestaId = piloto.VersionPropuestaId,
                     Titulo = piloto.Titulo,
                     CicloInicioId = piloto.CicloInicioId,
                     CicloInicio = piloto.CicloInicio,
@@ -140,9 +140,9 @@ public class PilotoRepository : IPilotoRepository
                 .Select(p => new
                 {
                     p.Id,
-                    p.VersionAprobadaId,
-                    p.VersionAprobada.NumeroVersion,
-                    Titulo = p.VersionAprobada.Titulo,
+                    p.VersionPropuestaId,
+                    p.VersionPropuesta.NumeroVersion,
+                    Titulo = p.VersionPropuesta.Titulo,
                     p.CicloInicioId,
                     CicloInicio = p.CicloInicio.Nombre,
                     p.FechaCreacion,
@@ -181,7 +181,7 @@ public class PilotoRepository : IPilotoRepository
             return new PilotoDetailResponseDto
             {
                 Id = piloto.Id,
-                VersionAprobadaId = piloto.VersionAprobadaId,
+                VersionPropuestaId = piloto.VersionPropuestaId,
                 NumeroVersion = piloto.NumeroVersion,
                 Titulo = piloto.Titulo,
                 CicloInicioId = piloto.CicloInicioId,
@@ -258,12 +258,12 @@ public class PilotoRepository : IPilotoRepository
                 .Select(p => new PilotoDetailResponseDto
                 {
                     Id = p.Id,
-                    VersionAprobadaId = p.VersionAprobadaId,
-                    Titulo = p.VersionAprobada.Titulo,
+                    VersionPropuestaId = p.VersionPropuestaId,
+                    Titulo = p.VersionPropuesta.Titulo,
                     CicloInicioId = p.CicloInicioId,
                     CicloInicio = p.CicloInicio.Nombre,
                     Activo = p.Activo,
-                    NumeroVersion = p.VersionAprobada.NumeroVersion,
+                    NumeroVersion = p.VersionPropuesta.NumeroVersion,
                     // PropuestasDerivadas = p.PropuestasDerivadas.Count()
                 })
                 .FirstOrDefaultAsync();
@@ -276,7 +276,7 @@ public class PilotoRepository : IPilotoRepository
     {
         var piloto = new Piloto
         {
-            VersionAprobadaId = request.VersionAprobadaId,
+            VersionPropuestaId = request.VersionPropuestaId,
             CicloInicioId = cicloInicioId,
             Activo = true
         };
@@ -317,14 +317,14 @@ public class PilotoRepository : IPilotoRepository
         });
     }
 
-    public async Task<bool> ExistsByVersionAprobadaAsync(
+    public async Task<bool> ExistsByVersionPropuestaAsync(
         int versionPropuestaId)
     {
         return await _persistenceService.ExecuteAsync(async () =>
         {
             return await _context.Pilotos
                 .AnyAsync(p =>
-                    p.VersionAprobadaId == versionPropuestaId);
+                    p.VersionPropuestaId == versionPropuestaId);
         });
     }
 }

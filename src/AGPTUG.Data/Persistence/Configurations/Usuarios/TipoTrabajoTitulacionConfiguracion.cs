@@ -24,5 +24,20 @@ public class TipoTrabajoTitulacionConfiguracion
             .WithOne(e => e.TipoTrabajoTitulacion)
             .HasForeignKey(e => e.TipoTrabajoTitulacionId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasData(
+            new TipoTrabajoTitulacion
+            {
+                Id = 1,
+                Nombre = "Desarrollo",
+                Activo = true
+            },
+            new TipoTrabajoTitulacion
+            {
+                Id = 2,
+                Nombre = "Investigación",
+                Activo = true
+            }
+        );
     }
 }

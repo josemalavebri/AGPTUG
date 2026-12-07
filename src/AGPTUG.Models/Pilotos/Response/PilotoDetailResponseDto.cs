@@ -2,7 +2,7 @@ public class PilotoDetailResponseDto
 {
     public int Id { get; set; }
 
-    public int VersionAprobadaId { get; set; }
+    public int VersionPropuestaId { get; set; }
     public int NumeroVersion { get; set; }
     public string Titulo { get; set; } = string.Empty;
 

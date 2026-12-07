@@ -21,5 +21,5 @@ public interface IPilotoRepository
 
     Task<bool> ExistsAsync(int id);
 
-    Task<bool> ExistsByVersionAprobadaAsync(int versionPropuestaId);
+    Task<bool> ExistsByVersionPropuestaAsync(int versionPropuestaId);
 }

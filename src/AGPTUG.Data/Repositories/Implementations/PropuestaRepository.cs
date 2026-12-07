@@ -310,7 +310,7 @@ public class PropuestaRepository : IPropuestaRepository
     {
         var piloto = new Piloto
         {
-            VersionAprobadaId = version.Id,
+            VersionPropuestaId = version.Id,
             CicloInicioId = cicloAcademicoId,
             Activo = true,
             FechaCreacion = fechaActual

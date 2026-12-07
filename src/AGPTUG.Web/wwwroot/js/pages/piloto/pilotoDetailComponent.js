@@ -136,7 +136,7 @@ const initializeModal = () => {
 const renderDetail = (piloto) => {
   setText(subtitle, `Piloto #${piloto.id}`);
   setText(titulo, piloto.titulo);
-  setText(versionId, piloto.versionAprobadaId);
+  setText(versionId, piloto.versionPropuestaId);
   setText(numeroVersion, `Versión ${piloto.numeroVersion}`);
   setText(fechaCreacion, formatDate(piloto.fechaCreacion));
   setText(cicloInicio, piloto.cicloInicio);

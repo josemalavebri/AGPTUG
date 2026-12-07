@@ -9,7 +9,7 @@ public class PilotoConfiguracion
 
         builder.HasKey(e => e.Id);
 
-        builder.Property(e => e.VersionAprobadaId)
+        builder.Property(e => e.VersionPropuestaId)
             .IsRequired();
 
         builder.Property(e => e.CicloInicioId)
@@ -24,14 +24,14 @@ public class PilotoConfiguracion
             .HasDefaultValueSql("SYSUTCDATETIME()")
             .IsRequired();
 
-        builder.HasIndex(e => e.VersionAprobadaId)
+        builder.HasIndex(e => e.VersionPropuestaId)
             .IsUnique();
 
         builder.HasIndex(e => e.CicloInicioId);
 
-        builder.HasOne(e => e.VersionAprobada)
+        builder.HasOne(e => e.VersionPropuesta)
             .WithOne(e => e.Piloto)
-            .HasForeignKey<Piloto>(e => e.VersionAprobadaId)
+            .HasForeignKey<Piloto>(e => e.VersionPropuestaId)
             .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasOne(e => e.CicloInicio)

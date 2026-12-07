@@ -38,6 +38,12 @@ public class RolConfiguracion
                 Id = 3,
                 Nombre = "Administrador",
                 Activo = true
+            },
+            new Rol
+            {
+                Id = 4,
+                Nombre = "Dev",
+                Activo = true
             }
         );
     }

@@ -315,7 +315,7 @@ namespace AGPTUG.Data.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    VersionAprobadaId = table.Column<int>(type: "int", nullable: false),
+                    VersionPropuestaId = table.Column<int>(type: "int", nullable: false),
                     CicloInicioId = table.Column<int>(type: "int", nullable: false),
                     Activo = table.Column<bool>(type: "bit", nullable: false, defaultValue: true),
                     FechaCreacion = table.Column<DateTime>(type: "datetime2", nullable: false, defaultValueSql: "SYSUTCDATETIME()")
@@ -597,9 +597,9 @@ namespace AGPTUG.Data.Migrations
                 column: "CicloInicioId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Pilotos_VersionAprobadaId",
+                name: "IX_Pilotos_VersionPropuestaId",
                 table: "Pilotos",
-                column: "VersionAprobadaId",
+                column: "VersionPropuestaId",
                 unique: true);
 
             migrationBuilder.CreateIndex(
@@ -707,9 +707,9 @@ namespace AGPTUG.Data.Migrations
                 onDelete: ReferentialAction.Restrict);
 
             migrationBuilder.AddForeignKey(
-                name: "FK_Pilotos_VersionesPropuestas_VersionAprobadaId",
+                name: "FK_Pilotos_VersionesPropuestas_VersionPropuestaId",
                 table: "Pilotos",
-                column: "VersionAprobadaId",
+                column: "VersionPropuestaId",
                 principalTable: "VersionesPropuestas",
                 principalColumn: "Id",
                 onDelete: ReferentialAction.Restrict);

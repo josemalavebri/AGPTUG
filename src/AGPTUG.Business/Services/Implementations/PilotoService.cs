@@ -87,10 +87,10 @@ public class PilotoService : IPilotoService
         return await _pilotoRepository.ExistsAsync(id);
     }
 
-    public async Task<bool> ExistsByVersionAprobadaAsync(
+    public async Task<bool> ExistsByVersionPropuestaAsync(
         int versionPropuestaId)
     {
-        return await _pilotoRepository.ExistsByVersionAprobadaAsync(
+        return await _pilotoRepository.ExistsByVersionPropuestaAsync(
             versionPropuestaId);
     }
 }

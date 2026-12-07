@@ -14,12 +14,12 @@ public class CicloAcademico
 
     public EstadoCiclo EstadoCiclo { get; set; } = null!;
 
-    public ICollection<Propuestas.Propuesta> Propuestas { get; set; }
-        = new List<Propuestas.Propuesta>();
+    public ICollection<Propuesta> Propuestas { get; set; }
+        = new List<Propuesta>();
 
-    public ICollection<Propuestas.ParticipacionPropuesta> Participaciones { get; set; }
-        = new List<Propuestas.ParticipacionPropuesta>();
+    public ICollection<ParticipacionPropuesta> Participaciones { get; set; }
+        = new List<ParticipacionPropuesta>();
 
-    public ICollection<Pilotos.Piloto> Pilotos { get; set; }
-        = new List<Pilotos.Piloto>();
+    public ICollection<Piloto> Pilotos { get; set; }
+        = new List<Piloto>();
 }

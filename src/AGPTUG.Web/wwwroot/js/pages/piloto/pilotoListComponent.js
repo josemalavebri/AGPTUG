@@ -51,7 +51,7 @@ const createPilotoElement = (piloto) => {
   setText(
     clone,
     ".piloto-version",
-    `Versión aprobada #${piloto.versionAprobadaId}`,
+    `Versión aprobada #${piloto.versionPropuestaId}`,
   );
 
   setText(clone, ".piloto-ciclo", piloto.cicloInicio);
