@@ -47,11 +47,13 @@ const createPilotoElement = (piloto) => {
   row.dataset.pilotoId = piloto.id;
 
   setText(clone, ".piloto-title", piloto.titulo);
+
   setText(
     clone,
     ".piloto-version",
     `Versión aprobada #${piloto.versionAprobadaId}`,
   );
+
   setText(clone, ".piloto-ciclo", piloto.cicloInicio);
   setText(clone, ".piloto-fecha", formatDate(piloto.fechaCreacion));
 
@@ -64,13 +66,6 @@ const createPilotoElement = (piloto) => {
       Vencido: "text-bg-danger",
     },
   );
-
-  const activoElement = clone.querySelector(".piloto-activo");
-
-  configureBadge(activoElement, piloto.activo ? "Activo" : "Inactivo", {
-    Activo: "text-bg-success",
-    Inactivo: "text-bg-secondary",
-  });
 
   return clone;
 };

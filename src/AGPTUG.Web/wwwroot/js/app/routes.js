@@ -12,6 +12,8 @@ const pages = {
   pageRevisor: () => import("../pages/revisor/revisoresPage.js"),
   pagePilotos: () => import("../pages/piloto/pilotosPage.js"),
   pageRevisiones: () => import("../pages/revision/revisionesPage.js"),
+  pageRevisionesDetalle: () =>
+    import("../pages/revision/detalle/revisionesDetallePage.js"),
 };
 
 const publicPages = [

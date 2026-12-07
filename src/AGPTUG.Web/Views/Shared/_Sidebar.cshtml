@@ -15,81 +15,76 @@
 
   @* Navegación principal *@
   <nav class="nav nav-pills flex-column gap-1 flex-grow-1 overflow-y-auto pe-1" aria-label="Navegación principal">
-
     <a asp-controller="Usuario" asp-action="Index"
        class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("Usuario", "Index")">
 
       <i class="bi bi-people" aria-hidden="true"></i>
-      <span>Usuarios</span>
+      <span>A. Usuarios</span>
+    </a>
+
+    <a asp-controller="CicloAcademico" asp-action="Index"
+       class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("CicloAcademico", "Index")">
+      <i class="bi bi-calendar3" aria-hidden="true"></i>
+      <span>A. Ciclos Académicos</span>
     </a>
 
     <a asp-controller="Estudiante" asp-action="Index"
        class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("Estudiante", "Index")">
 
       <i class="bi bi-mortarboard" aria-hidden="true"></i>
-      <span>Estudiantes</span>
+      <span>A. Estudiantes</span>
     </a>
-
+  
     <a asp-controller="Propuesta" asp-action="Index"
        class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("Propuesta", "Index")">
 
       <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
-      <span>Propuestas</span>
+      <span>A. Propuestas</span>
+    </a>
+
+    <a asp-controller="Dashboard" asp-action="Index"
+       class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("Dashboard", "Index")">
+      <i class="bi bi-grid-1x2" aria-hidden="true"></i>
+      <span>C. Dashboard</span>
     </a>
 
     <a asp-controller="Asignacion" asp-action="Index"
        class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("Asignacion", "Index")">
 
       <i class="bi bi-clipboard-check" aria-hidden="true"></i>
-      <span>Asignaciones</span>
-    </a>
-
-    <a asp-controller="CicloAcademico" asp-action="Index"
-       class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("CicloAcademico", "Index")">
-      <i class="bi bi-calendar3" aria-hidden="true"></i>
-      <span>Ciclos Académicos</span>
-    </a>
-
-    <a asp-controller="Dashboard" asp-action="Index"
-       class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("Dashboard", "Index")">
-      <i class="bi bi-grid-1x2" aria-hidden="true"></i>
-      <span>Dashboard</span>
+      <span>C. Asignaciones</span>
     </a>
 
     <a asp-controller="Revisor" asp-action="Index"
        class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("Revisor", "Index")">
       <i class="bi bi-person-check" aria-hidden="true"></i>
-      <span>Revisores</span>
+      <span>C. Revisores</span>
     </a>
 
     <a asp-controller="Piloto" asp-action="Index"
        class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("Piloto", "Index")">
       <i class="bi bi-lightbulb" aria-hidden="true"></i>
-      <span>Pilotos</span>
+      <span>C. Pilotos</span>
     </a>
 
     <a asp-controller="Revision" asp-action="Index"
        class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("Revision", "Index")">
-      <i class="bi bi-lightbulb" aria-hidden="true"></i>
-      <span>Revisiones</span>
+      <i class="bi bi-file-earmark-check" aria-hidden="true"></i>
+      <span>R. Revisiones</span>
     </a>
+    @* Acciones de usuario *@
+    <footer class="mt-auto pt-3 border-top border-secondary border-opacity-25 flex-shrink-0">
 
-  </nav>
+      <nav class="nav nav-pills flex-column gap-1" aria-label="Acciones de usuario">
 
+        <a id="logoutButton" href="#" class="nav-link nav-link-danger d-flex align-items-center gap-2">
 
-  @* Acciones de usuario *@
-  <footer class="mt-auto pt-3 border-top border-secondary border-opacity-25 flex-shrink-0">
+          <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+          <span>Cerrar sesión</span>
+        </a>
 
-    <nav class="nav nav-pills flex-column gap-1" aria-label="Acciones de usuario">
+      </nav>
 
-      <a id="logoutButton" href="#" class="nav-link nav-link-danger d-flex align-items-center gap-2">
+    </footer>
 
-        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
-        <span>Cerrar sesión</span>
-      </a>
-
-    </nav>
-
-  </footer>
-
-</div>
+  </div>

@@ -111,6 +111,121 @@ public class RevisionRepository : IRevisionRepository
                 .ToListAsync());
     }
 
+    public async Task<RevisionDetailResponseDto?> GetDetailByAsignacionAsync(
+    int asignacionId)
+    {
+        return await _persistenceService.ExecuteAsync(async () =>
+        {
+            var asignacion = await _context.Asignaciones
+                .AsNoTracking()
+                .Where(a => a.Id == asignacionId)
+                .Select(a => new RevisionAsignacionDetailResponseDto
+                {
+                    Id = a.Id,
+                    UsuarioId = a.UsuarioId,
+
+                    Revisor = a.Usuario.Persona.Nombres + " "
+                        + a.Usuario.Persona.Apellidos,
+
+                    EstadoAsignacionId = a.EstadoAsignacionId,
+                    EstadoAsignacion = a.EstadoAsignacion.Nombre,
+
+                    FechaAsignacion = a.FechaAsignacion,
+                    FechaFinalizacion = a.FechaFinalizacion
+                })
+                .FirstOrDefaultAsync();
+
+            if (asignacion is null)
+                return null;
+
+            var propuesta = await _context.Propuestas
+                .AsNoTracking()
+                .Where(p => p.Asignaciones.Any(a => a.Id == asignacionId))
+                .Select(p => new RevisionPropuestaDetailResponseDto
+                {
+                    Id = p.Id,
+                    FechaRegistro = p.FechaRegistro,
+                    Activa = p.Activo,
+                    CicloAcademicoId = p.CicloAcademicoId,
+                    CicloAcademico = p.CicloAcademico.Nombre,
+                    PilotoId = p.PilotoId,
+
+                    Participantes = p.Participaciones
+                        .Where(participacion =>
+                            participacion.CicloAcademicoId == p.CicloAcademicoId)
+                        .Select(participacion =>
+                            new RevisionParticipanteResponseDto
+                            {
+                                EstudianteId = participacion.EstudianteId,
+                                Cedula = participacion.Estudiante.Cedula,
+                                Nombres = participacion.Estudiante.Nombres,
+                                Apellidos = participacion.Estudiante.Apellidos,
+                                Correo = participacion.Estudiante.Correo
+                            })
+                        .ToList()
+                })
+                .FirstOrDefaultAsync();
+
+            if (propuesta is null)
+                return null;
+
+            var versiones = await _context.VersionesPropuestas
+                .AsNoTracking()
+                .Where(v => v.PropuestaId == propuesta.Id)
+                .OrderByDescending(v => v.NumeroVersion)
+                .Select(v => new RevisionVersionDetailResponseDto
+                {
+                    Id = v.Id,
+                    NumeroVersion = v.NumeroVersion,
+                    VersionAnteriorId = v.VersionAnteriorId,
+                    SublineaInvestigacionId = v.SublineaInvestigacionId,
+                    SublineaInvestigacion = v.SublineaInvestigacion.Nombre,
+                    Titulo = v.Titulo,
+                    ObjetivoGeneral = v.ObjetivoGeneral,
+                    ObjetivosEspecificos = v.ObjetivosEspecificos,
+                    Alcance = v.Alcance,
+                    Documento = v.Documento,
+                    FechaCreacion = v.FechaCreacion,
+                    EsActual = v.EsActual
+                })
+                .ToListAsync();
+
+            var historial = await _context.Revisiones
+                .AsNoTracking()
+                .Where(r => r.AsignacionId == asignacionId)
+                .OrderByDescending(r => r.FechaRevision)
+                .Select(r => new RevisionHistorialResponseDto
+                {
+                    Id = r.Id,
+                    VersionPropuestaId = r.VersionPropuestaId,
+                    NumeroVersion = r.VersionPropuesta.NumeroVersion,
+                    EstadoRevisionId = r.EstadoRevisionId,
+                    EstadoRevision = r.EstadoRevision.Nombre,
+                    FechaRevision = r.FechaRevision,
+
+                    Observaciones = r.Observaciones
+                        .OrderBy(o => o.FechaObservacion)
+                        .Select(o => new RevisionObservacionResponseDto
+                        {
+                            Id = o.Id,
+                            Contenido = o.Contenido,
+                            FechaObservacion = o.FechaObservacion
+                        })
+                        .ToList()
+                })
+                .ToListAsync();
+
+            return new RevisionDetailResponseDto
+            {
+                Asignacion = asignacion,
+                Propuesta = propuesta,
+                Versiones = versiones,
+                Historial = historial
+            };
+        });
+    }
+    
+
     public async Task<RevisionResponseDto?> GetByIdAsync(int id)
     {
         return await _persistenceService.ExecuteAsync(async () =>

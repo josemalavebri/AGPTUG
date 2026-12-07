@@ -7,7 +7,10 @@ public interface IRevisionService
 
     Task<List<RevisionListResponseDto>> GetAllByUsuarioAsync(
         int usuarioId);
-        
+
+    Task<RevisionDetailResponseDto?> GetDetailByAsignacionAsync(
+        int asignacionId);
+
     Task<RevisionResponseDto?> GetByIdAsync(int id);
 
     Task<RevisionResponseDto?> CreateAsync(

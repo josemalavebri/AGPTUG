@@ -7,6 +7,15 @@ const getAllUsuarios = async () => {
   return response.data;
 };
 
+const getDetailByAsignacion = async (asignacionId) => {
+  const response = await apiClient.get(
+    API_ROUTES.revision.getDetailByAsignacion(asignacionId),
+  );
+
+  return response.data;
+};
+
 export default {
   getAll: getAllUsuarios,
+  getDetailByAsignacion,
 };

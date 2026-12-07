@@ -31,6 +31,17 @@ public class RevisionesController : BaseApiController
         return Success(revisiones);
     }
 
+    [HttpGet("asignaciones/{asignacionId:int}/detalle")]
+    public async Task<IActionResult> GetDetailByAsignacion(int asignacionId)
+    {
+        var detalle = await _revisionService.GetDetailByAsignacionAsync(
+            asignacionId);
+
+        if (detalle is null)
+            return NotFound();
+
+        return Success(detalle);
+    }
 
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id)

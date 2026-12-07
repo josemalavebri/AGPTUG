@@ -57,5 +57,7 @@ export const API_ROUTES = {
   },
   revision: {
     getAllUsuarios: "/Revisiones/usuarios",
+    getDetailByAsignacion: (asignacionId) =>
+      `/Revisiones/asignaciones/${asignacionId}/detalle`,
   },
 };

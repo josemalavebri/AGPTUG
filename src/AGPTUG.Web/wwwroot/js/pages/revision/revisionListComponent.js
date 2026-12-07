@@ -112,6 +112,10 @@ const render = (revisiones) => {
       .querySelector('[data-field="estadoRevision"]')
       .appendChild(createStatusBadge(revision.estadoRevision));
 
+    const detalleLink = row.querySelector('[data-field="detalleLink"]');
+
+    detalleLink.href = `/Revision/Detalle/${revision.asignacionId}`;
+
     fragment.appendChild(row);
   });
 

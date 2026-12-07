@@ -31,6 +31,13 @@ public class RevisionService : IRevisionService
         return await _revisionRepository.GetAllByUsuarioAsync(usuarioId);
     }
 
+    public async Task<RevisionDetailResponseDto?> GetDetailByAsignacionAsync(
+        int asignacionId)
+    {
+        return await _revisionRepository.GetDetailByAsignacionAsync(
+            asignacionId);
+    }
+
     public async Task<RevisionResponseDto?> GetByIdAsync(int id)
     {
         var revision = await _revisionRepository.GetByIdAsync(id);
