@@ -5,9 +5,7 @@ public class AsignacionRepository : IAsignacionRepository
     private readonly AGPTUGDbContext _context;
     private readonly IPersistenceService _persistenceService;
 
-    public AsignacionRepository(
-        AGPTUGDbContext context,
-        IPersistenceService persistenceService)
+    public AsignacionRepository(AGPTUGDbContext context, IPersistenceService persistenceService)
     {
         _context = context;
         _persistenceService = persistenceService;
@@ -192,6 +190,20 @@ public class AsignacionRepository : IAsignacionRepository
     public async Task<AsignacionDetailResponseDto?> CreateAsync(
         AsignacionCreateRequestDto request)
     {
+        var versionPropuestaId = await _persistenceService.ExecuteAsync(
+            async () => await _context.VersionesPropuestas
+                .Where(v =>
+                    v.PropuestaId == request.PropuestaId &&
+                    v.EsActual)
+                .Select(v => (int?)v.Id)
+                .SingleOrDefaultAsync());
+
+        if (!versionPropuestaId.HasValue)
+        {
+            throw new InvalidOperationException(
+                "La propuesta no tiene una versión actual para revisar.");
+        }
+
         var asignacion = new Asignacion
         {
             PropuestaId = request.PropuestaId,
@@ -199,20 +211,26 @@ public class AsignacionRepository : IAsignacionRepository
             EstadoAsignacionId = 2
         };
 
+        var revision = new Revision
+        {
+            VersionPropuestaId = versionPropuestaId.Value,
+            EstadoRevisionId = 1,
+            Observaciones =
+            [
+                new Observacion
+            {
+                Contenido = "Se comienza el proceso de revisión"
+            }
+            ]
+        };
+
+        asignacion.Revisiones.Add(revision);
+
         _context.Asignaciones.Add(asignacion);
 
         await _persistenceService.SaveChangesAsync();
 
         return await GetByIdAsync(asignacion.Id);
-    }
-
-    public async Task<bool> ExistsAsync(int id)
-    {
-        return await _persistenceService.ExecuteAsync(async () =>
-        {
-            return await _context.Asignaciones
-                .AnyAsync(a => a.Id == id);
-        });
     }
 
     public async Task<bool> ExistsByPropuestaAsync(int propuestaId)
@@ -223,4 +241,14 @@ public class AsignacionRepository : IAsignacionRepository
                 .AnyAsync(a => a.PropuestaId == propuestaId);
         });
     }
+
+    public Task<bool> ExistsAsync(int id)
+    {
+        return _persistenceService.ExecuteAsync(async () =>
+        {
+            return await _context.Asignaciones
+                .AnyAsync(a => a.Id == id);
+        });
+    }
+
 }

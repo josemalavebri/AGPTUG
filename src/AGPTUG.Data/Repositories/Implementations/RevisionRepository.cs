@@ -69,6 +69,48 @@ public class RevisionRepository : IRevisionRepository
         });
     }
 
+    public async Task<List<RevisionListResponseDto>> GetAllByUsuarioAsync(
+            int usuarioId)
+    {
+        return await _persistenceService.ExecuteAsync(async () =>
+            await _context.Revisiones
+                .AsNoTracking()
+                .Where(r => r.Asignacion.UsuarioId == usuarioId)
+                .OrderByDescending(r => r.Asignacion.FechaAsignacion)
+                .Select(r => new RevisionListResponseDto
+                {
+                    Id = r.Id,
+
+                    AsignacionId = r.AsignacionId,
+
+                    PropuestaId = r.Asignacion.PropuestaId,
+
+                    VersionPropuestaId = r.VersionPropuestaId,
+
+                    NumeroVersion = r.VersionPropuesta.NumeroVersion,
+
+                    Titulo = r.VersionPropuesta.Titulo,
+
+                    FechaAsignacion = r.Asignacion.FechaAsignacion,
+
+                    EstadoAsignacion =
+                        r.Asignacion.EstadoAsignacion.Nombre,
+
+                    EstadoRevision = r.EstadoRevision.Nombre,
+
+                    Estudiantes = r.Asignacion.Propuesta.Participaciones
+                        .Select(p => new RevisionEstudianteResponseDto
+                        {
+                            Id = p.EstudianteId,
+                            Nombres = p.Estudiante.Nombres,
+                            Apellidos = p.Estudiante.Apellidos,
+                            Cedula = p.Estudiante.Cedula
+                        })
+                        .ToList()
+                })
+                .ToListAsync());
+    }
+
     public async Task<RevisionResponseDto?> GetByIdAsync(int id)
     {
         return await _persistenceService.ExecuteAsync(async () =>

@@ -5,6 +5,10 @@ public interface IRevisionRepository
     Task<List<RevisionResponseDto>> GetAllAsync(
         RevisionQueryDto query);
 
+
+    Task<List<RevisionListResponseDto>> GetAllByUsuarioAsync(
+    int usuarioId);
+
     Task<RevisionResponseDto?> GetByIdAsync(int id);
 
     Task<RevisionResponseDto?> CreateAsync(
@@ -23,4 +27,5 @@ public interface IRevisionRepository
 
     Task<ObservacionResponseDto?> CreateObservacionAsync(
         ObservacionCreateRequestDto request);
+
 }

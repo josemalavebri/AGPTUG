@@ -1,3 +1,4 @@
+
 namespace AGPTUG.Data.Persistence.Configurations.Propuestas;
 
 public class VersionPropuestaConfiguracion
@@ -86,7 +87,6 @@ public class VersionPropuestaConfiguracion
             .IsUnique()
             .HasFilter("[EsActual] = 1");
 
-
         builder.HasIndex(e => e.SublineaInvestigacionId);
 
         builder.HasOne(e => e.Propuesta)
@@ -103,6 +103,5 @@ public class VersionPropuestaConfiguracion
             .WithMany(e => e.VersionesPropuesta)
             .HasForeignKey(e => e.SublineaInvestigacionId)
             .OnDelete(DeleteBehavior.Restrict);
-
     }
 }

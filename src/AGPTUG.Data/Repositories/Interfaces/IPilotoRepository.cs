@@ -5,6 +5,10 @@ public interface IPilotoRepository
     Task<List<PilotoListResponseDto>> GetAllAsync(
         PilotoQueryDto query);
 
+    Task<List<PilotoListResponseDto>> GetAllCoordinacionAsync();
+
+    Task<PilotoDetailResponseDto?> GetDetailCoordinacionAsync(int id);
+
     Task<PilotoDetailResponseDto?> GetByIdAsync(int id);
 
     Task<PilotoDetailResponseDto?> CreateAsync(

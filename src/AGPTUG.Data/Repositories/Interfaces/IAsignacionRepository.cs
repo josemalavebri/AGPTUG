@@ -12,8 +12,10 @@ public interface IAsignacionRepository
     Task<AsignacionDetailResponseDto?> GetByPropuestaAsync(
         int propuestaId);
 
+
     Task<AsignacionDetailResponseDto?> CreateAsync(
-        AsignacionCreateRequestDto request);
+            AsignacionCreateRequestDto request);
+
 
     Task<bool> ExistsAsync(int id);
 

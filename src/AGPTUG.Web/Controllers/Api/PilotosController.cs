@@ -27,6 +27,23 @@ public class PilotosController : BaseApiController
         return Success(piloto);
     }
 
+    [HttpGet("coordinacion")]
+    public async Task<IActionResult> GetAllCoordinacion()
+    {
+        var pilotos = await _pilotoService.GetAllCoordinacionAsync();
+
+        return Success(pilotos);
+    }
+
+    [HttpGet("coordinacion/{id:int}")]
+    public async Task<IActionResult> GetDetailCoordinacion(int id)
+    {
+        var piloto = await _pilotoService.GetDetailCoordinacionAsync(id);
+
+        return Success(piloto);
+    }
+    
+
     [HttpPost]
     public async Task<IActionResult> Create(
         PilotoCreateRequestDto request)

@@ -19,6 +19,19 @@ public class RevisionesController : BaseApiController
         return Success(revisiones);
     }
 
+
+    [HttpGet("usuarios")]
+    public async Task<IActionResult> GetAllUsuariosRevisiones()
+    {
+        var usuarioId = 1;
+
+        var revisiones = await _revisionService
+            .GetAllByUsuarioAsync(usuarioId);
+
+        return Success(revisiones);
+    }
+
+
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id)
     {

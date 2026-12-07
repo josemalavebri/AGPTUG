@@ -25,6 +25,21 @@ public class PilotoService : IPilotoService
         return await _pilotoRepository.GetAllAsync(query);
     }
 
+    public async Task<List<PilotoListResponseDto>> GetAllCoordinacionAsync()
+    {
+        return await _pilotoRepository.GetAllCoordinacionAsync();
+    }
+
+    public async Task<PilotoDetailResponseDto?> GetDetailCoordinacionAsync(
+        int id)
+    {
+        var piloto = await _pilotoRepository.GetDetailCoordinacionAsync(id);
+
+        _validator.ValidateExists(piloto);
+
+        return piloto;
+    }
+
     public async Task<PilotoDetailResponseDto?> GetByIdAsync(int id)
     {
         var piloto = await _pilotoRepository.GetByIdAsync(id);

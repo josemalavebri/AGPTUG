@@ -1,3 +1,4 @@
+
 namespace AGPTUG.Data.Persistence.Entities.Revisiones;
 
 public class Revision

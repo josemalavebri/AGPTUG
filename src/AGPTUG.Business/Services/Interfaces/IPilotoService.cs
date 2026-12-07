@@ -6,6 +6,10 @@ public interface IPilotoService
 
     Task<PilotoDetailResponseDto?> GetByIdAsync(int id);
 
+    Task<List<PilotoListResponseDto>> GetAllCoordinacionAsync();
+
+    Task<PilotoDetailResponseDto?> GetDetailCoordinacionAsync(int id);
+
     Task<PilotoDetailResponseDto?> CreateAsync(
         PilotoCreateRequestDto request);
 

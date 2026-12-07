@@ -51,4 +51,11 @@ export const API_ROUTES = {
     getAll: "/Revisores",
     getById: (id) => `/Revisores/${id}`,
   },
+  piloto: {
+    getAllCoordinacion: "/Pilotos/coordinacion",
+    getDetailCoordinacion: (id) => `/Pilotos/coordinacion/${id}`,
+  },
+  revision: {
+    getAllUsuarios: "/Revisiones/usuarios",
+  },
 };

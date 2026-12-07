@@ -56,8 +56,6 @@ namespace AGPTUG.Data.Migrations
                     b.ToTable("CiclosAcademicos", null, t =>
                         {
                             t.HasCheckConstraint("CK_CiclosAcademicos_Fechas", "[FechaFin] > [FechaInicio]");
-
-                            t.HasCheckConstraint("CK_CiclosAcademicos_Orden", "[Orden] > 0");
                         });
                 });
 
@@ -645,8 +643,7 @@ namespace AGPTUG.Data.Migrations
 
                     b.HasIndex("EstadoRevisionId");
 
-                    b.HasIndex("VersionPropuestaId")
-                        .IsUnique();
+                    b.HasIndex("VersionPropuestaId");
 
                     b.ToTable("Revisiones", (string)null);
                 });
@@ -967,8 +964,8 @@ namespace AGPTUG.Data.Migrations
                         .IsRequired();
 
                     b.HasOne("AGPTUG.Data.Persistence.Entities.Propuestas.VersionPropuesta", "VersionPropuesta")
-                        .WithOne("Revision")
-                        .HasForeignKey("AGPTUG.Data.Persistence.Entities.Revisiones.Revision", "VersionPropuestaId")
+                        .WithMany("Revisiones")
+                        .HasForeignKey("VersionPropuestaId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -1061,7 +1058,7 @@ namespace AGPTUG.Data.Migrations
                 {
                     b.Navigation("Piloto");
 
-                    b.Navigation("Revision");
+                    b.Navigation("Revisiones");
 
                     b.Navigation("VersionesPosteriores");
                 });

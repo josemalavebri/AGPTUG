@@ -18,6 +18,7 @@ public class UsuariosController : BaseApiController
         return Success(usuarios);
     }
 
+ 
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id)
     {

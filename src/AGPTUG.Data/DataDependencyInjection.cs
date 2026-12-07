@@ -31,6 +31,10 @@ public static class DependencyInjection
         services.AddScoped<ITipoTrabajoTitulacionRepository, TipoTrabajoTitulacionRepository>();
         services.AddScoped<IDashboardRepository, DashboardRepository>();
         services.AddScoped<IRevisorRepository, RevisorRepository>();
+        services.AddScoped<IPilotoRepository, PilotoRepository>();
+
+        services.AddScoped<IRevisionRepository, RevisionRepository>();
+
         var connectionString =
             configuration.GetConnectionString("DefaultConnection")
             ?? throw new InvalidOperationException(

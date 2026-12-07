@@ -1,3 +1,4 @@
+
 namespace AGPTUG.Data.Persistence.Entities.Propuestas;
 
 public class VersionPropuesta
@@ -39,10 +40,11 @@ public class VersionPropuesta
     public ICollection<VersionPropuesta> VersionesPosteriores { get; set; }
         = new List<VersionPropuesta>();
 
-    public Investigacion.SublineaInvestigacion SublineaInvestigacion { get; set; }
+    public SublineaInvestigacion SublineaInvestigacion { get; set; }
         = null!;
 
-    public Pilotos.Piloto? Piloto { get; set; }
+    public Piloto? Piloto { get; set; }
 
-    public Revisiones.Revision? Revision { get; set; }
+    public ICollection<Revisiones.Revision> Revisiones { get; set; }
+        = new List<Revisiones.Revision>();
 }

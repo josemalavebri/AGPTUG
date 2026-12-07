@@ -1,0 +1,20 @@
+@{
+  ViewData["Title"] = "Mis Revisiones";
+}
+
+<div id="app" class="revisiones-page" data-page="pageRevisiones">
+
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+      <h4 class="mb-1">Mis revisiones</h4>
+      <p class="text-muted mb-0">
+        Consulta las propuestas que tienes asignadas para revisión.
+      </p>
+    </div>
+  </div>
+
+  <partial name="./Partials/_RevisionesFiltros" />
+
+  <partial name="./Partials/_RevisionesLista" />
+
+</div>

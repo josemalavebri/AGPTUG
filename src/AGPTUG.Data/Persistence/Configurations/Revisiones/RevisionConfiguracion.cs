@@ -1,3 +1,4 @@
+
 namespace AGPTUG.Data.Persistence.Configurations.Revisiones;
 
 public class RevisionConfiguracion
@@ -23,16 +24,16 @@ public class RevisionConfiguracion
             .HasDefaultValueSql("SYSUTCDATETIME()")
             .IsRequired();
 
-        builder.HasIndex(e => e.VersionPropuestaId)
-            .IsUnique();
+        // Una versión puede tener múltiples revisiones.
+        builder.HasIndex(e => e.VersionPropuestaId);
 
         builder.HasIndex(e => e.AsignacionId);
 
         builder.HasIndex(e => e.EstadoRevisionId);
 
         builder.HasOne(e => e.VersionPropuesta)
-            .WithOne(e => e.Revision)
-            .HasForeignKey<Revision>(e => e.VersionPropuestaId)
+            .WithMany(e => e.Revisiones)
+            .HasForeignKey(e => e.VersionPropuestaId)
             .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasOne(e => e.Asignacion)

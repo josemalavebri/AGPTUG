@@ -46,23 +46,32 @@
 
     <a asp-controller="CicloAcademico" asp-action="Index"
        class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("CicloAcademico", "Index")">
-
-      <i class="bi bi-clipboard-check" aria-hidden="true"></i>
+      <i class="bi bi-calendar3" aria-hidden="true"></i>
       <span>Ciclos Académicos</span>
     </a>
 
     <a asp-controller="Dashboard" asp-action="Index"
        class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("Dashboard", "Index")">
-
-      <i class="bi bi-clipboard-check" aria-hidden="true"></i>
+      <i class="bi bi-grid-1x2" aria-hidden="true"></i>
       <span>Dashboard</span>
     </a>
 
     <a asp-controller="Revisor" asp-action="Index"
        class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("Revisor", "Index")">
-
-      <i class="bi bi-clipboard-check" aria-hidden="true"></i>
+      <i class="bi bi-person-check" aria-hidden="true"></i>
       <span>Revisores</span>
+    </a>
+
+    <a asp-controller="Piloto" asp-action="Index"
+       class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("Piloto", "Index")">
+      <i class="bi bi-lightbulb" aria-hidden="true"></i>
+      <span>Pilotos</span>
+    </a>
+
+    <a asp-controller="Revision" asp-action="Index"
+       class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("Revision", "Index")">
+      <i class="bi bi-lightbulb" aria-hidden="true"></i>
+      <span>Revisiones</span>
     </a>
 
   </nav>
