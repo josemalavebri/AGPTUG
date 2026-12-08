@@ -2,47 +2,47 @@ const participantesContainer = document.querySelector(
   "#participantesContainer",
 );
 
-const createParticipantCard = (participante) => {
-  const column = document.createElement("div");
-  column.className = "col-md-6";
+const createParticipantRow = (participante, index) => {
+  const row = document.createElement("tr");
 
-  const card = document.createElement("div");
-  card.className = "border rounded-3 p-3 h-100";
+  const numberCell = document.createElement("td");
+  numberCell.textContent = index + 1;
+  numberCell.className = "text-center";
 
-  const name = document.createElement("h6");
-  name.className = "fw-semibold mb-2";
-  name.textContent = `${participante.nombres} ${participante.apellidos}`;
+  const nameCell = document.createElement("td");
+  nameCell.textContent = `${participante.nombres} ${participante.apellidos}`;
 
-  const identification = document.createElement("p");
-  identification.className = "small text-muted mb-1";
-  identification.textContent = `Cédula: ${participante.cedula}`;
+  const identificationCell = document.createElement("td");
+  identificationCell.textContent = participante.cedula || "Sin identificación";
 
-  const email = document.createElement("p");
-  email.className = "small text-muted mb-0";
-  email.textContent = participante.correo || "Sin correo registrado";
+  row.append(numberCell, nameCell, identificationCell);
 
-  card.append(name, identification, email);
-  column.appendChild(card);
-
-  return column;
+  return row;
 };
 
 const render = (participantes = []) => {
+  if (!participantesContainer) return;
+
   participantesContainer.replaceChildren();
 
   if (!participantes.length) {
-    const message = document.createElement("div");
-    message.className = "col-12 text-muted small";
-    message.textContent = "No hay participantes registrados.";
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
 
-    participantesContainer.appendChild(message);
+    cell.colSpan = 3;
+    cell.className = "text-center text-muted py-4";
+    cell.textContent = "No hay participantes registrados.";
+
+    row.appendChild(cell);
+    participantesContainer.appendChild(row);
+
     return;
   }
 
   const fragment = document.createDocumentFragment();
 
-  participantes.forEach((participante) => {
-    fragment.appendChild(createParticipantCard(participante));
+  participantes.forEach((participante, index) => {
+    fragment.appendChild(createParticipantRow(participante, index));
   });
 
   participantesContainer.appendChild(fragment);

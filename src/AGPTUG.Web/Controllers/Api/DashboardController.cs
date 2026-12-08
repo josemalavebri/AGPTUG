@@ -1,19 +1,19 @@
 namespace AGPTUG.Web.Controllers.Api;
 
 [Authorize]
-public class DashboardController : BaseApiController
+public class DashboardAcademicoController : BaseApiController
 {
-    private readonly IDashboardService _dashboardService;
+    private readonly IDashboardAcademicoService _dashboardAcademicoService;
 
-    public DashboardController(IDashboardService dashboardService)
+    public DashboardAcademicoController(IDashboardAcademicoService dashboardService)
     {
-        _dashboardService = dashboardService;
+        _dashboardAcademicoService = dashboardService;
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetDashboard()
+    public async Task<IActionResult> GetDashboardAcademico()
     {
-        var dashboard = await _dashboardService.GetDashboardAsync();
+        var dashboard = await _dashboardAcademicoService.GetDashboardAcademicoAsync();
 
         return Success(dashboard);
     }

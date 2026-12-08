@@ -1,11 +1,9 @@
-namespace AGPTUG.Models.Dashboard;
+using AGPTUG.Models.Dashboard.Academico;
 
-public class DashboardResponseDto
+namespace AGPTUG.Models.Dashboard.Seguimiento;
+
+public class SeguimientoGestionResponseDto
 {
-    public DashboardCicloResponseDto CicloAcademico { get; set; } = new();
-
-    public DashboardResumenResponseDto Resumen { get; set; } = new();
-
     public List<DashboardNovedadResponseDto> Novedades { get; set; } = [];
 
     public List<DashboardRevisionResponseDto> Revisiones { get; set; } = [];

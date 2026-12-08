@@ -59,7 +59,7 @@ let selectedReview = null;
 
 const reviewOptions = {
   Cambio: {
-    label: "Solicitar cambios",
+    label: "Solicitar cambio de Revisor",
     badgeClass: "bg-warning text-dark",
   },
   "Pendiente-Estudiante": {

@@ -13,7 +13,8 @@ const pages = {
   pageAsignacion: () => import("../pages/asignacion/asignacionesPage.js"),
   pageCicloAcademico: () =>
     import("../pages/ciclosAcademicos/ciclosAcademicosPage.js"),
-  pageDashboard: () => import("../pages/dashboard/dashboardPage.js"),
+  pageDashboardAcademico: () =>
+    import("../pages/dashboard/dashboardAcademicoPage.js"),
   pageRevisor: () => import("../pages/revisor/revisoresPage.js"),
   pagePilotos: () => import("../pages/piloto/pilotosPage.js"),
   pageRevisiones: () => import("../pages/revision/revisionesPage.js"),

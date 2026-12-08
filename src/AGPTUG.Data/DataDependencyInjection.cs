@@ -29,7 +29,7 @@ public static class DependencyInjection
         services.AddScoped<IAsignacionRepository, AsignacionRepository>();
         services.AddScoped<IRolRepository, RolRepository>();
         services.AddScoped<ITipoTrabajoTitulacionRepository, TipoTrabajoTitulacionRepository>();
-        services.AddScoped<IDashboardRepository, DashboardRepository>();
+        services.AddScoped<IDashboardAcademicoRepository, DashboardAcademicoRepository>();
         services.AddScoped<IRevisorRepository, RevisorRepository>();
         services.AddScoped<IPilotoRepository, PilotoRepository>();
 

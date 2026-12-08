@@ -10,7 +10,7 @@ const reviewStates = {
     className: "bg-secondary",
   },
   "En proceso": {
-    label: "En proceso",
+    label: "Pendiente",
     className: "bg-primary",
   },
   Cambio: {
@@ -266,7 +266,7 @@ const createReviewPanel = (version, estadoRevision, onReview) => {
   const options = [
     {
       action: "Cambio",
-      label: "Solicitar cambios",
+      label: "Solicitar cambio de revisor",
       className: "btn-outline-warning",
       icon: "bi-pencil-square",
     },

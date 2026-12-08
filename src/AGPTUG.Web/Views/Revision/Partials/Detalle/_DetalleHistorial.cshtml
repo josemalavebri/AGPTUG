@@ -1,7 +1,6 @@
 <section>
 
   <div class="mb-3">
-
     <h6 class="fw-semibold mb-1">
       Registro de revisiones
     </h6>
@@ -10,40 +9,30 @@
       Consulta las decisiones y observaciones realizadas
       durante el proceso de revisión.
     </p>
-
   </div>
 
-  <div id="historialContainer">
+  <div class="table-responsive">
 
-    <div class="table-responsive">
+    <table class="table table-sm table-bordered table-hover align-middle mb-0">
 
-      <table class="table table-sm table-bordered table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th scope="col">Versión</th>
+          <th scope="col">Fecha de revisión</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Observaciones</th>
+        </tr>
+      </thead>
 
-        <thead class="table-light">
+      <tbody id="historialContainer">
+        <tr>
+          <td colspan="4" class="text-center text-muted py-4">
+            No hay revisiones registradas.
+          </td>
+        </tr>
+      </tbody>
 
-          <tr>
-            <th scope="col">Fecha</th>
-            <th scope="col">Estado</th>
-            <th scope="col">Observación</th>
-          </tr>
-
-        </thead>
-
-        <tbody>
-
-          <tr>
-            <td colspan="3" class="text-center text-muted py-4">
-
-              No hay revisiones registradas.
-
-            </td>
-          </tr>
-
-        </tbody>
-
-      </table>
-
-    </div>
+    </table>
 
   </div>
 

@@ -1,136 +1,51 @@
+
+
 namespace AGPTUG.Data.Repositories.Implementations;
 
-public class DashboardRepository : IDashboardRepository
+public class SeguimientoGestionRepository : ISeguimientoGestionRepository
 {
     private const int EstadoCicloVigenteId = 1;
-    private const int EstadoAsignacionPendienteId = 1;
     private const int EstadoAsignacionCambioId = 3;
+    private const int EstadoRevisionPendienteEstudianteId = 4;
     private const int EstadoRevisionPendienteId = 1;
     private const int EstadoRevisionEnProcesoId = 2;
-    private const int EstadoRevisionPendienteEstudianteId = 4;
     private const int RolRevisorId = 1;
 
     private readonly AGPTUGDbContext _context;
 
-    public DashboardRepository(AGPTUGDbContext context)
+    public SeguimientoGestionRepository(AGPTUGDbContext context)
     {
         _context = context;
     }
 
-    public async Task<DashboardResponseDto> GetDashboardAsync()
+    public async Task<SeguimientoGestionResponseDto> GetSeguimientoGestionAsync()
     {
-        var ciclo = await GetCicloVigenteAsync();
+        var cicloAcademicoId = await GetCicloVigenteIdAsync();
 
-        if (ciclo == null)
+        if (cicloAcademicoId == null)
         {
-            return new DashboardResponseDto();
+            return new SeguimientoGestionResponseDto();
         }
 
-        var resumen = await GetResumenAsync(ciclo.Id);
-        var novedades = await GetNovedadesAsync(ciclo.Id);
-        var revisiones = await GetRevisionesAsync(ciclo.Id);
-        var revisores = await GetRevisoresAsync(ciclo.Id);
+        var novedades = await GetNovedadesAsync(cicloAcademicoId.Value);
+        var revisiones = await GetRevisionesAsync(cicloAcademicoId.Value);
+        var revisores = await GetRevisoresAsync(cicloAcademicoId.Value);
 
-        return new DashboardResponseDto
+        return new SeguimientoGestionResponseDto
         {
-            CicloAcademico = ciclo,
-            Resumen = resumen,
             Novedades = novedades,
             Revisiones = revisiones,
             Revisores = revisores
         };
     }
 
-    private async Task<DashboardCicloResponseDto?> GetCicloVigenteAsync()
+    private async Task<int?> GetCicloVigenteIdAsync()
     {
         return await _context.CiclosAcademicos
             .AsNoTracking()
             .Where(c => c.EstadoCicloId == EstadoCicloVigenteId)
-            .Select(c => new DashboardCicloResponseDto
-            {
-                Id = c.Id,
-                Nombre = c.Nombre,
-                FechaInicio = c.FechaInicio,
-                FechaFin = c.FechaFin
-            })
+            .Select(c => (int?)c.Id)
             .FirstOrDefaultAsync();
-    }
-
-    private async Task<DashboardResumenResponseDto> GetResumenAsync(
-        int cicloAcademicoId)
-    {
-        var propuestas = _context.Propuestas
-            .AsNoTracking()
-            .Where(p => p.CicloAcademicoId == cicloAcademicoId);
-
-        var asignaciones = _context.Asignaciones
-            .AsNoTracking()
-            .Where(a =>
-                a.Propuesta.CicloAcademicoId == cicloAcademicoId &&
-                a.FechaFinalizacion == null);
-
-        var revisiones = _context.Revisiones
-            .AsNoTracking()
-            .Where(r =>
-                r.VersionPropuesta.EsActual &&
-                r.VersionPropuesta.Propuesta.CicloAcademicoId == cicloAcademicoId);
-
-        var ciclo = await _context.CiclosAcademicos
-            .AsNoTracking()
-            .Where(c => c.Id == cicloAcademicoId)
-            .Select(c => new
-            {
-                c.FechaInicio
-            })
-            .FirstAsync();
-
-        var ciclosVigencia = await _context.CiclosAcademicos
-            .AsNoTracking()
-            .Where(c => c.FechaInicio <= ciclo.FechaInicio)
-            .OrderByDescending(c => c.FechaInicio)
-            .Take(3)
-            .Select(c => c.Id)
-            .ToListAsync();
-
-        var pilotosActivos = _context.Pilotos
-            .AsNoTracking()
-            .Where(p =>
-                p.Activo &&
-                ciclosVigencia.Contains(p.CicloInicioId));
-
-        return new DashboardResumenResponseDto
-        {
-            TotalPropuestas = await propuestas.CountAsync(),
-
-            PropuestasSinRevisor = await propuestas.CountAsync(p =>
-                !p.Asignaciones.Any(a =>
-                    a.FechaFinalizacion == null)),
-
-            AsignacionesPendientes = await asignaciones.CountAsync(a =>
-                a.EstadoAsignacionId == EstadoAsignacionPendienteId),
-
-            AsignacionesConCambioSolicitado = await asignaciones.CountAsync(a =>
-                a.EstadoAsignacionId == EstadoAsignacionCambioId),
-
-            RevisionesPendientes = await revisiones.CountAsync(r =>
-                r.EstadoRevisionId == EstadoRevisionPendienteId),
-
-            RevisionesEnProceso = await revisiones.CountAsync(r =>
-                r.EstadoRevisionId == EstadoRevisionEnProcesoId),
-
-            RevisionesPendientesEstudiante = await revisiones.CountAsync(r =>
-                r.EstadoRevisionId == EstadoRevisionPendienteEstudianteId),
-
-            RevisionesFinalizadas = await revisiones.CountAsync(r =>
-                r.EstadoRevision.EsFinal),
-
-            PilotosActivos = await pilotosActivos.CountAsync(),
-
-            PilotosPorVencer = ciclosVigencia.Count == 3
-                ? await pilotosActivos.CountAsync(p =>
-                    p.CicloInicioId == ciclosVigencia[2])
-                : 0
-        };
     }
 
     private async Task<List<DashboardNovedadResponseDto>> GetNovedadesAsync(

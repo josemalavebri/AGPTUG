@@ -52,7 +52,8 @@ global using AGPTUG.Models.Revisiones.Request;
 global using AGPTUG.Models.Revisiones.Response;
 global using AGPTUG.Models.Usuarios.Request;
 global using AGPTUG.Models.Usuarios.Response;
-global using AGPTUG.Models.Dashboard;
+global using AGPTUG.Models.Dashboard.Academico;
+global using AGPTUG.Models.Dashboard.Seguimiento;
 
 
 // AGPTUG - Shared

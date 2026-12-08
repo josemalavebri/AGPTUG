@@ -1,4 +1,4 @@
-namespace AGPTUG.Models.Dashboard;
+namespace AGPTUG.Models.Dashboard.Academico;
 
 public class DashboardNovedadResponseDto
 {

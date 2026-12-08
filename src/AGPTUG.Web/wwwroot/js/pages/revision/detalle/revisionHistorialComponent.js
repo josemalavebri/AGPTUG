@@ -17,77 +17,77 @@ const formatDate = (date) => {
     timeStyle: "short",
   }).format(new Date(date));
 };
-const createObservation = (observacion) => {
+
+const createObservationList = (observaciones = []) => {
   const container = document.createElement("div");
-  container.className = "border-start border-3 ps-3 py-2 mb-2";
 
-  const content = document.createElement("p");
-  content.className = "mb-1 text-break";
-  content.textContent = observacion.contenido;
+  if (!observaciones.length) {
+    const empty = document.createElement("span");
+    empty.className = "text-muted small";
+    empty.textContent = "Sin observaciones";
 
-  const date = document.createElement("small");
-  date.className = "text-muted";
-  date.textContent = formatDate(observacion.fechaObservacion);
+    container.appendChild(empty);
+    return container;
+  }
 
-  container.append(content, date);
+  observaciones.forEach((observacion) => {
+    const item = document.createElement("div");
+    item.className = "mb-2";
+
+    const content = document.createElement("p");
+    content.className = "mb-0 text-break";
+    content.textContent = observacion.contenido;
+
+    item.appendChild(content);
+    container.appendChild(item);
+  });
 
   return container;
 };
 
-const createHistoryCard = (revision) => {
-  const card = document.createElement("div");
-  card.className = "border rounded-3 p-3 mb-3";
+const createHistoryRow = (revision) => {
+  const row = document.createElement("tr");
 
-  const header = document.createElement("div");
-  header.className =
-    "d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3";
+  const versionCell = document.createElement("td");
+  versionCell.textContent = `Versión ${revision.numeroVersion}`;
 
-  const title = document.createElement("h6");
-  title.className = "fw-semibold mb-0";
-  title.textContent = `Versión ${revision.numeroVersion}`;
+  const dateCell = document.createElement("td");
+  dateCell.textContent = formatDate(revision.fechaRevision);
+
+  const statusCell = document.createElement("td");
 
   const status = document.createElement("span");
-  status.className = `badge ${statusClasses[revision.estadoRevision] ?? "bg-secondary"}`;
+  status.className = `badge ${
+    statusClasses[revision.estadoRevision] ?? "bg-secondary"
+  }`;
   status.textContent = revision.estadoRevision;
 
-  header.append(title, status);
+  statusCell.appendChild(status);
 
-  const date = document.createElement("p");
-  date.className = "small text-muted mb-3";
-  date.textContent = `Fecha de revisión: ${formatDate(revision.fechaRevision)}`;
+  const observationsCell = document.createElement("td");
+  observationsCell.appendChild(createObservationList(revision.observaciones));
 
-  const observationsTitle = document.createElement("div");
-  observationsTitle.className = "small fw-semibold mb-2";
-  observationsTitle.textContent = "Observaciones";
+  row.append(versionCell, dateCell, statusCell, observationsCell);
 
-  const observationsContainer = document.createElement("div");
-
-  if (revision.observaciones?.length) {
-    revision.observaciones.forEach((observacion) => {
-      observationsContainer.appendChild(createObservation(observacion));
-    });
-  } else {
-    const empty = document.createElement("p");
-    empty.className = "small text-muted mb-0";
-    empty.textContent = "No hay observaciones registradas.";
-
-    observationsContainer.appendChild(empty);
-  }
-
-  card.append(header, date, observationsTitle, observationsContainer);
-
-  return card;
+  return row;
 };
 
 const render = (historial = []) => {
+  if (!historialContainer) return;
+
   historialContainer.replaceChildren();
 
   if (!historial.length) {
-    const message = document.createElement("div");
-    message.className = "text-muted small";
-    message.textContent = "No hay revisiones registradas.";
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
 
-    historialContainer.appendChild(message);
+    cell.colSpan = 4;
+    cell.className = "text-center text-muted py-4";
+    cell.textContent = "No hay revisiones registradas.";
+
+    row.appendChild(cell);
+    historialContainer.appendChild(row);
+
     return;
   }
 
@@ -97,7 +97,7 @@ const render = (historial = []) => {
     .slice()
     .sort((a, b) => new Date(b.fechaRevision) - new Date(a.fechaRevision))
     .forEach((revision) => {
-      fragment.appendChild(createHistoryCard(revision));
+      fragment.appendChild(createHistoryRow(revision));
     });
 
   historialContainer.appendChild(fragment);

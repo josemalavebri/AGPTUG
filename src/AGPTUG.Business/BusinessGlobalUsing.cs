@@ -35,6 +35,7 @@ global using AGPTUG.Models.Usuarios.Request;
 global using AGPTUG.Models.Usuarios.Response;
 global using AGPTUG.Models.Dashboard;
 global using AGPTUG.Models.Revisores;
+global using AGPTUG.Models.Dashboard.Academico;
 
 // AGPTUG - Shared
 global using AGPTUG.Shared.Enums;
