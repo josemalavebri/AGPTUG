@@ -1,10 +1,14 @@
+import crearPropuestaPage from "../pages/propuesta/crearPropuestaPage.js";
+
 const pages = {
   // Auth
   pageLogin: () => import("../pages/auth/login/pageLogin.js"),
   pageUsuario: () => import("../pages/usuario/usuariosPage.js"),
+  pageCrearUsuario: () => import("../pages/usuario/crearUsuarioPage.js"),
   pageRol: () => import("../pages/rol/rolesPage.js"),
   pageEstudiante: () => import("../pages/estudiante/estudiantesPage.js"),
   pagePropuesta: () => import("../pages/propuesta/propuestasPage.js"),
+  pageCrearPropuesta: () => import("../pages/propuesta/crearPropuestaPage.js"),
   pageAsignacion: () => import("../pages/asignacion/asignacionesPage.js"),
   pageCicloAcademico: () =>
     import("../pages/ciclosAcademicos/ciclosAcademicosPage.js"),

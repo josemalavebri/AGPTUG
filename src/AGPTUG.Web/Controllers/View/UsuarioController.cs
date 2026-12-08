@@ -6,4 +6,11 @@ public class UsuarioController : BaseViewController
     {
         return View();
     }
+
+    public IActionResult CrearUsuario()
+    {
+        return View();
+    }
+
+
 }

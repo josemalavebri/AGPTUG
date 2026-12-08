@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace AGPTUG.Data.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCreate : Migration
+    public partial class Primeramigracion : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -123,14 +123,12 @@ namespace AGPTUG.Data.Migrations
                     Nombre = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                     FechaInicio = table.Column<DateOnly>(type: "date", nullable: false),
                     FechaFin = table.Column<DateOnly>(type: "date", nullable: false),
-                    Orden = table.Column<int>(type: "int", nullable: false),
                     EstadoCicloId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_CiclosAcademicos", x => x.Id);
                     table.CheckConstraint("CK_CiclosAcademicos_Fechas", "[FechaFin] > [FechaInicio]");
-                    table.CheckConstraint("CK_CiclosAcademicos_Orden", "[Orden] > 0");
                     table.ForeignKey(
                         name: "FK_CiclosAcademicos_EstadosCiclo_EstadoCicloId",
                         column: x => x.EstadoCicloId,
@@ -486,7 +484,17 @@ namespace AGPTUG.Data.Migrations
                 {
                     { 1, true, "Revisor" },
                     { 2, true, "Coordinador" },
-                    { 3, true, "Administrador" }
+                    { 3, true, "Administrador" },
+                    { 4, true, "Dev" }
+                });
+
+            migrationBuilder.InsertData(
+                table: "TiposTrabajosTitulacion",
+                columns: new[] { "Id", "Activo", "Nombre" },
+                values: new object[,]
+                {
+                    { 1, true, "Desarrollo" },
+                    { 2, true, "Investigación" }
                 });
 
             migrationBuilder.CreateIndex(
@@ -515,12 +523,6 @@ namespace AGPTUG.Data.Migrations
                 name: "IX_CiclosAcademicos_Nombre",
                 table: "CiclosAcademicos",
                 column: "Nombre",
-                unique: true);
-
-            migrationBuilder.CreateIndex(
-                name: "IX_CiclosAcademicos_Orden",
-                table: "CiclosAcademicos",
-                column: "Orden",
                 unique: true);
 
             migrationBuilder.CreateIndex(
@@ -625,8 +627,7 @@ namespace AGPTUG.Data.Migrations
             migrationBuilder.CreateIndex(
                 name: "IX_Revisiones_VersionPropuestaId",
                 table: "Revisiones",
-                column: "VersionPropuestaId",
-                unique: true);
+                column: "VersionPropuestaId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Roles_Nombre",

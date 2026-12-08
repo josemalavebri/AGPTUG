@@ -1,0 +1,168 @@
+@{
+  ViewData["Title"] = "Crear usuario";
+}
+
+<div id="app" data-page="pageCrearUsuario">
+
+  <main class="container-fluid py-4">
+
+    <!-- ENCABEZADO -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+      <div>
+        <h4 class="fw-semibold mb-1">Crear usuario</h4>
+        <p class="text-muted mb-0">
+          Registra un nuevo usuario y asigna sus roles.
+        </p>
+      </div>
+
+      <a asp-controller="Usuario" asp-action="Index" class="btn btn-outline-secondary">
+
+        <i class="bi bi-arrow-left me-1"></i>
+        Volver
+      </a>
+
+    </div>
+
+    <!-- FORMULARIO -->
+    <div class="card shadow-sm">
+
+      <div class="card-body p-4">
+
+        <form id="usuarioForm" novalidate>
+
+          <div class="row g-3">
+
+            <input type="hidden" id="usuarioId" />
+
+            <!-- NOMBRES -->
+            <div class="col-md-6">
+              <label for="nombresInput" class="form-label">
+                Nombres
+              </label>
+
+              <input type="text" id="nombresInput" class="form-control" maxlength="100" autocomplete="given-name"
+                     required />
+
+              <div class="invalid-feedback"></div>
+            </div>
+
+            <!-- APELLIDOS -->
+            <div class="col-md-6">
+              <label for="apellidosInput" class="form-label">
+                Apellidos
+              </label>
+
+              <input type="text" id="apellidosInput" class="form-control" maxlength="100" autocomplete="family-name"
+                     required />
+
+              <div class="invalid-feedback"></div>
+            </div>
+
+            <!-- CÉDULA -->
+            <div class="col-md-6">
+              <label for="cedulaInput" class="form-label">
+                Cédula
+              </label>
+
+              <input type="text" id="cedulaInput" class="form-control" maxlength="10" inputmode="numeric" required />
+
+              <div class="invalid-feedback"></div>
+            </div>
+
+            <!-- TELÉFONO -->
+            <div class="col-md-6">
+              <label for="telefonoInput" class="form-label">
+                Teléfono
+              </label>
+
+              <input type="tel" id="telefonoInput" class="form-control" maxlength="20" autocomplete="tel" />
+
+              <div class="invalid-feedback"></div>
+            </div>
+
+            <!-- CORREO -->
+            <div class="col-12">
+              <label for="correoInput" class="form-label">
+                Correo electrónico
+              </label>
+
+              <input type="email" id="correoInput" class="form-control" maxlength="150" autocomplete="email" required />
+
+              <div class="invalid-feedback"></div>
+            </div>
+
+            <!-- TIPO DE TRABAJO -->
+            <div class="col-md-6">
+              <label for="tipoTrabajoSelect" class="form-label">
+                Tipo de trabajo de titulación
+              </label>
+
+              <select id="tipoTrabajoSelect" class="form-select" required>
+
+                <option value="">Seleccione un tipo</option>
+                <option value="1">Desarrollo</option>
+                <option value="2">Investigación</option>
+
+              </select>
+
+              <div class="invalid-feedback"></div>
+            </div>
+
+            <!-- CONTRASEÑA -->
+            <div class="col-md-6" id="passwordGroup">
+
+              <label for="contrasenaInput" class="form-label">
+                Contraseña
+              </label>
+
+              <input type="password" id="contrasenaInput" class="form-control" minlength="8" autocomplete="new-password"
+                     required />
+
+              <div class="invalid-feedback"></div>
+            </div>
+
+            <!-- ROLES -->
+            <div class="col-12">
+
+              <label for="rolesSelect" class="form-label">
+                Roles
+              </label>
+
+              <select id="rolesSelect" class="form-select" multiple required>
+              </select>
+
+              <div class="invalid-feedback"></div>
+
+              <small class="text-muted">
+                Puedes seleccionar uno o varios roles.
+              </small>
+
+            </div>
+
+          </div>
+
+          <!-- ACCIONES -->
+          <div class="d-flex justify-content-end gap-2 mt-4">
+
+            <a asp-controller="Usuario" asp-action="Index" class="btn btn-outline-secondary">
+              Cancelar
+            </a>
+
+            <button type="submit" id="saveUsuarioButton" class="btn btn-primary">
+
+              <i class="bi bi-check-lg me-1"></i>
+              Guardar usuario
+
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+
+  </main>
+
+</div>

@@ -6,4 +6,8 @@ public class PropuestaController : BaseViewController
     {
         return View();
     }
+    public IActionResult CrearPropuesta()
+    {
+        return View();
+    }
 }

@@ -1,9 +1,5 @@
-// Archivo: usuarioFormComponent.js
-
 const form = document.querySelector("#usuarioForm");
-const modalElement = document.querySelector("#usuarioModal");
 
-const modalTitle = document.querySelector("#usuarioModalLabel");
 const usuarioIdInput = document.querySelector("#usuarioId");
 
 const nombresInput = document.querySelector("#nombresInput");
@@ -19,22 +15,6 @@ const passwordGroup = document.querySelector("#passwordGroup");
 
 const rolesSelect = document.querySelector("#rolesSelect");
 const saveButton = document.querySelector("#saveUsuarioButton");
-
-let modal = null;
-
-// ======================================================
-// MODAL
-// ======================================================
-
-const initializeModal = () => {
-  if (!modalElement) return;
-
-  if (!window.bootstrap?.Modal) {
-    throw new Error("Bootstrap Modal no está disponible.");
-  }
-
-  modal = window.bootstrap.Modal.getOrCreateInstance(modalElement);
-};
 
 // ======================================================
 // ROLES
@@ -282,8 +262,6 @@ const reset = () => {
 };
 
 const configureCreateMode = () => {
-  modalTitle.textContent = "Nuevo usuario";
-
   passwordGroup?.classList.remove("d-none");
 
   contrasenaInput.required = true;
@@ -291,49 +269,10 @@ const configureCreateMode = () => {
 };
 
 const configureEditMode = () => {
-  modalTitle.textContent = "Editar usuario";
-
   passwordGroup?.classList.add("d-none");
 
   contrasenaInput.required = false;
   contrasenaInput.disabled = true;
-};
-
-const openCreate = (roles = []) => {
-  reset();
-
-  configureCreateMode();
-  renderRoles(roles);
-
-  modal?.show();
-};
-
-const openEdit = (usuario, roles = []) => {
-  reset();
-
-  configureEditMode();
-
-  usuarioIdInput.value = usuario.id;
-
-  nombresInput.value = usuario.nombres ?? "";
-  apellidosInput.value = usuario.apellidos ?? "";
-  cedulaInput.value = usuario.cedula ?? "";
-  correoInput.value = usuario.correoPersonal ?? "";
-  telefonoInput.value = usuario.telefono ?? "";
-
-  tipoTrabajoSelect.value = String(usuario.tipoTrabajoTitulacionId ?? "");
-
-  const selectedIds = (usuario.roles ?? [])
-    .filter((role) => role.activo)
-    .map((role) => Number(role.rolId));
-
-  renderRoles(roles, selectedIds);
-
-  modal?.show();
-};
-
-const close = () => {
-  modal?.hide();
 };
 
 // ======================================================
@@ -341,8 +280,6 @@ const close = () => {
 // ======================================================
 
 const getFormData = () => {
-  const id = usuarioIdInput.value ? Number(usuarioIdInput.value) : null;
-
   const request = {
     cedula: cedulaInput.value.trim(),
     nombres: nombresInput.value.trim(),
@@ -353,11 +290,11 @@ const getFormData = () => {
     rolesIds: getSelectedRoleIds(),
   };
 
-  if (id === null) {
+  if (!usuarioIdInput.value) {
     request.password = contrasenaInput.value;
   }
 
-  return { id, request };
+  return request;
 };
 
 // ======================================================
@@ -368,7 +305,8 @@ const setLoading = (loading) => {
   if (!saveButton) return;
 
   saveButton.disabled = loading;
-  saveButton.textContent = loading ? "Guardando..." : "Guardar";
+
+  saveButton.textContent = loading ? "Guardando..." : "Guardar usuario";
 };
 
 // ======================================================
@@ -378,7 +316,6 @@ const setLoading = (loading) => {
 const init = (onSubmit) => {
   if (!form) return;
 
-  initializeModal();
   initializeLiveValidation();
 
   form.addEventListener("submit", async (event) => {
@@ -386,16 +323,17 @@ const init = (onSubmit) => {
 
     if (!validateForm()) return;
 
-    const { id, request } = getFormData();
+    const request = getFormData();
 
-    await onSubmit?.({ id, request });
+    await onSubmit?.(request);
   });
 };
-
 export default {
   init,
-  openCreate,
-  openEdit,
-  close,
+  reset,
+  renderRoles,
+  configureCreateMode,
+  configureEditMode,
   setLoading,
+  getFormData,
 };

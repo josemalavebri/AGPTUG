@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace AGPTUG.Data.Migrations
 {
     [DbContext(typeof(AGPTUGDbContext))]
-    [Migration("20261207145110_cambios de parametros")]
-    partial class cambiosdeparametros
+    [Migration("20261207153818_Primera migracion")]
+    partial class Primeramigracion
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -727,6 +727,20 @@ namespace AGPTUG.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("TiposTrabajosTitulacion", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Activo = true,
+                            Nombre = "Desarrollo"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Activo = true,
+                            Nombre = "Investigación"
+                        });
                 });
 
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.Usuarios.Usuario", b =>
