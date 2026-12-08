@@ -59,14 +59,12 @@ public class PilotoRepository : IPilotoRepository
 
 
 
+
     public async Task<List<PilotoListResponseDto>> GetAllCoordinacionAsync()
     {
         return await _persistenceService.ExecuteAsync(async () =>
         {
             var cicloVigente = await GetCicloVigenteAsync();
-
-            if (cicloVigente is null)
-                return [];
 
             var ciclos = await _context.CiclosAcademicos
                 .AsNoTracking()
@@ -74,17 +72,8 @@ public class PilotoRepository : IPilotoRepository
                 .ThenBy(c => c.Id)
                 .ToListAsync();
 
-            var posicionVigente = ciclos.FindIndex(
-                c => c.Id == cicloVigente.Id);
-
-            var ciclosAnterioresYActuales = ciclos
-                .Take(posicionVigente + 1)
-                .Select(c => c.Id)
-                .ToList();
-
             var pilotos = await _context.Pilotos
                 .AsNoTracking()
-                .Where(p => ciclosAnterioresYActuales.Contains(p.CicloInicioId))
                 .Select(p => new
                 {
                     p.Id,
@@ -102,8 +91,16 @@ public class PilotoRepository : IPilotoRepository
 
             foreach (var piloto in pilotos)
             {
-                var ciclosVigencia = await GetCiclosVigenciaAsync(
-                    piloto.CicloInicioId);
+                var cicloInicio = ciclos.FirstOrDefault(
+                    c => c.Id == piloto.CicloInicioId);
+
+                if (cicloInicio is null)
+                    continue;
+
+                var ciclosVigencia = ciclos
+                    .Where(c => c.FechaInicio >= cicloInicio.FechaInicio)
+                    .Take(3)
+                    .ToList();
 
                 resultado.Add(new PilotoListResponseDto
                 {
@@ -114,9 +111,13 @@ public class PilotoRepository : IPilotoRepository
                     CicloInicio = piloto.CicloInicio,
                     FechaCreacion = piloto.FechaCreacion,
                     Activo = piloto.Activo,
-                    EstadoVigencia = CalcularEstadoVigencia(
-                        cicloVigente.Id,
-                        ciclosVigencia),
+
+                    EstadoVigencia = cicloVigente is null
+                        ? "Sin ciclo vigente"
+                        : CalcularEstadoVigencia(
+                            cicloVigente.Id,
+                            ciclosVigencia),
+
                     TotalPropuestasRelacionadas =
                         piloto.TotalPropuestasRelacionadas
                 });

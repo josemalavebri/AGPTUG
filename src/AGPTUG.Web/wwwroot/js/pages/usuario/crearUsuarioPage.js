@@ -1,30 +1,14 @@
 import usuarioService from "../../services/usuarioService.js";
 import rolService from "../../services/rolService.js";
 
-import alertUI from "../../components/ui/alert.js";
+import usuarioFormulario from "./usuarioFormularioComponent.js";
 
-import usuarioForm from "./usuarioFormComponent.js";
+import alertUI from "../../components/ui/alert.js";
 
 import { MESSAGES } from "../../constants/messages.js";
 
-const init = async () => {
-  try {
-    usuarioForm.init(handleSubmit);
-
-    await loadRoles();
-  } catch (error) {
-    await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
-  }
-};
-
-const loadRoles = async () => {
-  const roles = await rolService.getAll();
-
-  usuarioForm.renderRoles?.(roles);
-};
-
 const handleSubmit = async (request) => {
-  usuarioForm.setLoading(true);
+  usuarioFormulario.setLoading(true);
 
   try {
     await usuarioService.create(request);
@@ -35,7 +19,25 @@ const handleSubmit = async (request) => {
   } catch (error) {
     await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
   } finally {
-    usuarioForm.setLoading(false);
+    usuarioFormulario.setLoading(false);
+  }
+};
+
+const loadRoles = async () => {
+  const roles = await rolService.getAll();
+
+  usuarioFormulario.renderRoles(roles);
+};
+
+const init = async () => {
+  try {
+    usuarioFormulario.init(handleSubmit, {
+      requirePassword: true,
+    });
+
+    await loadRoles();
+  } catch (error) {
+    await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
   }
 };
 

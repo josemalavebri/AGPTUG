@@ -1,0 +1,65 @@
+@model bool
+
+<input type="hidden" id="usuarioId" />
+
+<div class="row g-3">
+
+  <div class="col-md-6">
+    <label for="nombresInput" class="form-label">Nombres</label>
+    <input type="text" id="nombresInput" class="form-control" required />
+    <div class="invalid-feedback"></div>
+  </div>
+
+  <div class="col-md-6">
+    <label for="apellidosInput" class="form-label">Apellidos</label>
+    <input type="text" id="apellidosInput" class="form-control" required />
+    <div class="invalid-feedback"></div>
+  </div>
+
+  <div class="col-md-6">
+    <label for="cedulaInput" class="form-label">Cédula</label>
+    <input type="text" id="cedulaInput" class="form-control" required />
+    <div class="invalid-feedback"></div>
+  </div>
+
+  <div class="col-md-6">
+    <label for="correoInput" class="form-label">Correo electrónico</label>
+    <input type="email" id="correoInput" class="form-control" required />
+    <div class="invalid-feedback"></div>
+  </div>
+
+  <div class="col-md-6">
+    <label for="telefonoInput" class="form-label">Teléfono</label>
+    <input type="text" id="telefonoInput" class="form-control" />
+    <div class="invalid-feedback"></div>
+  </div>
+
+  <div class="col-md-6">
+    <label for="tipoTrabajoSelect" class="form-label">
+      Tipo de trabajo de titulación
+    </label>
+    <select id="tipoTrabajoSelect" class="form-select" required>
+      <option value="">Seleccione una opción</option>
+      <option value="1">Desarrollo</option>
+      <option value="2">Investigación</option>
+    </select>
+    <div class="invalid-feedback"></div>
+  </div>
+
+  @if (Model)
+  {
+    <div class="col-md-6" id="passwordGroup">
+      <label for="contrasenaInput" class="form-label">Contraseña</label>
+      <input type="password" id="contrasenaInput" class="form-control" autocomplete="new-password" />
+      <div class="invalid-feedback"></div>
+    </div>
+  }
+
+  <div class="col-12">
+    <label for="rolesSelect" class="form-label">Roles</label>
+    <select id="rolesSelect" class="form-select" multiple required>
+    </select>
+    <div class="invalid-feedback"></div>
+  </div>
+
+</div>

@@ -56,6 +56,15 @@ public class UsuarioService : IUsuarioService
         return usuarioActualizado;
     }
 
+    public async Task<bool> DeleteAsync(int id)
+    {
+        var usuarioExistente = await _usuarioRepository.GetByIdAsync(id);
+
+        _validator.ValidateExists(usuarioExistente);
+
+        return await _usuarioRepository.DeleteAsync(id);
+    }
+
     public async Task<bool> ExistsAsync(int id)
     {
         return await _usuarioRepository.ExistsAsync(id);

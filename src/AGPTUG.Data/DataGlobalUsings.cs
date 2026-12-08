@@ -27,6 +27,7 @@ global using AGPTUG.Data.Persistence.Entities.Pilotos;
 global using AGPTUG.Data.Persistence.Entities.Propuestas;
 global using AGPTUG.Data.Persistence.Entities.Revisiones;
 global using AGPTUG.Data.Persistence.Entities.Usuarios;
+global using AGPTUG.Data.Persistence.Extension;
 
 // AGPTUG - Models - Response
 global using AGPTUG.Models.Revisores;

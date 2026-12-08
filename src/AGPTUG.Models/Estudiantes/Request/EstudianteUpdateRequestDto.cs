@@ -20,5 +20,5 @@ public class EstudianteUpdateRequestDto
     [StringLength(15)]
     public string? Telefono { get; set; }
 
-    public bool Activo { get; set; }
+    public bool Activo { get; set; } = true;
 }

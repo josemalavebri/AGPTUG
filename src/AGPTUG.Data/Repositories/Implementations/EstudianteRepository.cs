@@ -48,6 +48,7 @@ public class EstudianteRepository : IEstudianteRepository
                     Cedula = e.Cedula,
                     Nombres = e.Nombres,
                     Apellidos = e.Apellidos,
+                    Telefono = e.Telefono ?? string.Empty,
                     Correo = e.Correo,
                     Activo = e.Activo
                 })

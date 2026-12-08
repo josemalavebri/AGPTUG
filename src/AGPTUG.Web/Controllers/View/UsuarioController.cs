@@ -12,5 +12,11 @@ public class UsuarioController : BaseViewController
         return View();
     }
 
+    public IActionResult EditarUsuario(int id)
+    {
+        ViewBag.UsuarioId = id;
+        return View();
+    }
+
 
 }

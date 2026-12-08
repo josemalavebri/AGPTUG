@@ -18,7 +18,7 @@ public class UsuariosController : BaseApiController
         return Success(usuarios);
     }
 
- 
+
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id)
     {
@@ -33,6 +33,14 @@ public class UsuariosController : BaseApiController
         var usuario = await _usuarioService.CreateAsync(request);
 
         return SuccessCreate(usuario);
+    }
+
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var eliminado = await _usuarioService.DeleteAsync(id);
+
+        return SuccessNoContent();
     }
 
     [HttpPut("{id:int}")]

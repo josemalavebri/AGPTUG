@@ -16,6 +16,10 @@ const passwordGroup = document.querySelector("#passwordGroup");
 const rolesSelect = document.querySelector("#rolesSelect");
 const saveButton = document.querySelector("#saveUsuarioButton");
 
+const defaultButtonHtml = saveButton?.innerHTML;
+
+let requirePassword = false;
+
 // ======================================================
 // ROLES
 // ======================================================
@@ -147,7 +151,7 @@ const validationRules = {
 };
 
 // ======================================================
-// ESTADOS VISUALES DE VALIDACIÓN
+// ESTADOS VISUALES
 // ======================================================
 
 const setFieldValidation = (input, error) => {
@@ -203,11 +207,11 @@ const validateRoles = () => {
   return !error;
 };
 
-const validateForm = () => {
+const validate = () => {
   let isValid = true;
 
   Object.entries(validationRules).forEach(([key, rule]) => {
-    if (key === "contrasena" && contrasenaInput.disabled) return;
+    if (key === "contrasena" && !requirePassword) return;
 
     if (!validateField(rule)) {
       isValid = false;
@@ -226,7 +230,9 @@ const validateForm = () => {
 // ======================================================
 
 const initializeLiveValidation = () => {
-  Object.values(validationRules).forEach((rule) => {
+  Object.entries(validationRules).forEach(([key, rule]) => {
+    if (key === "contrasena" && !requirePassword) return;
+
     rule.input?.addEventListener("input", () => {
       validateField(rule);
     });
@@ -240,46 +246,27 @@ const initializeLiveValidation = () => {
 };
 
 // ======================================================
-// FORMULARIO
+// CONFIGURACIÓN
 // ======================================================
 
-const reset = () => {
-  form?.reset();
+const configurePassword = (required) => {
+  requirePassword = required;
 
-  if (usuarioIdInput) usuarioIdInput.value = "";
+  if (passwordGroup) {
+    passwordGroup.classList.toggle("d-none", !required);
+  }
 
-  if (rolesSelect) rolesSelect.selectedIndex = -1;
-
-  if (contrasenaInput) contrasenaInput.value = "";
-
-  form?.querySelectorAll(".is-valid, .is-invalid").forEach((input) => {
-    input.classList.remove("is-valid", "is-invalid");
-  });
-
-  form?.querySelectorAll(".invalid-feedback").forEach((feedback) => {
-    feedback.textContent = "";
-  });
-};
-
-const configureCreateMode = () => {
-  passwordGroup?.classList.remove("d-none");
-
-  contrasenaInput.required = true;
-  contrasenaInput.disabled = false;
-};
-
-const configureEditMode = () => {
-  passwordGroup?.classList.add("d-none");
-
-  contrasenaInput.required = false;
-  contrasenaInput.disabled = true;
+  if (contrasenaInput) {
+    contrasenaInput.required = required;
+    contrasenaInput.disabled = !required;
+  }
 };
 
 // ======================================================
-// DATOS DEL FORMULARIO
+// OBTENER DATOS
 // ======================================================
 
-const getFormData = () => {
+const getData = () => {
   const request = {
     cedula: cedulaInput.value.trim(),
     nombres: nombresInput.value.trim(),
@@ -290,11 +277,103 @@ const getFormData = () => {
     rolesIds: getSelectedRoleIds(),
   };
 
-  if (!usuarioIdInput.value) {
+  if (requirePassword) {
     request.password = contrasenaInput.value;
   }
 
   return request;
+};
+
+// ======================================================
+// ESTABLECER DATOS
+// ======================================================
+
+const setData = (usuario) => {
+  if (!usuario) return;
+
+  if (usuarioIdInput) {
+    usuarioIdInput.value = usuario.id ?? "";
+  }
+
+  if (nombresInput) {
+    nombresInput.value = usuario.nombres ?? "";
+  }
+
+  if (apellidosInput) {
+    apellidosInput.value = usuario.apellidos ?? "";
+  }
+
+  if (cedulaInput) {
+    cedulaInput.value = usuario.cedula ?? "";
+  }
+
+  if (correoInput) {
+    correoInput.value = usuario.correoPersonal ?? usuario.correo ?? "";
+  }
+
+  if (telefonoInput) {
+    telefonoInput.value = usuario.telefono ?? "";
+  }
+
+  if (tipoTrabajoSelect) {
+    tipoTrabajoSelect.value = usuario.tipoTrabajoTitulacionId?.toString() ?? "";
+  }
+
+  if (contrasenaInput) {
+    contrasenaInput.value = "";
+  }
+
+  const selectedIds =
+    usuario.rolesIds ??
+    usuario.roles
+      ?.filter((role) => typeof role === "object")
+      .map((role) => Number(role.id)) ??
+    [];
+
+  if (rolesSelect) {
+    const roles = Array.from(rolesSelect.options).map((option) => ({
+      id: Number(option.value),
+      nombre: option.textContent,
+    }));
+
+    renderRoles(roles, selectedIds.map(Number));
+  }
+
+  clearValidation();
+};
+
+// ======================================================
+// LIMPIAR FORMULARIO
+// ======================================================
+
+const clearValidation = () => {
+  form?.querySelectorAll(".is-valid, .is-invalid").forEach((input) => {
+    input.classList.remove("is-valid", "is-invalid");
+  });
+
+  form?.querySelectorAll(".invalid-feedback").forEach((feedback) => {
+    feedback.textContent = "";
+  });
+};
+
+const reset = () => {
+  form?.reset();
+
+  if (usuarioIdInput) {
+    usuarioIdInput.value = "";
+  }
+
+  if (rolesSelect) {
+    Array.from(rolesSelect.options).forEach((option) => {
+      option.selected = false;
+    });
+  }
+
+  if (contrasenaInput) {
+    contrasenaInput.value = "";
+  }
+
+  clearValidation();
 };
 
 // ======================================================
@@ -306,34 +385,38 @@ const setLoading = (loading) => {
 
   saveButton.disabled = loading;
 
-  saveButton.textContent = loading ? "Guardando..." : "Guardar usuario";
+  saveButton.innerHTML = loading
+    ? '<span class="spinner-border spinner-border-sm me-2"></span>Guardando...'
+    : defaultButtonHtml;
 };
 
 // ======================================================
 // INICIALIZACIÓN
 // ======================================================
 
-const init = (onSubmit) => {
+const init = (onSubmit, options = {}) => {
   if (!form) return;
+
+  configurePassword(options.requirePassword ?? false);
 
   initializeLiveValidation();
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    if (!validateForm()) return;
+    if (!validate()) return;
 
-    const request = getFormData();
-
-    await onSubmit?.(request);
+    await onSubmit?.(getData());
   });
 };
+
 export default {
   init,
-  reset,
+  getData,
+  setData,
   renderRoles,
-  configureCreateMode,
-  configureEditMode,
   setLoading,
-  getFormData,
+  reset,
+  validate,
+  clearValidation,
 };

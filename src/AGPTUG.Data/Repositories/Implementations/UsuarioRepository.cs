@@ -10,7 +10,7 @@ public class UsuarioRepository : IUsuarioRepository
         AGPTUGDbContext context,
         IPersistenceService persistenceService,
         IPasswordHasher<Usuario> passwordHasher)
-    {   
+    {
         _context = context;
         _persistenceService = persistenceService;
         _passwordHasher = passwordHasher;
@@ -186,6 +186,23 @@ public class UsuarioRepository : IUsuarioRepository
             Correo = usuario.Persona.CorreoPersonal,
             Activo = usuario.Activo
         };
+    }
+
+    public async Task<bool> DeleteAsync(int id)
+    {
+        var usuario = await _context.Usuarios
+            .Include(u => u.Persona)
+            .FirstOrDefaultAsync(u => u.Id == id);
+
+        if (usuario is null || !usuario.Activo)
+            return false;
+
+        usuario.Activo = false;
+        usuario.Persona.Activo = false;
+
+        await _persistenceService.SaveChangesAsync();
+
+        return true;
     }
 
     public async Task<bool> ExistsAsync(int id)

@@ -5,6 +5,7 @@ const pages = {
   pageLogin: () => import("../pages/auth/login/pageLogin.js"),
   pageUsuario: () => import("../pages/usuario/usuariosPage.js"),
   pageCrearUsuario: () => import("../pages/usuario/crearUsuarioPage.js"),
+  pageEditarUsuario: () => import("../pages/usuario/editarUsuarioPage.js"),
   pageRol: () => import("../pages/rol/rolesPage.js"),
   pageEstudiante: () => import("../pages/estudiante/estudiantesPage.js"),
   pagePropuesta: () => import("../pages/propuesta/propuestasPage.js"),

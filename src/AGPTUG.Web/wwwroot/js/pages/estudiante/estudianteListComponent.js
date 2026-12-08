@@ -43,16 +43,6 @@ export function createEstudianteListComponent() {
       element.querySelector('[data-field="telefono"]').textContent =
         estudiante.telefono ?? "";
 
-      const statusElement = element.querySelector('[data-field="estado"]');
-
-      statusElement.textContent = estudiante.activo ? "Activo" : "Inactivo";
-
-      statusElement.classList.add(
-        ...(estudiante.activo
-          ? ["bg-success-subtle", "text-success"]
-          : ["bg-secondary-subtle", "text-secondary"]),
-      );
-
       fragment.appendChild(row);
     });
 
@@ -84,7 +74,7 @@ export function createEstudianteListComponent() {
   function renderLoading() {
     tableBody.innerHTML = `
       <tr>
-        <td colspan="6" class="text-center text-muted py-4">
+        <td colspan="5" class="text-center text-muted py-4">
           Cargando estudiantes...
         </td>
       </tr>

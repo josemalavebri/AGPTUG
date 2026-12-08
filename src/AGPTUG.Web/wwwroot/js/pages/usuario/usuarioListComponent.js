@@ -1,5 +1,3 @@
-// Archivo: usuarioListComponent.js
-
 import emptyStateUI from "../../components/ui/emptyState.js";
 
 const usuarioContainer = document.querySelector("#usuarioContainer");
@@ -23,7 +21,6 @@ const renderRoles = (container, roles = []) => {
 
   if (!Array.isArray(roles) || roles.length === 0) {
     const emptyRole = document.createElement("span");
-
     emptyRole.className = "text-muted small";
     emptyRole.textContent = "Sin roles asignados";
 
@@ -35,7 +32,7 @@ const renderRoles = (container, roles = []) => {
     const badge = document.createElement("span");
 
     badge.className = "badge text-bg-light border";
-    badge.textContent = typeof role === "string" ? role : role.nombre;
+    badge.textContent = typeof role === "string" ? role : (role?.nombre ?? "");
 
     rolesContainer.appendChild(badge);
   });
@@ -47,16 +44,16 @@ const createUsuarioElement = (usuario) => {
   const clone = usuarioTemplate.content.cloneNode(true);
   const usuarioElement = clone.querySelector(".usuario-item");
 
-  if (usuarioElement) {
-    usuarioElement.dataset.usuarioId = usuario.id;
-  }
+  if (!usuarioElement) return null;
 
-  const nombreCompleto = `${usuario.nombres} ${usuario.apellidos}`;
+  usuarioElement.dataset.usuarioId = usuario.id;
+
+  const nombreCompleto =
+    `${usuario.nombres ?? ""} ${usuario.apellidos ?? ""}`.trim();
 
   setContent(clone, ".usuario-name", nombreCompleto);
   setContent(clone, ".usuario-id", `ID: ${usuario.id}`);
-  setContent(clone, ".usuario-email", usuario.correo);
-
+  setContent(clone, ".usuario-email", usuario.correoPersonal ?? usuario.correo);
   setContent(clone, ".usuario-status", usuario.activo ? "Activo" : "Inactivo");
 
   renderRoles(clone, usuario.roles);
@@ -103,16 +100,21 @@ const renderUsers = (users = []) => {
   usuarioContainer.appendChild(fragment);
 };
 
-const initEvents = ({ onEdit, onDelete }) => {
-  usuarioContainer?.addEventListener("click", (event) => {
+const initEvents = ({ onEdit, onDelete } = {}) => {
+  if (!usuarioContainer) return;
+
+  usuarioContainer.addEventListener("click", (event) => {
     const button = event.target.closest("[data-action]");
 
     if (!button || !usuarioContainer.contains(button)) return;
 
     const usuarioElement = button.closest(".usuario-item");
-    const usuarioId = Number(usuarioElement?.dataset.usuarioId);
 
-    if (!usuarioId) return;
+    if (!usuarioElement) return;
+
+    const usuarioId = Number(usuarioElement.dataset.usuarioId);
+
+    if (!Number.isInteger(usuarioId) || usuarioId <= 0) return;
 
     switch (button.dataset.action) {
       case "edit":

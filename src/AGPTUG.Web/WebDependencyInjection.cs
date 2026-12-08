@@ -58,17 +58,27 @@ public static class WebDependencyInjection
         {
             options.AddPolicy(AppPolicies.SoloAdministrador, policy =>
             {
-                policy.RequireRole("Administrador");
+                policy.RequireRole("Administrador", "Dev");
             });
 
             options.AddPolicy(AppPolicies.AdministradorCoordinador, policy =>
             {
-                policy.RequireRole("Administrador", "Coordinador");
+                policy.RequireRole("Administrador", "Coordinador", "Dev");
+            });
+
+            options.AddPolicy(AppPolicies.SoloCoordinador, policy =>
+            {
+                policy.RequireRole("Coordinador", "Dev");
             });
 
             options.AddPolicy(AppPolicies.SoloRevisor, policy =>
             {
-                policy.RequireRole("Revisor");
+                policy.RequireRole("Revisor", "Dev");
+            });
+
+            options.AddPolicy(AppPolicies.SoloDesarrollador, policy =>
+            {
+                policy.RequireRole("Dev");
             });
 
             options.AddPolicy(AppPolicies.UsuarioAutenticado, policy =>

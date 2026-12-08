@@ -13,5 +13,7 @@ public interface IUsuarioRepository
         int id,
         UsuarioUpdateRequestDto request);
 
+    Task<bool> DeleteAsync(int id);
+    
     Task<bool> ExistsAsync(int id);
 }

@@ -1,3 +1,4 @@
+
 namespace AGPTUG.Data.Persistence.Context;
 
 public class AGPTUGDbContext : DbContext
@@ -52,5 +53,7 @@ public class AGPTUGDbContext : DbContext
         modelBuilder.ApplyConfigurationsFromAssembly(
             typeof(AGPTUGDbContext).Assembly
         );
+        modelBuilder.ApplyGlobalQueryFilters();
+
     }
 }

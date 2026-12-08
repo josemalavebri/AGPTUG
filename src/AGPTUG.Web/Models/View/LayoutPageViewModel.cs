@@ -8,8 +8,10 @@ public class LayoutPageViewModel
     public string UserName { get; init; } = "Usuario";
     public string UserRole { get; init; } = "Usuario";
 
+    public bool EsAdministrador { get; init; }
     public bool EsCoordinador { get; init; }
     public bool EsRevisor { get; init; }
+    public bool EsDev { get; init; }
 
     public bool IsActive(string controller, string action)
     {
