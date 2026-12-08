@@ -19,4 +19,5 @@ public class PropuestaListResponseDto
     public int NumeroVersionActual { get; set; }
 
     public List<PropuestaParticipanteResponseDto> Participantes { get; set; } = [];
-}
+
+}   

@@ -1,34 +1,57 @@
-<section class="card border-0 shadow-sm h-100">
-  <div class="card-body">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-      <h6 class="fw-semibold mb-0">
-        <i class="bi bi-file-earmark-text me-2 text-primary"></i>
-        Propuesta
-      </h6>
+<div class="table-responsive">
 
-      <span id="propuestaEstado" class="badge"></span>
-    </div>
+  <table class="table table-sm table-bordered align-middle mb-0">
 
-    <div class="row g-3">
-      <div class="col-sm-4">
-        <div class="small text-muted mb-1">Código</div>
-        <div id="propuestaId" class="fw-medium">—</div>
-      </div>
+    <tbody>
 
-      <div class="col-sm-4">
-        <div class="small text-muted mb-1">Ciclo académico</div>
-        <div id="propuestaCiclo" class="small">—</div>
-      </div>
+      <tr>
+        <th class="table-light" style="width: 25%">
+          Código
+        </th>
 
-      <div class="col-sm-4">
-        <div class="small text-muted mb-1">Fecha de registro</div>
-        <div id="propuestaFechaRegistro" class="small">—</div>
-      </div>
+        <td id="propuestaId">
+          —
+        </td>
 
-      <div class="col-sm-4">
-        <div class="small text-muted mb-1">Piloto</div>
-        <div id="propuestaPiloto" class="small">—</div>
-      </div>
-    </div>
-  </div>
-</section>
+        <th class="table-light" style="width: 25%">
+          Ciclo académico
+        </th>
+
+        <td id="propuestaCiclo">
+          —
+        </td>
+      </tr>
+
+      <tr>
+        <th class="table-light">
+          Fecha de registro
+        </th>
+
+        <td id="propuestaFechaRegistro">
+          —
+        </td>
+
+        <th class="table-light">
+          Piloto antecedente
+        </th>
+
+        <td id="propuestaPiloto">
+          —
+        </td>
+      </tr>
+
+      <tr>
+        <th class="table-light">
+          Estado
+        </th>
+
+        <td colspan="3">
+          <span id="propuestaEstado" class="badge"></span>
+        </td>
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>

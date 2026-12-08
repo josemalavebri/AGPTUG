@@ -1,0 +1,74 @@
+<div class="modal fade" id="revisionModal" tabindex="-1" aria-labelledby="revisionModalTitle" aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+
+    <div class="modal-content">
+
+      <form id="revisionForm">
+
+        <!-- ENCABEZADO -->
+
+        <div class="modal-header">
+
+          <div>
+            <h5 class="modal-title fw-semibold" id="revisionModalTitle">
+              Registrar decisión
+            </h5>
+
+            <p class="text-muted small mb-0" id="revisionModalDescription">
+              Registra una observación para esta revisión.
+            </p>
+          </div>
+
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar">
+          </button>
+
+        </div>
+
+        <!-- CONTENIDO -->
+
+        <div class="modal-body">
+
+          <input type="hidden" id="revisionAction">
+
+          <partial name="Partials/Detalle/_ModalVersionPropuesta" />
+
+          <partial name="Partials/Detalle/_ModalObservacion" />
+
+          <div id="revisionModalError" class="alert alert-danger d-none mb-0" role="alert">
+          </div>
+
+        </div>
+
+        <!-- ACCIONES DEL MODAL -->
+
+        <div class="modal-footer">
+
+          <button type="button" id="approvalBackButton" class="btn btn-outline-secondary btn-sm d-none">
+
+            <i class="bi bi-arrow-left me-1"></i>
+            Volver al formulario
+
+          </button>
+
+          <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">
+            Cancelar
+          </button>
+
+          <button type="button" id="approvalContinueButton" class="btn btn-primary btn-sm d-none">
+            Confirmar formulario
+          </button>
+
+          <button type="submit" id="revisionSubmitButton" class="btn btn-primary btn-sm">
+            Confirmar decisión
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>

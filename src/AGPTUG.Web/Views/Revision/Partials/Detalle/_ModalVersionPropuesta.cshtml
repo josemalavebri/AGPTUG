@@ -1,0 +1,154 @@
+<section id="approvalVersionStep" class="d-none">
+
+  <div class="alert alert-light border small">
+    Completa la información que tendrá la versión definitiva
+    de la propuesta. Los datos se muestran precargados para
+    facilitar su corrección.
+  </div>
+
+  <h6 class="fw-semibold mb-3">
+    Investigación
+  </h6>
+
+  <div class="row g-3">
+
+    <div class="col-md-6">
+
+      <label for="approvalLinea" class="form-label small fw-semibold">
+        Línea de investigación *
+      </label>
+
+      <select id="approvalLinea" name="lineaInvestigacion" class="form-select form-select-sm" required>
+
+        <option value="">Seleccione una línea</option>
+        <option value="Desarrollo">Desarrollo</option>
+        <option value="Investigación">Investigación</option>
+
+      </select>
+
+    </div>
+
+    <div class="col-md-6">
+
+      <label for="approvalSublinea" class="form-label small fw-semibold">
+        Sublínea de investigación *
+      </label>
+
+      <select id="approvalSublinea" name="sublineaInvestigacion" class="form-select form-select-sm" required>
+
+        <option value="">Seleccione una sublínea</option>
+
+        <option value="Ingeniería de software">
+          Ingeniería de software
+        </option>
+
+        <option value="Tecnologías de información">
+          Tecnologías de información
+        </option>
+
+        <option value="Inteligencia artificial">
+          Inteligencia artificial
+        </option>
+
+      </select>
+
+    </div>
+
+  </div>
+
+  <hr class="my-3">
+
+  <h6 class="fw-semibold mb-3">
+    Información de la propuesta
+  </h6>
+
+  <div class="mb-3">
+
+    <label for="approvalTitulo" class="form-label small fw-semibold">
+      Título *
+    </label>
+
+    <input id="approvalTitulo" name="titulo" class="form-control form-control-sm" required>
+
+  </div>
+
+  <div class="mb-3">
+
+    <label for="approvalObjetivoGeneral" class="form-label small fw-semibold">
+      Objetivo general *
+    </label>
+
+    <textarea id="approvalObjetivoGeneral" name="objetivoGeneral" class="form-control form-control-sm" rows="3"
+              required></textarea>
+
+  </div>
+
+  <div class="mb-3">
+
+    <label for="approvalObjetivosEspecificos" class="form-label small fw-semibold">
+      Objetivos específicos *
+    </label>
+
+    <textarea id="approvalObjetivosEspecificos" name="objetivosEspecificos" class="form-control form-control-sm"
+              rows="4" required></textarea>
+
+  </div>
+
+  <div class="mb-3">
+
+    <label for="approvalAlcance" class="form-label small fw-semibold">
+      Alcance *
+    </label>
+
+    <textarea id="approvalAlcance" name="alcance" class="form-control form-control-sm" rows="3" required></textarea>
+
+  </div>
+
+  <hr class="my-3">
+
+  <h6 class="fw-semibold mb-3">
+    Documento
+  </h6>
+
+  <div class="d-flex justify-content-between align-items-center
+    gap-2 border rounded p-3 mb-3">
+
+    <div class="d-flex align-items-center gap-2">
+
+      <i class="bi bi-file-earmark-pdf text-danger fs-4"></i>
+
+      <div>
+
+        <div id="approvalDocumentoActual" class="small fw-medium">
+          No hay documento adjunto
+        </div>
+
+        <div class="text-muted" style="font-size: .75rem">
+          Documento actual
+        </div>
+
+      </div>
+
+    </div>
+
+    <button type="button" id="approvalDownloadButton" class="btn btn-outline-secondary btn-sm" disabled
+            title="Descarga disponible próximamente">
+
+      <i class="bi bi-download me-1"></i>
+      Descargar
+
+    </button>
+
+  </div>
+
+  <div class="mb-2">
+
+    <label for="approvalNuevoDocumento" class="form-label small fw-semibold">
+      Reemplazar documento
+    </label>
+
+    <input id="approvalNuevoDocumento" name="documento" type="file" class="form-control form-control-sm">
+
+  </div>
+
+</section>

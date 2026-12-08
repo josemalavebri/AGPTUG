@@ -1,322 +1,75 @@
-
 @{
-    ViewData["Title"] = "Detalle de revisión";
+  ViewData["Title"] = "Detalle de revisión";
 }
 
 <div id="app" data-page="pageRevisionesDetalle">
 
-    <main id="detalle-revision"
-          class="container-fluid py-4"
-          data-asignacion-id="@ViewBag.AsignacionId">
+  <main id="detalle-revision" class="container-fluid py-4" data-asignacion-id="@ViewBag.AsignacionId">
 
-        <header class="d-flex justify-content-between align-items-center mb-4">
-            <div>
-                <h4 class="fw-semibold mb-1">Detalle de revisión</h4>
-                <p class="text-muted small mb-0">
-                    Consulta la propuesta y gestiona su revisión.
-                </p>
-            </div>
+    <!-- ENCABEZADO -->
 
-            <a asp-controller="Revision"
-               asp-action="Index"
-               class="btn btn-sm btn-outline-secondary">
-                <i class="bi bi-arrow-left me-1"></i>
-                Volver
-            </a>
-        </header>
+    <header class="d-flex justify-content-between align-items-center mb-4">
 
-        <div id="detalleLoading" class="text-center py-5">
-            <div class="spinner-border spinner-border-sm text-primary" role="status">
-                <span class="visually-hidden">Cargando...</span>
-            </div>
-            <p class="text-muted small mt-2 mb-0">
-                Cargando información...
-            </p>
-        </div>
+      <div>
+        <h4 class="fw-semibold mb-1">
+          Detalle de revisión
+        </h4>
 
-        <div id="detalleError" class="alert alert-danger d-none" role="alert">
-        </div>
+        <p class="text-muted small mb-0">
+          Consulta la propuesta y gestiona su revisión.
+        </p>
+      </div>
 
-        <div id="detalleContent" class="d-none">
+      <a asp-controller="Revision" asp-action="Index" class="btn btn-sm btn-outline-secondary">
 
-            <div class="row g-3 mb-3">
-                <div class="col-lg-5">
-                    <partial name="Partials/Detalle/_DetalleAsignacion" />
-                </div>
+        <i class="bi bi-arrow-left me-1"></i>
+        Volver
 
-                <div class="col-lg-7">
-                    <partial name="Partials/Detalle/_DetallePropuesta" />
-                </div>
-            </div>
+      </a>
 
-            <partial name="Partials/Detalle/_DetalleParticipantes" />
+    </header>
 
-            <partial name="Partials/Detalle/_DetalleVersiones" />
+    <!-- CARGA -->
 
-            <partial name="Partials/Detalle/_DetalleHistorial" />
+    <div id="detalleLoading" class="text-center py-5">
 
-        </div>
-    </main>
+      <div class="spinner-border spinner-border-sm text-primary" role="status">
 
-    <!-- Modal de revisión -->
-    <div class="modal fade"
-         id="revisionModal"
-         tabindex="-1"
-         aria-labelledby="revisionModalTitle"
-         aria-hidden="true">
+        <span class="visually-hidden">
+          Cargando...
+        </span>
 
-        <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content">
+      </div>
 
-                <form id="revisionForm">
+      <p class="text-muted small mt-2 mb-0">
+        Cargando información...
+      </p>
 
-                    <div class="modal-header">
-                        <div>
-                            <h5 class="modal-title fw-semibold" id="revisionModalTitle">
-                                Registrar decisión
-                            </h5>
-
-                            <p class="text-muted small mb-0" id="revisionModalDescription">
-                                Registra una observación para esta revisión.
-                            </p>
-                        </div>
-
-                        <button type="button"
-                                class="btn-close"
-                                data-bs-dismiss="modal"
-                                aria-label="Cerrar">
-                        </button>
-                    </div>
-
-                    <div class="modal-body">
-
-                        <input type="hidden" id="revisionAction">
-
-                        <!-- ETAPA 1: formulario de versión 2 -->
-                        <section id="approvalVersionStep" class="d-none">
-
-                            <div class="alert alert-light border small">
-                                Completa la información que tendrá la versión definitiva
-                                de la propuesta. Los datos se muestran precargados para
-                                facilitar su corrección.
-                            </div>
-
-                            <h6 class="fw-semibold mb-3">Investigación</h6>
-
-                            <div class="row g-3">
-                                <div class="col-md-6">
-                                    <label for="approvalLinea"
-                                           class="form-label small fw-semibold">
-                                        Línea de investigación *
-                                    </label>
-
-                                    <select id="approvalLinea"
-                                            name="lineaInvestigacion"
-                                            class="form-select form-select-sm"
-                                            required>
-                                        <option value="">Seleccione una línea</option>
-                                        <option value="Desarrollo">Desarrollo</option>
-                                        <option value="Investigación">Investigación</option>
-                                    </select>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label for="approvalSublinea"
-                                           class="form-label small fw-semibold">
-                                        Sublínea de investigación *
-                                    </label>
-
-                                    <select id="approvalSublinea"
-                                            name="sublineaInvestigacion"
-                                            class="form-select form-select-sm"
-                                            required>
-                                        <option value="">Seleccione una sublínea</option>
-                                        <option value="Ingeniería de software">
-                                            Ingeniería de software
-                                        </option>
-                                        <option value="Tecnologías de información">
-                                            Tecnologías de información
-                                        </option>
-                                        <option value="Inteligencia artificial">
-                                            Inteligencia artificial
-                                        </option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <hr class="my-3">
-
-                            <h6 class="fw-semibold mb-3">
-                                Información de la propuesta
-                            </h6>
-
-                            <div class="mb-3">
-                                <label for="approvalTitulo"
-                                       class="form-label small fw-semibold">
-                                    Título *
-                                </label>
-
-                                <input id="approvalTitulo"
-                                       name="titulo"
-                                       class="form-control form-control-sm"
-                                       required>
-                            </div>
-
-                            <div class="mb-3">
-                                <label for="approvalObjetivoGeneral"
-                                       class="form-label small fw-semibold">
-                                    Objetivo general *
-                                </label>
-
-                                <textarea id="approvalObjetivoGeneral"
-                                          name="objetivoGeneral"
-                                          class="form-control form-control-sm"
-                                          rows="3"
-                                          required></textarea>
-                            </div>
-
-                            <div class="mb-3">
-                                <label for="approvalObjetivosEspecificos"
-                                       class="form-label small fw-semibold">
-                                    Objetivos específicos *
-                                </label>
-
-                                <textarea id="approvalObjetivosEspecificos"
-                                          name="objetivosEspecificos"
-                                          class="form-control form-control-sm"
-                                          rows="4"
-                                          required></textarea>
-                            </div>
-
-                            <div class="mb-3">
-                                <label for="approvalAlcance"
-                                       class="form-label small fw-semibold">
-                                    Alcance *
-                                </label>
-
-                                <textarea id="approvalAlcance"
-                                          name="alcance"
-                                          class="form-control form-control-sm"
-                                          rows="3"
-                                          required></textarea>
-                            </div>
-
-                            <hr class="my-3">
-
-                            <h6 class="fw-semibold mb-3">Documento</h6>
-
-                            <div class="d-flex justify-content-between align-items-center gap-2 border rounded-3 p-2 mb-3">
-                                <div class="d-flex align-items-center gap-2">
-                                    <i class="bi bi-file-earmark-pdf text-danger fs-4"></i>
-
-                                    <div>
-                                        <div id="approvalDocumentoActual"
-                                             class="small fw-medium">
-                                            No hay documento adjunto
-                                        </div>
-
-                                        <div class="text-muted" style="font-size: .75rem">
-                                            Documento actual
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <button type="button"
-                                        id="approvalDownloadButton"
-                                        class="btn btn-outline-secondary btn-sm"
-                                        disabled
-                                        title="Descarga disponible próximamente">
-                                    <i class="bi bi-download me-1"></i>
-                                    Descargar
-                                </button>
-                            </div>
-
-                            <div class="mb-2">
-                                <label for="approvalNuevoDocumento"
-                                       class="form-label small fw-semibold">
-                                    Reemplazar documento
-                                </label>
-
-                                <input id="approvalNuevoDocumento"
-                                       name="documento"
-                                       type="file"
-                                       class="form-control form-control-sm">
-                            </div>
-
-                        </section>
-
-                        <!-- ETAPA 2: observación -->
-                        <section id="approvalObservationStep" class="d-none">
-
-                            <div id="approvalSummary"
-                                 class="alert alert-light border small d-none">
-
-                                <div class="fw-semibold mb-1">
-                                    Versión 2 preparada
-                                </div>
-
-                                <div id="approvalSummaryTitle"></div>
-                            </div>
-
-                            <div class="mb-3">
-                                <label for="revisionObservacion"
-                                       class="form-label fw-medium">
-                                    Observaciones *
-                                </label>
-
-                                <textarea id="revisionObservacion"
-                                          class="form-control"
-                                          rows="5"
-                                          maxlength="4000"
-                                          placeholder="Escribe las observaciones de la revisión..."
-                                          required></textarea>
-
-                                <div class="form-text">
-                                    Describe claramente la decisión y sus motivos.
-                                </div>
-                            </div>
-
-                        </section>
-
-                        <div id="revisionModalError"
-                             class="alert alert-danger d-none mb-0"
-                             role="alert">
-                        </div>
-
-                    </div>
-
-                    <div class="modal-footer">
-
-                        <button type="button"
-                                id="approvalBackButton"
-                                class="btn btn-outline-secondary btn-sm d-none">
-                            <i class="bi bi-arrow-left me-1"></i>
-                            Volver al formulario
-                        </button>
-
-                        <button type="button"
-                                class="btn btn-outline-secondary btn-sm"
-                                data-bs-dismiss="modal">
-                            Cancelar
-                        </button>
-
-                        <button type="button"
-                                id="approvalContinueButton"
-                                class="btn btn-primary btn-sm d-none">
-                            Confirmar formulario
-                        </button>
-
-                        <button type="submit"
-                                id="revisionSubmitButton"
-                                class="btn btn-primary btn-sm">
-                            Confirmar decisión
-                        </button>
-
-                    </div>
-
-                </form>
-            </div>
-        </div>
     </div>
+
+    <!-- ERROR -->
+
+    <div id="detalleError" class="alert alert-danger d-none" role="alert">
+    </div>
+
+    <!-- CONTENIDO -->
+
+    <div id="detalleContent" class="d-none">
+
+      <!-- INFORMACIÓN ACADÉMICA -->
+
+      <partial name="Partials/Detalle/_DetalleAcordeon" />
+
+      <!-- GESTIÓN DE REVISIÓN -->
+
+      <partial name="Partials/Detalle/_DetalleGestionRevision" />
+
+    </div>
+
+  </main>
+
+  <!-- MODAL DE REVISIÓN -->
+
+  <partial name="Partials/Detalle/_ModalRevision" />
 
 </div>

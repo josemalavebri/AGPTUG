@@ -1,0 +1,36 @@
+<template id="assignmentItemTemplate">
+
+  <tr>
+    <td>
+      <div class="fw-semibold" data-field="titulo"></div>
+      <small class="text-muted">
+        Versión <span data-field="numeroVersion"></span>
+      </small>
+    </td>
+    <td>
+      <div data-field="estudiantes"></div>
+    </td>
+    <td>
+      <span data-field="fechaRegistro"></span>
+    </td>
+    <td>
+      <span data-field="docenteRevisor"></span>
+    </td>
+    <td>
+      <span data-field="estadoAsignacion"></span>
+    </td>
+    <td>
+      <span data-field="estadoRevision"></span>
+    </td>
+
+    <td class="text-end pe-4">
+      <div class="d-flex justify-content-end gap-2">
+        <a data-field="detalleLink" class="btn btn-sm btn-outline-primary" title="Ver detalle">
+          <i class="bi bi-eye"></i>
+          Ver detalle
+        </a>
+      </div>
+    </td>
+  </tr>
+
+</template>
