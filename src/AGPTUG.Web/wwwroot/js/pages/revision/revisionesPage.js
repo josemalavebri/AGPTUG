@@ -16,10 +16,17 @@ const confirmButton = document.querySelector("#confirmRevisionState");
 const modalTitle = document.querySelector("#revisionStateModalLabel");
 const modalDescription = document.querySelector("#revisionStateDescription");
 
+const approvalModalElement = document.querySelector("#approvalVersionModal");
+
 const modal = bootstrap.Modal.getOrCreateInstance(revisionModalElement);
+
+const approvalModal = approvalModalElement
+  ? bootstrap.Modal.getOrCreateInstance(approvalModalElement)
+  : null;
 
 let revisiones = [];
 let revisionSeleccionada = null;
+let revisionPendienteAprobacion = null;
 
 const estadosRevision = {
   1: {
@@ -64,6 +71,9 @@ const openStateModal = (revision, estadoRevisionId) => {
     estadoRevisionId,
   };
 
+  // Guardamos la revisión completa para utilizarla después.
+  revisionPendienteAprobacion = estadoRevisionId === 5 ? revision : null;
+
   modalTitle.textContent = estado.titulo;
   modalDescription.textContent = estado.descripcion;
 
@@ -78,14 +88,45 @@ const openStateModal = (revision, estadoRevisionId) => {
   modal.show();
 };
 
+const openApprovalVersionModal = (revision) => {
+  if (!approvalModal) {
+    console.error("No se encontró el modal approvalVersionModal.");
+    return;
+  }
+
+  /*
+   * Aquí se debe precargar el formulario con los datos
+   * completos de VersionPropuesta.
+   *
+   * Por ahora el listado solo contiene los datos básicos.
+   * La carga completa se integrará cuando se disponga
+   * del endpoint de detalle de versión.
+   */
+
+  const propuestaIdInput = document.querySelector("#approvalPropuestaId");
+  const versionActualInput = document.querySelector("#approvalVersionActualId");
+
+  if (propuestaIdInput) {
+    propuestaIdInput.value = revision.propuestaId ?? "";
+  }
+
+  if (versionActualInput) {
+    versionActualInput.value = revision.versionPropuestaId ?? "";
+  }
+
+  approvalModal.show();
+};
+
 const clearModal = () => {
   revisionSeleccionada = null;
+
   observationInput.value = "";
   observationError.classList.add("d-none");
   characterCount.textContent = "0 / 1000";
 
   confirmButton.disabled = false;
   confirmButton.textContent = "Confirmar";
+  confirmButton.className = "btn";
 };
 
 const registerRevision = async () => {
@@ -111,8 +152,9 @@ const registerRevision = async () => {
 
   try {
     confirmButton.disabled = true;
+
     confirmButton.innerHTML = `
-      <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+      <span class="spinner-border spinner-border-sm me-1"></span>
       Guardando...
     `;
 
@@ -122,7 +164,32 @@ const registerRevision = async () => {
       await revisionService.create(asignacionId, request);
     }
 
+    const debeAbrirAprobacion = estadoRevisionId === 5;
+    const revisionAprobada = revisionPendienteAprobacion;
+
+    if (debeAbrirAprobacion && revisionAprobada) {
+      // Esperar a que Bootstrap termine de cerrar el modal actual.
+      revisionModalElement.addEventListener(
+        "hidden.bs.modal",
+        () => {
+          clearModal();
+
+          // Abrir inmediatamente el formulario de aprobación.
+          openApprovalVersionModal(revisionAprobada);
+        },
+        { once: true },
+      );
+
+      modal.hide();
+
+      // Actualizar la tabla sin retrasar la apertura del formulario.
+      loadRevisiones();
+
+      return;
+    }
+
     modal.hide();
+
     await loadRevisiones();
 
     await alertUI.success("La revisión se registró correctamente.");

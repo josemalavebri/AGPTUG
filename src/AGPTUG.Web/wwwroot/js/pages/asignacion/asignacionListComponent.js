@@ -113,7 +113,8 @@ export function createAsignacionListComponent({ onAssign }) {
       badge.classList.add("bg-danger-subtle", "text-danger");
     } else if (
       normalized.includes("observ") ||
-      normalized.includes("pendient")
+      normalized.includes("pendient") ||
+      normalized.includes("cambio")
     ) {
       badge.classList.add("bg-warning-subtle", "text-warning-emphasis");
     } else {
@@ -148,10 +149,16 @@ export function createAsignacionListComponent({ onAssign }) {
     }
 
     // CAMBIO SUGERIDO
+    // Permite seleccionar un nuevo revisor.
     if (estadoId === 3) {
       button.classList.add("btn-outline-warning");
-      button.disabled = true;
-      button.textContent = "Cambio sugerido";
+
+      button.innerHTML =
+        '<i class="bi bi-arrow-repeat me-1"></i> Cambiar revisor';
+
+      button.addEventListener("click", () => {
+        onAssign(propuesta);
+      });
 
       return button;
     }
@@ -166,6 +173,7 @@ export function createAsignacionListComponent({ onAssign }) {
       return button;
     }
 
+    // OTROS ESTADOS
     button.classList.add("btn-outline-secondary");
     button.disabled = true;
     button.textContent = "No disponible";

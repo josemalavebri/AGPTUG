@@ -23,7 +23,7 @@ public class RevisionesController : BaseApiController
     [HttpGet("usuarios")]
     public async Task<IActionResult> GetAllUsuariosRevisiones()
     {
-        var usuarioId = 4;
+        var usuarioId = 7;
 
         var revisiones = await _revisionService
             .GetAllByUsuarioAsync(usuarioId);
