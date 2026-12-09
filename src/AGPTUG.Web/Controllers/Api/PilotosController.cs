@@ -10,39 +10,21 @@ public class PilotosController : BaseApiController
         _pilotoService = pilotoService;
     }
 
-    [HttpGet]
-    public async Task<IActionResult> GetAll(
-        [FromQuery] PilotoQueryDto query)
-    {
-        var pilotos = await _pilotoService.GetAllAsync(query);
-
-        return Success(pilotos);
-    }
-
-    [HttpGet("{id:int}")]
-    public async Task<IActionResult> GetById(int id)
-    {
-        var piloto = await _pilotoService.GetByIdAsync(id);
-
-        return Success(piloto);
-    }
-
     [HttpGet("coordinacion")]
-    public async Task<IActionResult> GetAllCoordinacion()
+    public async Task<IActionResult> GetAll()
     {
-        var pilotos = await _pilotoService.GetAllCoordinacionAsync();
+        var pilotos = await _pilotoService.GetAllAsync();
 
         return Success(pilotos);
     }
 
     [HttpGet("coordinacion/{id:int}")]
-    public async Task<IActionResult> GetDetailCoordinacion(int id)
+    public async Task<IActionResult> GetDetail(int id)
     {
-        var piloto = await _pilotoService.GetDetailCoordinacionAsync(id);
+        var piloto = await _pilotoService.GetDetailAsync(id);
 
         return Success(piloto);
     }
-    
 
     [HttpPost]
     public async Task<IActionResult> Create(

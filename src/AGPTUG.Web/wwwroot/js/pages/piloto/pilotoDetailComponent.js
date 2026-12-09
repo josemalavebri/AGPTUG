@@ -1,164 +1,496 @@
 const modalElement = document.querySelector("#pilotoDetalleModal");
 
-const subtitle = document.querySelector("#pilotoDetalleSubtitle");
-const titulo = document.querySelector("#detalleTitulo");
-const versionId = document.querySelector("#detalleVersionId");
-const numeroVersion = document.querySelector("#detalleNumeroVersion");
-const fechaCreacion = document.querySelector("#detalleFechaCreacion");
-const cicloInicio = document.querySelector("#detalleCicloInicio");
-const activo = document.querySelector("#detalleActivo");
-const vigencia = document.querySelector("#detalleVigencia");
+let modalInstance = null;
 
-const ciclosContainer = document.querySelector("#ciclosVigenciaContainer");
-const propuestasContainer = document.querySelector(
-  "#propuestasRelacionadasContainer",
-);
-const propuestasCount = document.querySelector("#propuestasRelacionadasCount");
-const propuestasEmpty = document.querySelector("#propuestasRelacionadasEmpty");
+const setText = (selector, value, fallback = "No disponible") => {
+  const element = document.querySelector(selector);
 
-let modal = null;
+  if (element) {
+    element.textContent = value ?? fallback;
+  }
+};
 
-const formatDate = (value) => {
-  if (!value) return "—";
+const createElement = (tag, className = "", text = null) => {
+  const element = document.createElement(tag);
 
-  const date = new Date(value);
+  if (className) {
+    element.className = className;
+  }
 
-  if (Number.isNaN(date.getTime())) return "—";
+  if (text !== null && text !== undefined) {
+    element.textContent = text;
+  }
+
+  return element;
+};
+
+const formatDate = (date) => {
+  if (!date) return "No disponible";
 
   return new Intl.DateTimeFormat("es-EC", {
     day: "2-digit",
-    month: "long",
+    month: "short",
     year: "numeric",
-  }).format(date);
+  }).format(new Date(date));
 };
 
-const setText = (element, value) => {
-  if (element) element.textContent = value ?? "—";
+const formatDateTime = (date) => {
+  if (!date) return "No disponible";
+
+  return new Intl.DateTimeFormat("es-EC", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date(date));
 };
 
-const setBadge = (element, value, classes) => {
+const configureBadge = (element, value, classes) => {
   if (!element) return;
 
-  element.className = `badge ${classes[value] ?? "text-bg-secondary"}`;
-  element.textContent = value;
+  element.classList.remove(
+    "text-bg-success",
+    "text-bg-warning",
+    "text-bg-danger",
+    "text-bg-secondary",
+    "text-bg-primary",
+    "text-bg-info",
+  );
+
+  element.textContent = value ?? "No disponible";
+  element.classList.add(classes[value] ?? "text-bg-secondary");
+};
+
+const setBadge = (selector, value, classes) => {
+  configureBadge(document.querySelector(selector), value, classes);
+};
+
+const estadoVigenciaClasses = {
+  Vigente: "text-bg-success",
+  "Por vencer": "text-bg-warning",
+  Vencido: "text-bg-danger",
+  "Sin ciclo vigente": "text-bg-secondary",
+};
+
+const estadoRevisionClasses = {
+  1: "text-bg-secondary",
+  2: "text-bg-primary",
+  3: "text-bg-warning",
+  4: "text-bg-warning",
+  5: "text-bg-success",
+  6: "text-bg-danger",
 };
 
 const renderCiclos = (ciclos = []) => {
-  ciclosContainer.replaceChildren();
+  const container = document.querySelector("#ciclosVigenciaContainer");
 
-  ciclos.forEach((ciclo, index) => {
-    const column = document.createElement("div");
-    column.className = "col-md-4";
+  if (!container) return;
 
-    const card = document.createElement("div");
-    card.className = "card h-100";
+  container.replaceChildren();
 
-    const body = document.createElement("div");
-    body.className = "card-body";
+  if (!ciclos.length) {
+    container.append(
+      createElement(
+        "p",
+        "text-muted small mb-0",
+        "No hay ciclos de vigencia registrados.",
+      ),
+    );
+    return;
+  }
 
-    const heading = document.createElement("div");
-    heading.className =
-      "d-flex justify-content-between align-items-center mb-2";
+  ciclos.forEach((ciclo) => {
+    const card = createElement("div", "col-md-4");
 
-    const name = document.createElement("span");
-    name.className = "fw-semibold";
-    name.textContent = ciclo.nombre;
+    const content = createElement("div", "border rounded p-3 h-100");
 
-    const badge = document.createElement("span");
-    badge.className = `badge ${
-      ciclo.esCicloVigente ? "text-bg-primary" : "text-bg-light border"
-    }`;
-    badge.textContent = ciclo.esCicloVigente ? "Actual" : `Ciclo ${index + 1}`;
+    const header = createElement(
+      "div",
+      "d-flex align-items-center justify-content-between gap-2 mb-2",
+    );
 
-    const dates = document.createElement("p");
-    dates.className = "small text-muted mb-0";
-    dates.textContent = `${ciclo.fechaInicio} — ${ciclo.fechaFin}`;
+    header.append(createElement("span", "fw-semibold small", ciclo.nombre));
 
-    heading.append(name, badge);
-    body.append(heading, dates);
-    card.append(body);
-    column.append(card);
-    ciclosContainer.append(column);
+    if (ciclo.esCicloVigente) {
+      const badge = createElement("span", "badge text-bg-success", "Actual");
+
+      header.append(badge);
+    }
+
+    const dates = createElement("div", "small text-muted");
+
+    dates.append(
+      createElement("div", "", `Inicio: ${formatDate(ciclo.fechaInicio)}`),
+      createElement("div", "", `Fin: ${formatDate(ciclo.fechaFin)}`),
+    );
+
+    content.append(header, dates);
+    card.append(content);
+    container.append(card);
   });
 };
 
-const renderPropuestas = (propuestas = []) => {
-  propuestasContainer.replaceChildren();
+const renderObservaciones = (observaciones = []) => {
+  const container = createElement("div", "mt-3");
 
-  propuestasCount.textContent = `${propuestas.length} ${propuestas.length === 1 ? "propuesta" : "propuestas"}`;
+  const title = createElement("h6", "small fw-semibold mb-2", "Observaciones");
 
-  propuestasEmpty.classList.toggle("d-none", propuestas.length > 0);
+  container.append(title);
 
-  propuestas.forEach((propuesta) => {
-    const row = document.createElement("tr");
+  if (!observaciones.length) {
+    container.append(
+      createElement(
+        "p",
+        "text-muted small mb-0",
+        "No hay observaciones registradas.",
+      ),
+    );
 
-    const values = [
-      propuesta.titulo,
-      propuesta.numeroVersion ? `Versión ${propuesta.numeroVersion}` : "—",
-      propuesta.cicloAcademico,
-      formatDate(propuesta.fechaRegistro),
-    ];
+    return container;
+  }
 
-    values.forEach((value, index) => {
-      const cell = document.createElement("td");
+  const list = createElement("div", "d-flex flex-column gap-2");
 
-      if (index === 0) cell.classList.add("ps-3");
+  observaciones.forEach((observacion) => {
+    const item = createElement("div", "border-start border-3 ps-3 py-1");
 
-      cell.textContent = value ?? "—";
-      row.append(cell);
+    item.append(
+      createElement("p", "small mb-1", observacion.contenido),
+      createElement(
+        "span",
+        "text-muted",
+        formatDateTime(observacion.fechaObservacion),
+      ),
+    );
+
+    list.append(item);
+  });
+
+  container.append(list);
+
+  return container;
+};
+
+const renderRevisiones = (revisiones = []) => {
+  const container = createElement("div", "mt-3");
+
+  container.append(
+    createElement(
+      "h6",
+      "small fw-semibold mb-2",
+      `Historial de revisiones (${revisiones.length})`,
+    ),
+  );
+
+  if (!revisiones.length) {
+    container.append(
+      createElement(
+        "p",
+        "text-muted small mb-0",
+        "Esta versión no tiene revisiones registradas.",
+      ),
+    );
+
+    return container;
+  }
+
+  const accordion = createElement(
+    "div",
+    "accordion accordion-flush border rounded",
+  );
+
+  revisiones.forEach((revision) => {
+    const item = createElement("div", "accordion-item");
+
+    const header = createElement("h2", "accordion-header");
+
+    const button = createElement("button", "accordion-button collapsed py-3");
+
+    button.type = "button";
+    button.dataset.bsToggle = "collapse";
+    button.dataset.bsTarget = `#revision-${revision.id}`;
+    button.setAttribute("aria-expanded", "false");
+
+    const headerContent = createElement(
+      "div",
+      "d-flex flex-column flex-md-row align-items-md-center gap-2 w-100 pe-3",
+    );
+
+    const status = createElement(
+      "span",
+      `badge ${estadoRevisionClasses[revision.estadoRevisionId] ?? "text-bg-secondary"}`,
+      revision.estadoRevision ?? "Sin estado",
+    );
+
+    const reviewer = createElement(
+      "span",
+      "small text-muted",
+      revision.revisor ?? "Sin revisor",
+    );
+
+    const date = createElement(
+      "span",
+      "small text-muted ms-md-auto",
+      formatDateTime(revision.fechaRevision),
+    );
+
+    headerContent.append(status, reviewer, date);
+    button.append(headerContent);
+    header.append(button);
+
+    const collapse = createElement("div", "accordion-collapse collapse");
+
+    collapse.id = `revision-${revision.id}`;
+    collapse.dataset.bsParent = `#versionRevisionAccordion-${revision.versionPropuestaId ?? revision.id}`;
+
+    const body = createElement("div", "accordion-body");
+
+    body.append(
+      createElement(
+        "p",
+        "small mb-2",
+        `Revisión registrada: ${formatDateTime(revision.fechaRevision)}`,
+      ),
+      renderObservaciones(revision.observaciones ?? []),
+    );
+
+    collapse.append(body);
+    item.append(header, collapse);
+    accordion.append(item);
+  });
+
+  container.append(accordion);
+
+  return container;
+};
+
+const renderVersion = (version) => {
+  const card = createElement("div", "card border mb-3");
+
+  const header = createElement(
+    "div",
+    "card-header bg-body-tertiary d-flex justify-content-between align-items-center flex-wrap gap-2",
+  );
+
+  header.append(
+    createElement("h6", "mb-0 fw-semibold", `Versión ${version.numeroVersion}`),
+  );
+
+  if (version.esActual) {
+    header.append(
+      createElement("span", "badge text-bg-primary", "Versión actual"),
+    );
+  }
+
+  const body = createElement("div", "card-body");
+
+  const details = createElement("div", "row g-3");
+
+  const fields = [
+    ["Título", version.titulo],
+    ["Objetivo general", version.objetivoGeneral],
+    ["Objetivos específicos", version.objetivosEspecificos],
+    ["Alcance", version.alcance],
+    [
+      "Docente auspiciante",
+      version.tieneDocenteAuspiciante
+        ? version.docenteAuspicia
+        : "No tiene docente auspiciante",
+    ],
+    [
+      "Proyecto FCI",
+      version.esProyectoFci ? (version.nombreFci ?? "Sí") : "No",
+    ],
+    ["Fecha de creación", formatDateTime(version.fechaCreacion)],
+  ];
+
+  fields.forEach(([label, value]) => {
+    const column = createElement("div", "col-md-6");
+
+    column.append(
+      createElement("div", "small text-muted mb-1", label),
+      createElement("div", "small fw-medium", value ?? "No disponible"),
+    );
+
+    details.append(column);
+  });
+
+  body.append(details);
+
+  // Las revisiones se muestran en cualquier versión que las tenga.
+  body.append(renderRevisiones(version.revisiones ?? []));
+
+  card.append(header, body);
+
+  return card;
+};
+
+const renderVersiones = (propuesta) => {
+  const container = createElement("div", "mt-3");
+
+  const versiones = propuesta.versiones ?? [];
+
+  container.append(
+    createElement(
+      "h6",
+      "fw-semibold mb-3",
+      `Versiones de la propuesta (${versiones.length})`,
+    ),
+  );
+
+  if (!versiones.length) {
+    container.append(
+      createElement("p", "text-muted small", "No hay versiones registradas."),
+    );
+
+    return container;
+  }
+
+  versiones
+    .slice()
+    .sort((a, b) => a.numeroVersion - b.numeroVersion)
+    .forEach((version) => {
+      container.append(renderVersion(version));
     });
 
-    const statusCell = document.createElement("td");
-    const status = document.createElement("span");
+  return container;
+};
 
-    status.className = `badge ${
-      propuesta.activo ? "text-bg-success" : "text-bg-secondary"
-    }`;
-    status.textContent = propuesta.activo ? "Activa" : "Inactiva";
+const renderPropuesta = (propuesta, tituloSeccion) => {
+  const container = createElement("div", "border rounded p-3 mb-3");
 
-    statusCell.append(status);
-    row.append(statusCell);
+  const header = createElement(
+    "div",
+    "d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3",
+  );
 
-    propuestasContainer.append(row);
+  header.append(
+    createElement("h6", "fw-semibold mb-0", tituloSeccion),
+    createElement(
+      "span",
+      "badge text-bg-light border",
+      `Propuesta #${propuesta.id}`,
+    ),
+  );
+
+  const versiones = propuesta.versiones ?? [];
+
+  const versionActual = versiones.find((version) => version.esActual);
+  const versionPrincipal = versionActual ?? versiones[0];
+
+  const summary = createElement("div", "row g-3");
+
+  const fields = [
+    ["Título", versionPrincipal?.titulo],
+    ["Ciclo académico", propuesta.cicloAcademico],
+    ["Fecha de registro", formatDate(propuesta.fechaRegistro)],
+    ["Estado", propuesta.activo ? "Activa" : "Inactiva"],
+  ];
+
+  fields.forEach(([label, value]) => {
+    const column = createElement("div", "col-md-6");
+
+    column.append(
+      createElement("div", "small text-muted mb-1", label),
+      createElement("div", "small fw-medium", value ?? "No disponible"),
+    );
+
+    summary.append(column);
   });
+
+  container.append(header, summary);
+  container.append(renderVersiones(propuesta));
+
+  return container;
+};
+
+const renderPropuestaOriginal = (propuesta) => {
+  const container = document.querySelector("#propuestaOriginalContainer");
+
+  if (!container) return;
+
+  container.replaceChildren();
+
+  if (!propuesta) {
+    container.append(
+      createElement(
+        "p",
+        "text-muted small",
+        "No se encontró la propuesta de origen.",
+      ),
+    );
+    return;
+  }
+
+  container.append(renderPropuesta(propuesta, "Propuesta de origen"));
+};
+
+const renderPropuestasDerivadas = (propuestas = []) => {
+  const container = document.querySelector("#propuestasDerivadasContainer");
+
+  const count = document.querySelector("#propuestasDerivadasCount");
+
+  const emptyState = document.querySelector("#propuestasDerivadasEmpty");
+
+  if (!container) return;
+
+  container.replaceChildren();
+
+  if (count) {
+    count.textContent = propuestas.length;
+  }
+
+  if (emptyState) {
+    emptyState.classList.toggle("d-none", propuestas.length > 0);
+  }
+
+  propuestas.forEach((propuesta, index) => {
+    container.append(
+      renderPropuesta(propuesta, `Propuesta relacionada ${index + 1}`),
+    );
+  });
+};
+
+const renderDetail = (piloto) => {
+  if (!piloto) return;
+
+  setText("#pilotoDetalleSubtitle", `Piloto #${piloto.id}`);
+  setText("#detalleCicloInicio", piloto.cicloInicio);
+  setText("#detalleFechaCreacion", formatDateTime(piloto.fechaCreacion));
+
+  setBadge("#detalleActivo", piloto.activo ? "Activo" : "Inactivo", {
+    Activo: "text-bg-success",
+    Inactivo: "text-bg-secondary",
+  });
+
+  setBadge("#detalleVigencia", piloto.estadoVigencia, estadoVigenciaClasses);
+
+  renderCiclos(piloto.ciclosVigencia ?? []);
+  renderPropuestaOriginal(piloto.propuestaOriginal);
+  renderPropuestasDerivadas(piloto.propuestasDerivadas ?? []);
 };
 
 const initializeModal = () => {
   if (!modalElement) return;
 
   if (!window.bootstrap?.Modal) {
-    throw new Error("Bootstrap Modal no está disponible.");
+    console.error("Bootstrap Modal no está disponible.");
+    return;
   }
 
-  modal = window.bootstrap.Modal.getOrCreateInstance(modalElement);
-};
-
-const renderDetail = (piloto) => {
-  setText(subtitle, `Piloto #${piloto.id}`);
-  setText(titulo, piloto.titulo);
-  setText(versionId, piloto.versionPropuestaId);
-  setText(numeroVersion, `Versión ${piloto.numeroVersion}`);
-  setText(fechaCreacion, formatDate(piloto.fechaCreacion));
-  setText(cicloInicio, piloto.cicloInicio);
-
-  setBadge(activo, piloto.activo ? "Activo" : "Inactivo", {
-    Activo: "text-bg-success",
-    Inactivo: "text-bg-secondary",
-  });
-
-  setBadge(vigencia, piloto.estadoVigencia, {
-    Vigente: "text-bg-success",
-    "Por vencer": "text-bg-warning",
-    Vencido: "text-bg-danger",
-  });
-
-  renderCiclos(piloto.ciclosVigencia ?? []);
-  renderPropuestas(piloto.propuestasRelacionadas ?? []);
+  modalInstance = bootstrap.Modal.getOrCreateInstance(modalElement);
 };
 
 const open = (piloto) => {
+  if (!modalInstance) {
+    initializeModal();
+  }
+
+  if (!modalInstance) return;
+
   renderDetail(piloto);
-  modal?.show();
+  modalInstance.show();
 };
 
 export default {

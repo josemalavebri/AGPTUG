@@ -1,31 +1,33 @@
-<section>
+<section class="mb-4">
 
-  <div class="d-flex justify-content-between align-items-center mb-3">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
 
     <div>
       <h6 class="fw-semibold mb-1">
-        Versiones registradas
+        Historial de versiones
       </h6>
 
       <p class="text-muted small mb-0">
-        Consulta el contenido académico y los documentos
-        asociados a cada versión.
+        Consulta las versiones registradas y su contenido académico.
       </p>
     </div>
 
-    <span class="text-muted small">
-      <i class="bi bi-files me-1"></i>
+    <span class="badge bg-light text-secondary border fw-normal">
+      <i class="bi bi-clock-history me-1"></i>
       Historial documental
     </span>
 
   </div>
 
-  <!-- CONTENEDOR DINÁMICO DE VERSIONES -->
-
   <div id="versionesContainer" class="row g-3">
 
-    <div class="col-12 text-muted small py-3 text-center">
-      No hay versiones registradas.
+    <div class="col-12">
+      <div class="border rounded-3 text-center py-4">
+        <i class="bi bi-folder2-open text-muted fs-3"></i>
+        <p class="text-muted small mb-0 mt-2">
+          No hay versiones registradas.
+        </p>
+      </div>
     </div>
 
   </div>

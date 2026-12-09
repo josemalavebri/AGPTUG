@@ -3,6 +3,9 @@ namespace AGPTUG.Data.Repositories.Implementations;
 public class RevisionRepository : IRevisionRepository
 {
     private const int EstadoRevisionPendienteId = 1;
+    private const int EstadoRevisionCambioRevisorId = 3;
+    private const int EstadoAsignacionCambioRevisorId = 3;
+
 
     private readonly AGPTUGDbContext _context;
     private readonly IPersistenceService _persistenceService;
@@ -16,7 +19,7 @@ public class RevisionRepository : IRevisionRepository
     }
 
     public async Task<List<RevisionResponseDto>> GetAllAsync(
-        RevisionQueryDto query)
+      RevisionQueryDto query)
     {
         return await _persistenceService.ExecuteAsync(async () =>
         {
@@ -42,7 +45,14 @@ public class RevisionRepository : IRevisionRepository
                     r.EstadoRevisionId == query.EstadoRevisionId.Value);
             }
 
-            return await revisiones
+            var ultimasRevisiones = revisiones
+                .GroupBy(r => r.VersionPropuestaId)
+                .Select(g => g
+                    .OrderByDescending(r => r.FechaRevision)
+                    .ThenByDescending(r => r.Id)
+                    .First());
+
+            return await ultimasRevisiones
                 .OrderByDescending(r => r.FechaRevision)
                 .Select(r => new RevisionResponseDto
                 {
@@ -68,14 +78,26 @@ public class RevisionRepository : IRevisionRepository
                 .ToListAsync();
         });
     }
-
     public async Task<List<RevisionListResponseDto>> GetAllByUsuarioAsync(
-            int usuarioId)
+    int usuarioId)
     {
         return await _persistenceService.ExecuteAsync(async () =>
-            await _context.Revisiones
+        {
+            var revisionesUsuario = _context.Revisiones
                 .AsNoTracking()
-                .Where(r => r.Asignacion.UsuarioId == usuarioId)
+                .Where(r => r.Asignacion.UsuarioId == usuarioId);
+
+            var ultimasRevisionesIds = revisionesUsuario
+                .GroupBy(r => r.VersionPropuesta.PropuestaId)
+                .Select(g => g
+                    .OrderByDescending(r => r.FechaRevision)
+                    .ThenByDescending(r => r.Id)
+                    .Select(r => r.Id)
+                    .First());
+
+            return await _context.Revisiones
+                .AsNoTracking()
+                .Where(r => ultimasRevisionesIds.Contains(r.Id))
                 .OrderByDescending(r => r.Asignacion.FechaAsignacion)
                 .Select(r => new RevisionListResponseDto
                 {
@@ -83,7 +105,7 @@ public class RevisionRepository : IRevisionRepository
 
                     AsignacionId = r.AsignacionId,
 
-                    PropuestaId = r.Asignacion.PropuestaId,
+                    PropuestaId = r.VersionPropuesta.PropuestaId,
 
                     VersionPropuestaId = r.VersionPropuestaId,
 
@@ -108,9 +130,9 @@ public class RevisionRepository : IRevisionRepository
                         })
                         .ToList()
                 })
-                .ToListAsync());
+                .ToListAsync();
+        });
     }
-
     public async Task<RevisionDetailResponseDto?> GetDetailByAsignacionAsync(
     int asignacionId)
     {
@@ -224,7 +246,7 @@ public class RevisionRepository : IRevisionRepository
             };
         });
     }
-    
+
 
     public async Task<RevisionResponseDto?> GetByIdAsync(int id)
     {
@@ -259,13 +281,21 @@ public class RevisionRepository : IRevisionRepository
     }
 
     public async Task<RevisionResponseDto?> CreateAsync(
+        int asignacionId,
         RevisionCreateRequestDto request)
     {
         var revision = new Revision
         {
             VersionPropuestaId = request.VersionPropuestaId,
-            AsignacionId = request.AsignacionId,
-            EstadoRevisionId = EstadoRevisionPendienteId
+            AsignacionId = asignacionId,
+            EstadoRevisionId = request.EstadoRevisionId,
+            Observaciones =
+            [
+                new Observacion
+            {
+                Contenido = request.Observacion
+            }
+            ]
         };
 
         _context.Revisiones.Add(revision);
@@ -275,6 +305,43 @@ public class RevisionRepository : IRevisionRepository
         return await GetByIdAsync(revision.Id);
     }
 
+    public async Task<RevisionResponseDto?> RequestReviewerChangeAsync(
+    int asignacionId,
+    RevisionCreateRequestDto request)
+    {
+        return await _persistenceService.ExecuteInTransactionAsync(async () =>
+        {
+            var asignacion = await _context.Asignaciones
+                .FirstOrDefaultAsync(a => a.Id == asignacionId);
+
+            if (asignacion is null)
+                return null;
+
+            var revision = new Revision
+            {
+                VersionPropuestaId = request.VersionPropuestaId,
+                AsignacionId = asignacionId,
+                EstadoRevisionId = EstadoRevisionCambioRevisorId,
+                Observaciones =
+                [
+                    new Observacion
+                {
+                    Contenido = request.Observacion
+                }
+                ]
+            };
+
+            asignacion.EstadoAsignacionId =
+                EstadoAsignacionCambioRevisorId;
+
+            _context.Revisiones.Add(revision);
+
+            await _persistenceService.SaveChangesAsync();
+
+            return await GetByIdAsync(revision.Id);
+        });
+    }
+    
     public async Task<bool> UpdateAsync(
         int id,
         RevisionUpdateRequestDto request)
@@ -282,6 +349,7 @@ public class RevisionRepository : IRevisionRepository
         var revision = await _persistenceService.ExecuteAsync(async () =>
         {
             return await _context.Revisiones
+                .Include(r => r.Asignacion)
                 .FirstOrDefaultAsync(r => r.Id == id);
         });
 
@@ -289,6 +357,12 @@ public class RevisionRepository : IRevisionRepository
             return false;
 
         revision.EstadoRevisionId = request.EstadoRevisionId;
+
+        if (request.EstadoAsignacionId.HasValue)
+        {
+            revision.Asignacion.EstadoAsignacionId =
+                request.EstadoAsignacionId.Value;
+        }
 
         await _persistenceService.SaveChangesAsync();
 

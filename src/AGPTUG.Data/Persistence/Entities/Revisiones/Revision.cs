@@ -13,7 +13,7 @@ public class Revision
 
     public DateTime FechaRevision { get; set; }
 
-    public Propuestas.VersionPropuesta VersionPropuesta { get; set; } = null!;
+    public VersionPropuesta VersionPropuesta { get; set; } = null!;
 
     public Asignacion Asignacion { get; set; } = null!;
 

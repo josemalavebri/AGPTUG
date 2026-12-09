@@ -1,14 +1,16 @@
 namespace AGPTUG.Models.Pilotos.Response;
 
-public class PropuestaDerivadaResponseDto
+public class PilotoPropuestaResponseDto
 {
     public int Id { get; set; }
 
-    public string Titulo { get; set; } = string.Empty;
+    public int CicloAcademicoId { get; set; }
 
     public string CicloAcademico { get; set; } = string.Empty;
 
     public DateTime FechaRegistro { get; set; }
 
-    public bool Activa { get; set; }
+    public bool Activo { get; set; }
+
+    public List<PilotoVersionResponseDto> Versiones { get; set; } = [];
 }

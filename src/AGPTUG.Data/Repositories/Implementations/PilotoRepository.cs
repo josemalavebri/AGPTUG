@@ -1,3 +1,4 @@
+
 namespace AGPTUG.Data.Repositories.Implementations;
 
 public class PilotoRepository : IPilotoRepository
@@ -13,54 +14,11 @@ public class PilotoRepository : IPilotoRepository
         _persistenceService = persistenceService;
     }
 
-    public async Task<List<PilotoListResponseDto>> GetAllAsync(
-     PilotoQueryDto query)
-    {
-        return await _persistenceService.ExecuteAsync(async () =>
-        {
-            var pilotos = _context.Pilotos
-                .AsNoTracking()
-                .AsQueryable();
+    // =========================================================
+    // CONSULTAS PRINCIPALES
+    // =========================================================
 
-            if (query.CicloInicioId.HasValue)
-            {
-                pilotos = pilotos.Where(p =>
-                    p.CicloInicioId == query.CicloInicioId.Value);
-            }
-
-            if (query.Activo.HasValue)
-            {
-                pilotos = pilotos.Where(p =>
-                    p.Activo == query.Activo.Value);
-            }
-
-            if (query.CicloAcademicoId.HasValue)
-            {
-                pilotos = pilotos.Where(p =>
-                    p.PropuestasDerivadas.Any(propuesta =>
-                        propuesta.CicloAcademicoId ==
-                        query.CicloAcademicoId.Value));
-            }
-
-            return await pilotos
-                .OrderByDescending(p => p.CicloInicio.FechaInicio)
-                .Select(p => new PilotoListResponseDto
-                {
-                    Id = p.Id,
-                    VersionPropuestaId = p.VersionPropuestaId,
-                    Titulo = p.VersionPropuesta.Titulo,
-                    CicloInicioId = p.CicloInicioId,
-                    CicloInicio = p.CicloInicio.Nombre,
-                    Activo = p.Activo
-                })
-                .ToListAsync();
-        });
-    }
-
-
-
-
-    public async Task<List<PilotoListResponseDto>> GetAllCoordinacionAsync()
+    public async Task<List<PilotoListResponseDto>> GetAllAsync()
     {
         return await _persistenceService.ExecuteAsync(async () =>
         {
@@ -81,131 +39,330 @@ public class PilotoRepository : IPilotoRepository
                     Titulo = p.VersionPropuesta.Titulo,
                     p.CicloInicioId,
                     CicloInicio = p.CicloInicio.Nombre,
+                    FechaInicioCiclo = p.CicloInicio.FechaInicio,
                     p.FechaCreacion,
                     p.Activo,
-                    TotalPropuestasRelacionadas = p.PropuestasDerivadas.Count()
+                    TotalPropuestasRelacionadas =
+                        p.PropuestasDerivadas.Count()
                 })
                 .ToListAsync();
 
-            var resultado = new List<PilotoListResponseDto>();
-
-            foreach (var piloto in pilotos)
-            {
-                var cicloInicio = ciclos.FirstOrDefault(
-                    c => c.Id == piloto.CicloInicioId);
-
-                if (cicloInicio is null)
-                    continue;
-
-                var ciclosVigencia = ciclos
-                    .Where(c => c.FechaInicio >= cicloInicio.FechaInicio)
-                    .Take(3)
-                    .ToList();
-
-                resultado.Add(new PilotoListResponseDto
+            return pilotos
+                .Select(p =>
                 {
-                    Id = piloto.Id,
-                    VersionPropuestaId = piloto.VersionPropuestaId,
-                    Titulo = piloto.Titulo,
-                    CicloInicioId = piloto.CicloInicioId,
-                    CicloInicio = piloto.CicloInicio,
-                    FechaCreacion = piloto.FechaCreacion,
-                    Activo = piloto.Activo,
+                    var ciclosVigencia = ciclos
+                        .Where(c => c.FechaInicio >= p.FechaInicioCiclo)
+                        .Take(3)
+                        .ToList();
 
-                    EstadoVigencia = cicloVigente is null
-                        ? "Sin ciclo vigente"
-                        : CalcularEstadoVigencia(
-                            cicloVigente.Id,
+                    return new PilotoListResponseDto
+                    {
+                        Id = p.Id,
+                        VersionPropuestaId = p.VersionPropuestaId,
+                        Titulo = p.Titulo,
+                        CicloInicioId = p.CicloInicioId,
+                        CicloInicio = p.CicloInicio,
+                        FechaCreacion = p.FechaCreacion,
+                        Activo = p.Activo,
+
+                        EstadoVigencia = CalcularEstadoVigencia(
+                            cicloVigente?.Id,
                             ciclosVigencia),
 
-                    TotalPropuestasRelacionadas =
-                        piloto.TotalPropuestasRelacionadas
-                });
-            }
-
-            return resultado
+                        TotalPropuestasRelacionadas =
+                            p.TotalPropuestasRelacionadas
+                    };
+                })
                 .OrderBy(p => p.EstadoVigencia == "Vencido")
                 .ThenBy(p => p.Titulo)
                 .ToList();
         });
     }
 
-
-    public async Task<PilotoDetailResponseDto?> GetDetailCoordinacionAsync(int id)
+    public async Task<PilotoDetailResponseDto?> GetDetailAsync(int id)
     {
         return await _persistenceService.ExecuteAsync(async () =>
         {
-            var piloto = await _context.Pilotos
-                .AsNoTracking()
-                .Where(p => p.Id == id)
-                .Select(p => new
-                {
-                    p.Id,
-                    p.VersionPropuestaId,
-                    p.VersionPropuesta.NumeroVersion,
-                    Titulo = p.VersionPropuesta.Titulo,
-                    p.CicloInicioId,
-                    CicloInicio = p.CicloInicio.Nombre,
-                    p.FechaCreacion,
-                    p.Activo,
-                    Propuestas = p.PropuestasDerivadas
-                        .Select(propuesta => new PropuestaRelacionadaResponseDto
-                        {
-                            Id = propuesta.Id,
-                            Titulo = propuesta.Versiones
-                                .Where(v => v.EsActual)
-                                .Select(v => v.Titulo)
-                                .FirstOrDefault() ?? string.Empty,
-                            NumeroVersion = propuesta.Versiones
-                                .Where(v => v.EsActual)
-                                .Select(v => v.NumeroVersion)
-                                .FirstOrDefault(),
-                            CicloAcademico = propuesta.CicloAcademico.Nombre,
-                            FechaRegistro = propuesta.FechaRegistro,
-                            Activo = propuesta.Activo
-                        })
-                        .ToList()
-                })
-                .FirstOrDefaultAsync();
+            // Datos principales del piloto
+            var piloto = await GetPilotoAsync(id);
 
             if (piloto is null)
                 return null;
 
+            // Ciclos de vigencia
             var cicloVigente = await GetCicloVigenteAsync();
-
-            if (cicloVigente is null)
-                return null;
 
             var ciclosVigencia = await GetCiclosVigenciaAsync(
                 piloto.CicloInicioId);
 
-            return new PilotoDetailResponseDto
-            {
-                Id = piloto.Id,
-                VersionPropuestaId = piloto.VersionPropuestaId,
-                NumeroVersion = piloto.NumeroVersion,
-                Titulo = piloto.Titulo,
-                CicloInicioId = piloto.CicloInicioId,
-                CicloInicio = piloto.CicloInicio,
-                FechaCreacion = piloto.FechaCreacion,
-                Activo = piloto.Activo,
-                EstadoVigencia = CalcularEstadoVigencia(
-                    cicloVigente.Id,
-                    ciclosVigencia),
-                CiclosVigencia = ciclosVigencia
-                    .Select(c => new PilotoCicloVigenciaResponseDto
-                    {
-                        Id = c.Id,
-                        Nombre = c.Nombre,
-                        FechaInicio = c.FechaInicio,
-                        FechaFin = c.FechaFin,
-                        EsCicloVigente = c.Id == cicloVigente.Id
-                    })
-                    .ToList(),
-                PropuestasRelacionadas = piloto.Propuestas
-            };
+            // Identificar propuesta de origen
+            var propuestaOrigenId = await GetPropuestaOrigenIdAsync(
+                piloto.VersionPropuestaId);
+
+            if (propuestaOrigenId is null)
+                throw new InvalidOperationException(
+                    $"No se encontró la propuesta de origen del piloto {id}.");
+
+            // Recuperar propuestas derivadas
+            var propuestasDerivadas = await GetPropuestasDerivadasAsync(
+                piloto.Id);
+
+            // Recuperar propuesta original y derivadas
+            var propuestas = await GetPropuestasAsync(
+                propuestaOrigenId.Value,
+                propuestasDerivadas);
+
+            // Recuperar versiones, revisiones y observaciones
+            var propuestasIds = propuestas
+                .Select(p => p.Id)
+                .ToList();
+
+            var versiones = await GetVersionesAsync(propuestasIds);
+
+            // Asociar versiones con sus respectivas propuestas
+            AsociarVersiones(propuestas, versiones);
+
+            // Identificar propuesta original
+            var propuestaOrigen = propuestas.First(
+                p => p.Id == propuestaOrigenId.Value);
+
+            // Construir respuesta
+            return BuildDetailResponse(
+                piloto,
+                cicloVigente,
+                ciclosVigencia,
+                propuestaOrigen,
+                propuestasDerivadas,
+                propuestas);
         });
     }
+
+    // =========================================================
+    // CONSULTAS DE PILOTO Y PROPUESTAS
+    // =========================================================
+
+    private async Task<Piloto?> GetPilotoAsync(int id)
+    {
+        return await _context.Pilotos
+            .AsNoTracking()
+            .Include(p => p.CicloInicio)
+            .FirstOrDefaultAsync(p => p.Id == id);
+    }
+
+    private async Task<int?> GetPropuestaOrigenIdAsync(
+        int versionPropuestaId)
+    {
+        return await _context.Set<VersionPropuesta>()
+            .AsNoTracking()
+            .Where(v => v.Id == versionPropuestaId)
+            .Select(v => (int?)v.PropuestaId)
+            .FirstOrDefaultAsync();
+    }
+
+    private async Task<List<Propuesta>> GetPropuestasDerivadasAsync(
+        int pilotoId)
+    {
+        return await _context.Set<Propuesta>()
+            .AsNoTracking()
+            .Include(p => p.CicloAcademico)
+            .Where(p => p.PilotoId == pilotoId)
+            .OrderBy(p => p.CicloAcademico.FechaInicio)
+            .ThenBy(p => p.Id)
+            .ToListAsync();
+    }
+
+    private async Task<List<Propuesta>> GetPropuestasAsync(
+        int propuestaOrigenId,
+        List<Propuesta> propuestasDerivadas)
+    {
+        var propuestasIds = propuestasDerivadas
+            .Select(p => p.Id)
+            .Append(propuestaOrigenId)
+            .Distinct()
+            .ToList();
+
+        return await _context.Set<Propuesta>()
+            .AsNoTracking()
+            .Include(p => p.CicloAcademico)
+            .Where(p => propuestasIds.Contains(p.Id))
+            .ToListAsync();
+    }
+
+    // =========================================================
+    // CONSULTA DE VERSIONES, REVISIONES Y OBSERVACIONES
+    // =========================================================
+
+    private async Task<List<VersionPropuesta>> GetVersionesAsync(
+        List<int> propuestasIds)
+    {
+        if (propuestasIds.Count == 0)
+            return [];
+
+        return await _context.Set<VersionPropuesta>()
+            .AsNoTracking()
+
+            .Where(v => propuestasIds.Contains(v.PropuestaId))
+
+            .Include(v => v.Revisiones)
+                .ThenInclude(r => r.EstadoRevision)
+
+            .Include(v => v.Revisiones)
+                .ThenInclude(r => r.Asignacion)
+                    .ThenInclude(a => a.Usuario)
+                        .ThenInclude(u => u.Persona)
+
+            .Include(v => v.Revisiones)
+                .ThenInclude(r => r.Observaciones)
+
+            .OrderBy(v => v.NumeroVersion)
+            .ToListAsync();
+    }
+
+    private static void AsociarVersiones(
+        List<Propuesta> propuestas,
+        List<VersionPropuesta> versiones)
+    {
+        foreach (var propuesta in propuestas)
+        {
+            propuesta.Versiones = versiones
+                .Where(v => v.PropuestaId == propuesta.Id)
+                .OrderBy(v => v.NumeroVersion)
+                .ToList();
+        }
+    }
+
+    // =========================================================
+    // CONSTRUCCION DEL DTO PRINCIPAL
+    // =========================================================
+
+    private static PilotoDetailResponseDto BuildDetailResponse(
+        Piloto piloto,
+        CicloAcademico? cicloVigente,
+        List<CicloAcademico> ciclosVigencia,
+        Propuesta propuestaOrigen,
+        List<Propuesta> propuestasDerivadas,
+        List<Propuesta> propuestas)
+    {
+        var propuestasPorId = propuestas.ToDictionary(p => p.Id);
+
+        return new PilotoDetailResponseDto
+        {
+            Id = piloto.Id,
+            VersionPropuestaId = piloto.VersionPropuestaId,
+            CicloInicioId = piloto.CicloInicioId,
+            CicloInicio = piloto.CicloInicio.Nombre,
+            FechaCreacion = piloto.FechaCreacion,
+            Activo = piloto.Activo,
+
+            EstadoVigencia = CalcularEstadoVigencia(
+                cicloVigente?.Id,
+                ciclosVigencia),
+
+            CiclosVigencia = ciclosVigencia
+                .Select(c => new PilotoCicloVigenciaResponseDto
+                {
+                    Id = c.Id,
+                    Nombre = c.Nombre,
+                    FechaInicio = c.FechaInicio,
+                    FechaFin = c.FechaFin,
+                    EsCicloVigente = cicloVigente is not null &&
+                                     c.Id == cicloVigente.Id
+                })
+                .ToList(),
+
+            PropuestaOriginal = MapPropuesta(propuestaOrigen),
+
+            PropuestasDerivadas = propuestasDerivadas
+                .Select(p => MapPropuesta(propuestasPorId[p.Id]))
+                .ToList()
+        };
+    }
+
+    // =========================================================
+    // MAPEO DE PROPUESTAS Y VERSIONES
+    // =========================================================
+
+    private static PilotoPropuestaResponseDto MapPropuesta(
+        Propuesta propuesta)
+    {
+        return new PilotoPropuestaResponseDto
+        {
+            Id = propuesta.Id,
+            CicloAcademicoId = propuesta.CicloAcademicoId,
+            CicloAcademico = propuesta.CicloAcademico.Nombre,
+            FechaRegistro = propuesta.FechaRegistro,
+            Activo = propuesta.Activo,
+
+            Versiones = propuesta.Versiones
+                .OrderBy(v => v.NumeroVersion)
+                .Select(v => new PilotoVersionResponseDto
+                {
+                    Id = v.Id,
+                    NumeroVersion = v.NumeroVersion,
+                    VersionAnteriorId = v.VersionAnteriorId,
+                    SublineaInvestigacionId =
+                        v.SublineaInvestigacionId,
+                    DocenteAuspicia = v.DocenteAuspicia,
+                    TieneDocenteAuspiciante =
+                        v.TieneDocenteAuspiciante,
+                    EsProyectoFci = v.EsProyectoFci,
+                    NombreFci = v.NombreFci,
+                    Titulo = v.Titulo,
+                    ObjetivoGeneral = v.ObjetivoGeneral,
+                    ObjetivosEspecificos = v.ObjetivosEspecificos,
+                    Alcance = v.Alcance,
+                    Documento = v.Documento,
+                    FechaCreacion = v.FechaCreacion,
+                    EsActual = v.EsActual,
+
+                    Revisiones = v.Revisiones
+                        .OrderBy(r => r.FechaRevision)
+                        .Select(MapRevision)
+                        .ToList()
+                })
+                .ToList()
+        };
+    }
+
+    // =========================================================
+    // MAPEO DE REVISIONES Y OBSERVACIONES
+    // =========================================================
+
+    private static PilotoRevisionResponseDto MapRevision(
+        Revision revision)
+    {
+        return new PilotoRevisionResponseDto
+        {
+            Id = revision.Id,
+            AsignacionId = revision.AsignacionId,
+            EstadoRevisionId = revision.EstadoRevisionId,
+            EstadoRevision = revision.EstadoRevision.Nombre,
+            EsFinal = revision.EstadoRevision.EsFinal,
+            FechaRevision = revision.FechaRevision,
+
+            Revisor = string.Join(
+                " ",
+                new[]
+                {
+                    revision.Asignacion.Usuario.Persona.Nombres,
+                    revision.Asignacion.Usuario.Persona.Apellidos
+                }.Where(nombre => !string.IsNullOrWhiteSpace(nombre))),
+
+            Observaciones = revision.Observaciones
+                .OrderBy(o => o.FechaObservacion)
+                .Select(o => new PilotoObservacionResponseDto
+                {
+                    Id = o.Id,
+                    Contenido = o.Contenido,
+                    FechaObservacion = o.FechaObservacion
+                })
+                .ToList()
+        };
+    }
+
+    // =========================================================
+    // CICLOS ACADEMICOS
+    // =========================================================
 
     private async Task<CicloAcademico?> GetCicloVigenteAsync()
     {
@@ -234,11 +391,14 @@ public class PilotoRepository : IPilotoRepository
     }
 
     private static string CalcularEstadoVigencia(
-        int cicloVigenteId,
+        int? cicloVigenteId,
         List<CicloAcademico> ciclosVigencia)
     {
+        if (cicloVigenteId is null)
+            return "Sin ciclo vigente";
+
         var posicion = ciclosVigencia.FindIndex(
-            c => c.Id == cicloVigenteId);
+            c => c.Id == cicloVigenteId.Value);
 
         if (posicion == -1)
             return "Vencido";
@@ -248,28 +408,9 @@ public class PilotoRepository : IPilotoRepository
             : "Vigente";
     }
 
-
-    public async Task<PilotoDetailResponseDto?> GetByIdAsync(int id)
-    {
-        return await _persistenceService.ExecuteAsync(async () =>
-        {
-            return await _context.Pilotos
-                .AsNoTracking()
-                .Where(p => p.Id == id)
-                .Select(p => new PilotoDetailResponseDto
-                {
-                    Id = p.Id,
-                    VersionPropuestaId = p.VersionPropuestaId,
-                    Titulo = p.VersionPropuesta.Titulo,
-                    CicloInicioId = p.CicloInicioId,
-                    CicloInicio = p.CicloInicio.Nombre,
-                    Activo = p.Activo,
-                    NumeroVersion = p.VersionPropuesta.NumeroVersion,
-                    // PropuestasDerivadas = p.PropuestasDerivadas.Count()
-                })
-                .FirstOrDefaultAsync();
-        });
-    }
+    // =========================================================
+    // CREACION
+    // =========================================================
 
     public async Task<PilotoDetailResponseDto?> CreateAsync(
         int cicloInicioId,
@@ -286,8 +427,12 @@ public class PilotoRepository : IPilotoRepository
 
         await _persistenceService.SaveChangesAsync();
 
-        return await GetByIdAsync(piloto.Id);
+        return await GetDetailAsync(piloto.Id);
     }
+
+    // =========================================================
+    // ACTUALIZACION
+    // =========================================================
 
     public async Task<bool> UpdateAsync(
         int id,
@@ -309,6 +454,10 @@ public class PilotoRepository : IPilotoRepository
         return true;
     }
 
+    // =========================================================
+    // VALIDACIONES DE EXISTENCIA
+    // =========================================================
+
     public async Task<bool> ExistsAsync(int id)
     {
         return await _persistenceService.ExecuteAsync(async () =>
@@ -324,8 +473,7 @@ public class PilotoRepository : IPilotoRepository
         return await _persistenceService.ExecuteAsync(async () =>
         {
             return await _context.Pilotos
-                .AnyAsync(p =>
-                    p.VersionPropuestaId == versionPropuestaId);
+                .AnyAsync(p => p.VersionPropuestaId == versionPropuestaId);
         });
     }
 }

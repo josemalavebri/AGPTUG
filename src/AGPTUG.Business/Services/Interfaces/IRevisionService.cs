@@ -12,8 +12,12 @@ public interface IRevisionService
         int asignacionId);
 
     Task<RevisionResponseDto?> GetByIdAsync(int id);
-
     Task<RevisionResponseDto?> CreateAsync(
+        int asignacionId,
+        RevisionCreateRequestDto request);
+
+    Task<RevisionResponseDto?> RequestReviewerChangeAsync(
+        int asignacionId,
         RevisionCreateRequestDto request);
 
     Task<bool> UpdateAsync(

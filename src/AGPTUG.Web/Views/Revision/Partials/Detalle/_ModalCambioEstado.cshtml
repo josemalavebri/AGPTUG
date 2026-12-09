@@ -1,0 +1,56 @@
+<div class="modal fade" id="revisionStateModal" tabindex="-1" aria-labelledby="revisionStateModalLabel"
+     aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow">
+
+      <div class="modal-header">
+        <div>
+          <h5 class="modal-title fw-semibold" id="revisionStateModalLabel">
+            Actualizar revisión
+          </h5>
+          <p class="text-muted small mb-0" id="revisionStateDescription">
+            Registra la observación correspondiente.
+          </p>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="mb-3">
+          <label for="revisionObservation" class="form-label fw-medium">
+            Observación
+          </label>
+
+          <textarea id="revisionObservation" class="form-control" rows="4" maxlength="1000"
+                    placeholder="Escribe la observación..." required></textarea>
+
+          <div class="d-flex justify-content-between mt-1">
+            <small class="text-muted">
+              La observación quedará registrada en el historial.
+            </small>
+            <small class="text-muted">
+              <span id="observationCharacterCount">0</span>/1000
+            </small>
+          </div>
+
+          <div id="observationError" class="invalid-feedback">
+            Debes escribir una observación.
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+          Cancelar
+        </button>
+
+        <button type="button" class="btn btn-primary" id="confirmRevisionState">
+          Confirmar
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

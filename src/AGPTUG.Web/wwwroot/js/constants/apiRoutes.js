@@ -60,7 +60,13 @@ export const API_ROUTES = {
   },
   revision: {
     getAllUsuarios: "/Revisiones/usuarios",
+
     getDetailByAsignacion: (asignacionId) =>
       `/Revisiones/asignaciones/${asignacionId}/detalle`,
+
+    create: (asignacionId) => `/Revisiones/asignaciones/${asignacionId}`,
+
+    requestReviewerChange: (asignacionId) =>
+      `/Revisiones/asignaciones/${asignacionId}/solicitar-cambio-revisor`,
   },
 };

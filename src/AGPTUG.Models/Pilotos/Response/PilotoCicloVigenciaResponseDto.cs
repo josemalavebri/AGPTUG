@@ -1,3 +1,5 @@
+namespace AGPTUG.Models.Pilotos.Response;
+
 public class PilotoCicloVigenciaResponseDto
 {
     public int Id { get; set; }

@@ -4,45 +4,26 @@ public class PilotoService : IPilotoService
 {
     private readonly IPilotoRepository _pilotoRepository;
     private readonly ICicloAcademicoRepository _cicloRepository;
-    private readonly IVersionPropuestaRepository _versionRepository;
     private readonly PilotoBusinessValidator _validator;
 
     public PilotoService(
         IPilotoRepository pilotoRepository,
         ICicloAcademicoRepository cicloRepository,
-        IVersionPropuestaRepository versionRepository,
         PilotoBusinessValidator validator)
     {
         _pilotoRepository = pilotoRepository;
         _cicloRepository = cicloRepository;
-        _versionRepository = versionRepository;
         _validator = validator;
     }
 
-    public async Task<List<PilotoListResponseDto>> GetAllAsync(
-        PilotoQueryDto query)
+    public async Task<List<PilotoListResponseDto>> GetAllAsync()
     {
-        return await _pilotoRepository.GetAllAsync(query);
+        return await _pilotoRepository.GetAllAsync();
     }
 
-    public async Task<List<PilotoListResponseDto>> GetAllCoordinacionAsync()
+    public async Task<PilotoDetailResponseDto?> GetDetailAsync(int id)
     {
-        return await _pilotoRepository.GetAllCoordinacionAsync();
-    }
-
-    public async Task<PilotoDetailResponseDto?> GetDetailCoordinacionAsync(
-        int id)
-    {
-        var piloto = await _pilotoRepository.GetDetailCoordinacionAsync(id);
-
-        _validator.ValidateExists(piloto);
-
-        return piloto;
-    }
-
-    public async Task<PilotoDetailResponseDto?> GetByIdAsync(int id)
-    {
-        var piloto = await _pilotoRepository.GetByIdAsync(id);
+        var piloto = await _pilotoRepository.GetDetailAsync(id);
 
         _validator.ValidateExists(piloto);
 
@@ -56,7 +37,6 @@ public class PilotoService : IPilotoService
 
         var cicloVigente = await _cicloRepository.GetVigenteAsync();
 
-        // El validator verificará que exista un ciclo vigente.
         var piloto = await _pilotoRepository.CreateAsync(
             cicloVigente!.Id,
             request);
@@ -70,7 +50,7 @@ public class PilotoService : IPilotoService
         int id,
         PilotoUpdateRequestDto request)
     {
-        var piloto = await _pilotoRepository.GetByIdAsync(id);
+        var piloto = await _pilotoRepository.GetDetailAsync(id);
 
         _validator.ValidateExists(piloto);
         _validator.ValidateUpdate(request);

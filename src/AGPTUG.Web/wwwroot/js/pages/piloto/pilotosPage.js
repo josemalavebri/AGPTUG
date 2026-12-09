@@ -7,36 +7,7 @@ import pilotoDetail from "./pilotoDetailComponent.js";
 
 import { MESSAGES } from "../../constants/messages.js";
 
-const totalPilotos = document.querySelector("#totalPilotos");
-const pilotosVigentes = document.querySelector("#pilotosVigentes");
-const pilotosPorVencer = document.querySelector("#pilotosPorVencer");
-const pilotosVencidos = document.querySelector("#pilotosVencidos");
-
 let pilotos = [];
-
-const renderSummary = () => {
-  if (totalPilotos) {
-    totalPilotos.textContent = pilotos.length;
-  }
-
-  if (pilotosVigentes) {
-    pilotosVigentes.textContent = pilotos.filter(
-      (p) => p.estadoVigencia === "Vigente",
-    ).length;
-  }
-
-  if (pilotosPorVencer) {
-    pilotosPorVencer.textContent = pilotos.filter(
-      (p) => p.estadoVigencia === "Por vencer",
-    ).length;
-  }
-
-  if (pilotosVencidos) {
-    pilotosVencidos.textContent = pilotos.filter(
-      (p) => p.estadoVigencia === "Vencido",
-    ).length;
-  }
-};
 
 const renderPilotos = () => {
   const filteredPilotos = pilotoFilter.filterPilotos(pilotos);
@@ -45,19 +16,18 @@ const renderPilotos = () => {
 };
 
 const loadPilotos = async () => {
-  pilotos = await pilotoService.getAllCoordinacion();
+  pilotos = await pilotoService.getAll();
 
-  renderSummary();
   renderPilotos();
 };
 
 const handleDetail = async (id) => {
   try {
-    const piloto = await pilotoService.getDetailCoordinacion(id);
-
+    const piloto = await pilotoService.getDetail(id);
     pilotoDetail.open(piloto);
   } catch (error) {
-    await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
+    console.error(error);
+    alertUI.error("No fue posible cargar el detalle del piloto.");
   }
 };
 
@@ -74,10 +44,10 @@ const initEvents = () => {
 const init = async () => {
   try {
     initEvents();
-
     await loadPilotos();
   } catch (error) {
-    await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
+    console.error(error);
+    alertUI.error("No fue posible cargar los pilotos.");
   }
 };
 

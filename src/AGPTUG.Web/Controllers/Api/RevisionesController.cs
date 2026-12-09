@@ -1,3 +1,4 @@
+
 namespace AGPTUG.Web.Controllers.Api;
 
 [Authorize]
@@ -19,7 +20,6 @@ public class RevisionesController : BaseApiController
         return Success(revisiones);
     }
 
-
     [HttpGet("usuarios")]
     public async Task<IActionResult> GetAllUsuariosRevisiones()
     {
@@ -34,8 +34,8 @@ public class RevisionesController : BaseApiController
     [HttpGet("asignaciones/{asignacionId:int}/detalle")]
     public async Task<IActionResult> GetDetailByAsignacion(int asignacionId)
     {
-        var detalle = await _revisionService.GetDetailByAsignacionAsync(
-            asignacionId);
+        var detalle = await _revisionService
+            .GetDetailByAsignacionAsync(asignacionId);
 
         if (detalle is null)
             return NotFound();
@@ -51,23 +51,28 @@ public class RevisionesController : BaseApiController
         return Success(revision);
     }
 
-    [HttpPost]
+    [HttpPost("asignaciones/{asignacionId:int}")]
     public async Task<IActionResult> Create(
-        RevisionCreateRequestDto request)
+        int asignacionId,
+        [FromBody] RevisionCreateRequestDto request)
     {
-        var revision = await _revisionService.CreateAsync(request);
+        var revision = await _revisionService.CreateAsync(
+            asignacionId,
+            request);
 
         return SuccessCreate(revision);
     }
 
-    [HttpPut("{id:int}")]
-    public async Task<IActionResult> Update(
-        int id,
-        RevisionUpdateRequestDto request)
+    [HttpPost("asignaciones/{asignacionId:int}/solicitar-cambio-revisor")]
+    public async Task<IActionResult> RequestReviewerChange(
+        int asignacionId,
+        [FromBody] RevisionCreateRequestDto request)
     {
-        await _revisionService.UpdateAsync(id, request);
+        var revision = await _revisionService.RequestReviewerChangeAsync(
+            asignacionId,
+            request);
 
-        return SuccessNoContent();
+        return SuccessCreate(revision);
     }
 
     [HttpGet("{revisionId:int}/observaciones")]
@@ -81,7 +86,7 @@ public class RevisionesController : BaseApiController
 
     [HttpPost("observaciones")]
     public async Task<IActionResult> CreateObservacion(
-        ObservacionCreateRequestDto request)
+        [FromBody] ObservacionCreateRequestDto request)
     {
         var observacion =
             await _revisionService.CreateObservacionAsync(request);

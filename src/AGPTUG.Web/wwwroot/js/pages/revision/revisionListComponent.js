@@ -1,53 +1,72 @@
-const renderStudents = (estudiantes, container) => {
-  container.replaceChildren();
+const revisionTableBody = document.querySelector("#revisionTableBody");
+const emptyState = document.querySelector("#emptyState");
+const revisionCount = document.querySelector("#revisionCount");
+const revisionItemTemplate = document.querySelector("#revisionItemTemplate");
 
-  if (!estudiantes?.length) {
-    const empty = document.createElement("span");
-    empty.className = "text-muted small";
-    empty.textContent = "Sin participantes";
-    container.appendChild(empty);
-    return;
+const estadosRevision = {
+  Pendiente: {
+    nombre: "Pendiente",
+    clase: "bg-secondary-subtle text-secondary",
+  },
+  "En proceso": {
+    nombre: "En proceso",
+    clase: "bg-primary-subtle text-primary",
+  },
+  Cambio: {
+    nombre: "Cambio de revisor",
+    clase: "bg-warning-subtle text-warning-emphasis",
+  },
+  "Pendiente-Estudiante": {
+    nombre: "Pendiente del estudiante",
+    clase: "bg-info-subtle text-info-emphasis",
+  },
+  Aprobado: {
+    nombre: "Aprobado",
+    clase: "bg-success-subtle text-success",
+  },
+  Rechazado: {
+    nombre: "Rechazado",
+    clase: "bg-danger-subtle text-danger",
+  },
+};
+
+const estadosAsignacion = {
+  Pendiente: {
+    nombre: "Pendiente",
+    clase: "bg-secondary-subtle text-secondary",
+  },
+  Asignado: {
+    nombre: "Asignado",
+    clase: "bg-success-subtle text-success",
+  },
+  "Pendiente-Cambio-Asignacion": {
+    nombre: "Cambio de revisor solicitado",
+    clase: "bg-warning-subtle text-warning-emphasis",
+  },
+};
+
+const renderStudents = (estudiantes = []) => {
+  if (!estudiantes.length) {
+    return '<span class="text-muted">Sin participantes</span>';
   }
 
-  estudiantes.forEach((estudiante) => {
-    const item = document.createElement("div");
-    item.className = "mb-2";
+  return estudiantes
+    .map((estudiante) => {
+      const nombre =
+        `${estudiante.nombres ?? ""} ${estudiante.apellidos ?? ""}`.trim();
 
-    const name = document.createElement("div");
-    name.className = "small fw-medium";
-    name.textContent = `${estudiante.nombres} ${estudiante.apellidos}`;
-
-    const cedula = document.createElement("small");
-    cedula.className = "text-muted";
-    cedula.textContent = `CI: ${estudiante.cedula}`;
-
-    item.append(name, cedula);
-    container.appendChild(item);
-  });
+      return `<span class="d-block">${nombre}</span>`;
+    })
+    .join("");
 };
 
-const getStatusClass = (estado) => {
-  const classes = {
-    Pendiente: "text-bg-secondary",
-    "En proceso": "text-bg-primary",
-    Cambio: "text-bg-warning",
-    "Pendiente-Estudiante": "text-bg-info",
-    Aprobado: "text-bg-success",
-    Rechazado: "text-bg-danger",
-    Asignado: "text-bg-success",
-    "Pendiente-Cambio-Asignacion": "text-bg-warning",
-  };
+const createStatusBadge = (estado, catalogo) => {
+  const estadoEncontrado = catalogo[estado];
 
-  return classes[estado] ?? "text-bg-secondary";
-};
+  const nombre = estadoEncontrado?.nombre ?? estado ?? "Desconocido";
+  const clase = estadoEncontrado?.clase ?? "bg-light text-dark";
 
-const createStatusBadge = (estado) => {
-  const badge = document.createElement("span");
-
-  badge.className = `badge ${getStatusClass(estado)}`;
-  badge.textContent = estado || "Sin estado";
-
-  return badge;
+  return `<span class="badge ${clase}">${nombre}</span>`;
 };
 
 const formatDate = (fecha) => {
@@ -57,69 +76,80 @@ const formatDate = (fecha) => {
 
   if (Number.isNaN(date.getTime())) return "—";
 
-  return date.toLocaleDateString("es-EC", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  });
+  return new Intl.DateTimeFormat("es-EC", {
+    dateStyle: "medium",
+  }).format(date);
 };
 
-const render = (revisiones) => {
-  const tableBody = document.querySelector("#revisionTableBody");
-  const emptyState = document.querySelector("#emptyState");
-  const revisionCount = document.querySelector("#revisionCount");
-  const template = document.querySelector("#revisionItemTemplate");
+const render = (revisiones = []) => {
+  if (!revisionTableBody || !revisionItemTemplate) return;
 
-  if (!tableBody || !emptyState || !revisionCount || !template) {
-    console.error(
-      "No se encontraron los elementos necesarios para renderizar las revisiones.",
-    );
+  revisionTableBody.replaceChildren();
+
+  revisionCount.textContent = revisiones.length;
+
+  if (!revisiones.length) {
+    emptyState?.classList.remove("d-none");
     return;
   }
 
-  tableBody.replaceChildren();
-
-  const hasRevisiones = revisiones.length > 0;
-
-  emptyState.classList.toggle("d-none", hasRevisiones);
-  revisionCount.textContent = revisiones.length;
-
-  if (!hasRevisiones) return;
+  emptyState?.classList.add("d-none");
 
   const fragment = document.createDocumentFragment();
 
   revisiones.forEach((revision) => {
-    const row = template.content.firstElementChild.cloneNode(true);
+    const row = revisionItemTemplate.content.firstElementChild.cloneNode(true);
 
-    row.querySelector('[data-field="titulo"]').textContent = revision.titulo;
+    row.dataset.revisionId = revision.id;
 
-    row.querySelector('[data-field="numeroVersion"]').textContent =
-      revision.numeroVersion;
-
-    renderStudents(
-      revision.estudiantes,
-      row.querySelector('[data-field="estudiantes"]'),
+    const titulo = row.querySelector('[data-field="titulo"]');
+    const numeroVersion = row.querySelector('[data-field="numeroVersion"]');
+    const estudiantes = row.querySelector('[data-field="estudiantes"]');
+    const fechaAsignacion = row.querySelector('[data-field="fechaAsignacion"]');
+    const estadoAsignacion = row.querySelector(
+      '[data-field="estadoAsignacion"]',
     );
-
-    row.querySelector('[data-field="fechaAsignacion"]').textContent =
-      formatDate(revision.fechaAsignacion);
-
-    row
-      .querySelector('[data-field="estadoAsignacion"]')
-      .appendChild(createStatusBadge(revision.estadoAsignacion));
-
-    row
-      .querySelector('[data-field="estadoRevision"]')
-      .appendChild(createStatusBadge(revision.estadoRevision));
-
+    const estadoRevision = row.querySelector('[data-field="estadoRevision"]');
     const detalleLink = row.querySelector('[data-field="detalleLink"]');
 
-    detalleLink.href = `/Revision/Detalle/${revision.asignacionId}`;
+    if (titulo) {
+      titulo.textContent = revision.titulo ?? "Sin título";
+    }
+
+    if (numeroVersion) {
+      numeroVersion.textContent = `V${revision.numeroVersion ?? "—"}`;
+    }
+
+    if (estudiantes) {
+      estudiantes.innerHTML = renderStudents(revision.estudiantes);
+    }
+
+    if (fechaAsignacion) {
+      fechaAsignacion.textContent = formatDate(revision.fechaAsignacion);
+    }
+
+    if (estadoAsignacion) {
+      estadoAsignacion.innerHTML = createStatusBadge(
+        revision.estadoAsignacion,
+        estadosAsignacion,
+      );
+    }
+
+    if (estadoRevision) {
+      estadoRevision.innerHTML = createStatusBadge(
+        revision.estadoRevision,
+        estadosRevision,
+      );
+    }
+
+    if (detalleLink) {
+      detalleLink.href = `/Revision/Detalle/${revision.asignacionId}`;
+    }
 
     fragment.appendChild(row);
   });
 
-  tableBody.appendChild(fragment);
+  revisionTableBody.appendChild(fragment);
 };
 
 export default {

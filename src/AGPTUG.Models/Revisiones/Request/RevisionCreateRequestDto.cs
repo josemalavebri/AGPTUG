@@ -4,11 +4,13 @@ namespace AGPTUG.Models.Revisiones.Request;
 
 public class RevisionCreateRequestDto
 {
-    [Required]
     [Range(1, int.MaxValue)]
     public int VersionPropuestaId { get; set; }
 
-    [Required]
     [Range(1, int.MaxValue)]
-    public int AsignacionId { get; set; }
+    public int EstadoRevisionId { get; set; }
+
+    [Required]
+    [MaxLength(1000)]
+    public string Observacion { get; set; } = string.Empty;
 }

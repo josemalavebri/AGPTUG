@@ -2,14 +2,9 @@ namespace AGPTUG.Data.Repositories.Interfaces;
 
 public interface IPilotoRepository
 {
-    Task<List<PilotoListResponseDto>> GetAllAsync(
-        PilotoQueryDto query);
+    Task<List<PilotoListResponseDto>> GetAllAsync();
 
-    Task<List<PilotoListResponseDto>> GetAllCoordinacionAsync();
-
-    Task<PilotoDetailResponseDto?> GetDetailCoordinacionAsync(int id);
-
-    Task<PilotoDetailResponseDto?> GetByIdAsync(int id);
+    Task<PilotoDetailResponseDto?> GetDetailAsync(int id);
 
     Task<PilotoDetailResponseDto?> CreateAsync(
         int cicloInicioId,

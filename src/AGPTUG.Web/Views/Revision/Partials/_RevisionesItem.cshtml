@@ -23,11 +23,35 @@
       <span data-field="estadoRevision"></span>
     </td>
 
-    <td class="text-end">
-      <a data-field="detalleLink" class="btn btn-sm btn-outline-primary" title="Ver detalle">
-        <i class="bi bi-eye"></i>
-        Ver detalle
-      </a>
+    <td>
+      <div class="d-flex flex-column gap-2 align-items-start">
+        <div class="d-flex flex-wrap gap-1">
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-action="update-state" data-state-id="1"
+                  title="Registrar revisión pendiente">
+            <i class="bi bi-clock"></i>
+          </button>
+
+          <button type="button" class="btn btn-sm btn-outline-warning" data-action="update-state" data-state-id="3"
+                  title="Solicitar cambio de revisor">
+            <i class="bi bi-person-exclamation"></i>
+          </button>
+
+          <button type="button" class="btn btn-sm btn-outline-success" data-action="update-state" data-state-id="5"
+                  title="Aprobar propuesta">
+            <i class="bi bi-check-lg"></i>
+          </button>
+
+          <button type="button" class="btn btn-sm btn-outline-danger" data-action="update-state" data-state-id="6"
+                  title="Rechazar propuesta">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+
+        <a data-field="detalleLink" class="btn btn-sm btn-outline-primary">
+          <i class="bi bi-eye"></i>
+          Ver detalle
+        </a>
+      </div>
     </td>
   </tr>
 </template>

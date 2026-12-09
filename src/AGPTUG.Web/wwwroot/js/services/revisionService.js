@@ -15,7 +15,27 @@ const getDetailByAsignacion = async (asignacionId) => {
   return response.data;
 };
 
+const create = async (asignacionId, request) => {
+  const response = await apiClient.post(
+    API_ROUTES.revision.create(asignacionId),
+    request,
+  );
+
+  return response.data;
+};
+
+const requestReviewerChange = async (asignacionId, request) => {
+  const response = await apiClient.post(
+    API_ROUTES.revision.requestReviewerChange(asignacionId),
+    request,
+  );
+
+  return response.data;
+};
+
 export default {
   getAll: getAllUsuarios,
   getDetailByAsignacion,
+  create,
+  requestReviewerChange,
 };

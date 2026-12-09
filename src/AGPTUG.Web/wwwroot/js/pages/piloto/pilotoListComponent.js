@@ -51,7 +51,7 @@ const createPilotoElement = (piloto) => {
   setText(
     clone,
     ".piloto-version",
-    `Versión aprobada #${piloto.versionPropuestaId}`,
+    `Versión de origen #${piloto.versionPropuestaId}`,
   );
 
   setText(clone, ".piloto-ciclo", piloto.cicloInicio);
@@ -64,6 +64,7 @@ const createPilotoElement = (piloto) => {
       Vigente: "text-bg-success",
       "Por vencer": "text-bg-warning",
       Vencido: "text-bg-danger",
+      "Sin ciclo vigente": "text-bg-secondary",
     },
   );
 

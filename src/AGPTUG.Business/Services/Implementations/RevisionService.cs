@@ -48,26 +48,52 @@ public class RevisionService : IRevisionService
     }
 
     public async Task<RevisionResponseDto?> CreateAsync(
+        int asignacionId,
         RevisionCreateRequestDto request)
     {
+        var asignacion = await _asignacionRepository.GetByIdAsync(asignacionId);
         var version = await _versionRepository.GetByIdAsync(
             request.VersionPropuestaId);
 
-        var asignacion = await _asignacionRepository.GetByIdAsync(
-            request.AsignacionId);
-
         _validator.ValidateCreate(request);
 
-        // La validación de existencia y correspondencia entre versión
-        // y asignación se implementará en RevisionBusinessValidator.
+        if (asignacion is null || version is null)
+            throw new InvalidOperationException(
+                "La asignación o la versión de propuesta no existen.");
 
-        var revision = await _revisionRepository.CreateAsync(request);
+        var revision = await _revisionRepository.CreateAsync(
+            asignacionId,
+            request);
 
         _validator.ValidateCreateResult(revision);
 
         return revision;
     }
 
+    public async Task<RevisionResponseDto?> RequestReviewerChangeAsync(
+        int asignacionId,
+        RevisionCreateRequestDto request)
+    {
+        var asignacion = await _asignacionRepository.GetByIdAsync(asignacionId);
+        var version = await _versionRepository.GetByIdAsync(
+            request.VersionPropuestaId);
+
+        _validator.ValidateCreate(request);
+
+        if (asignacion is null || version is null)
+            throw new InvalidOperationException(
+                "La asignación o la versión de propuesta no existen.");
+
+        var revision = await _revisionRepository.RequestReviewerChangeAsync(
+            asignacionId,
+            request);
+
+        _validator.ValidateCreateResult(revision);
+
+        return revision;
+    }
+
+    
     public async Task<bool> UpdateAsync(
         int id,
         RevisionUpdateRequestDto request)

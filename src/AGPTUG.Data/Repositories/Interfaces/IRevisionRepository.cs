@@ -14,8 +14,13 @@ public interface IRevisionRepository
     Task<RevisionResponseDto?> GetByIdAsync(int id);
 
     Task<RevisionResponseDto?> CreateAsync(
+        int asignacionId,
         RevisionCreateRequestDto request);
 
+    Task<RevisionResponseDto?> RequestReviewerChangeAsync(
+        int asignacionId,
+        RevisionCreateRequestDto request);
+        
     Task<bool> UpdateAsync(
         int id,
         RevisionUpdateRequestDto request);
@@ -29,5 +34,6 @@ public interface IRevisionRepository
 
     Task<ObservacionResponseDto?> CreateObservacionAsync(
         ObservacionCreateRequestDto request);
+
 
 }

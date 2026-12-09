@@ -61,6 +61,73 @@ public class PersistenceService : IPersistenceService
         }
     }
 
+
+    // TRANSACTION
+    public async Task<T> ExecuteInTransactionAsync<T>(
+        Func<Task<T>> operation,
+        CancellationToken cancellationToken = default)
+    {
+        await using var transaction =
+            await _context.Database.BeginTransactionAsync(cancellationToken);
+
+        try
+        {
+            _logger.LogDebug(
+                "Iniciando transacción de persistencia.");
+
+            var result = await operation();
+
+            await transaction.CommitAsync(cancellationToken);
+
+            _logger.LogDebug(
+                "Transacción confirmada correctamente.");
+
+            return result;
+        }
+        catch (Exception ex)
+        {
+            try
+            {
+                await transaction.RollbackAsync(cancellationToken);
+
+                _logger.LogWarning(
+                    "Transacción revertida por un error.");
+            }
+            catch (Exception rollbackException)
+            {
+                _logger.LogError(
+                    rollbackException,
+                    "Error al revertir la transacción.");
+            }
+
+            switch (ex)
+            {
+                case DbUpdateConcurrencyException concurrencyException:
+                    throw LogAndTranslate(
+                        TranslateWriteException(concurrencyException),
+                        "Error de concurrencia durante la transacción.");
+
+                case DbUpdateException updateException:
+                    throw LogAndTranslate(
+                        TranslateWriteException(updateException),
+                        "Error al persistir cambios durante la transacción.");
+
+                case DbException databaseException:
+                    throw LogAndTranslate(
+                        TranslateWriteException(databaseException),
+                        "Error de base de datos durante la transacción.");
+
+                default:
+                    _logger.LogError(
+                        ex,
+                        "Error durante la ejecución de la transacción.");
+
+                    throw;
+            }
+        }
+    }
+
+
     // EXCEPTION TRANSLATION
     private static PersistenceException TranslateReadException(
         DbException ex)

@@ -2,31 +2,34 @@
   <div class="card-body">
     <div class="row g-3 align-items-end">
 
-      <div class="col-lg-6">
+      <div class="col-lg-8">
         <label for="searchInput" class="form-label small fw-semibold">
           Buscar piloto
         </label>
+
         <div class="input-group">
           <span class="input-group-text">
             <i class="bi bi-search"></i>
           </span>
+
           <input type="search" id="searchInput" class="form-control"
                  placeholder="Buscar por título o ciclo de origen..." />
         </div>
       </div>
 
-      <div class="col-sm-6 col-lg-2">
+      <div class="col-lg-2">
         <label for="vigenciaFilter" class="form-label small fw-semibold">
           Vigencia
         </label>
+
         <select id="vigenciaFilter" class="form-select">
           <option value="">Todas</option>
           <option value="Vigente">Vigente</option>
           <option value="Por vencer">Por vencer</option>
           <option value="Vencido">Vencido</option>
+          <option value="Sin ciclo vigente">Sin ciclo vigente</option>
         </select>
       </div>
-
 
       <div class="col-lg-2">
         <button type="button" id="resetFiltersButton" class="btn btn-outline-secondary w-100">
