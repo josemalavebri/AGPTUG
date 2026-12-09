@@ -2,7 +2,7 @@ using AGPTUG.Models.Dashboard.Academico;
 
 namespace AGPTUG.Models.Dashboard.Seguimiento;
 
-public class SeguimientoGestionResponseDto
+public class SeguimientoResponseDto
 {
     public List<DashboardNovedadResponseDto> Novedades { get; set; } = [];
 

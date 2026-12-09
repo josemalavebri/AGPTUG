@@ -1,8 +1,6 @@
-
-
 namespace AGPTUG.Data.Repositories.Implementations;
 
-public class SeguimientoGestionRepository : ISeguimientoGestionRepository
+public class SeguimientoRepository : ISeguimientoRepository
 {
     private const int EstadoCicloVigenteId = 1;
     private const int EstadoAsignacionCambioId = 3;
@@ -13,25 +11,25 @@ public class SeguimientoGestionRepository : ISeguimientoGestionRepository
 
     private readonly AGPTUGDbContext _context;
 
-    public SeguimientoGestionRepository(AGPTUGDbContext context)
+    public SeguimientoRepository(AGPTUGDbContext context)
     {
         _context = context;
     }
 
-    public async Task<SeguimientoGestionResponseDto> GetSeguimientoGestionAsync()
+    public async Task<SeguimientoResponseDto> GetSeguimientoGestionAsync()
     {
         var cicloAcademicoId = await GetCicloVigenteIdAsync();
 
         if (cicloAcademicoId == null)
         {
-            return new SeguimientoGestionResponseDto();
+            return new SeguimientoResponseDto();
         }
 
         var novedades = await GetNovedadesAsync(cicloAcademicoId.Value);
         var revisiones = await GetRevisionesAsync(cicloAcademicoId.Value);
         var revisores = await GetRevisoresAsync(cicloAcademicoId.Value);
 
-        return new SeguimientoGestionResponseDto
+        return new SeguimientoResponseDto
         {
             Novedades = novedades,
             Revisiones = revisiones,

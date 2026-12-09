@@ -15,6 +15,8 @@ const pages = {
     import("../pages/ciclosAcademicos/ciclosAcademicosPage.js"),
   pageDashboardAcademico: () =>
     import("../pages/dashboard/dashboardAcademicoPage.js"),
+  pageSeguimiento: () =>
+    import("../pages/seguimiento/seguimientoPage.js"),
   pageRevisor: () => import("../pages/revisor/revisoresPage.js"),
   pagePilotos: () => import("../pages/piloto/pilotosPage.js"),
   pageRevisiones: () => import("../pages/revision/revisionesPage.js"),

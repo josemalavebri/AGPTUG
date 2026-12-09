@@ -55,7 +55,13 @@
       <a asp-controller="Dashboard" asp-action="Index"
          class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("Dashboard", "Index")">
         <i class="bi bi-grid-1x2" aria-hidden="true"></i>
-        <span>Dashboard Academico</span>
+        <span>Dashboard</span>
+      </a>
+
+      <a asp-controller="Seguimiento" asp-action="Index"
+         class="nav-link d-flex align-items-center gap-2 @Model.ActiveClass("Seguimiento", "Index")">
+        <i class="bi-arrow-repeat" aria-hidden="true"></i>
+        <span>Seguimiento</span>
       </a>
 
       <a asp-controller="Asignacion" asp-action="Index"
