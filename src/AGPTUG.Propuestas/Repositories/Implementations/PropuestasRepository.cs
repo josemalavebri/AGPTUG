@@ -1,17 +1,19 @@
 namespace AGPTUG.Propuestas.Repositories.Implementations;
 
-public class PropuestasRepository : IPropuestasRepository
+public class PropuestasHistoricasRepository : IPropuestasHistoricasRepository
 {
     private readonly PropuestasHistoricasDbContext _context;
 
-    public PropuestasRepository(PropuestasHistoricasDbContext context)
+    public PropuestasHistoricasRepository(PropuestasHistoricasDbContext context)
     {
         _context = context;
     }
 
+
     public async Task<PagedResult<PropuestaHistoricaDto>> GetAllAsync(
         int page,
-        int pageSize)
+        int pageSize,
+        string? search)
     {
         if (page < 1)
             throw new ArgumentOutOfRangeException(nameof(page));
@@ -20,12 +22,26 @@ public class PropuestasRepository : IPropuestasRepository
             throw new ArgumentOutOfRangeException(nameof(pageSize));
 
         var query = _context.PropuestasHistoricas
-            .AsNoTracking()
-            .OrderBy(p => p.Id);
+            .AsNoTracking();
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var term = search.Trim();
+
+            query = query.Where(p =>
+                (p.Titulo != null && p.Titulo.Contains(term)) ||
+                (p.Autores != null && p.Autores.Contains(term)) ||
+                (p.Tutor != null && p.Tutor.Contains(term)) ||
+                (p.Carrera != null && p.Carrera.Contains(term)) ||
+                (p.Estudiantes != null && p.Estudiantes.Contains(term)) ||
+                (p.Numero != null && p.Numero.Contains(term))
+            );
+        }
 
         var totalRecords = await query.CountAsync();
 
         var items = await query
+            .OrderBy(p => p.Id)
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
             .Select(p => new PropuestaHistoricaDto
@@ -58,6 +74,7 @@ public class PropuestasRepository : IPropuestasRepository
                 (double)totalRecords / pageSize)
         };
     }
+
 
     public async Task<PropuestaHistoricaDto?> GetByIdAsync(int id)
     {

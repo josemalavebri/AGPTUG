@@ -1,11 +1,13 @@
 
 namespace AGPTUG.Propuestas.Repositories.Interfaces;
 
-public interface IPropuestasRepository
+public interface IPropuestasHistoricasRepository
 {
     Task<PagedResult<PropuestaHistoricaDto>> GetAllAsync(
         int page,
-        int pageSize);
+        int pageSize,
+        string? search);
 
     Task<PropuestaHistoricaDto?> GetByIdAsync(int id);
+    
 }

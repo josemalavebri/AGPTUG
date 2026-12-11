@@ -15,3 +15,7 @@ global using AGPTUG.Propuestas.Repositories.Interfaces;
 global using AGPTUG.Models.Common;
 
 global using AGPTUG.Models.PropuestaHistorica.Response;
+
+global using AGPTUG.Propuestas.Repositories.Implementations;
+
+global using Microsoft.Extensions.DependencyInjection;

@@ -1,4 +1,4 @@
-namespace AGPTUG.Web.Hubs;
+/* namespace AGPTUG.Web.Hubs;
 
 public class TesisHub : Hub
 {
@@ -44,3 +44,4 @@ public class TesisHub : Hub
 
     public string ObtenerConnectionId() => Context.ConnectionId;
 }
+ */

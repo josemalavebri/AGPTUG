@@ -4,6 +4,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddWebServices(builder.Configuration);
 builder.Services.AddBusinessServices();
 builder.Services.AddDataServices(builder.Configuration);
+builder.Services.AddPropuestasServices();
 
 var app = builder.Build();
 
@@ -41,5 +42,5 @@ app.MapControllers();
 app.ConfigureRoutes();
 
 
-app.MapHub<TesisHub>("/tesisHub");
+// app.MapHub<TesisHub>("/tesisHub");
 app.Run();

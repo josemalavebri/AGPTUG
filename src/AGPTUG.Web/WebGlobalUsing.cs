@@ -18,7 +18,7 @@ global using Microsoft.AspNetCore.Mvc.Filters;
 
 // AGPTUG - Web
 global using AGPTUG.Web;
-global using AGPTUG.Web.Hubs;
+// global using AGPTUG.Web.Hubs;
 global using AGPTUG.Web.Mappers;
 global using AGPTUG.Web.Common.Exceptions;
 global using AGPTUG.Web.Controllers.Base;
@@ -41,6 +41,9 @@ global using AGPTUG.Business.Services.Interfaces;
 // AGPTUG - Data
 global using AGPTUG.Data;
 
+// AGPTUG - Data
+global using AGPTUG.Propuestas;
+
 // AGPTUG - Models
 global using AGPTUG.Models.Asignaciones.Request;
 global using AGPTUG.Models.Asignaciones.Response;
@@ -59,7 +62,6 @@ global using AGPTUG.Models.Pilotos.Response;
 global using AGPTUG.Models.Propuestas.Request;
 global using AGPTUG.Models.Propuestas.Response;
 global using AGPTUG.Models.Query;
-global using AGPTUG.Models.Query.DTOs;
 global using AGPTUG.Models.Revisiones.Request;
 global using AGPTUG.Models.Revisiones.Response;
 global using AGPTUG.Models.Usuarios.Request;

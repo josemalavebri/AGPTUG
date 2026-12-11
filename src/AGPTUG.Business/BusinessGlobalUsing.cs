@@ -28,7 +28,6 @@ global using AGPTUG.Models.Pilotos.Response;
 global using AGPTUG.Models.Propuestas.Request;
 global using AGPTUG.Models.Propuestas.Response;
 global using AGPTUG.Models.Query;
-global using AGPTUG.Models.Query.DTOs;
 global using AGPTUG.Models.Revisiones.Request;
 global using AGPTUG.Models.Revisiones.Response;
 global using AGPTUG.Models.Usuarios.Request;
@@ -37,6 +36,9 @@ global using AGPTUG.Models.Dashboard;
 global using AGPTUG.Models.Revisores;
 global using AGPTUG.Models.Dashboard.Academico;
 global using AGPTUG.Models.Dashboard.Seguimiento;
+global using AGPTUG.Models.PropuestaHistorica.Response;
+global using AGPTUG.Propuestas.Repositories.Implementations;
+global using AGPTUG.Models.Common;
 
 // AGPTUG - Shared
 global using AGPTUG.Shared.Enums;

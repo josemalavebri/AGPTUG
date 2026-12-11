@@ -1,7 +1,4 @@
-import crearPropuestaPage from "../pages/propuesta/crearPropuestaPage.js";
-
 const pages = {
-  // Auth
   pageLogin: () => import("../pages/auth/login/pageLogin.js"),
   pageUsuario: () => import("../pages/usuario/usuariosPage.js"),
   pageCrearUsuario: () => import("../pages/usuario/crearUsuarioPage.js"),
@@ -15,11 +12,12 @@ const pages = {
     import("../pages/ciclosAcademicos/ciclosAcademicosPage.js"),
   pageDashboardAcademico: () =>
     import("../pages/dashboard/dashboardAcademicoPage.js"),
-  pageSeguimiento: () =>
-    import("../pages/seguimiento/seguimientoPage.js"),
+  pageSeguimiento: () => import("../pages/seguimiento/seguimientoPage.js"),
   pageRevisor: () => import("../pages/revisor/revisoresPage.js"),
   pagePilotos: () => import("../pages/piloto/pilotosPage.js"),
   pageRevisiones: () => import("../pages/revision/revisionesPage.js"),
+  pagePropuestasHistoricas: () =>
+    import("../pages/propuestasHistoricas/propuestasHistoricasPage.js"),
   pageRevisionesDetalle: () =>
     import("../pages/revision/detalle/revisionesDetallePage.js"),
 };

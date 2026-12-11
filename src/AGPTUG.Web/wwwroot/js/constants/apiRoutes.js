@@ -69,4 +69,8 @@ export const API_ROUTES = {
     requestReviewerChange: (asignacionId) =>
       `/Revisiones/asignaciones/${asignacionId}/solicitar-cambio-revisor`,
   },
+  propuestasHistoricas: {
+    getAll: "/PropuestasHistoricas",
+    getById: (id) => `/PropuestasHistoricas/${id}`,
+  },
 };

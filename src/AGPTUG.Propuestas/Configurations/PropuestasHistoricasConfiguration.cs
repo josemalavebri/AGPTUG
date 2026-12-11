@@ -1,7 +1,6 @@
-
 namespace AGPTUG.Propuestas.Configurations;
 
-public class PropuestasHistoricasConfiguration : IEntityTypeConfiguration<PropuestaHistorica>
+public class PropuestaConfiguration : IEntityTypeConfiguration<PropuestaHistorica>
 {
     public void Configure(EntityTypeBuilder<PropuestaHistorica> builder)
     {
@@ -12,45 +11,19 @@ public class PropuestasHistoricasConfiguration : IEntityTypeConfiguration<Propue
         builder.Property(p => p.Id)
             .ValueGeneratedOnAdd();
 
-        builder.Property(p => p.Carrera)
-            .HasMaxLength(50)
-            .IsRequired();
-
-        builder.Property(p => p.Numero);
-
-        builder.Property(p => p.CodigoInventario)
-            .HasMaxLength(250);
-
-        builder.Property(p => p.FechaIngresoBiblioteca)
-            .HasColumnType("datetime2");
-
-        builder.Property(p => p.Ejemplares)
-            .HasMaxLength(100);
-
-        builder.Property(p => p.Titulo)
-            .HasColumnType("nvarchar(max)")
-            .IsRequired();
-
-        builder.Property(p => p.Autores)
-            .HasColumnType("nvarchar(max)");
-
-        builder.Property(p => p.Tutor)
-            .HasMaxLength(500);
-
-        builder.Property(p => p.AnioPublicacion);
-
-        builder.Property(p => p.Cd);
-
-        builder.Property(p => p.EstadoRepositorio)
-            .HasMaxLength(500);
-
-        builder.Property(p => p.Url)
-            .HasMaxLength(2048);
-
-        builder.Property(p => p.Estudiantes)
-            .HasColumnType("nvarchar(max)");
-
-        builder.Property(p => p.Estado)
-            .HasMaxLength(250);
+        builder.Property(p => p.Carrera).HasColumnType("nvarchar(max)");
+        builder.Property(p => p.Numero).HasColumnType("nvarchar(max)");
+        builder.Property(p => p.CodigoInventario).HasColumnType("nvarchar(max)");
+        builder.Property(p => p.FechaIngresoBiblioteca).HasColumnType("nvarchar(max)");
+        builder.Property(p => p.Ejemplares).HasColumnType("nvarchar(max)");
+        builder.Property(p => p.Titulo).HasColumnType("nvarchar(max)");
+        builder.Property(p => p.Autores).HasColumnType("nvarchar(max)");
+        builder.Property(p => p.Tutor).HasColumnType("nvarchar(max)");
+        builder.Property(p => p.AnioPublicacion).HasColumnType("nvarchar(max)");
+        builder.Property(p => p.Cd).HasColumnType("nvarchar(max)");
+        builder.Property(p => p.EstadoRepositorio).HasColumnType("nvarchar(max)");
+        builder.Property(p => p.Url).HasColumnType("nvarchar(max)");
+        builder.Property(p => p.Estudiantes).HasColumnType("nvarchar(max)");
+        builder.Property(p => p.Estado).HasColumnType("nvarchar(max)");
     }
 }

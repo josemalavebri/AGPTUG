@@ -47,7 +47,6 @@ global using AGPTUG.Models.Pilotos.Response;
 global using AGPTUG.Models.Propuestas.Request;
 global using AGPTUG.Models.Propuestas.Response;
 global using AGPTUG.Models.Query;
-global using AGPTUG.Models.Query.DTOs;
 global using AGPTUG.Models.Revisiones.Request;
 global using AGPTUG.Models.Revisiones.Response;
 global using AGPTUG.Models.Usuarios.Request;

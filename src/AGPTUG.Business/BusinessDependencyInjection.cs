@@ -1,3 +1,4 @@
+
 namespace AGPTUG.Business;
 
 public static class BusinessDependencyInjection
@@ -27,6 +28,7 @@ public static class BusinessDependencyInjection
         services.AddScoped<IRevisionService, RevisionService>();
         services.AddScoped<IDashboardAcademicoService, DashboardAcademicoService>();
         services.AddScoped<ISeguimientoService, SeguimientoService>();
+        services.AddScoped<IPropuestasHistoricasService, PropuestasHistoricasService>();
 
         services.AddScoped<UsuarioBusinessValidator>();
         services.AddScoped<CicloAcademicoBusinessValidator>();

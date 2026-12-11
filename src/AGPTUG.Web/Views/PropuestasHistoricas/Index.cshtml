@@ -1,0 +1,22 @@
+@{
+  ViewData["Title"] = "Propuestas históricas";
+}
+
+<div id="app" class="propuestas-historicas-page" data-page="pagePropuestasHistoricas">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h4 class="mb-1">Propuestas históricas</h4>
+      <p class="text-muted mb-0">
+        Consulta del repositorio histórico de propuestas.
+      </p>
+    </div>
+  </div>
+
+  <partial name="./Partials/_PropuestasHistoricasFilter" />
+
+  <partial name="./Partials/_PropuestasHistoricasList" />
+
+  <partial name="./Partials/_PropuestasHistoricasPagination" />
+
+</div>
