@@ -1,4 +1,3 @@
-
 var builder = WebApplication.CreateBuilder(args);
 
 // Registro de dependencias
@@ -41,4 +40,6 @@ app.MapControllers();
 // 9. Rutas convencionales
 app.ConfigureRoutes();
 
+
+app.MapHub<TesisHub>("/tesisHub");
 app.Run();

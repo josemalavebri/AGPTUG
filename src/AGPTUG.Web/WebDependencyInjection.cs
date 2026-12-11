@@ -12,6 +12,7 @@ public static class WebDependencyInjection
         services.AddWebAuthentication();
         services.AddWebAuthorization();
         services.AddWebLayout();
+        services.AddWebSignalR();
         services.AddWebMvc();
 
         return services;
@@ -20,6 +21,12 @@ public static class WebDependencyInjection
 
     private static IServiceCollection AddWebValidation(this IServiceCollection services)
     {
+        //services.AddValidatorsFromAssemblyContaining<ValidatorUsuarioCreateRequest>();
+        return services;
+    }
+    private static IServiceCollection AddWebSignalR(this IServiceCollection services)
+    {
+        services.AddSignalR();
         //services.AddValidatorsFromAssemblyContaining<ValidatorUsuarioCreateRequest>();
         return services;
     }

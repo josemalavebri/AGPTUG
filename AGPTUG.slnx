@@ -7,5 +7,6 @@
     <Project Path="src/AGPTUG.Models/AGPTUG.Models.csproj" />
     <Project Path="src/AGPTUG.Shared/AGPTUG.Shared.csproj" />
     <Project Path="src/AGPTUG.Web/AGPTUG.Web.csproj" />
+    <Project Path="src/AGPTUG.Propuestas/AGPTUG.Propuestas.csproj" />
   </Folder>
 </Solution> 
