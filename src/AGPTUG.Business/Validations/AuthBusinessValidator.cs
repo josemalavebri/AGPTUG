@@ -1,4 +1,3 @@
-
 namespace AGPTUG.Business.Validations;
 
 public class AuthBusinessValidator

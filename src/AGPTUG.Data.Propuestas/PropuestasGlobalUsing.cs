@@ -19,3 +19,4 @@ global using AGPTUG.Models.PropuestaHistorica.Response;
 global using AGPTUG.Data.Propuestas.Repositories.Implementations;
 
 global using Microsoft.Extensions.DependencyInjection;
+global using ClosedXML.Excel;

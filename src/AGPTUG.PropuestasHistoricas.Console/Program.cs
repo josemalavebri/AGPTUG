@@ -11,6 +11,7 @@ await using var context = new PropuestasHistoricasDbContext(options);
 
 var importer = new PropuestasExcelImporter(context);
 
+//NO ES PORTABLE
 var totalImportadas = await importer.ImportAsync(
     @"C:\Users\josem\Programacion\Proyectos\AGPTUG - Aplicacion - Prototipo\AGPTUG\datasets\propuestas-historicas.xlsx");
 
