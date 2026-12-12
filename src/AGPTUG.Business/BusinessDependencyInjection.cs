@@ -15,7 +15,7 @@ public static class BusinessDependencyInjection
 
         // Servicios
         services.AddScoped<IUsuarioService, UsuarioService>();
-        services.AddScoped<ICicloAcademicoService, CicloAcademicoService>();
+        services.AddScoped<ICiclosAcademicosService, CiclosAcademicosService>();
         services.AddScoped<IEstudianteService, EstudianteService>();
         services.AddScoped<ILineaInvestigacionService, LineaInvestigacionService>();
         services.AddScoped<IPilotoService, PilotoService>();

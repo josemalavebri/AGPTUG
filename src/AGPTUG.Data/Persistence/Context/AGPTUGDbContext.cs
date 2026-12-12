@@ -12,47 +12,52 @@ public class AGPTUGDbContext : DbContext
     // Gestión académica
     public DbSet<CicloAcademico> CiclosAcademicos => Set<CicloAcademico>();
     public DbSet<EstadoCiclo> EstadosCiclo => Set<EstadoCiclo>();
+    public DbSet<TipoTrabajoTitulacion> TiposTrabajosTitulacion => Set<TipoTrabajoTitulacion>();
 
-    // Usuarios y permisos
+    // Gestión de usuarios y roles
     public DbSet<Persona> Personas => Set<Persona>();
-
     public DbSet<Usuario> Usuarios => Set<Usuario>();
     public DbSet<Rol> Roles => Set<Rol>();
     public DbSet<UsuarioRol> UsuariosRoles => Set<UsuarioRol>();
-    public DbSet<TipoTrabajoTitulacion> TiposTrabajosTitulacion => Set<TipoTrabajoTitulacion>();
 
-    // Investigación
+    // Gestión de investigación
     public DbSet<LineaInvestigacion> LineasInvestigacion => Set<LineaInvestigacion>();
     public DbSet<SublineaInvestigacion> SublineasInvestigacion => Set<SublineaInvestigacion>();
 
-    // Estudiantes
+    // Gestión de estudiantes
     public DbSet<Estudiante> Estudiantes => Set<Estudiante>();
 
-    // Propuestas y versiones
+    // Gestión de propuestas
     public DbSet<Propuesta> Propuestas => Set<Propuesta>();
-    public DbSet<ParticipacionPropuesta> ParticipacionesPropuestas => Set<ParticipacionPropuesta>();
     public DbSet<VersionPropuesta> VersionesPropuestas => Set<VersionPropuesta>();
+    public DbSet<ParticipacionPropuesta> ParticipacionesPropuestas => Set<ParticipacionPropuesta>();
 
-    // Pilotos
+    // Gestión de proyectos piloto
     public DbSet<Piloto> Pilotos => Set<Piloto>();
 
-    // Asignaciones y revisiones
-    public DbSet<EstadoAsignacion> EstadosAsignacion => Set<EstadoAsignacion>();
+    // Gestión de asignaciones y revisiones
     public DbSet<Asignacion> Asignaciones => Set<Asignacion>();
-    public DbSet<EstadoRevision> EstadosRevision => Set<EstadoRevision>();
+    public DbSet<EstadoAsignacion> EstadosAsignacion => Set<EstadoAsignacion>();
     public DbSet<Revision> Revisiones => Set<Revision>();
+    public DbSet<EstadoRevision> EstadosRevision => Set<EstadoRevision>();
     public DbSet<Observacion> Observaciones => Set<Observacion>();
 
+    
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
 
-        // Aplicar automáticamente las configuraciones
+        // Aplica automáticamente las configuraciones
         // IEntityTypeConfiguration<TEntity>
-        // pertenecientes al ensamblado de AGPTUG.Data.
+        // Son Pertenecientes al ensamblado de AGPTUG.Data.Configurations
         modelBuilder.ApplyConfigurationsFromAssembly(
             typeof(AGPTUGDbContext).Assembly
         );
+
+        // Aplica automáticamente los filtros globales de consulta
+        // Filtro global manual para la propiedad "Activo" de tipo bool
+        // Filtra en todas las consultas de entidades que tengan la propiedad "Activo" de tipo bool.
+        // Si es activo = true, se incluye en la consulta, de lo contrario se excluye.
         modelBuilder.ApplyGlobalQueryFilters();
 
     }
