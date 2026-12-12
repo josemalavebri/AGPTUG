@@ -1,3 +1,6 @@
+using AGPTUG.Business.Interfaces;
+using AGPTUG.Business.Services;
+using AGPTUG.Business.Tesis;
 
 namespace AGPTUG.Business;
 
@@ -29,6 +32,7 @@ public static class BusinessDependencyInjection
         services.AddScoped<IDashboardAcademicoService, DashboardAcademicoService>();
         services.AddScoped<ISeguimientoService, SeguimientoService>();
         services.AddScoped<IPropuestasHistoricasService, PropuestasHistoricasService>();
+        services.AddScoped<ITesisService, TesisService>();
 
         services.AddScoped<UsuarioBusinessValidator>();
         services.AddScoped<CicloAcademicoBusinessValidator>();

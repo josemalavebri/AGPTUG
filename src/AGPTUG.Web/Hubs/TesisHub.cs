@@ -1,47 +1,99 @@
-/* namespace AGPTUG.Web.Hubs;
+using AGPTUG.Business.Services;
+using AGPTUG.Web.Services;
+using Microsoft.AspNetCore.SignalR;
+
+namespace AGPTUG.Web.Hubs;
 
 public class TesisHub : Hub
 {
     private readonly ITesisService _tesisService;
+    private readonly BusquedaCancellationManager _cancellationManager;
 
-    public TesisHub(ITesisService tesisService) => _tesisService = tesisService;
-
-    public Task BuscarTesis(string nombre)
+    public TesisHub(
+        ITesisService tesisService,
+        BusquedaCancellationManager cancellationManager)
     {
-        var connectionId = Context.ConnectionId;
-        var cts = new CancellationTokenSource();
-        CancelacionBusqueda.Tokens[connectionId] = cts;
-
-        _ = Task.Run(async () =>
-        {
-            try
-            {
-                await _tesisService.CompararTesisNombre(nombre, connectionId, cts.Token);
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Algo salío mal");
-            }
-            finally
-            {
-                CancelacionBusqueda.Tokens.TryRemove(connectionId, out _);
-            }
-        });
-
-        return Task.CompletedTask;
+        _tesisService = tesisService;
+        _cancellationManager = cancellationManager;
     }
 
-    // cancelar bien
-    public Task CancelarBusqueda()
+    public async Task CompararTesisNombre(string nombre)
     {
-        if (CancelacionBusqueda.Tokens.TryGetValue(Context.ConnectionId, out var cts))
+        if (string.IsNullOrWhiteSpace(nombre))
         {
-            cts.Cancel();
+            await Clients.Caller.SendAsync(
+                "ErrorBusqueda",
+                "Debe proporcionar un nombre para comparar.");
+
+            return;
         }
 
-        return Task.CompletedTask;
+        var connectionId = Context.ConnectionId;
+
+        if (!_cancellationManager.Iniciar(
+            connectionId,
+            Context.ConnectionAborted,
+            out var source))
+        {
+            await Clients.Caller.SendAsync(
+                "ErrorBusqueda",
+                "Ya existe una búsqueda en ejecución.");
+
+            return;
+        }
+
+        try
+        {
+            await foreach (var resultados in
+                _tesisService.CompararTesisNombre(
+                    nombre.Trim(),
+                    source.Token))
+            {
+                await Clients.Caller.SendAsync(
+                    "ActualizarTop100",
+                    resultados,
+                    source.Token);
+            }
+
+            if (!Context.ConnectionAborted.IsCancellationRequested)
+            {
+                await Clients.Caller.SendAsync(
+                    "ProcesoFinalizado");
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            if (!Context.ConnectionAborted.IsCancellationRequested)
+            {
+                await Clients.Caller.SendAsync(
+                    "ProcesoCancelado");
+            }
+        }
+        catch (Exception)
+        {
+            if (!Context.ConnectionAborted.IsCancellationRequested)
+            {
+                await Clients.Caller.SendAsync(
+                    "ErrorBusqueda",
+                    "Ocurrió un error durante la comparación de tesis.");
+            }
+        }
+        finally
+        {
+            _cancellationManager.Finalizar(connectionId);
+        }
     }
 
-    public string ObtenerConnectionId() => Context.ConnectionId;
+    public async Task CancelarBusqueda()
+    {
+        var cancelada = _cancellationManager.Cancelar(
+            Context.ConnectionId);
+
+        if (!cancelada)
+        {
+            await Clients.Caller.SendAsync(
+                "ErrorBusqueda",
+                "No existe una búsqueda activa para cancelar.");
+        }
+    }
 }
- */

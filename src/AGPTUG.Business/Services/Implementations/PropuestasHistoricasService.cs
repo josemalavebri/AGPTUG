@@ -3,10 +3,10 @@ namespace AGPTUG.Business.Services.Implementations;
 
 public class PropuestasHistoricasService : IPropuestasHistoricasService
 {
-    private readonly PropuestasHistoricasRepository _propuestasHistoricasRepository;
+    private readonly IPropuestasHistoricasRepository _propuestasHistoricasRepository;
 
     public PropuestasHistoricasService(
-        PropuestasHistoricasRepository propuestasHistoricasRepository)
+        IPropuestasHistoricasRepository propuestasHistoricasRepository)
     {
         _propuestasHistoricasRepository = propuestasHistoricasRepository;
     }

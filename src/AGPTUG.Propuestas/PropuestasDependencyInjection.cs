@@ -1,12 +1,17 @@
 namespace AGPTUG.Propuestas;
 
-public static class PropuestasDependencyInjection
+public static class DependencyInjection
 {
     public static IServiceCollection AddPropuestasServices(
         this IServiceCollection services)
     {
+        services.AddDbContext<PropuestasHistoricasDbContext>(
+            options => options.UseSqlServer(
+                DatabaseConfiguration.ConnectionString));
 
-        services.AddScoped<IPropuestasHistoricasRepository, PropuestasHistoricasRepository>();
+        services.AddScoped<
+            IPropuestasHistoricasRepository,
+            PropuestasHistoricasRepository>();
 
         return services;
     }

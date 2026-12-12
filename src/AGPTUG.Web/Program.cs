@@ -1,3 +1,5 @@
+using AGPTUG.Web.Hubs;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Registro de dependencias
@@ -42,5 +44,5 @@ app.MapControllers();
 app.ConfigureRoutes();
 
 
-// app.MapHub<TesisHub>("/tesisHub");
+app.MapHub<TesisHub>("/tesisHub");
 app.Run();

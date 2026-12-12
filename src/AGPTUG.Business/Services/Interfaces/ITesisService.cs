@@ -1,6 +1,11 @@
-namespace AGPTUG.Business.Services.Interfaces;
+using AGPTUG.Models.Tesis.Response;
+
+namespace AGPTUG.Business.Services;
 
 public interface ITesisService
 {
-    Task CompararTesisNombre(string nombre, string connectionId, CancellationToken token);
+    IAsyncEnumerable<IReadOnlyCollection<TesisDTORes>>
+        CompararTesisNombre(
+            string nombre,
+            CancellationToken cancellationToken);
 }

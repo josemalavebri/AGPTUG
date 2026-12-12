@@ -1,0 +1,16 @@
+using AGPTUG.Models.Tesis.Response;
+
+namespace AGPTUG.Business.Interfaces;
+
+public interface ITesisProgress
+{
+    Task ActualizarTop100(
+        IReadOnlyCollection<TesisDTORes> resultados,
+        CancellationToken token);
+
+    Task Finalizar(CancellationToken token);
+
+    Task Cancelar();
+
+    Task Error(string mensaje);
+}
