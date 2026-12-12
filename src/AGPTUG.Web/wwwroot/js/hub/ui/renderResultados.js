@@ -2,75 +2,132 @@ import { contenedor } from "./elementos.js";
 
 let timeoutRender = null;
 
-export const renderResultados = (resultados) => {
-  if ($.fn.DataTable.isDataTable("#tablaTesis")) {
-    $("#tablaTesis").DataTable().destroy();
-  }
+const escaparHtml = (valor) => {
+  return String(valor ?? "").replace(/[&<>"']/g, (caracter) => {
+    const entidades = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    };
 
+    return entidades[caracter];
+  });
+};
+
+const obtenerUrlSegura = (valor) => {
+  try {
+    const url = new URL(valor);
+
+    if (url.protocol === "http:" || url.protocol === "https:") {
+      return escaparHtml(url.href);
+    }
+
+    return null;
+  } catch {
+    return null;
+  }
+};
+
+const renderSinResultados = () => {
+  contenedor.innerHTML = `
+    <div class="text-center py-5">
+      <i class="bi bi-search text-muted fs-1"></i>
+
+      <p class="text-muted mt-3 mb-0">
+        No se encontraron resultados.
+      </p>
+    </div>
+  `;
+};
+
+export const renderResultados = (resultados) => {
   contenedor.innerHTML = "";
 
-  if (resultados.length === 0) {
-    contenedor.innerHTML = "<p>No se encontraron resultados</p>";
-
+  if (!resultados || resultados.length === 0) {
+    renderSinResultados();
     return;
   }
 
-  let tabla = `
-    <table
-      id="tablaTesis"
-      class="table table-striped table-bordered"
-      style="width:100%">
-      <thead>
-        <tr>
-          <th>Nombre</th>
-          <th>URI</th>
-          <th>Similitud (%)</th>
-        </tr>
-      </thead>
-      <tbody>
-  `;
+  let filas = "";
 
-  resultados.forEach((tesis) => {
-    tabla += `
+  resultados.forEach((tesis, index) => {
+    const nombre = escaparHtml(tesis.nombre);
+    const porcentaje = escaparHtml(tesis.porcentajeSimilitud);
+    const uri = obtenerUrlSegura(tesis.uri);
+
+    filas += `
       <tr>
-        <td>${tesis.nombre}</td>
+        <td class="text-muted">${index + 1}</td>
 
-        <td>
-          <a
-            href="${tesis.uri}"
-            target="_blank">
-            Ver
-          </a>
+        <td class="fw-medium">
+          ${nombre}
         </td>
 
         <td>
-          ${tesis.porcentajeSimilitud}
+          ${
+            uri
+              ? `
+                <a
+                  href="${uri}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-sm btn-outline-primary">
+
+                  <i class="bi bi-file-earmark-pdf me-1"></i>
+                  Ver documento
+                </a>
+              `
+              : `
+                <span class="text-muted">
+                  No disponible
+                </span>
+              `
+          }
+        </td>
+
+        <td>
+          <span class="badge text-bg-primary">
+            ${porcentaje}
+          </span>
         </td>
       </tr>
     `;
   });
 
-  tabla += `
-      </tbody>
-    </table>
+  contenedor.innerHTML = `
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <span class="text-muted small">
+        Resultados encontrados
+      </span>
+
+      <span class="badge text-bg-secondary">
+        ${resultados.length} registros
+      </span>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-hover table-striped align-middle mb-0">
+
+        <thead class="table-light">
+          <tr>
+            <th style="width: 60px;">#</th>
+            <th>Nombre de la tesis</th>
+            <th>Documento</th>
+            <th style="width: 140px;">Similitud</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          ${filas}
+        </tbody>
+
+      </table>
+    </div>
   `;
 
-  contenedor.innerHTML = tabla;
-
-  $("#tablaTesis").DataTable({
-    pageLength: 10,
-    lengthMenu: [10, 25, 50, 100],
-    responsive: true,
-    searching: true,
-    paging: true,
-    ordering: false,
-    info: true,
-    language: {
-      url: "https://cdn.datatables.net/plug-ins/2.3.2/i18n/es-ES.json",
-    },
-  });
-
-  console.log("Escribiendo TABLA");
+  console.log(`Resultados renderizados: ${resultados.length}`);
 };
 
 export const programarRender = (resultados) => {
@@ -80,7 +137,6 @@ export const programarRender = (resultados) => {
 
   timeoutRender = setTimeout(() => {
     renderResultados(resultados);
-
     timeoutRender = null;
   }, 500);
 };

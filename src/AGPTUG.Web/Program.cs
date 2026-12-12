@@ -1,3 +1,4 @@
+using AGPTUG.Infrastructure;
 using AGPTUG.Web.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -7,6 +8,7 @@ builder.Services.AddWebServices(builder.Configuration);
 builder.Services.AddBusinessServices();
 builder.Services.AddDataServices(builder.Configuration);
 builder.Services.AddPropuestasServices();
+builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 
@@ -43,6 +45,7 @@ app.MapControllers();
 // 9. Rutas convencionales
 app.ConfigureRoutes();
 
+// 10. SignalR
+app.MapHub<TesisHub>("/hubs/tesis");
 
-app.MapHub<TesisHub>("/tesisHub");
 app.Run();

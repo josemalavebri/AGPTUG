@@ -1,3 +1,5 @@
+using AGPTUG.Web.Hubs;
+
 namespace AGPTUG.Web;
 
 public static class WebDependencyInjection
@@ -46,7 +48,7 @@ public static class WebDependencyInjection
         services.AddScoped<IHttpContextUserProvider, HttpContextUserProvider>();
         services.AddScoped<IAuthenticatedUser, AuthenticatedUser>();
         services.AddScoped<ICurrentUserAuthorization, CurrentUserAuthorization>();
-
+        services.AddSingleton<BusquedaCancellationManager>();
         return services;
     }
 
