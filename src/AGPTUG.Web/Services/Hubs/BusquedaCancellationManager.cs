@@ -1,12 +1,10 @@
 using System.Collections.Concurrent;
 
-namespace AGPTUG.Web.Services;
+namespace AGPTUG.Web.Hubs;
 
 public class BusquedaCancellationManager
 {
-    private readonly ConcurrentDictionary<
-        string,
-        CancellationTokenSource> _tokens = new();
+    private readonly ConcurrentDictionary<string, CancellationTokenSource> _tokens = new();
 
     public bool Iniciar(
         string connectionId,
@@ -21,7 +19,6 @@ public class BusquedaCancellationManager
 
         source.Dispose();
         source = null!;
-
         return false;
     }
 

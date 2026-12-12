@@ -114,3 +114,82 @@ TestResults/
 # ============================
 *.pem
 *.ps1
+
+
+
+# ==============================
+# Python
+# ==============================
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Archivos compilados
+*.so
+
+# Distribución y paquetes
+.Python
+build/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+
+# Instalación de paquetes
+*.egg
+*.egg-info/
+
+# ==============================
+# Herramientas
+# ==============================
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Pytest
+.pytest_cache/
+
+# Mypy
+.mypy_cache/
+
+# Ruff
+.ruff_cache/
+
+# Coverage
+.coverage
+htmlcov/
+
+# ==============================
+# Variables de entorno
+# ==============================
+
+.env
+.env.*
+!.env.example
+
+# ==============================
+# IDEs
+# ==============================
+
+.vscode/
+.idea/
+
+# ==============================
+# Logs
+# ==============================
+
+*.log
