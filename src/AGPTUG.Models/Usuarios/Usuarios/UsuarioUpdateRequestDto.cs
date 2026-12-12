@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace AGPTUG.Models.Usuarios.Request;
+namespace AGPTUG.Models.Usuarios.Usuarios;
 
 public class UsuarioUpdateRequestDto
 {

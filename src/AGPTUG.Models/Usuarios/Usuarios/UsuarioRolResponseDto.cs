@@ -1,4 +1,4 @@
-namespace AGPTUG.Models.Usuarios.Response;
+namespace AGPTUG.Models.Usuarios.Usuarios;
 
 public class UsuarioRolResponseDto
 {

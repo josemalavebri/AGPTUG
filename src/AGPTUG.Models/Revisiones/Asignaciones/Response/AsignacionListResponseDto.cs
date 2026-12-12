@@ -1,4 +1,4 @@
-namespace AGPTUG.Models.Asignaciones.Response;
+namespace AGPTUG.Models.Revisiones.Asignaciones.Response;
 
 public class AsignacionListResponseDto
 {

@@ -1,9 +1,9 @@
 using System.Net.Http.Json;
-using AGPTUG.Infrastructure.Clients.Interfaces;
-using AGPTUG.Models.Tesis.Request;
-using AGPTUG.Models.Tesis.Response;
+using AGPTUG.Infrastructure.Similitud;
+using AGPTUG.Models.Tesis.Similitud.Request;
+using AGPTUG.Models.Tesis.Similitud.Response;
 
-namespace AGPTUG.Infrastructure.Clients.Implementations;
+namespace AGPTUG.Infrastructure.Similitud;
 
 public class SimilitudApiClient : ISimilitudApiClient
 {

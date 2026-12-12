@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace AGPTUG.Models.Revisiones.Request;
+namespace AGPTUG.Models.Revisiones.Revisiones.Request;
 
 public class ObservacionCreateRequestDto
 {

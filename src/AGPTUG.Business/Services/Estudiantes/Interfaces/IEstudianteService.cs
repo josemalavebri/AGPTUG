@@ -1,4 +1,4 @@
-namespace AGPTUG.Business.Services.Interfaces;
+namespace AGPTUG.Business.Services.Estudiantes.Interfaces;
 
 public interface IEstudianteService
 {

@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-namespace AGPTUG.Models.Asignaciones.Request;
+namespace AGPTUG.Models.Revisiones.Asignaciones.Request;
 
 public class AsignacionCreateRequestDto
 {

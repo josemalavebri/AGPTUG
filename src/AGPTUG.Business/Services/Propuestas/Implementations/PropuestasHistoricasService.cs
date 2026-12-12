@@ -1,5 +1,5 @@
 
-namespace AGPTUG.Business.Services.Implementations;
+namespace AGPTUG.Business.Services.Propuestas.Implementations;
 
 public class PropuestasHistoricasService : IPropuestasHistoricasService
 {

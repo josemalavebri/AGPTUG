@@ -1,7 +1,7 @@
-using AGPTUG.Models.PropuestaHistorica.Response;
-using AGPTUG.Models.Tesis.Response;
+using AGPTUG.Models.Propuestas.Historicas;
+using AGPTUG.Models.Tesis.Similitud.Response;
 
-namespace AGPTUG.Business.Tesis;
+namespace AGPTUG.Business.Mapper;
 
 public static class TesisMapper
 {

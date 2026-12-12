@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace AGPTUG.Models.Catalogos.TiposTrabajoTitulacion.Request;
+namespace AGPTUG.Models.Academico.Catalogos.TiposTrabajoTitulacion;
 
 public class TipoTrabajoTitulacionCreateRequestDto
 {

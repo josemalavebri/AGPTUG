@@ -1,5 +1,5 @@
 
-namespace AGPTUG.Models.Revisiones.Response;
+namespace AGPTUG.Models.Revisiones.Revisiones.Response;
 
 public class RevisionEstudianteResponseDto
 {

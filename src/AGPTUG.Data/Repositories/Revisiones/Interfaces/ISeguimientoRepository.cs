@@ -1,5 +1,5 @@
 
-namespace AGPTUG.Data.Repositories.Interfaces;
+namespace AGPTUG.Data.Repositories.Revisiones.Interfaces;
 
 public interface ISeguimientoRepository
 {

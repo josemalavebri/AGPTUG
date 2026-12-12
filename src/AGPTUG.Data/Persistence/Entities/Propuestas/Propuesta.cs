@@ -14,7 +14,7 @@ public class Propuesta
 
     public Academico.CicloAcademico CicloAcademico { get; set; } = null!;
 
-    public Pilotos.Piloto? Piloto { get; set; }
+    public Piloto? Piloto { get; set; }
 
     public ICollection<Revisiones.Asignacion> Asignaciones { get; set; }
         = new List<Revisiones.Asignacion>();

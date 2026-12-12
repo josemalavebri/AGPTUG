@@ -1,4 +1,4 @@
-namespace AGPTUG.Models.Pilotos.Request;
+namespace AGPTUG.Models.Propuestas.Pilotos;
 
 public class PilotoUpdateRequestDto
 {

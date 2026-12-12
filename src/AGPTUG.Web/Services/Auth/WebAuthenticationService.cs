@@ -1,8 +1,13 @@
 
 using AGPTUG.Web.Common.Exceptions;
-using AGPTUG.Business.Services.Interfaces;
-using AGPTUG.Models.Auth.Response;
-using AGPTUG.Models.Auth.Request;
+using AGPTUG.Business.Services.Academico.Interfaces;
+using AGPTUG.Business.Services.Dashboard.Interfaces;
+using AGPTUG.Business.Services.Estudiantes.Interfaces;
+using AGPTUG.Business.Services.Investigacion.Interfaces;
+using AGPTUG.Business.Services.Propuestas.Interfaces;
+using AGPTUG.Business.Services.Revisiones.Interfaces;
+using AGPTUG.Business.Services.Usuarios.Interfaces;
+using AGPTUG.Models.Usuarios.Auth;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication.Cookies;
 

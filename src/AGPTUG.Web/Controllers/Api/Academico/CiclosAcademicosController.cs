@@ -1,4 +1,4 @@
-namespace AGPTUG.Web.Controllers.Api;
+namespace AGPTUG.Web.Controllers.Api.Academico;
 
 [Authorize]
 public class CiclosAcademicosController : BaseApiController

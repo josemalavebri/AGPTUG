@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace AGPTUG.Models.Tesis.Response;
+namespace AGPTUG.Models.Tesis.Similitud.Response;
 
 public class SimilitudBatchRes
 {

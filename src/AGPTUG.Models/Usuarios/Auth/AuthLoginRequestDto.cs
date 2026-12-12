@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace AGPTUG.Models.Auth.Request;
+namespace AGPTUG.Models.Usuarios.Auth;
 
 public class AuthLoginRequestDto
 {

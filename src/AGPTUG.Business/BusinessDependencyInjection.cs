@@ -1,6 +1,6 @@
-using AGPTUG.Business.Interfaces;
-using AGPTUG.Business.Services;
-using AGPTUG.Business.Tesis;
+using AGPTUG.Business.Services.Tesis.Interfaces;
+using AGPTUG.Business.Services.Tesis.Implementations;
+using AGPTUG.Business.Mapper;
 
 namespace AGPTUG.Business;
 

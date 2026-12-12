@@ -1,3 +1,5 @@
+namespace AGPTUG.Models.Propuestas.Pilotos;
+
 public class PropuestaRelacionadaResponseDto
 {
     public int Id { get; set; }

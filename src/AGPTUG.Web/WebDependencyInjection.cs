@@ -1,4 +1,4 @@
-using AGPTUG.Web.Hubs;
+using AGPTUG.Web.Services.Hubs;
 
 namespace AGPTUG.Web;
 

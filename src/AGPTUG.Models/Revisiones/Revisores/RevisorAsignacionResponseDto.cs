@@ -1,5 +1,5 @@
 
-namespace AGPTUG.Models.Revisores;
+namespace AGPTUG.Models.Revisiones.Revisores;
 
 public class RevisorAsignacionResponseDto
 {

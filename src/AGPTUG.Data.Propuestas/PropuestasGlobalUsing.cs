@@ -14,7 +14,7 @@ global using AGPTUG.Data.Propuestas.Repositories.Interfaces;
 
 global using AGPTUG.Models.Common;
 
-global using AGPTUG.Models.PropuestaHistorica.Response;
+global using AGPTUG.Models.Propuestas.Historicas;
 
 global using AGPTUG.Data.Propuestas.Repositories.Implementations;
 

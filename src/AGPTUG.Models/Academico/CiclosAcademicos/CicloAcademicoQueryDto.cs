@@ -1,5 +1,5 @@
 
-namespace AGPTUG.Models.CiclosAcademicos.Request;
+namespace AGPTUG.Models.Academico.CiclosAcademicos;
 
 public class CicloAcademicoQueryDto
 {

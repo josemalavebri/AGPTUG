@@ -1,4 +1,4 @@
-namespace AGPTUG.Models.Catalogos.TiposTrabajoTitulacion.Response;
+namespace AGPTUG.Models.Academico.Catalogos.TiposTrabajoTitulacion;
 
 public class TipoTrabajoTitulacionDetailResponseDto
 {

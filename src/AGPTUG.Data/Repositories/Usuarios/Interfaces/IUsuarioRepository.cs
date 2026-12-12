@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Repositories.Interfaces;
+namespace AGPTUG.Data.Repositories.Usuarios.Interfaces;
 
 public interface IUsuarioRepository
 {

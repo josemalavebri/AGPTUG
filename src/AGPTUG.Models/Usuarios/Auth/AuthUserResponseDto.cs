@@ -1,4 +1,4 @@
-namespace AGPTUG.Models.Auth.Response;
+namespace AGPTUG.Models.Usuarios.Auth;
 
 public class AuthUserResponseDto
 {

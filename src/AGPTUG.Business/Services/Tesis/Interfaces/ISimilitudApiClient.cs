@@ -1,7 +1,7 @@
-using AGPTUG.Models.Tesis.Request;
-using AGPTUG.Models.Tesis.Response;
+using AGPTUG.Models.Tesis.Similitud.Request;
+using AGPTUG.Models.Tesis.Similitud.Response;
 
-namespace AGPTUG.Business.Interfaces;
+namespace AGPTUG.Business.Services.Tesis.Interfaces;
 
 public interface ISimilitudApiClient
 {

@@ -1,4 +1,4 @@
-namespace AGPTUG.Web.Controllers.Api;
+namespace AGPTUG.Web.Controllers.Api.Investigacion;
 
 [Authorize]
 public class LineasInvestigacionController : BaseApiController

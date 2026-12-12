@@ -1,4 +1,4 @@
-namespace AGPTUG.Web.Controllers.Api;
+namespace AGPTUG.Web.Controllers.Api.Usuarios;
 
 [Authorize]
 public class RolesController : BaseApiController

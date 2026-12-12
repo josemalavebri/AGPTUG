@@ -1,4 +1,4 @@
-namespace AGPTUG.Models.CiclosAcademicos.Response;
+namespace AGPTUG.Models.Academico.CiclosAcademicos;
 
 public class EstadoCicloResponseDto
 {

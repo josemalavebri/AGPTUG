@@ -1,8 +1,9 @@
-using AGPTUG.Business.Services;
+using AGPTUG.Business.Services.Tesis.Implementations;
+using AGPTUG.Business.Services.Tesis.Interfaces;
 using DocumentFormat.OpenXml.InkML;
 using Microsoft.AspNetCore.SignalR;
 
-namespace AGPTUG.Web.Hubs;
+namespace AGPTUG.Web.Services.Hubs;
 
 public class TesisHub : Hub
 {

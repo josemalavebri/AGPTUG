@@ -1,6 +1,6 @@
 
 
-namespace AGPTUG.Data.Repositories.Interfaces;
+namespace AGPTUG.Data.Repositories.Revisores.Interfaces;
 
 public interface IRevisorRepository
 {

@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Services.Implementations;
+namespace AGPTUG.Data.Services.Persistence.Implementations;
 
 public class PersistenceService : IPersistenceService
 {

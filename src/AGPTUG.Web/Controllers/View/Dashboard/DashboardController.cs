@@ -1,4 +1,4 @@
-namespace AGPTUG.Web.Controllers.View;
+namespace AGPTUG.Web.Controllers.View.Dashboard;
 
 public class DashboardController : BaseViewController
 {

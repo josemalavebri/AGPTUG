@@ -1,6 +1,6 @@
 using System.Collections.Concurrent;
 
-namespace AGPTUG.Web.Hubs;
+namespace AGPTUG.Web.Services.Hubs;
 
 public class BusquedaCancellationManager
 {

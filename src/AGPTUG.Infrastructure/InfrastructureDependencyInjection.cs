@@ -1,5 +1,4 @@
-using AGPTUG.Infrastructure.Clients.Implementations;
-using AGPTUG.Infrastructure.Clients.Interfaces;
+using AGPTUG.Infrastructure.Similitud;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 

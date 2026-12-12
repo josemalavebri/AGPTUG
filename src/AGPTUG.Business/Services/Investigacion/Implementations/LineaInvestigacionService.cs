@@ -1,4 +1,4 @@
-namespace AGPTUG.Business.Services.Implementations;
+namespace AGPTUG.Business.Services.Investigacion.Implementations;
 
 public class LineaInvestigacionService : ILineaInvestigacionService
 {

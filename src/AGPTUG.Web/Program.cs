@@ -1,5 +1,5 @@
 using AGPTUG.Infrastructure;
-using AGPTUG.Web.Hubs;
+using AGPTUG.Web.Services.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
 

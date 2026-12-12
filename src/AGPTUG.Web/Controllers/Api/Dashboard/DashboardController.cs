@@ -1,4 +1,4 @@
-namespace AGPTUG.Web.Controllers.Api;
+namespace AGPTUG.Web.Controllers.Api.Dashboard;
 
 [Authorize]
 public class DashboardAcademicoController : BaseApiController

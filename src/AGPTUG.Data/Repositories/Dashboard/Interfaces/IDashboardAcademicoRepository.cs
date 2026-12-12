@@ -1,6 +1,6 @@
 
 
-namespace AGPTUG.Data.Repositories.Interfaces;
+namespace AGPTUG.Data.Repositories.Dashboard.Interfaces;
 
 public interface IDashboardAcademicoRepository
 {

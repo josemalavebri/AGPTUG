@@ -1,4 +1,4 @@
-namespace AGPTUG.Web.Controllers.View;
+namespace AGPTUG.Web.Controllers.View.Revisiones;
 
 public class SeguimientoController : BaseViewController
 {

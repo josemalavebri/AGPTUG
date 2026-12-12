@@ -1,4 +1,4 @@
-namespace AGPTUG.Models.Tesis.Response;
+namespace AGPTUG.Models.Tesis.Similitud.Response;
 
 public class TesisDTORes
 {

@@ -1,11 +1,12 @@
 using System.Globalization;
 using System.Runtime.CompilerServices;
-using AGPTUG.Business.Tesis;
-using AGPTUG.Infrastructure.Clients.Interfaces;
-using AGPTUG.Models.Tesis.Request;
-using AGPTUG.Models.Tesis.Response;
+using AGPTUG.Business.Mapper;
+using AGPTUG.Business.Services.Tesis.Interfaces;
+using AGPTUG.Models.Tesis.Similitud.Request;
+using AGPTUG.Models.Tesis.Similitud.Response;
+using ISimilitudApiClient = AGPTUG.Infrastructure.Similitud.ISimilitudApiClient;
 
-namespace AGPTUG.Business.Services;
+namespace AGPTUG.Business.Services.Tesis.Implementations;
 
 public class TesisService : ITesisService
 {
