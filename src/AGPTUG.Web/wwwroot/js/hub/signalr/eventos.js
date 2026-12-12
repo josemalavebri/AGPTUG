@@ -2,7 +2,7 @@ import connection from "./connection.js";
 
 import * as resultadosState from "../estado/resultadosState.js";
 
-import { programarRender } from "../ui/renderResultados.js";
+import { programarRender, finalizarBusqueda } from "../ui/renderResultados.js";
 
 import {
   contenedor,
@@ -23,7 +23,7 @@ export const registrarEventosSignalR = () => {
   connection.on("ProcesoFinalizado", () => {
     console.log("Proceso finalizado");
 
-    programarRender(resultadosState.obtenerResultados());
+    finalizarBusqueda(resultadosState.obtenerResultados());
 
     btnBuscar.disabled = false;
     btnCancelar.disabled = true;
@@ -32,24 +32,31 @@ export const registrarEventosSignalR = () => {
   connection.on("ProcesoCancelado", () => {
     console.log("Proceso cancelado");
 
-    contenedor.innerHTML = `
-      <div class="alert alert-warning mb-0">
-        <i class="bi bi-exclamation-circle me-2"></i>
-        Búsqueda cancelada.
-      </div>
-    `;
+    finalizarBusqueda(resultadosState.obtenerResultados());
+
+    contenedor.insertAdjacentHTML(
+      "afterbegin",
+      `
+        <div class="alert alert-warning mb-3">
+          <i class="bi bi-exclamation-circle me-2"></i>
+          Búsqueda cancelada. Se muestran los resultados obtenidos hasta el momento.
+        </div>
+      `,
+    );
 
     btnBuscar.disabled = false;
     btnCancelar.disabled = true;
   });
 
   connection.on("ErrorBusqueda", (mensaje) => {
+    finalizarBusqueda(resultadosState.obtenerResultados());
+
     const alerta = document.createElement("div");
 
-    alerta.className = "alert alert-danger mb-0";
+    alerta.className = "alert alert-danger mb-3";
     alerta.textContent = mensaje;
 
-    contenedor.replaceChildren(alerta);
+    contenedor.prepend(alerta);
 
     btnBuscar.disabled = false;
     btnCancelar.disabled = true;

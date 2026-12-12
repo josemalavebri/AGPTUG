@@ -1,4 +1,4 @@
-namespace AGPTUG.Propuestas.Context;
+namespace AGPTUG.Data.Propuestas.Context;
 
 public class PropuestasHistoricasDbContext : DbContext
 {

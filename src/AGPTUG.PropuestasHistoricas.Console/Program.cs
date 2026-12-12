@@ -1,7 +1,7 @@
 ﻿
-using AGPTUG.Propuestas.Configurations;
-using AGPTUG.Propuestas.Context;
-using AGPTUG.Propuestas.Import;
+using AGPTUG.Data.Propuestas.Configurations;
+using AGPTUG.Data.Propuestas.Context;
+using AGPTUG.Data.Propuestas.Import;
 using Microsoft.EntityFrameworkCore;
 
 var options = new DbContextOptionsBuilder<PropuestasHistoricasDbContext>()
@@ -14,5 +14,5 @@ var importer = new PropuestasExcelImporter(context);
 var totalImportadas = await importer.ImportAsync(
     @"C:\Users\josem\Programacion\Proyectos\AGPTUG - Aplicacion - Prototipo\AGPTUG\datasets\propuestas-historicas.xlsx");
 
-    
+
 Console.WriteLine($"Registros importados: {totalImportadas}");

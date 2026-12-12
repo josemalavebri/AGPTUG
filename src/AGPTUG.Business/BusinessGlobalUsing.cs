@@ -37,7 +37,7 @@ global using AGPTUG.Models.Revisores;
 global using AGPTUG.Models.Dashboard.Academico;
 global using AGPTUG.Models.Dashboard.Seguimiento;
 global using AGPTUG.Models.PropuestaHistorica.Response;
-global using AGPTUG.Propuestas.Repositories.Interfaces;
+global using AGPTUG.Data.Propuestas.Repositories.Interfaces;
 global using AGPTUG.Models.Common;
 
 // AGPTUG - Shared

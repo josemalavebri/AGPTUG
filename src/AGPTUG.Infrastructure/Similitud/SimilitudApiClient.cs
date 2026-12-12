@@ -25,6 +25,12 @@ public class SimilitudApiClient : ISimilitudApiClient
 
         response.EnsureSuccessStatusCode();
 
+        var json = await response.Content.ReadAsStringAsync(
+               cancellationToken);
+
+        Console.WriteLine("=== RESPUESTA FASTAPI ===");
+        Console.WriteLine(json);
+
         var resultados = await response.Content
             .ReadFromJsonAsync<List<SimilitudBatchRes>>(
                 cancellationToken: cancellationToken);

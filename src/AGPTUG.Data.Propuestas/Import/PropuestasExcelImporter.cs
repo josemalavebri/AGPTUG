@@ -1,7 +1,7 @@
 
 using ClosedXML.Excel;
 
-namespace AGPTUG.Propuestas.Import;
+namespace AGPTUG.Data.Propuestas.Import;
 
 public class PropuestasExcelImporter
 {

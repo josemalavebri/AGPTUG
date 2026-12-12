@@ -1,5 +1,11 @@
 import { contenedor } from "./elementos.js";
 
+const TAMANO_PAGINA = 10;
+
+let resultadosActuales = [];
+let paginaActual = 1;
+let buscando = false;
+let cancelando = false;
 let timeoutRender = null;
 
 const escaparHtml = (valor) => {
@@ -30,36 +36,139 @@ const obtenerUrlSegura = (valor) => {
   }
 };
 
+const renderEstadoBusqueda = () => {
+  if (cancelando) {
+    return `
+      <div class="alert alert-warning mb-3">
+        <span class="spinner-border spinner-border-sm me-2"></span>
+        Cancelando búsqueda. Esperando respuesta del servidor...
+      </div>
+    `;
+  }
+
+  if (buscando) {
+    return `
+      <div class="alert alert-primary mb-3">
+        <span class="spinner-border spinner-border-sm me-2"></span>
+        Comparando tesis históricas...
+        <span class="d-block small mt-1">
+          Los resultados se actualizarán conforme avance el procesamiento.
+        </span>
+      </div>
+    `;
+  }
+
+  return "";
+};
+
 const renderSinResultados = () => {
   contenedor.innerHTML = `
+    ${renderEstadoBusqueda()}
+
     <div class="text-center py-5">
       <i class="bi bi-search text-muted fs-1"></i>
 
       <p class="text-muted mt-3 mb-0">
-        No se encontraron resultados.
+        ${
+          buscando
+            ? "Buscando coincidencias..."
+            : "No se encontraron resultados."
+        }
       </p>
     </div>
   `;
 };
 
-export const renderResultados = (resultados) => {
-  contenedor.innerHTML = "";
+const renderPaginacion = (totalPaginas) => {
+  if (totalPaginas <= 1) {
+    return "";
+  }
 
-  if (!resultados || resultados.length === 0) {
+  let botones = "";
+
+  for (let pagina = 1; pagina <= totalPaginas; pagina++) {
+    botones += `
+      <li class="page-item ${pagina === paginaActual ? "active" : ""}">
+        <button
+          type="button"
+          class="page-link"
+          data-pagina="${pagina}"
+          ${pagina === paginaActual ? 'aria-current="page"' : ""}>
+          ${pagina}
+        </button>
+      </li>
+    `;
+  }
+
+  return `
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 mt-3">
+
+      <span class="text-muted small">
+        Página ${paginaActual} de ${totalPaginas}
+      </span>
+
+      <nav aria-label="Paginación de resultados">
+        <ul class="pagination pagination-sm mb-0">
+
+          <li class="page-item ${paginaActual === 1 ? "disabled" : ""}">
+            <button
+              type="button"
+              class="page-link"
+              data-pagina="${paginaActual - 1}"
+              ${paginaActual === 1 ? "disabled" : ""}>
+              Anterior
+            </button>
+          </li>
+
+          ${botones}
+
+          <li class="page-item ${paginaActual === totalPaginas ? "disabled" : ""}">
+            <button
+              type="button"
+              class="page-link"
+              data-pagina="${paginaActual + 1}"
+              ${paginaActual === totalPaginas ? "disabled" : ""}>
+              Siguiente
+            </button>
+          </li>
+
+        </ul>
+      </nav>
+
+    </div>
+  `;
+};
+
+export const renderResultados = () => {
+  if (!resultadosActuales || resultadosActuales.length === 0) {
     renderSinResultados();
     return;
   }
 
-  let filas = "";
+  const totalResultados = resultadosActuales.length;
 
-  resultados.forEach((tesis, index) => {
-    const nombre = escaparHtml(tesis.nombre);
-    const porcentaje = escaparHtml(tesis.porcentajeSimilitud);
-    const uri = obtenerUrlSegura(tesis.uri);
+  const totalPaginas = Math.ceil(totalResultados / TAMANO_PAGINA);
 
-    filas += `
+  paginaActual = Math.min(paginaActual, totalPaginas);
+
+  const inicio = (paginaActual - 1) * TAMANO_PAGINA;
+
+  const resultadosPagina = resultadosActuales.slice(
+    inicio,
+    inicio + TAMANO_PAGINA,
+  );
+
+  const filas = resultadosPagina
+    .map((tesis, index) => {
+      const nombre = escaparHtml(tesis.nombre);
+      const porcentaje = escaparHtml(tesis.porcentajeSimilitud);
+      const uri = obtenerUrlSegura(tesis.uri);
+
+      return `
       <tr>
-        <td class="text-muted">${index + 1}</td>
+        <td class="text-muted">
+          ${inicio + index + 1}
+        </td>
 
         <td class="fw-medium">
           ${nombre}
@@ -94,16 +203,19 @@ export const renderResultados = (resultados) => {
         </td>
       </tr>
     `;
-  });
+    })
+    .join("");
 
   contenedor.innerHTML = `
+    ${renderEstadoBusqueda()}
+
     <div class="d-flex justify-content-between align-items-center mb-3">
       <span class="text-muted small">
-        Resultados encontrados
+        ${buscando ? "Mejores coincidencias actuales" : "Resultados encontrados"}
       </span>
 
       <span class="badge text-bg-secondary">
-        ${resultados.length} registros
+        ${totalResultados} registros
       </span>
     </div>
 
@@ -125,18 +237,76 @@ export const renderResultados = (resultados) => {
 
       </table>
     </div>
-  `;
 
-  console.log(`Resultados renderizados: ${resultados.length}`);
+    ${renderPaginacion(totalPaginas)}
+  `;
+};
+
+export const iniciarBusqueda = () => {
+  clearTimeout(timeoutRender);
+
+  resultadosActuales = [];
+  paginaActual = 1;
+  buscando = true;
+  cancelando = false;
+
+  renderResultados();
+};
+
+export const establecerCancelacion = (valor) => {
+  cancelando = valor;
+  renderResultados();
+};
+
+export const finalizarBusqueda = (resultados = resultadosActuales) => {
+  clearTimeout(timeoutRender);
+
+  resultadosActuales = resultados ?? [];
+  buscando = false;
+  cancelando = false;
+
+  renderResultados();
 };
 
 export const programarRender = (resultados) => {
-  if (timeoutRender) {
-    clearTimeout(timeoutRender);
+  resultadosActuales = resultados ?? [];
+
+  const totalPaginas = Math.ceil(resultadosActuales.length / TAMANO_PAGINA);
+
+  if (totalPaginas > 0) {
+    paginaActual = Math.min(paginaActual, totalPaginas);
+  } else {
+    paginaActual = 1;
   }
 
+  clearTimeout(timeoutRender);
+
   timeoutRender = setTimeout(() => {
-    renderResultados(resultados);
+    renderResultados();
     timeoutRender = null;
-  }, 500);
+  }, 300);
 };
+
+// Delegación de eventos para los botones de paginación.
+contenedor.addEventListener("click", (event) => {
+  const boton = event.target.closest("[data-pagina]");
+
+  if (!boton || boton.disabled) {
+    return;
+  }
+
+  const nuevaPagina = Number(boton.dataset.pagina);
+
+  if (!Number.isInteger(nuevaPagina)) {
+    return;
+  }
+
+  const totalPaginas = Math.ceil(resultadosActuales.length / TAMANO_PAGINA);
+
+  if (nuevaPagina < 1 || nuevaPagina > totalPaginas) {
+    return;
+  }
+
+  paginaActual = nuevaPagina;
+  renderResultados();
+});

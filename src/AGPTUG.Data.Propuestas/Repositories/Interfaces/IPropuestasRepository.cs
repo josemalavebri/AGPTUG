@@ -1,5 +1,5 @@
 
-namespace AGPTUG.Propuestas.Repositories.Interfaces;
+namespace AGPTUG.Data.Propuestas.Repositories.Interfaces;
 
 public interface IPropuestasHistoricasRepository
 {
@@ -9,5 +9,5 @@ public interface IPropuestasHistoricasRepository
         string? search);
 
     Task<PropuestaHistoricaDto?> GetByIdAsync(int id);
-    
+
 }

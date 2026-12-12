@@ -1,4 +1,4 @@
-namespace AGPTUG.Propuestas.Configurations;
+namespace AGPTUG.Data.Propuestas.Configurations;
 
 public static class DatabaseConfiguration
 {

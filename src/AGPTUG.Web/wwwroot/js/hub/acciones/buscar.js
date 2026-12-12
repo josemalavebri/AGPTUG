@@ -1,3 +1,5 @@
+import { iniciarBusqueda, finalizarBusqueda } from "../ui/renderResultados.js";
+
 import connection from "../signalr/connection.js";
 
 import { input, contenedor, btnBuscar, btnCancelar } from "../ui/elementos.js";
@@ -12,29 +14,24 @@ export const buscar = async () => {
     return;
   }
 
-  if (connection.state !== signalR.HubConnectionState.Connected) {
+  if (connection.state !== "Connected") {
     contenedor.textContent = "No existe conexión con el servidor.";
     return;
   }
 
   limpiarResultados();
 
-  contenedor.innerHTML = `
-    <div class="text-center py-5">
-      <div class="spinner-border text-primary" role="status"></div>
-      <p class="text-muted mt-3 mb-0">
-        Iniciando comparación...
-      </p>
-    </div>
-  `;
-
   btnBuscar.disabled = true;
   btnCancelar.disabled = false;
+
+  iniciarBusqueda();
 
   try {
     await connection.send("CompararTesisNombre", nombre);
   } catch (error) {
     console.error("Error al iniciar la comparación:", error);
+
+    finalizarBusqueda();
 
     contenedor.textContent = "Ocurrió un error al iniciar la comparación.";
 
