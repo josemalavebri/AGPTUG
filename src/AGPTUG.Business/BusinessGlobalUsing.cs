@@ -53,6 +53,8 @@ global using AGPTUG.Models.Dashboard.Seguimiento;
 global using AGPTUG.Models.Propuestas.Historicas;
 global using AGPTUG.Data.Propuestas.Repositories.Interfaces;
 global using AGPTUG.Models.Common;
+global using AGPTUG.Models.PropuestasSimilitud.Request;
+global using AGPTUG.Models.PropuestasSimilitud.Response;
 
 // AGPTUG - Shared
 global using AGPTUG.Shared.Enums;

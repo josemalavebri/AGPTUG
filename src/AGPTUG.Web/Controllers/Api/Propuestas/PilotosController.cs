@@ -3,9 +3,9 @@ namespace AGPTUG.Web.Controllers.Api.Propuestas;
 [Authorize]
 public class PilotosController : BaseApiController
 {
-    private readonly IPilotoService _pilotoService;
+    private readonly IPilotosService _pilotoService;
 
-    public PilotosController(IPilotoService pilotoService)
+    public PilotosController(IPilotosService pilotoService)
     {
         _pilotoService = pilotoService;
     }

@@ -13,28 +13,28 @@ public static class DependencyInjection
         services.AddScoped<IPersistenceService, PersistenceService>();
 
         // Repositorios principales
-        services.AddScoped<IUsuarioRepository, UsuarioRepository>();
-        services.AddScoped<IEstudianteRepository, EstudianteRepository>();
-        services.AddScoped<IPropuestaRepository, PropuestaRepository>();
-        services.AddScoped<IAsignacionRepository, AsignacionRepository>();
-        services.AddScoped<IRevisionRepository, RevisionRepository>();
-        services.AddScoped<IUsuarioRepository, UsuarioRepository>();
+        services.AddScoped<IUsuariosRepository, UsuariosRepository>();
+        services.AddScoped<IEstudiantesRepository, EstudiantesRepository>();
+        services.AddScoped<IPropuestasRepository, PropuestasRepository>();
+        services.AddScoped<IAsignacionesRepository, AsignacionesRepository>();
+        services.AddScoped<IRevisionesRepository, RevisionesRepository>();
+        services.AddScoped<IUsuariosRepository, UsuariosRepository>();
         services.AddScoped<ICiclosAcademicosRepository, CiclosAcademicosRepository>();
-        services.AddScoped<IEstudianteRepository, EstudianteRepository>();
-        services.AddScoped<ILineaInvestigacionRepository, LineaInvestigacionRepository>();
-        services.AddScoped<IPropuestaRepository, PropuestaRepository>();
-        services.AddScoped<IVersionPropuestaRepository, VersionPropuestaRepository>();
-        services.AddScoped<IPilotoRepository, PilotoRepository>();
-        services.AddScoped<IRevisionRepository, RevisionRepository>();
-        services.AddScoped<IAsignacionRepository, AsignacionRepository>();
-        services.AddScoped<IRolRepository, RolRepository>();
-        services.AddScoped<ITipoTrabajoTitulacionRepository, TipoTrabajoTitulacionRepository>();
+        services.AddScoped<IEstudiantesRepository, EstudiantesRepository>();
+        services.AddScoped<ILineasInvestigacionRepository, LineasInvestigacionRepository>();
+        services.AddScoped<IPropuestasRepository, PropuestasRepository>();
+        services.AddScoped<IVersionesPropuestasRepository, VersionesPropuestasRepository>();
+        services.AddScoped<IPilotosRepository, PilotosRepository>();
+        services.AddScoped<IRevisionesRepository, RevisionesRepository>();
+        services.AddScoped<IAsignacionesRepository, AsignacionesRepository>();
+        services.AddScoped<IRolesRepository, RolesRepository>();
+        services.AddScoped<ITiposTrabajosTitulacionRepository, TiposTrabajosTitulacionRepository>();
         services.AddScoped<IDashboardAcademicoRepository, DashboardAcademicoRepository>();
-        services.AddScoped<ISeguimientoRepository, SeguimientoRepository>();
-        services.AddScoped<IRevisorRepository, RevisorRepository>();
-        services.AddScoped<IPilotoRepository, PilotoRepository>();
+        services.AddScoped<ISeguimientosRepository, SeguimientosRepository>();
+        services.AddScoped<IRevisoresRepository, RevisoresRepository>();
+        services.AddScoped<IPilotosRepository, PilotosRepository>();
 
-        services.AddScoped<IRevisionRepository, RevisionRepository>();
+        services.AddScoped<IRevisionesRepository, RevisionesRepository>();
 
         var connectionString =
             configuration.GetConnectionString("DefaultConnection")

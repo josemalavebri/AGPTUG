@@ -1,12 +1,11 @@
 namespace AGPTUG.Data.Repositories.Academico.Implementations;
 
-public class TipoTrabajoTitulacionRepository
-    : ITipoTrabajoTitulacionRepository
+public class TiposTrabajosTitulacionRepository : ITiposTrabajosTitulacionRepository
 {
     private readonly AGPTUGDbContext _context;
     private readonly IPersistenceService _persistenceService;
 
-    public TipoTrabajoTitulacionRepository(
+    public TiposTrabajosTitulacionRepository(
         AGPTUGDbContext context,
         IPersistenceService persistenceService)
     {
@@ -14,8 +13,7 @@ public class TipoTrabajoTitulacionRepository
         _persistenceService = persistenceService;
     }
 
-    public async Task<List<TipoTrabajoTitulacionListResponseDto>>
-        GetAllAsync()
+    public async Task<List<TipoTrabajoTitulacionListResponseDto>> GetAllAsync()
     {
         return await _persistenceService.ExecuteAsync(async () =>
             await _context.TiposTrabajosTitulacion

@@ -3,9 +3,9 @@ namespace AGPTUG.Web.Controllers.Api.Estudiantes;
 [Authorize]
 public class EstudiantesController : BaseApiController
 {
-    private readonly IEstudianteService _estudianteService;
+    private readonly IEstudiantesService _estudianteService;
 
-    public EstudiantesController(IEstudianteService estudianteService)
+    public EstudiantesController(IEstudiantesService estudianteService)
     {
         _estudianteService = estudianteService;
     }

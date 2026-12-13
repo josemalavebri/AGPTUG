@@ -1,13 +1,3 @@
-using AGPTUG.Data.Repositories.Academico.Interfaces;
-using AGPTUG.Data.Repositories.Dashboard.Interfaces;
-using AGPTUG.Data.Repositories.Estudiantes.Interfaces;
-using AGPTUG.Data.Repositories.Investigacion.Interfaces;
-using AGPTUG.Data.Repositories.Propuestas.Interfaces;
-using AGPTUG.Data.Repositories.Revisiones.Interfaces;
-using AGPTUG.Data.Repositories.Revisores.Interfaces;
-using AGPTUG.Data.Repositories.Usuarios.Interfaces;
-using AGPTUG.Models.Dashboard.Academico;
-
 namespace AGPTUG.Data.Repositories.Dashboard.Implementations;
 
 public class DashboardAcademicoRepository : IDashboardAcademicoRepository

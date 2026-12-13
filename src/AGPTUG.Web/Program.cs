@@ -46,6 +46,6 @@ app.MapControllers();
 app.ConfigureRoutes();
 
 // 10. SignalR
-app.MapHub<TesisHub>("/hubs/tesis");
+app.MapHub<PropuestasHistoricasHub>("/hubs/propuestas");
 
 app.Run();

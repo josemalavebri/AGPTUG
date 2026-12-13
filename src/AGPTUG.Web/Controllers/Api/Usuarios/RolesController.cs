@@ -3,9 +3,9 @@ namespace AGPTUG.Web.Controllers.Api.Usuarios;
 [Authorize]
 public class RolesController : BaseApiController
 {
-    private readonly IRolService _rolService;
+    private readonly IRolesService _rolService;
 
-    public RolesController(IRolService rolService)
+    public RolesController(IRolesService rolService)
     {
         _rolService = rolService;
     }

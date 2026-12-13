@@ -1,6 +1,4 @@
-using AGPTUG.Infrastructure.Similitud;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
+
 
 namespace AGPTUG.Infrastructure;
 

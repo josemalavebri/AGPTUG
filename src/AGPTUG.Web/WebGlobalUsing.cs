@@ -3,11 +3,13 @@ global using System.Diagnostics;
 global using System.Security.Claims;
 global using System.Text.Json;
 global using System.Text.Json.Serialization;
+global using System.Collections.Concurrent;
 
 // FluentValidation
 global using FluentValidation;
 
 // Microsoft - ASP.NET Core
+global using Microsoft.AspNetCore.SignalR;
 global using Microsoft.AspNetCore.Authentication;
 global using Microsoft.AspNetCore.Authentication.Cookies;
 global using Microsoft.AspNetCore.Authorization;
@@ -18,7 +20,6 @@ global using Microsoft.AspNetCore.Mvc.Filters;
 
 // AGPTUG - Web
 global using AGPTUG.Web;
-// global using AGPTUG.Web.Services.Hubs;
 global using AGPTUG.Web.Mappers;
 global using AGPTUG.Web.Common.Exceptions;
 global using AGPTUG.Web.Controllers.Base;
@@ -43,11 +44,12 @@ global using AGPTUG.Business.Services.Investigacion.Interfaces;
 global using AGPTUG.Business.Services.Propuestas.Interfaces;
 global using AGPTUG.Business.Services.Revisiones.Interfaces;
 global using AGPTUG.Business.Services.Usuarios.Interfaces;
+global using AGPTUG.Business.Services.Tesis.Interfaces;
 
 // AGPTUG - Data
 global using AGPTUG.Data;
 
-// AGPTUG - Data
+// AGPTUG - Data Propuestas
 global using AGPTUG.Data.Propuestas;
 
 // AGPTUG - Models
@@ -67,9 +69,6 @@ global using AGPTUG.Models.Query;
 global using AGPTUG.Models.Revisiones.Revisiones.Request;
 global using AGPTUG.Models.Revisiones.Revisiones.Response;
 global using AGPTUG.Models.Usuarios.Usuarios;
-
-
-
 
 // AGPTUG - Shared
 global using AGPTUG.Shared.Constants;

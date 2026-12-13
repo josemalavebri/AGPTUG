@@ -3,10 +3,10 @@ namespace AGPTUG.Web.Controllers.Api.Propuestas;
 [Authorize]
 public class VersionesPropuestaController : BaseApiController
 {
-    private readonly IVersionPropuestaService _versionService;
+    private readonly IVersionesPropuestasService _versionService;
 
     public VersionesPropuestaController(
-        IVersionPropuestaService versionService)
+        IVersionesPropuestasService versionService)
     {
         _versionService = versionService;
     }

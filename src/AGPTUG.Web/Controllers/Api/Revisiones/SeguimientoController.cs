@@ -1,11 +1,11 @@
 namespace AGPTUG.Web.Controllers.Api.Revisiones;
 
 [Authorize]
-public class SeguimientoController : BaseApiController
+public class SeguimientosController : BaseApiController
 {
-    private readonly ISeguimientoService _SeguimientoService;
+    private readonly ISeguimientosService _SeguimientoService;
 
-    public SeguimientoController(ISeguimientoService dashboardService)
+    public SeguimientosController(ISeguimientosService dashboardService)
     {
         _SeguimientoService = dashboardService;
     }

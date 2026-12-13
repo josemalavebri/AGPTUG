@@ -3,10 +3,10 @@ namespace AGPTUG.Web.Controllers.Api.Revisiones;
 [Authorize]
 public class AsignacionesController : BaseApiController
 {
-    private readonly IAsignacionService _asignacionService;
+    private readonly IAsignacionesService _asignacionService;
 
     public AsignacionesController(
-        IAsignacionService asignacionService)
+        IAsignacionesService asignacionService)
     {
         _asignacionService = asignacionService;
     }

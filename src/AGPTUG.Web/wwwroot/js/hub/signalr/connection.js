@@ -1,5 +1,5 @@
 const connection = new signalR.HubConnectionBuilder()
-  .withUrl("/hubs/tesis")
+  .withUrl("/hubs/propuestas")
   .withAutomaticReconnect()
   .build();
 

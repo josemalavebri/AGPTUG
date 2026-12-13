@@ -4,9 +4,9 @@ namespace AGPTUG.Web.Controllers.Api.Revisiones;
 [Authorize]
 public class RevisoresController : BaseApiController
 {
-    private readonly IRevisorService _revisorService;
+    private readonly IRevisoresService _revisorService;
 
-    public RevisoresController(IRevisorService revisorService)
+    public RevisoresController(IRevisoresService revisorService)
     {
         _revisorService = revisorService;
     }

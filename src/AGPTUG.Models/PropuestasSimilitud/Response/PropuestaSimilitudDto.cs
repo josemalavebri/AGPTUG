@@ -1,0 +1,12 @@
+namespace AGPTUG.Models.PropuestasSimilitud.Response;
+
+public class PropuestaSimilitudDto
+{
+    public string Id { get; set; } = string.Empty;
+
+    public string Nombre { get; set; } = string.Empty;
+
+    public string Uri { get; set; } = string.Empty;
+
+    public string PorcentajeSimilitud { get; set; } = string.Empty;
+}

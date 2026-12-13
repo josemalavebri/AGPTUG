@@ -1,6 +1,6 @@
 namespace AGPTUG.Data.Repositories.Revisiones.Implementations;
 
-public class RevisionRepository : IRevisionRepository
+public class RevisionesRepository : IRevisionesRepository
 {
     private const int EstadoRevisionPendienteId = 1;
     private const int EstadoRevisionCambioRevisorId = 3;
@@ -10,7 +10,7 @@ public class RevisionRepository : IRevisionRepository
     private readonly AGPTUGDbContext _context;
     private readonly IPersistenceService _persistenceService;
 
-    public RevisionRepository(
+    public RevisionesRepository(
         AGPTUGDbContext context,
         IPersistenceService persistenceService)
     {
@@ -341,7 +341,7 @@ public class RevisionRepository : IRevisionRepository
             return await GetByIdAsync(revision.Id);
         });
     }
-    
+
     public async Task<bool> UpdateAsync(
         int id,
         RevisionUpdateRequestDto request)

@@ -3,10 +3,10 @@ namespace AGPTUG.Web.Controllers.Api;
 [Authorize]
 public class TiposTrabajoTitulacionController : BaseApiController
 {
-    private readonly ITipoTrabajoTitulacionService _tipoTrabajoService;
+    private readonly ITiposTrabajosTitulacionService _tipoTrabajoService;
 
     public TiposTrabajoTitulacionController(
-        ITipoTrabajoTitulacionService tipoTrabajoService)
+        ITiposTrabajosTitulacionService tipoTrabajoService)
     {
         _tipoTrabajoService = tipoTrabajoService;
     }

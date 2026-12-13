@@ -1,6 +1,6 @@
 namespace AGPTUG.Data.Repositories.Academico.Interfaces;
 
-public interface ITipoTrabajoTitulacionRepository
+public interface ITiposTrabajosTitulacionRepository
 {
     Task<List<TipoTrabajoTitulacionListResponseDto>> GetAllAsync();
 
