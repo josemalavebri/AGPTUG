@@ -1,3 +1,6 @@
+// System
+global using System.Globalization;
+
 // Microsoft
 global using Microsoft.Extensions.DependencyInjection;
 
@@ -18,6 +21,8 @@ global using AGPTUG.Business.Services.Propuestas.Interfaces;
 global using AGPTUG.Business.Services.Revisiones.Interfaces;
 global using AGPTUG.Business.Services.Usuarios.Interfaces;
 global using AGPTUG.Business.Validations;
+global using AGPTUG.Business.Services.PropuestasSimilitudes.Implementations;
+global using AGPTUG.Business.Services.PropuestasSimilitudes.Interfaces;
 
 // AGPTUG - Data
 global using AGPTUG.Data.Repositories.Academico.Interfaces;

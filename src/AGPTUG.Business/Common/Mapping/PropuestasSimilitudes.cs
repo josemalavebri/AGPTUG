@@ -1,7 +1,6 @@
+namespace AGPTUG.Business.Common.Mapping;
 
-namespace AGPTUG.Business.Mapper;
-
-public static class TesisSimilarityMapper
+public static class PropuestasSimilitudesMapper
 {
     public static void AsignarSimilitudes(
         List<PropuestaSimilitudDto> tesis,

@@ -1,6 +1,6 @@
-namespace AGPTUG.Business.Mapper;
+namespace AGPTUG.Business.Common.Mapping;
 
-public static class TesisMapper
+public static class SimilarityMapper
 {
     public static PropuestaSimilitudDto ToDto(
         PropuestaHistoricaDto propuesta)

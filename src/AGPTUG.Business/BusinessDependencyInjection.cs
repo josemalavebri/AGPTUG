@@ -1,6 +1,3 @@
-using AGPTUG.Business.Services.Tesis.Interfaces;
-using AGPTUG.Business.Services.Tesis.Implementations;
-
 namespace AGPTUG.Business;
 
 public static class BusinessDependencyInjection

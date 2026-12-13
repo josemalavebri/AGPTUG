@@ -14,7 +14,6 @@ public class PilotosController : BaseApiController
     public async Task<IActionResult> GetAll()
     {
         var pilotos = await _pilotoService.GetAllAsync();
-
         return Success(pilotos);
     }
 
@@ -22,7 +21,6 @@ public class PilotosController : BaseApiController
     public async Task<IActionResult> GetDetail(int id)
     {
         var piloto = await _pilotoService.GetDetailAsync(id);
-
         return Success(piloto);
     }
 
@@ -31,7 +29,6 @@ public class PilotosController : BaseApiController
         PilotoCreateRequestDto request)
     {
         var piloto = await _pilotoService.CreateAsync(request);
-
         return SuccessCreate(piloto);
     }
 

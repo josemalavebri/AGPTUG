@@ -1,24 +1,17 @@
-using System.Globalization;
-using System.Runtime.CompilerServices;
-using AGPTUG.Business.Mapper;
-using AGPTUG.Business.Services.Tesis.Interfaces;
-using AGPTUG.Models.Tesis.Similitud.Request;
-using AGPTUG.Models.Tesis.Similitud.Response;
-using ISimilitudApiClient = AGPTUG.Infrastructure.Similitud.ISimilitudApiClient;
 
-namespace AGPTUG.Business.Services.Tesis.Implementations;
+namespace AGPTUG.Business.Services.PropuestasSimilitudes.Implementations;
 
 public class PropuestasSimilitudesService : IPropuestasSimilitudesService
 {
     private readonly IPropuestasHistoricasRepository _repository;
-    private readonly ISimilitudApiClient _similitudApi;
+    private readonly ISimilitudesApiClient _similitudApi;
 
     private const int PAGE_SIZE = 1000;
     private const int TOP_SIZE = 100;
 
     public PropuestasSimilitudesService(
         IPropuestasHistoricasRepository repository,
-        ISimilitudApiClient similitudApi)
+        ISimilitudesApiClient similitudApi)
     {
         _repository = repository;
         _similitudApi = similitudApi;
@@ -44,7 +37,7 @@ public class PropuestasSimilitudesService : IPropuestasSimilitudesService
             if (resultado.Items.Count == 0)
                 yield break;
 
-            var tesis = TesisMapper.ToDto(resultado.Items);
+            var tesis = PropuestasSimilitudesMapper.ToDto(resultado.Items);
 
             var request = new SimilitudBatchReq
             {
