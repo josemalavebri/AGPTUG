@@ -3,11 +3,11 @@ namespace AGPTUG.Business.Services.Academico.Implementations;
 public class CiclosAcademicosService : ICiclosAcademicosService
 {
     private readonly ICiclosAcademicosRepository _cicloRepository;
-    private readonly CicloAcademicoBusinessValidator _validator;
+    private readonly CiclosAcademicosBusinessValidator _validator;
 
     public CiclosAcademicosService(
         ICiclosAcademicosRepository cicloRepository,
-        CicloAcademicoBusinessValidator validator)
+        CiclosAcademicosBusinessValidator validator)
     {
         _cicloRepository = cicloRepository;
         _validator = validator;

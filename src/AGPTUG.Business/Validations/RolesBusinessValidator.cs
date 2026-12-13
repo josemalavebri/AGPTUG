@@ -1,6 +1,6 @@
 namespace AGPTUG.Business.Validations;
 
-public class RolBusinessValidator
+public class RolesBusinessValidator
 {
     public void ValidateExists(UsuarioRolResponseDto? rol)
     {

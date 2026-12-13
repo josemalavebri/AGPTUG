@@ -1,6 +1,6 @@
 namespace AGPTUG.Business.Validations;
 
-public class LineaInvestigacionBusinessValidator
+public class LineasInvestigacionesBusinessValidator
 {
     public void ValidateExists(LineaInvestigacionDetailResponseDto? linea)
     {

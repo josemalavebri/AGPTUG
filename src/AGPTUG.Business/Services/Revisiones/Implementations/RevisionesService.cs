@@ -5,13 +5,13 @@ public class RevisionesService : IRevisionesService
     private readonly IRevisionesRepository _revisionRepository;
     private readonly IVersionesPropuestasRepository _versionRepository;
     private readonly IAsignacionesRepository _asignacionRepository;
-    private readonly RevisionBusinessValidator _validator;
+    private readonly RevisionesBusinessValidator _validator;
 
     public RevisionesService(
         IRevisionesRepository revisionRepository,
         IVersionesPropuestasRepository versionRepository,
         IAsignacionesRepository asignacionRepository,
-        RevisionBusinessValidator validator)
+        RevisionesBusinessValidator validator)
     {
         _revisionRepository = revisionRepository;
         _versionRepository = versionRepository;

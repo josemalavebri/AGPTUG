@@ -5,13 +5,13 @@ public class AsignacionesService : IAsignacionesService
     private readonly IAsignacionesRepository _asignacionRepository;
     private readonly IPropuestasRepository _propuestaRepository;
     private readonly IUsuariosRepository _usuarioRepository;
-    private readonly AsignacionBusinessValidator _validator;
+    private readonly AsignacionesBusinessValidator _validator;
 
     public AsignacionesService(
         IAsignacionesRepository asignacionRepository,
         IPropuestasRepository propuestaRepository,
         IUsuariosRepository usuarioRepository,
-        AsignacionBusinessValidator validator)
+        AsignacionesBusinessValidator validator)
     {
         _asignacionRepository = asignacionRepository;
         _propuestaRepository = propuestaRepository;

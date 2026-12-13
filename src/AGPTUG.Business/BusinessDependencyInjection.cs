@@ -24,6 +24,7 @@ public static class BusinessDependencyInjection
         services.AddScoped<IAsignacionesService, AsignacionesService>();
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IRolesService, RolesService>();
+
         services.AddScoped<ITiposTrabajosTitulacionService, TiposTrabajosTitulacionService>();
         services.AddScoped<IRevisoresService, RevisoresService>();
         services.AddScoped<IPilotosService, PilotosService>();
@@ -34,16 +35,16 @@ public static class BusinessDependencyInjection
         services.AddScoped<IPropuestasSimilitudesService, PropuestasSimilitudesService>();
 
         services.AddScoped<UsuarioBusinessValidator>();
-        services.AddScoped<CicloAcademicoBusinessValidator>();
+        services.AddScoped<CiclosAcademicosBusinessValidator>();
         services.AddScoped<EstudiantesBusinessValidator>();
-        services.AddScoped<LineaInvestigacionBusinessValidator>();
+        services.AddScoped<LineasInvestigacionesBusinessValidator>();
         services.AddScoped<PilotosBusinessValidator>();
         services.AddScoped<PropuestaBusinessValidator>();
         services.AddScoped<VersionesPropuestasBusinessValidator>();
-        services.AddScoped<RevisionBusinessValidator>();
-        services.AddScoped<AsignacionBusinessValidator>();
+        services.AddScoped<RevisionesBusinessValidator>();
+        services.AddScoped<AsignacionesBusinessValidator>();
         services.AddScoped<AuthBusinessValidator>();
-        services.AddScoped<RolBusinessValidator>();
+        services.AddScoped<RolesBusinessValidator>();
         services.AddScoped<TiposTrabajosTitulacionBusinessValidator>();
 
         return services;

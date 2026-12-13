@@ -1,7 +1,7 @@
 
 namespace AGPTUG.Business.Validations;
 
-public class CicloAcademicoBusinessValidator
+public class CiclosAcademicosBusinessValidator
 {
     public void ValidateExists(CicloAcademicoDetailResponseDto? ciclo)
     {

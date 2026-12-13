@@ -1,7 +1,7 @@
 
 namespace AGPTUG.Business.Validations;
 
-public class RevisionBusinessValidator
+public class RevisionesBusinessValidator
 {
     public void ValidateExists(RevisionResponseDto? revision)
     {

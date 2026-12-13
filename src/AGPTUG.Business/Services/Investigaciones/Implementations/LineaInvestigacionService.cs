@@ -3,11 +3,11 @@ namespace AGPTUG.Business.Services.Investigacion.Implementations;
 public class LineaInvestigacionService : ILineaInvestigacionService
 {
     private readonly ILineasInvestigacionRepository _lineaRepository;
-    private readonly LineaInvestigacionBusinessValidator _validator;
+    private readonly LineasInvestigacionesBusinessValidator _validator;
 
     public LineaInvestigacionService(
         ILineasInvestigacionRepository lineaRepository,
-        LineaInvestigacionBusinessValidator validator)
+        LineasInvestigacionesBusinessValidator validator)
     {
         _lineaRepository = lineaRepository;
         _validator = validator;
