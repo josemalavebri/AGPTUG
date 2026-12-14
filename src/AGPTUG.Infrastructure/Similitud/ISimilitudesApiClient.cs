@@ -1,9 +1,7 @@
-using AGPTUG.Models.Tesis.Similitud.Request;
-using AGPTUG.Models.Tesis.Similitud.Response;
 
 namespace AGPTUG.Infrastructure.Similitud;
 
-public interface ISimilitudApiClient
+public interface ISimilitudesApiClient
 {
     Task<List<SimilitudBatchRes>> ObtenerSimilitudes(
         SimilitudBatchReq request,

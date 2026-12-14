@@ -4,7 +4,7 @@ namespace AGPTUG.Web;
 
 public static class WebDependencyInjection
 {
-    public static IServiceCollection AddWebServices(
+    public static IServiceCollection AddWeb(
         this IServiceCollection services,
         IConfiguration configuration)
     {

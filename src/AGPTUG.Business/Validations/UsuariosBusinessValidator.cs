@@ -1,6 +1,6 @@
 namespace AGPTUG.Business.Validations;
 
-public class UsuarioBusinessValidator
+public class UsuariosBusinessValidator
 {
     public void ValidateExists(UsuarioDetailResponseDto? usuario)
     {

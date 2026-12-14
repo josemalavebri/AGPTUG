@@ -1,5 +1,6 @@
 // System
 global using System.Globalization;
+global using System.Runtime.CompilerServices;
 
 // Microsoft
 global using Microsoft.Extensions.DependencyInjection;
@@ -61,6 +62,10 @@ global using AGPTUG.Models.Common;
 global using AGPTUG.Models.PropuestasSimilitud.Request;
 global using AGPTUG.Models.PropuestasSimilitud.Response;
 
+// AGPTUG - Infrastructure
+global using AGPTUG.Infrastructure.Similitud;
+
 // AGPTUG - Shared
 global using AGPTUG.Shared.Enums;
 global using AGPTUG.Shared.Exceptions;
+

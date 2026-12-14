@@ -1,3 +1,4 @@
+using AGPTUG.Business.Common.Mapping;
 
 namespace AGPTUG.Business.Services.PropuestasSimilitudes.Implementations;
 
@@ -18,7 +19,7 @@ public class PropuestasSimilitudesService : IPropuestasSimilitudesService
     }
 
     public async IAsyncEnumerable<IReadOnlyCollection<PropuestaSimilitudDto>>
-        CompararTesisNombre(
+        CompararPropuestasNombre(
             string nombre,
             [EnumeratorCancellation] CancellationToken cancellationToken)
     {
@@ -37,12 +38,12 @@ public class PropuestasSimilitudesService : IPropuestasSimilitudesService
             if (resultado.Items.Count == 0)
                 yield break;
 
-            var tesis = PropuestasSimilitudesMapper.ToDto(resultado.Items);
+            var propuestas = PropuestasSimilitudesMapper.ToDto(resultado.Items);
 
             var request = new SimilitudBatchReq
             {
                 TextoBase = nombre,
-                Textos = tesis
+                Textos = propuestas
                     .Select(t => t.Nombre)
                     .ToList()
             };
@@ -51,11 +52,11 @@ public class PropuestasSimilitudesService : IPropuestasSimilitudesService
                 request,
                 cancellationToken);
 
-            TesisSimilarityMapper.AsignarSimilitudes(
-                tesis,
+            SimilarityMapper.AsignarSimilitudes(
+                propuestas,
                 similitudes);
 
-            top100 = ActualizarTop100(top100, tesis);
+            top100 = ActualizarTop100(top100, propuestas);
 
             yield return top100.ToList();
 
@@ -68,10 +69,10 @@ public class PropuestasSimilitudesService : IPropuestasSimilitudesService
 
     private static List<PropuestaSimilitudDto> ActualizarTop100(
         List<PropuestaSimilitudDto> top100,
-        List<PropuestaSimilitudDto> nuevasTesis)
+        List<PropuestaSimilitudDto> nuevasPropuestas)
     {
         return top100
-            .Concat(nuevasTesis)
+            .Concat(nuevasPropuestas)
             .Where(t => !string.IsNullOrWhiteSpace(
                 t.PorcentajeSimilitud))
             .OrderByDescending(t => ObtenerPorcentaje(

@@ -44,7 +44,7 @@ global using AGPTUG.Business.Services.Investigacion.Interfaces;
 global using AGPTUG.Business.Services.Propuestas.Interfaces;
 global using AGPTUG.Business.Services.Revisiones.Interfaces;
 global using AGPTUG.Business.Services.Usuarios.Interfaces;
-global using AGPTUG.Business.Services.Tesis.Interfaces;
+global using AGPTUG.Business.Services.PropuestasSimilitudes.Interfaces;
 
 // AGPTUG - Data
 global using AGPTUG.Data;

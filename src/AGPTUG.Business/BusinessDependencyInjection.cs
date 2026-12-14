@@ -2,10 +2,9 @@ namespace AGPTUG.Business;
 
 public static class BusinessDependencyInjection
 {
-    public static IServiceCollection AddBusinessServices(
+    public static IServiceCollection AddBusiness(
         this IServiceCollection services)
     {
-
         // Auth servicio
         services.AddScoped<IAuthService, AuthService>();
 
@@ -21,7 +20,6 @@ public static class BusinessDependencyInjection
         services.AddScoped<IAsignacionesService, AsignacionesService>();
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IRolesService, RolesService>();
-
         services.AddScoped<ITiposTrabajosTitulacionService, TiposTrabajosTitulacionService>();
         services.AddScoped<IRevisoresService, RevisoresService>();
         services.AddScoped<IPilotosService, PilotosService>();
@@ -31,7 +29,7 @@ public static class BusinessDependencyInjection
         services.AddScoped<IPropuestasHistoricasService, PropuestasHistoricasService>();
         services.AddScoped<IPropuestasSimilitudesService, PropuestasSimilitudesService>();
 
-        services.AddScoped<UsuarioBusinessValidator>();
+        services.AddScoped<UsuariosBusinessValidator>();
         services.AddScoped<CiclosAcademicosBusinessValidator>();
         services.AddScoped<EstudiantesBusinessValidator>();
         services.AddScoped<LineasInvestigacionesBusinessValidator>();

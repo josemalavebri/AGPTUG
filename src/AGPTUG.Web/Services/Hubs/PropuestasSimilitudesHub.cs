@@ -1,20 +1,21 @@
 
+
 namespace AGPTUG.Web.Services.Hubs;
 
 public class PropuestasHistoricasHub : Hub
 {
-    private readonly IPropuestasSimilitudesService _tesisService;
+    private readonly IPropuestasSimilitudesService _PropuestasService;
     private readonly BusquedaCancellationManager _cancellationManager;
 
     public PropuestasHistoricasHub(
-        IPropuestasSimilitudesService tesisService,
+        IPropuestasSimilitudesService propuestasService,
         BusquedaCancellationManager cancellationManager)
     {
-        _tesisService = tesisService;
+        _PropuestasService = propuestasService;
         _cancellationManager = cancellationManager;
     }
 
-    public async Task CompararTesisNombre(string nombre)
+    public async Task CompararPropuestasNombre(string nombre)
     {
         if (string.IsNullOrWhiteSpace(nombre))
         {
@@ -42,7 +43,7 @@ public class PropuestasHistoricasHub : Hub
         try
         {
             await foreach (var resultados in
-                _tesisService.CompararTesisNombre(
+                _PropuestasService.CompararPropuestasNombre(
                     nombre.Trim(),
                     source.Token))
             {
@@ -72,7 +73,7 @@ public class PropuestasHistoricasHub : Hub
             {
                 await Clients.Caller.SendAsync(
                     "ErrorBusqueda",
-                    "Ocurrió un error durante la comparación de tesis.");
+                    "Ocurrió un error durante la comparación de las propuestas.");
             }
         }
         finally

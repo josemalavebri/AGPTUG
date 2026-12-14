@@ -1,15 +1,11 @@
-using System.Net.Http.Json;
-using AGPTUG.Infrastructure.Similitud;
-using AGPTUG.Models.Tesis.Similitud.Request;
-using AGPTUG.Models.Tesis.Similitud.Response;
 
 namespace AGPTUG.Infrastructure.Similitud;
 
-public class SimilitudApiClient : ISimilitudApiClient
+public class SimilitudesApiClient : ISimilitudesApiClient
 {
     private readonly HttpClient _httpClient;
 
-    public SimilitudApiClient(HttpClient httpClient)
+    public SimilitudesApiClient(HttpClient httpClient)
     {
         _httpClient = httpClient;
     }

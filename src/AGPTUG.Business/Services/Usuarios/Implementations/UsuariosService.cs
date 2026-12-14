@@ -3,11 +3,11 @@ namespace AGPTUG.Business.Services.Usuarios.Implementations;
 public class UsuariosService : IUsuariosService
 {
     private readonly IUsuariosRepository _usuarioRepository;
-    private readonly UsuarioBusinessValidator _validator;
+    private readonly UsuariosBusinessValidator _validator;
 
     public UsuariosService(
         IUsuariosRepository usuarioRepository,
-        UsuarioBusinessValidator validator)
+        UsuariosBusinessValidator validator)
     {
         _usuarioRepository = usuarioRepository;
         _validator = validator;

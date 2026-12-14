@@ -1,5 +1,4 @@
 
-
 namespace AGPTUG.Infrastructure;
 
 public static class DependencyInjection
@@ -15,13 +14,13 @@ public static class DependencyInjection
             UriKind.Absolute,
             out var uri) ||
             (uri.Scheme != Uri.UriSchemeHttp &&
-            uri.Scheme != Uri.UriSchemeHttps))
+             uri.Scheme != Uri.UriSchemeHttps))
         {
             throw new InvalidOperationException(
                 "La URL de SimilarityApi no está configurada correctamente.");
         }
 
-        services.AddHttpClient<ISimilitudApiClient, SimilitudApiClient>(
+        services.AddHttpClient<ISimilitudesApiClient, SimilitudesApiClient>(
             client =>
             {
                 client.BaseAddress = uri;

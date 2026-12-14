@@ -2,7 +2,7 @@ namespace AGPTUG.Data;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddDataServices(this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddData(this IServiceCollection services, IConfiguration configuration)
     {
         // Password hasher
         services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();

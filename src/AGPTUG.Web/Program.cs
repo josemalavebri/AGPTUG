@@ -4,9 +4,9 @@ using AGPTUG.Web.Services.Hubs;
 var builder = WebApplication.CreateBuilder(args);
 
 // Registro de dependencias
-builder.Services.AddWebServices(builder.Configuration);
-builder.Services.AddBusinessServices();
-builder.Services.AddDataServices(builder.Configuration);
+builder.Services.AddWeb(builder.Configuration);
+builder.Services.AddBusiness();
+builder.Services.AddData(builder.Configuration);
 builder.Services.AddPropuestasServices();
 builder.Services.AddInfrastructure(builder.Configuration);
 

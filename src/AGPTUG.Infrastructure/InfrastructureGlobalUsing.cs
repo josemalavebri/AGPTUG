@@ -1,17 +1,16 @@
-// AGPTUG - DocumentFormat.OpenXml
-global using DocumentFormat.OpenXml.Packaging;
-global using DocumentFormat.OpenXml.Wordprocessing;
+// System
+global using System.Net.Http.Json;
 
+// Microsoft
 global using Microsoft.Extensions.DependencyInjection;
 global using Microsoft.Extensions.Configuration;
 
 // AGPTUG - Infrastructure
-global using AGPTUG.Infrastructure.Common.Const;
-global using AGPTUG.Infrastructure.Common.Exceptions;
 global using AGPTUG.Infrastructure.Similitud;
 
 // AGPTUG - Models
-
+global using AGPTUG.Models.PropuestasSimilitud.Request;
+global using AGPTUG.Models.PropuestasSimilitud.Response;
 
 // AGPTUG - SharedPI
 global using AGPTUG.Shared.Exceptions;
