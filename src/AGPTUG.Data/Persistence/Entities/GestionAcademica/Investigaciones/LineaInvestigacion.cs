@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Persistence.Entities.Investigacion;
+namespace AGPTUG.Data.Persistence.Entities.GestionAcademica.Investigaciones;
 
 public class LineaInvestigacion
 {

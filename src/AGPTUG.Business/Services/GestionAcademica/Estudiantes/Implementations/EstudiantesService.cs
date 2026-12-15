@@ -1,4 +1,4 @@
-namespace AGPTUG.Business.Services.Estudiantes.Implementations;
+namespace AGPTUG.Business.Services.GestionAcademica.Estudiantes.Implementations;
 
 public class EstudiantesService : IEstudiantesService
 {

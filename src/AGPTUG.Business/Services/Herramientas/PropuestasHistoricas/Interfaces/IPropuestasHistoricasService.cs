@@ -1,6 +1,6 @@
-using AGPTUG.Models.Common;
+using AGPTUG.Models.Common.Api;
 
-namespace AGPTUG.Business.Services.Propuestas.Interfaces;
+namespace AGPTUG.Business.Services.Herramientas.PropuestasHistoricas.Interfaces;
 
 public interface IPropuestasHistoricasService
 {

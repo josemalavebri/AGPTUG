@@ -1,5 +1,5 @@
 
-namespace AGPTUG.Web.Controllers.Api.Revisiones;
+namespace AGPTUG.Web.Controllers.Api.RevisionAcademica.Revisores;
 
 [Authorize]
 public class RevisoresController : BaseApiController

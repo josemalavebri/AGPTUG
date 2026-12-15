@@ -1,5 +1,5 @@
 
-namespace AGPTUG.Data.Persistence.Entities.Propuestas;
+namespace AGPTUG.Data.Persistence.Entities.GestionAcademica.Propuestas;
 
 public class VersionPropuesta
 {
@@ -45,6 +45,6 @@ public class VersionPropuesta
 
     public Piloto? Piloto { get; set; }
 
-    public ICollection<Revisiones.Revision> Revisiones { get; set; }
-        = new List<Revisiones.Revision>();
+    public ICollection<Revision> Revisiones { get; set; }
+        = new List<Revision>();
 }

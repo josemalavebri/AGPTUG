@@ -1,4 +1,4 @@
-namespace AGPTUG.Web.Controllers.View.Revisiones;
+namespace AGPTUG.Web.Controllers.View.RevisionAcademica.Revisores;
 
 public class RevisorController : BaseViewController
 {

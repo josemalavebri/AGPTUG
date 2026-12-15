@@ -8,12 +8,12 @@ global using Microsoft.EntityFrameworkCore.Design;
 global using Microsoft.Extensions.DependencyInjection;
 
 // AGPTUG - Data
-global using AGPTUG.Data.Propuestas.Entities;
-global using AGPTUG.Data.Propuestas.Configurations;
-global using AGPTUG.Data.Propuestas.Context;
-global using AGPTUG.Data.Propuestas.Repositories.Interfaces;
-global using AGPTUG.Data.Propuestas.Repositories.Implementations;
+global using AGPTUG.Data.PropuestasHistoricas.Entities;
+global using AGPTUG.Data.PropuestasHistoricas.Configurations;
+global using AGPTUG.Data.PropuestasHistoricas.Context;
+global using AGPTUG.Data.PropuestasHistoricas.Repositories.Interfaces;
+global using AGPTUG.Data.PropuestasHistoricas.Repositories.Implementations;
 
 // AGPTUG - Models
-global using AGPTUG.Models.Common;
-global using AGPTUG.Models.Propuestas.Historicas;
+global using AGPTUG.Models.Common.Api;
+global using AGPTUG.Models.Herramientas.PropuestasHistoricas;

@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Persistence.Entities.Revisiones;
+namespace AGPTUG.Data.Persistence.Entities.RevisionAcademica.Revisiones;
 
 public class Asignacion
 {
@@ -14,9 +14,9 @@ public class Asignacion
 
     public DateTime? FechaFinalizacion { get; set; }
 
-    public Propuestas.Propuesta Propuesta { get; set; } = null!;
+    public Propuesta Propuesta { get; set; } = null!;
 
-    public Usuarios.Usuario Usuario { get; set; } = null!;
+    public Usuario Usuario { get; set; } = null!;
 
     public EstadoAsignacion EstadoAsignacion { get; set; } = null!;
 

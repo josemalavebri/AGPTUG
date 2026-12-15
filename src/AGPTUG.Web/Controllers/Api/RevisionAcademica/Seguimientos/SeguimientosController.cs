@@ -1,4 +1,4 @@
-namespace AGPTUG.Web.Controllers.Api.Revisiones;
+namespace AGPTUG.Web.Controllers.Api.RevisionAcademica.Seguimientos;
 
 [Authorize]
 public class SeguimientosController : BaseApiController

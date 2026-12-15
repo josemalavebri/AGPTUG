@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Repositories.Estudiantes.Implementations;
+namespace AGPTUG.Data.Repositories.GestionAcademica.Estudiantes.Implementations;
 
 public class EstudiantesRepository : IEstudiantesRepository
 {

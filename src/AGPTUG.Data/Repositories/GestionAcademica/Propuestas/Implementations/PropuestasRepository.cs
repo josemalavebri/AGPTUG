@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Repositories.Propuestas.Implementations;
+namespace AGPTUG.Data.Repositories.GestionAcademica.Propuestas.Implementations;
 
 public class PropuestasRepository : IPropuestasRepository
 {

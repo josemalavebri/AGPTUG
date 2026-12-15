@@ -1,5 +1,5 @@
 
-namespace AGPTUG.Data.Repositories.Revisores.Implementations;
+namespace AGPTUG.Data.Repositories.RevisionAcademica.Revisores.Implementations;
 
 public class RevisoresRepository : IRevisoresRepository
 {

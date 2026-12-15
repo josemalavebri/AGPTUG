@@ -1,4 +1,4 @@
-namespace AGPTUG.Business.Services.Revisiones.Interfaces;
+namespace AGPTUG.Business.Services.RevisionAcademica.Asignaciones.Interfaces;
 
 public interface IAsignacionesService
 {

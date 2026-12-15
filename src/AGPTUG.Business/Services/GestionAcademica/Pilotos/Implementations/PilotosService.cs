@@ -1,4 +1,4 @@
-namespace AGPTUG.Business.Services.Propuestas.Implementations;
+namespace AGPTUG.Business.Services.GestionAcademica.Pilotos.Implementations;
 
 public class PilotosService : IPilotosService
 {

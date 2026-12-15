@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace AGPTUG.Models.PropuestasSimilitud.Request;
+namespace AGPTUG.Models.Herramientas.Similitud.Request;
 
 public class SimilitudBatchReq
 {

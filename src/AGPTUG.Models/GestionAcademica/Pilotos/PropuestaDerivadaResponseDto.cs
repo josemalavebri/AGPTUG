@@ -1,4 +1,4 @@
-namespace AGPTUG.Models.Propuestas.Pilotos;
+namespace AGPTUG.Models.GestionAcademica.Pilotos;
 
 public class PilotoPropuestaResponseDto
 {

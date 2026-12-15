@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace AGPTUG.Models.Propuestas.Pilotos;
+namespace AGPTUG.Models.GestionAcademica.Pilotos;
 
 public class PilotoCreateRequestDto
 {

@@ -1,6 +1,6 @@
-using AGPTUG.Models.Revisiones.Revisiones.Response;
+using AGPTUG.Models.RevisionAcademica.Revisiones.Response;
 
-namespace AGPTUG.Models.Revisiones.Asignaciones.Response;
+namespace AGPTUG.Models.RevisionAcademica.Asignaciones.Response;
 
 public class AsignacionDetailResponseDto
 {

@@ -1,5 +1,5 @@
 
-namespace AGPTUG.Data.Propuestas.Entities;
+namespace AGPTUG.Data.PropuestasHistoricas.Entities;
 
 public class PropuestaHistorica
 {

@@ -1,4 +1,4 @@
-namespace AGPTUG.Web.Controllers.Api;
+namespace AGPTUG.Web.Controllers.Api.GestionAcademica.TiposTrabajoTitulacion;
 
 [Authorize]
 public class TiposTrabajoTitulacionController : BaseApiController

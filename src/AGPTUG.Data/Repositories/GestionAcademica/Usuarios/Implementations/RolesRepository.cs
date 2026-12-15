@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Repositories.Usuarios.Implementations;
+namespace AGPTUG.Data.Repositories.GestionAcademica.Usuarios.Implementations;
 
 public class RolesRepository : IRolesRepository
 {

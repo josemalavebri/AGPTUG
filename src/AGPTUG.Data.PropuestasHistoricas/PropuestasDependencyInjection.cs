@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Propuestas;
+namespace AGPTUG.Data.PropuestasHistoricas;
 
 public static class DependencyInjection
 {

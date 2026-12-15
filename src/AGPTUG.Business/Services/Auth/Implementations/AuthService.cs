@@ -1,4 +1,4 @@
-namespace AGPTUG.Business.Services.Usuarios.Implementations;
+namespace AGPTUG.Business.Services.Auth.Implementations;
 
 public class AuthService : IAuthService
 {

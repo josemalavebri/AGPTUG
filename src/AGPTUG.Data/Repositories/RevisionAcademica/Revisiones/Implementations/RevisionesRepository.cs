@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Repositories.Revisiones.Interfaces;
+namespace AGPTUG.Data.Repositories.RevisionAcademica.Revisiones.Implementations;
 
 public interface IRevisionesRepository
 {

@@ -1,7 +1,7 @@
 
 using System.ComponentModel.DataAnnotations;
 
-namespace AGPTUG.Models.Academico.CiclosAcademicos;
+namespace AGPTUG.Models.GestionAcademica.CiclosAcademicos.Request;
 
 public class CicloAcademicoUpdateRequestDto
 {

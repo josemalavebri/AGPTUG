@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Persistence.Entities.Propuestas;
+namespace AGPTUG.Data.Persistence.Entities.GestionAcademica.Pilotos;
 
 public class Piloto
 {

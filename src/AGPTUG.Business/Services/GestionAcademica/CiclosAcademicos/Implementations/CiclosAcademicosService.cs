@@ -1,4 +1,4 @@
-namespace AGPTUG.Business.Services.Academico.Implementations;
+namespace AGPTUG.Business.Services.GestionAcademica.CiclosAcademicos.Implementations;
 
 public class CiclosAcademicosService : ICiclosAcademicosService
 {

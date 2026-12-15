@@ -1,4 +1,4 @@
-namespace AGPTUG.Models.Investigacion.Response;
+namespace AGPTUG.Models.GestionAcademica.Investigaciones.Response;
 
 public class SublineaInvestigacionResponseDto
 {

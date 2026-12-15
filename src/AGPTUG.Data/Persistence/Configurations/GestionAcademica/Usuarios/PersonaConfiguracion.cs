@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Persistence.Configurations.Personas;
+namespace AGPTUG.Data.Persistence.Configurations.GestionAcademica.Usuarios;
 
 public class PersonaConfiguracion
     : IEntityTypeConfiguration<Persona>

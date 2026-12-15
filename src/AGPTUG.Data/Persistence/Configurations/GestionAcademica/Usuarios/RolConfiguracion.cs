@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Persistence.Configurations.Usuarios;
+namespace AGPTUG.Data.Persistence.Configurations.GestionAcademica.Usuarios;
 
 public class RolConfiguracion
     : IEntityTypeConfiguration<Rol>

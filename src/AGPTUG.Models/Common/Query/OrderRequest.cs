@@ -1,4 +1,4 @@
-namespace AGPTUG.Models.Query;
+namespace AGPTUG.Models.Common.Query;
 
 public class OrderRequestDTO<T>
 {

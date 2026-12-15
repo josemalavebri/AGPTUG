@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Persistence.Configurations.Investigacion;
+namespace AGPTUG.Data.Persistence.Configurations.GestionAcademica.Investigaciones;
 
 public class LineaInvestigacionConfiguracion
     : IEntityTypeConfiguration<LineaInvestigacion>

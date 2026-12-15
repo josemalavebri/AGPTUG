@@ -1,4 +1,4 @@
-namespace AGPTUG.Business.Services.Propuestas.Implementations;
+namespace AGPTUG.Business.Services.GestionAcademica.Propuestas.Implementations;
 
 public class VersionesPropuestasService : IVersionesPropuestasService
 {

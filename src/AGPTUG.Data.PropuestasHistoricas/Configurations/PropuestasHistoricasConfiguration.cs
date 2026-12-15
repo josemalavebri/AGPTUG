@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Propuestas.Configurations;
+namespace AGPTUG.Data.PropuestasHistoricas.Configurations;
 
 public class PropuestaConfiguration : IEntityTypeConfiguration<PropuestaHistorica>
 {

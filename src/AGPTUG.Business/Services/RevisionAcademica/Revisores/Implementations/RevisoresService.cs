@@ -1,5 +1,5 @@
 
-namespace AGPTUG.Business.Services.Revisiones.Implementations;
+namespace AGPTUG.Business.Services.RevisionAcademica.Revisores.Implementations;
 
 public class RevisoresService : IRevisoresService
 {

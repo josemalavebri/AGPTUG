@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Propuestas.Context;
+namespace AGPTUG.Data.PropuestasHistoricas.Context;
 
 public class PropuestasHistoricasDbContextFactory
     : IDesignTimeDbContextFactory<PropuestasHistoricasDbContext>

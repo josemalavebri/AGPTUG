@@ -1,5 +1,5 @@
 
-namespace AGPTUG.Models.Academico.CiclosAcademicos;
+namespace AGPTUG.Models.GestionAcademica.CiclosAcademicos.Response;
 
 public class CicloAcademicoListResponseDto
 {

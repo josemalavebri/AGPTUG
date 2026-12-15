@@ -1,4 +1,4 @@
-namespace AGPTUG.Business.Services.Revisiones.Implementations;
+namespace AGPTUG.Business.Services.RevisionAcademica.Seguimientos.Implementations;
 
 public class SeguimientosService : ISeguimientosService
 {

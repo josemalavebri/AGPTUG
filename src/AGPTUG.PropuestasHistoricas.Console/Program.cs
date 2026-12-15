@@ -1,7 +1,7 @@
 ﻿
-using AGPTUG.Data.Propuestas.Configurations;
-using AGPTUG.Data.Propuestas.Context;
-using AGPTUG.Data.Propuestas.Import;
+using AGPTUG.Data.PropuestasHistoricas.Configurations;
+using AGPTUG.Data.PropuestasHistoricas.Context;
+using AGPTUG.Data.PropuestasHistoricas.Import;
 using Microsoft.EntityFrameworkCore;
 
 var options = new DbContextOptionsBuilder<PropuestasHistoricasDbContext>()

@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Persistence.Entities.Investigacion;
+namespace AGPTUG.Data.Persistence.Entities.GestionAcademica.Investigaciones;
 
 public class SublineaInvestigacion
 {
@@ -14,6 +14,6 @@ public class SublineaInvestigacion
 
     public LineaInvestigacion LineaInvestigacion { get; set; } = null!;
 
-    public ICollection<Propuestas.VersionPropuesta> VersionesPropuesta { get; set; }
-        = new List<Propuestas.VersionPropuesta>();
+    public ICollection<VersionPropuesta> VersionesPropuesta { get; set; }
+        = new List<VersionPropuesta>();
 }

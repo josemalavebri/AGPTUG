@@ -1,4 +1,4 @@
-namespace AGPTUG.Web.Controllers.View.Propuestas;
+namespace AGPTUG.Web.Controllers.View.GestionAcademica.Propuestas;
 
 public class PropuestaController : BaseViewController
 {

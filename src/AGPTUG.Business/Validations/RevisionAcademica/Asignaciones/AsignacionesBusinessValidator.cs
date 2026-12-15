@@ -1,5 +1,5 @@
 
-namespace AGPTUG.Business.Validations;
+namespace AGPTUG.Business.Validations.RevisionAcademica.Asignaciones;
 
 public class AsignacionesBusinessValidator
 {

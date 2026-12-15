@@ -1,4 +1,4 @@
-namespace AGPTUG.Models.Revisiones.Revisores;
+namespace AGPTUG.Models.RevisionAcademica.Revisores;
 
 public class RevisorDetailResponseDto
 {

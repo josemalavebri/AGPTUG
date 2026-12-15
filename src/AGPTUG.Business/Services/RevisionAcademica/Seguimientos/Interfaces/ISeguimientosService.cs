@@ -1,4 +1,4 @@
-namespace AGPTUG.Business.Services.Revisiones.Interfaces;
+namespace AGPTUG.Business.Services.RevisionAcademica.Seguimientos.Interfaces;
 
 public interface ISeguimientosService
 {

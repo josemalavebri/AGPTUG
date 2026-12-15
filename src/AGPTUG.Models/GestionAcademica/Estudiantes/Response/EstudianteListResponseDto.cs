@@ -1,4 +1,4 @@
-namespace AGPTUG.Models.Estudiantes.Response;
+namespace AGPTUG.Models.GestionAcademica.Estudiantes.Response;
 
 public class EstudianteListResponseDto
 {

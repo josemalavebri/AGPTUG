@@ -1,6 +1,6 @@
 
 
-namespace AGPTUG.Data.Propuestas.Import;
+namespace AGPTUG.Data.PropuestasHistoricas.Import;
 
 public class PropuestasExcelImporter
 {

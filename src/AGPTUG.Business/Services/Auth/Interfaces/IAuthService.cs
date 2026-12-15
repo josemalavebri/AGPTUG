@@ -1,4 +1,4 @@
-namespace AGPTUG.Business.Services.Usuarios.Interfaces;
+namespace AGPTUG.Business.Services.Auth.Interfaces;
 
 public interface IAuthService
 {

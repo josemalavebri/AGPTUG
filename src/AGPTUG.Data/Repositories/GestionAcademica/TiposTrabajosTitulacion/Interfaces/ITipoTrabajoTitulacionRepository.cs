@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Repositories.Academico.Interfaces;
+namespace AGPTUG.Data.Repositories.GestionAcademica.TiposTrabajosTitulacion.Interfaces;
 
 public interface ITiposTrabajosTitulacionRepository
 {

@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace AGPTUG.Models.Propuestas.Request;
+namespace AGPTUG.Models.GestionAcademica.Propuestas.Request;
 
 public class PropuestaCreateRequestDto
 {

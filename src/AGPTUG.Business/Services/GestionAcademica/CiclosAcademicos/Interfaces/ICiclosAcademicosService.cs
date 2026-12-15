@@ -1,4 +1,4 @@
-namespace AGPTUG.Business.Services.Academico.Interfaces;
+namespace AGPTUG.Business.Services.GestionAcademica.CiclosAcademicos.Interfaces;
 
 public interface ICiclosAcademicosService
 {

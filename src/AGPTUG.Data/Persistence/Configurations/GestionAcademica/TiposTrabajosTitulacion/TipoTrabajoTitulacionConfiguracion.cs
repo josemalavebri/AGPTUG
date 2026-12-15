@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Persistence.Configurations.Usuarios;
+namespace AGPTUG.Data.Persistence.Configurations.GestionAcademica.TiposTrabajosTitulacion;
 
 public class TipoTrabajoTitulacionConfiguracion
     : IEntityTypeConfiguration<TipoTrabajoTitulacion>

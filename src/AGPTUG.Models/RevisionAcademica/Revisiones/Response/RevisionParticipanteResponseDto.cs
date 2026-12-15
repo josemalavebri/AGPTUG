@@ -1,4 +1,4 @@
-namespace AGPTUG.Models.Revisiones.Revisiones.Response;
+namespace AGPTUG.Models.RevisionAcademica.Revisiones.Response;
 
 public class RevisionParticipanteResponseDto
 {

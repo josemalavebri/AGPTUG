@@ -1,4 +1,4 @@
-namespace AGPTUG.Models.PropuestasSimilitud.Response;
+namespace AGPTUG.Models.Herramientas.Similitud.Response;
 
 public class PropuestaSimilitudDto
 {

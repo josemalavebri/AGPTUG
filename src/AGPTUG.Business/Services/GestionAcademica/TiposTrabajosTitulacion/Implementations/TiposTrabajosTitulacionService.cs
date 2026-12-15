@@ -1,4 +1,4 @@
-namespace AGPTUG.Business.Services.Academico.Implementations;
+namespace AGPTUG.Business.Services.GestionAcademica.TiposTrabajosTitulacion.Implementations;
 
 public class TiposTrabajosTitulacionService : ITiposTrabajosTitulacionService
 {

@@ -1,4 +1,4 @@
-namespace AGPTUG.Web.Controllers.Api.Propuestas;
+namespace AGPTUG.Web.Controllers.Api.Herramientas.PropuestasHistoricas;
 
 [Authorize]
 public class PropuestasHistoricasController : BaseApiController

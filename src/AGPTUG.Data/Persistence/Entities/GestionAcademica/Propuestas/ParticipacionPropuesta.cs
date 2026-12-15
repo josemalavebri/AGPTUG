@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Persistence.Entities.Propuestas;
+namespace AGPTUG.Data.Persistence.Entities.GestionAcademica.Propuestas;
 
 public class ParticipacionPropuesta
 {
@@ -14,5 +14,5 @@ public class ParticipacionPropuesta
 
     public Estudiantes.Estudiante Estudiante { get; set; } = null!;
 
-    public Academico.CicloAcademico CicloAcademico { get; set; } = null!;
+    public CicloAcademico CicloAcademico { get; set; } = null!;
 }

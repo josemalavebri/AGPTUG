@@ -1,4 +1,4 @@
-namespace AGPTUG.Business.Services.Propuestas.Interfaces;
+namespace AGPTUG.Business.Services.GestionAcademica.Propuestas.Interfaces;
 
 public interface IVersionesPropuestasService
 {

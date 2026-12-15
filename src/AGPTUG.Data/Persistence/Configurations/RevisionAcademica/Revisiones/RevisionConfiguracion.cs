@@ -1,5 +1,5 @@
 
-namespace AGPTUG.Data.Persistence.Configurations.Revisiones;
+namespace AGPTUG.Data.Persistence.Configurations.RevisionAcademica.Revisiones;
 
 public class RevisionConfiguracion
     : IEntityTypeConfiguration<Revision>

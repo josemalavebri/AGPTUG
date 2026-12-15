@@ -1,4 +1,4 @@
-namespace AGPTUG.Web.Controllers.Api.Estudiantes;
+namespace AGPTUG.Web.Controllers.Api.GestionAcademica.Estudiantes;
 
 [Authorize]
 public class EstudiantesController : BaseApiController

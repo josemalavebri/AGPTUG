@@ -1,4 +1,4 @@
-namespace AGPTUG.Models.Propuestas.Historicas;
+namespace AGPTUG.Models.Herramientas.PropuestasHistoricas;
 
 public class PropuestaHistoricaDto
 {

@@ -1,4 +1,4 @@
-namespace AGPTUG.Web.Controllers.View.Propuestas;
+namespace AGPTUG.Web.Controllers.View.Herramientas.PropuestasHistoricas;
 
 public class PropuestasHistoricasController : BaseViewController
 {

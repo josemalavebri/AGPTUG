@@ -1,5 +1,5 @@
 
-namespace AGPTUG.Data.Propuestas.Repositories.Interfaces;
+namespace AGPTUG.Data.PropuestasHistoricas.Repositories.Interfaces;
 
 public interface IPropuestasHistoricasRepository
 {

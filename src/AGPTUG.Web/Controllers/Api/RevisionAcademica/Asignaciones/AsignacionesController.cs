@@ -1,4 +1,4 @@
-namespace AGPTUG.Web.Controllers.Api.Revisiones;
+namespace AGPTUG.Web.Controllers.Api.RevisionAcademica.Asignaciones;
 
 [Authorize]
 public class AsignacionesController : BaseApiController

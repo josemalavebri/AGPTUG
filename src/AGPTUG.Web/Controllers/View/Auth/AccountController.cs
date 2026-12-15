@@ -1,4 +1,4 @@
-namespace AGPTUG.Web.Controllers.View.Usuarios;
+namespace AGPTUG.Web.Controllers.View.Auth;
 
 [AllowAnonymous]
 public class AccountController : BaseViewController

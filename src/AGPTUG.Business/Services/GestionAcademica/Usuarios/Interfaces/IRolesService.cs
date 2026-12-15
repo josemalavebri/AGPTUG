@@ -1,4 +1,4 @@
-namespace AGPTUG.Business.Services.Usuarios.Interfaces;
+namespace AGPTUG.Business.Services.GestionAcademica.Usuarios.Interfaces;
 
 public interface IRolesService
 {

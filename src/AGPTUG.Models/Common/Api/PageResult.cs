@@ -1,4 +1,4 @@
-namespace AGPTUG.Models.Common;
+namespace AGPTUG.Models.Common.Api;
 
 /* public class PagedResult<T>
 {

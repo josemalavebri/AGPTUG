@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Repositories.Usuarios.Interfaces;
+namespace AGPTUG.Data.Repositories.Auth.Interfaces;
 
 public interface IAuthRepository
 {

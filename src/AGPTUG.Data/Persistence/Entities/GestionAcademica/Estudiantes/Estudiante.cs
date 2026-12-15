@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Persistence.Entities.Estudiantes;
+namespace AGPTUG.Data.Persistence.Entities.GestionAcademica.Estudiantes;
 
 public class Estudiante
 {
@@ -16,6 +16,6 @@ public class Estudiante
 
     public bool Activo { get; set; } = true;
 
-    public ICollection<Propuestas.ParticipacionPropuesta> Participaciones { get; set; }
-        = new List<Propuestas.ParticipacionPropuesta>();
+    public ICollection<ParticipacionPropuesta> Participaciones { get; set; }
+        = new List<ParticipacionPropuesta>();
 }

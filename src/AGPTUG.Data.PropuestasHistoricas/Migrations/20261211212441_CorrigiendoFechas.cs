@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace AGPTUG.Data.Propuestas.Migrations
+namespace AGPTUG.Data.PropuestasHistoricas.Migrations
 {
     /// <inheritdoc />
     public partial class CorrigiendoFechas : Migration

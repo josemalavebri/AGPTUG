@@ -9,8 +9,8 @@ global using Microsoft.Extensions.Configuration;
 global using AGPTUG.Infrastructure.Similitud;
 
 // AGPTUG - Models
-global using AGPTUG.Models.PropuestasSimilitud.Request;
-global using AGPTUG.Models.PropuestasSimilitud.Response;
+global using AGPTUG.Models.Herramientas.Similitud.Request;
+global using AGPTUG.Models.Herramientas.Similitud.Response;
 
 // AGPTUG - SharedPI
 global using AGPTUG.Shared.Exceptions;

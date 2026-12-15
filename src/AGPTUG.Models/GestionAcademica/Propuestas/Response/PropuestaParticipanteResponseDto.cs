@@ -1,4 +1,4 @@
-namespace AGPTUG.Models.Propuestas.Response;
+namespace AGPTUG.Models.GestionAcademica.Propuestas.Response;
 
 public class PropuestaParticipanteResponseDto
 {

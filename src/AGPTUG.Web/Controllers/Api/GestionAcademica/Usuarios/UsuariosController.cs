@@ -1,4 +1,4 @@
-namespace AGPTUG.Web.Controllers.Api.Usuarios;
+namespace AGPTUG.Web.Controllers.Api.GestionAcademica.Usuarios;
 
 [Authorize]
 public class UsuariosController : BaseApiController

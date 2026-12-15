@@ -1,5 +1,5 @@
 
-namespace AGPTUG.Models.Usuarios.Usuarios;
+namespace AGPTUG.Models.GestionAcademica.Usuarios.Usuarios;
 
 public class UsuarioCreateRequestDto
 {

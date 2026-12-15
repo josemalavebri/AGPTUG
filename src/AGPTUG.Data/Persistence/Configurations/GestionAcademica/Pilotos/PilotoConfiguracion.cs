@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Persistence.Configurations.Pilotos;
+namespace AGPTUG.Data.Persistence.Configurations.GestionAcademica.Pilotos;
 
 public class PilotoConfiguracion
     : IEntityTypeConfiguration<Piloto>

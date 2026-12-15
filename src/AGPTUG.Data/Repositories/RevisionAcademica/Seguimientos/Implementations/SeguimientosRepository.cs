@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Repositories.Revisiones.Implementations;
+namespace AGPTUG.Data.Repositories.RevisionAcademica.Seguimientos.Implementations;
 
 public class SeguimientosRepository : ISeguimientosRepository
 {

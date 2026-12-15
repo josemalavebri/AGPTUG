@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Persistence.Configurations.Revisiones;
+namespace AGPTUG.Data.Persistence.Configurations.RevisionAcademica.Revisiones;
 
 public class ObservacionConfiguracion
     : IEntityTypeConfiguration<Observacion>

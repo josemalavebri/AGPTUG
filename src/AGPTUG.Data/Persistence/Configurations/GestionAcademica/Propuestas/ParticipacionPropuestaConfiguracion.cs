@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Persistence.Configurations.Propuestas;
+namespace AGPTUG.Data.Persistence.Configurations.GestionAcademica.Propuestas;
 
 public class ParticipacionPropuestaConfiguracion
     : IEntityTypeConfiguration<ParticipacionPropuesta>

@@ -1,4 +1,4 @@
-namespace AGPTUG.Business.Services.Propuestas.Interfaces;
+namespace AGPTUG.Business.Services.GestionAcademica.Pilotos.Interfaces;
 
 public interface IPilotosService
 {

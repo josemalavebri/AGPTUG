@@ -1,6 +1,6 @@
 
 
-namespace AGPTUG.Data.Repositories.Revisiones.Interfaces;
+namespace AGPTUG.Data.Repositories.RevisionAcademica.Asignaciones.Interfaces;
 
 public interface IAsignacionesRepository
 {

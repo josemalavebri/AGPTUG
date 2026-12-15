@@ -1,4 +1,4 @@
-namespace AGPTUG.Web.Controllers.View.Propuestas;
+namespace AGPTUG.Web.Controllers.View.Herramientas.Similitud;
 
 public class SimilitudController : BaseViewController
 {

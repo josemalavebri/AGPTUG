@@ -1,4 +1,4 @@
-namespace AGPTUG.Models.Propuestas.Request;
+namespace AGPTUG.Models.GestionAcademica.Propuestas.Request;
 
 public class PropuestaQueryDto
 {

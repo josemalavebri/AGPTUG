@@ -1,4 +1,4 @@
-namespace AGPTUG.Business.Validations;
+namespace AGPTUG.Business.Validations.Auth;
 
 public class AuthBusinessValidator
 {

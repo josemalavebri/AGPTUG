@@ -10,7 +10,7 @@
 
     
   <ItemGroup>
-    <ProjectReference Include="..\AGPTUG.Data.PropuestasHistoricas\AGPTUG.Data.Propuestas.csproj" />
+    <ProjectReference Include="..\AGPTUG.Data.PropuestasHistoricas\AGPTUG.Data.PropuestasHistoricas.csproj" />
   </ItemGroup>
 </Project>
   

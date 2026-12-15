@@ -1,5 +1,5 @@
 
-namespace AGPTUG.Business.Validations;
+namespace AGPTUG.Business.Validations.GestionAcademica.CiclosAcademicos;
 
 public class CiclosAcademicosBusinessValidator
 {

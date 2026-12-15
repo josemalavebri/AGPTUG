@@ -1,4 +1,4 @@
-namespace AGPTUG.Business.Validations;
+namespace AGPTUG.Business.Validations.GestionAcademica.Investigaciones;
 
 public class LineasInvestigacionesBusinessValidator
 {

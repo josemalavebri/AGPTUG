@@ -1,4 +1,4 @@
-namespace AGPTUG.Business.Services.Revisiones.Implementations;
+namespace AGPTUG.Business.Services.RevisionAcademica.Asignaciones.Implementations;
 
 public class AsignacionesService : IAsignacionesService
 {

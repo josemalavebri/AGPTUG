@@ -1,5 +1,5 @@
 
-namespace AGPTUG.Data.Repositories.Propuestas.Implementations;
+namespace AGPTUG.Data.Repositories.GestionAcademica.Pilotos.Implementations;
 
 public class PilotosRepository : IPilotosRepository
 {

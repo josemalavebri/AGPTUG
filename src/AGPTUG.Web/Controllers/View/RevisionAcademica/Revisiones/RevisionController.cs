@@ -1,4 +1,4 @@
-namespace AGPTUG.Web.Controllers.View.Revisiones;
+namespace AGPTUG.Web.Controllers.View.RevisionAcademica.Revisiones;
 
 [Route("[controller]")]
 public class RevisionController : BaseViewController

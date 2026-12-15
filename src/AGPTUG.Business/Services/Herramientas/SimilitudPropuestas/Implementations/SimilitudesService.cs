@@ -1,6 +1,6 @@
 using AGPTUG.Business.Common.Mapping;
 
-namespace AGPTUG.Business.Services.PropuestasSimilitudes.Implementations;
+namespace AGPTUG.Business.Services.Herramientas.SimilitudPropuestas.Implementations;
 
 public class SimilitudesService : ISimilitudesService
 {

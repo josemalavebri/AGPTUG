@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Repositories.Investigacion.Implementations;
+namespace AGPTUG.Data.Repositories.GestionAcademica.Investigaciones.Implementations;
 
 public class LineasInvestigacionRepository
     : ILineasInvestigacionRepository

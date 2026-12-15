@@ -1,4 +1,4 @@
-namespace AGPTUG.Business.Services.PropuestasSimilitudes.Interfaces;
+namespace AGPTUG.Business.Services.Herramientas.SimilitudPropuestas.Interfaces;
 
 public interface ISimilitudesService
 {

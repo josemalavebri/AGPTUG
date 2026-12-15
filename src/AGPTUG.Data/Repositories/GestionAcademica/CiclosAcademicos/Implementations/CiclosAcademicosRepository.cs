@@ -1,5 +1,5 @@
 
-namespace AGPTUG.Data.Repositories.Academico.Implementations;
+namespace AGPTUG.Data.Repositories.GestionAcademica.CiclosAcademicos.Implementations;
 
 public class CiclosAcademicosRepository : ICiclosAcademicosRepository
 {

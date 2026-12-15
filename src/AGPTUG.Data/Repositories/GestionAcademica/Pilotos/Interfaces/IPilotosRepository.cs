@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Repositories.Propuestas.Interfaces;
+namespace AGPTUG.Data.Repositories.GestionAcademica.Pilotos.Interfaces;
 
 public interface IPilotosRepository
 {

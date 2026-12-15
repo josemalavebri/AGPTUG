@@ -37,38 +37,47 @@ global using AGPTUG.Web.Services.Context;
 
 // AGPTUG - Business
 global using AGPTUG.Business;
-global using AGPTUG.Business.Services.Academico.Interfaces;
+global using AGPTUG.Business.Services.GestionAcademica.CiclosAcademicos.Interfaces;
+global using AGPTUG.Business.Services.GestionAcademica.TiposTrabajosTitulacion.Interfaces;
 global using AGPTUG.Business.Services.Dashboard.Interfaces;
-global using AGPTUG.Business.Services.Estudiantes.Interfaces;
-global using AGPTUG.Business.Services.Investigacion.Interfaces;
-global using AGPTUG.Business.Services.Propuestas.Interfaces;
-global using AGPTUG.Business.Services.Revisiones.Interfaces;
-global using AGPTUG.Business.Services.Usuarios.Interfaces;
-global using AGPTUG.Business.Services.PropuestasSimilitudes.Interfaces;
+global using AGPTUG.Business.Services.GestionAcademica.Estudiantes.Interfaces;
+global using AGPTUG.Business.Services.GestionAcademica.Investigaciones.Interfaces;
+global using AGPTUG.Business.Services.GestionAcademica.Pilotos.Interfaces;
+global using AGPTUG.Business.Services.GestionAcademica.Propuestas.Interfaces;
+global using AGPTUG.Business.Services.Herramientas.PropuestasHistoricas.Interfaces;
+global using AGPTUG.Business.Services.RevisionAcademica.Asignaciones.Interfaces;
+global using AGPTUG.Business.Services.RevisionAcademica.Revisiones.Interfaces;
+global using AGPTUG.Business.Services.RevisionAcademica.Revisores.Interfaces;
+global using AGPTUG.Business.Services.RevisionAcademica.Seguimientos.Interfaces;
+global using AGPTUG.Business.Services.Auth.Interfaces;
+global using AGPTUG.Business.Services.GestionAcademica.Usuarios.Interfaces;
+global using AGPTUG.Business.Services.Herramientas.SimilitudPropuestas.Interfaces;
 
 // AGPTUG - Data
 global using AGPTUG.Data;
 
 // AGPTUG - Data Propuestas
-global using AGPTUG.Data.Propuestas;
+global using AGPTUG.Data.PropuestasHistoricas;
 
 // AGPTUG - Models
-global using AGPTUG.Models.Revisiones.Asignaciones.Request;
-global using AGPTUG.Models.Revisiones.Asignaciones.Response;
-global using AGPTUG.Models.Usuarios.Auth;
-global using AGPTUG.Models.Academico.Catalogos.TiposTrabajoTitulacion;
-global using AGPTUG.Models.Academico.CiclosAcademicos;
-global using AGPTUG.Models.Estudiantes.Request;
-global using AGPTUG.Models.Estudiantes.Response;
-global using AGPTUG.Models.Investigacion.Request;
-global using AGPTUG.Models.Investigacion.Response;
-global using AGPTUG.Models.Propuestas.Pilotos;
-global using AGPTUG.Models.Propuestas.Request;
-global using AGPTUG.Models.Propuestas.Response;
-global using AGPTUG.Models.Query;
-global using AGPTUG.Models.Revisiones.Revisiones.Request;
-global using AGPTUG.Models.Revisiones.Revisiones.Response;
-global using AGPTUG.Models.Usuarios.Usuarios;
+global using AGPTUG.Models.RevisionAcademica.Asignaciones.Request;
+global using AGPTUG.Models.RevisionAcademica.Asignaciones.Response;
+global using AGPTUG.Models.Auth;
+global using AGPTUG.Models.GestionAcademica.TiposTrabajosTitulacion.Request;
+global using AGPTUG.Models.GestionAcademica.TiposTrabajosTitulacion.Response;
+global using AGPTUG.Models.GestionAcademica.CiclosAcademicos.Request;
+global using AGPTUG.Models.GestionAcademica.CiclosAcademicos.Response;
+global using AGPTUG.Models.GestionAcademica.Estudiantes.Request;
+global using AGPTUG.Models.GestionAcademica.Estudiantes.Response;
+global using AGPTUG.Models.GestionAcademica.Investigaciones.Request;
+global using AGPTUG.Models.GestionAcademica.Investigaciones.Response;
+global using AGPTUG.Models.GestionAcademica.Pilotos;
+global using AGPTUG.Models.GestionAcademica.Propuestas.Request;
+global using AGPTUG.Models.GestionAcademica.Propuestas.Response;
+global using AGPTUG.Models.Common.Query;
+global using AGPTUG.Models.RevisionAcademica.Revisiones.Request;
+global using AGPTUG.Models.RevisionAcademica.Revisiones.Response;
+global using AGPTUG.Models.GestionAcademica.Usuarios.Usuarios;
 
 // AGPTUG - Shared
 global using AGPTUG.Shared.Constants;

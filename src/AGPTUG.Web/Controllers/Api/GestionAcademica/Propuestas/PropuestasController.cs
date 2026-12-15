@@ -1,4 +1,4 @@
-namespace AGPTUG.Web.Controllers.Api.Propuestas;
+namespace AGPTUG.Web.Controllers.Api.GestionAcademica.Propuestas;
 
 [Authorize]
 public class PropuestasController : BaseApiController

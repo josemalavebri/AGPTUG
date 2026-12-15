@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Persistence.Entities.Revisiones;
+namespace AGPTUG.Data.Persistence.Entities.RevisionAcademica.Revisiones;
 
 public class EstadoAsignacion
 {

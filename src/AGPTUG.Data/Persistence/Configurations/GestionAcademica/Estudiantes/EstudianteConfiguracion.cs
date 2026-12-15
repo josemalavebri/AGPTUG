@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Persistence.Configurations.Estudiantes;
+namespace AGPTUG.Data.Persistence.Configurations.GestionAcademica.Estudiantes;
 
 public class EstudianteConfiguracion
     : IEntityTypeConfiguration<Estudiante>

@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Repositories.Estudiantes.Interfaces;
+namespace AGPTUG.Data.Repositories.GestionAcademica.Estudiantes.Interfaces;
 
 public interface IEstudiantesRepository
 {
