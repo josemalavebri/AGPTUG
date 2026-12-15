@@ -4,11 +4,11 @@ namespace AGPTUG.Web.Services.Hubs;
 
 public class PropuestasHistoricasHub : Hub
 {
-    private readonly IPropuestasSimilitudesService _PropuestasService;
+    private readonly ISimilitudesService _PropuestasService;
     private readonly BusquedaCancellationManager _cancellationManager;
 
     public PropuestasHistoricasHub(
-        IPropuestasSimilitudesService propuestasService,
+        ISimilitudesService propuestasService,
         BusquedaCancellationManager cancellationManager)
     {
         _PropuestasService = propuestasService;

@@ -5,17 +5,26 @@ public class HomeController : BaseViewController
 {
     public IActionResult Index()
     {
-        return View();
+        return View("~/Views/General/Home/Index.cshtml");
     }
 
     public IActionResult Privacy()
     {
-        return View();
+        return View("~/Views/General/Home/Privacy.cshtml");
     }
 
-    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    [ResponseCache(
+        Duration = 0,
+        Location = ResponseCacheLocation.None,
+        NoStore = true)]
     public IActionResult Error()
     {
-        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        return View(
+            "~/Views/Shared/Error.cshtml",
+            new ErrorViewModel
+            {
+                RequestId = Activity.Current?.Id
+                    ?? HttpContext.TraceIdentifier
+            });
     }
 }

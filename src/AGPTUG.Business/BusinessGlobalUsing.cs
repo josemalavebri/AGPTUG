@@ -21,9 +21,9 @@ global using AGPTUG.Business.Services.Investigacion.Interfaces;
 global using AGPTUG.Business.Services.Propuestas.Interfaces;
 global using AGPTUG.Business.Services.Revisiones.Interfaces;
 global using AGPTUG.Business.Services.Usuarios.Interfaces;
-global using AGPTUG.Business.Validations;
 global using AGPTUG.Business.Services.PropuestasSimilitudes.Implementations;
 global using AGPTUG.Business.Services.PropuestasSimilitudes.Interfaces;
+global using AGPTUG.Business.Validations;
 
 // AGPTUG - Data
 global using AGPTUG.Data.Repositories.Academico.Interfaces;
@@ -57,7 +57,6 @@ global using AGPTUG.Models.Revisiones.Revisores;
 global using AGPTUG.Models.Dashboard.Academico;
 global using AGPTUG.Models.Dashboard.Seguimiento;
 global using AGPTUG.Models.Propuestas.Historicas;
-global using AGPTUG.Data.Propuestas.Repositories.Interfaces;
 global using AGPTUG.Models.Common;
 global using AGPTUG.Models.PropuestasSimilitud.Request;
 global using AGPTUG.Models.PropuestasSimilitud.Response;

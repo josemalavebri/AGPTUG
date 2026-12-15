@@ -1,4 +1,4 @@
-import dashboardAcademicoService from "../../services/dashboardAcademicoService.js";
+import dashboardAcademicoService from "../../services/dashboard/dashboardAcademicoService.js";
 import alertUI from "../../components/ui/alert.js";
 import { MESSAGES } from "../../constants/messages.js";
 

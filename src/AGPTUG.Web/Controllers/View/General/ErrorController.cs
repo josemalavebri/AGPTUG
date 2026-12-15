@@ -8,12 +8,17 @@ public sealed class ErrorController : BaseViewController
     {
         if (statusCode == StatusCodes.Status404NotFound)
         {
-            var reExecuteFeature = HttpContext.Features.Get<IStatusCodeReExecuteFeature>();
-            ViewBag.OriginalPath = reExecuteFeature?.OriginalPath ?? "Recurso solicitado";
+            var reExecuteFeature =
+                HttpContext.Features.Get<IStatusCodeReExecuteFeature>();
+
+            ViewBag.OriginalPath =
+                reExecuteFeature?.OriginalPath ?? "Recurso solicitado";
+
             Response.StatusCode = StatusCodes.Status404NotFound;
-            return View("NotFound");
+
+            return View("~/Views/General/Error/NotFound.cshtml");
         }
 
-        return View();
+        return View("~/Views/General/Error/Index.cshtml");
     }
 }

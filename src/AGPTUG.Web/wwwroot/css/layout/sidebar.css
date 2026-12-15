@@ -1,24 +1,63 @@
 /* ==========================================
    SIDEBAR
-   APARIENCIA DE LA NAVEGACIÓN LATERAL
    ========================================== */
 
 .app-sidebar {
+  width: 250px;
+  min-width: 250px;
+  max-width: 250px;
+
+  overflow: hidden;
+
   background-color: var(--color-sidebar-bg);
   color: var(--color-sidebar-text);
 }
 
-/* ==========================================
-   BRAND / LOGOTIPO
-   ========================================== */
+/* Control de dimensiones */
 
-.sidebar-brand h5 {
-  font-family: var(--font-heading);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.5px;
+.app-sidebar *,
+.app-sidebar *::before,
+.app-sidebar *::after {
+  box-sizing: border-box;
 }
 
-.sidebar-brand i {
+.sidebar-content {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+
+  padding: 1rem 0.45rem;
+
+  overflow: hidden;
+}
+
+/* ==========================================
+   BRAND / IDENTIDAD
+   ========================================== */
+
+.sidebar-brand {
+  padding: 0.25rem 0.3rem 0.85rem;
+}
+
+.sidebar-brand .brand-title {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+
+  color: var(--color-sidebar-text);
+
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.3px;
+
+  text-decoration: none;
+}
+
+.sidebar-brand .brand-icon {
   color: var(--color-brand-light);
   font-size: 1.35rem;
 }
@@ -27,69 +66,180 @@
    NAVEGACIÓN
    ========================================== */
 
-.app-sidebar .nav-link {
+.sidebar-navigation {
+  width: 100%;
+  min-width: 0;
+
+  padding: 0;
+
+  overflow-x: hidden !important;
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-sidebar-muted) transparent;
+}
+
+/* Enlaces y botones */
+
+.sidebar-navigation .nav-link {
   display: flex;
   align-items: center;
+  gap: 0.55rem;
 
   width: 100%;
-  padding: 0.65rem 0.85rem;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 38px;
+
+  padding: 0.55rem 0.55rem;
+  margin-bottom: 0.15rem;
+
+  border: 0;
+  border-radius: var(--radius-md);
 
   color: var(--color-sidebar-muted);
   background-color: transparent;
 
-  border-radius: var(--radius-md);
-
+  font-family: inherit;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
+  line-height: 1.35;
 
+  text-align: left;
   text-decoration: none;
+
+  cursor: pointer;
 
   transition:
     color var(--transition-fast),
     background-color var(--transition-fast);
 }
 
-/* Iconos */
+/* Iconos principales */
 
-.app-sidebar .nav-link i {
+.sidebar-navigation .nav-link > i:first-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 1.2rem;
   flex-shrink: 0;
 
-  font-size: 1.1rem;
+  font-size: 1.05rem;
+}
 
-  transition: transform var(--transition-fast);
+/* Textos */
+
+.sidebar-navigation .nav-link span {
+  flex: 1 1 0;
+  min-width: 0;
+
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
 }
 
 /* Hover */
 
-.app-sidebar .nav-link:hover {
+.sidebar-navigation .nav-link:hover {
   color: var(--color-sidebar-text);
   background-color: var(--color-sidebar-hover);
 }
 
-.app-sidebar .nav-link:hover i {
-  transform: translateX(2px);
-}
+/* Elemento activo */
 
-/* Activo */
-
-.app-sidebar .nav-link.active {
+.sidebar-navigation .nav-link.active {
   color: var(--color-text-inverse);
   background-color: var(--color-sidebar-active);
-
   font-weight: var(--font-weight-semibold);
-
-  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
-}
-
-.app-sidebar .nav-link.active i {
-  color: var(--color-text-inverse);
 }
 
 /* ==========================================
-   ACCIONES DESTRUCTIVAS
+   MENÚS DESPLEGABLES
    ========================================== */
 
-.app-sidebar .nav-link.text-danger-hover:hover {
+.sidebar-navigation .sidebar-menu-toggle {
+  appearance: none;
+  font-family: inherit;
+}
+
+/* Menú padre activo */
+
+.sidebar-navigation .sidebar-menu-toggle.active {
+  color: var(--color-sidebar-text);
+  background-color: transparent;
+}
+
+.sidebar-navigation .sidebar-menu-toggle.active:hover {
+  background-color: var(--color-sidebar-hover);
+}
+
+/* Flecha */
+
+.sidebar-menu-toggle .menu-chevron {
+  flex: 0 0 auto;
+
+  margin-left: 0.25rem;
+
+  font-size: 0.75rem;
+
+  transition: transform 0.2s ease;
+}
+
+.sidebar-menu-toggle[aria-expanded="true"] .menu-chevron {
+  transform: rotate(180deg);
+}
+
+/* ==========================================
+   SUBMENÚS
+   ========================================== */
+
+.sidebar-submenu {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+
+  margin: 0.1rem 0 0.35rem 0.65rem;
+  padding-left: 0.35rem;
+
+  overflow: hidden;
+
+  border-left: 1px solid var(--color-sidebar-divider);
+}
+
+/* Enlaces secundarios */
+
+.sidebar-submenu .nav-link {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 34px;
+
+  padding: 0.45rem 0.35rem 0.45rem 0.45rem;
+  margin-bottom: 0.1rem;
+
+  font-size: 0.83rem;
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+
+.sidebar-footer {
+  width: 100%;
+  min-width: 0;
+
+  padding-top: 0.65rem;
+
+  border-color: var(--color-sidebar-divider) !important;
+}
+
+.sidebar-footer .nav-link {
+  margin-bottom: 0;
+}
+
+/* Cerrar sesión */
+
+.sidebar-footer .nav-link-danger:hover {
   color: #f87171;
   background-color: rgba(239, 68, 68, 0.12);
 }

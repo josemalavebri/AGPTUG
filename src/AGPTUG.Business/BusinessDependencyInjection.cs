@@ -27,7 +27,7 @@ public static class BusinessDependencyInjection
         services.AddScoped<IDashboardAcademicoService, DashboardAcademicoService>();
         services.AddScoped<ISeguimientosService, SeguimientosService>();
         services.AddScoped<IPropuestasHistoricasService, PropuestasHistoricasService>();
-        services.AddScoped<IPropuestasSimilitudesService, PropuestasSimilitudesService>();
+        services.AddScoped<ISimilitudesService, SimilitudesService>();
 
         services.AddScoped<UsuariosBusinessValidator>();
         services.AddScoped<CiclosAcademicosBusinessValidator>();

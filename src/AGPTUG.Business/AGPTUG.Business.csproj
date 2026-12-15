@@ -4,7 +4,7 @@
     <ProjectReference Include="..\AGPTUG.Shared\AGPTUG.Shared.csproj" />
     <ProjectReference Include="..\AGPTUG.Models\AGPTUG.Models.csproj" />
     <ProjectReference Include="..\AGPTUG.Data\AGPTUG.Data.csproj" />
-    <ProjectReference Include="..\AGPTUG.Data.Propuestas\AGPTUG.Data.Propuestas.csproj" />
+    <ProjectReference Include="..\AGPTUG.Data.PropuestasHistoricas\AGPTUG.Data.PropuestasHistoricas.csproj" />
     <ProjectReference Include="..\AGPTUG.Infrastructure\AGPTUG.Infrastructure.csproj" />
   </ItemGroup>
 

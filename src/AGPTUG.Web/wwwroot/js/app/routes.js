@@ -1,26 +1,81 @@
 const pages = {
-  pagePropuestaSimilitud: () => import("../hub/pages/pagePropuestaSimilitud.js"),
-  pageLogin: () => import("../pages/auth/login/pageLogin.js"),
-  pageUsuario: () => import("../pages/usuario/usuariosPage.js"),
-  pageCrearUsuario: () => import("../pages/usuario/crearUsuarioPage.js"),
-  pageEditarUsuario: () => import("../pages/usuario/editarUsuarioPage.js"),
-  pageRol: () => import("../pages/rol/rolesPage.js"),
-  pageEstudiante: () => import("../pages/estudiante/estudiantesPage.js"),
-  pagePropuesta: () => import("../pages/propuesta/propuestasPage.js"),
-  pageCrearPropuesta: () => import("../pages/propuesta/crearPropuestaPage.js"),
-  pageAsignacion: () => import("../pages/asignacion/asignacionesPage.js"),
-  pageCicloAcademico: () =>
-    import("../pages/ciclosAcademicos/ciclosAcademicosPage.js"),
+  // ==========================================
+  // HUBS
+  // ==========================================
+  pagePropuestaSimilitud: () =>
+    import("../hub/pages/pagePropuestaSimilitud.js"),
+
+  // ==========================================
+  // AUTENTICACIÓN
+  // ==========================================
+  pageLogin: () => import("../pages/auth/login/loginPage.js"),
+
+  // ==========================================
+  // DASHBOARD
+  // ==========================================
   pageDashboardAcademico: () =>
     import("../pages/dashboard/dashboardAcademicoPage.js"),
-  pageSeguimiento: () => import("../pages/seguimiento/seguimientoPage.js"),
-  pageRevisor: () => import("../pages/revisor/revisoresPage.js"),
-  pagePilotos: () => import("../pages/piloto/pilotosPage.js"),
-  pageRevisiones: () => import("../pages/revision/revisionesPage.js"),
-  pagePropuestasHistoricas: () =>
-    import("../pages/propuestasHistoricas/propuestasHistoricasPage.js"),
+
+  // ==========================================
+  // GESTIÓN ACADÉMICA
+  // ==========================================
+
+  // Usuarios
+  pageUsuario: () =>
+    import("../pages/gestionAcademica/usuarios/usuariosPage.js"),
+  pageCrearUsuario: () =>
+    import("../pages/gestionAcademica/usuarios/crearUsuarioPage.js"),
+  pageEditarUsuario: () =>
+    import("../pages/gestionAcademica/usuarios/editarUsuarioPage.js"),
+
+  // Roles
+  pageRol: () => import("../pages/rol/rolesPage.js"),
+
+  // Estudiantes
+  pageEstudiante: () =>
+    import("../pages/gestionAcademica/estudiantes/estudiantesPage.js"),
+
+  // Propuestas
+  pagePropuesta: () =>
+    import("../pages/gestionAcademica/propuestas/propuestasPage.js"),
+  pageCrearPropuesta: () =>
+    import("../pages/gestionAcademica/propuestas/crearPropuestaPage.js"),
+
+  // Ciclos académicos
+  pageCicloAcademico: () =>
+    import("../pages/gestionAcademica/ciclosAcademicos/ciclosAcademicosPage.js"),
+
+  // Pilotos
+  pagePilotos: () => import("../pages/gestionAcademica/pilotos/pilotosPage.js"),
+
+  // ==========================================
+  // REVISIÓN ACADÉMICA
+  // ==========================================
+
+  // Revisores
+  pageRevisor: () =>
+    import("../pages/revisionAcademica/revisores/revisoresPage.js"),
+
+  // Asignaciones
+  pageAsignacion: () =>
+    import("../pages/revisionAcademica/asignaciones/asignacionesPage.js"),
+
+  // Seguimiento
+  pageSeguimiento: () =>
+    import("../pages/revisionAcademica/seguimiento/seguimientoPage.js"),
+
+  // Revisiones
+  pageRevisiones: () => import("../pages/revisiones/revisionesPage.js"),
   pageRevisionesDetalle: () =>
-    import("../pages/revision/detalle/revisionesDetallePage.js"),
+    import("../pages/revisiones/detalle/revisionDetallePage.js"),
+
+  // ==========================================
+  // HERRAMIENTAS
+  // ==========================================
+
+  // Propuestas históricas
+  pagePropuestasHistoricas: () =>
+    import("../pages/herramientas/propuestasHistoricas/propuestasHistoricasPage.js"),
 };
 
 const publicPages = [

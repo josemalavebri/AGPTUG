@@ -4,6 +4,6 @@ public class TesisController : BaseViewController
 {
     public IActionResult Index()
     {
-        return View();
+        return View("~/Views/General/Tesis/Index.cshtml");
     }
 }
