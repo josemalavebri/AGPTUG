@@ -32,7 +32,6 @@ public class RevisoresRepository : IRevisoresRepository
             if (!cicloId.HasValue)
                 return [];
 
-            // Obtener revisores.
             var revisores = await GetRevisoresQuery(cicloId.Value)
                 .OrderBy(u => u.Persona.Apellidos)
                 .ThenBy(u => u.Persona.Nombres)
@@ -40,7 +39,8 @@ public class RevisoresRepository : IRevisoresRepository
                 {
                     Id = u.Id,
                     Cedula = u.Persona.Cedula,
-                    NombreCompleto = u.Persona.Nombres + " " + u.Persona.Apellidos,
+                    NombreCompleto =
+                        u.Persona.Nombres + " " + u.Persona.Apellidos,
                     Correo = u.Persona.CorreoPersonal
                 })
                 .ToListAsync();
@@ -52,14 +52,8 @@ public class RevisoresRepository : IRevisoresRepository
                 .Select(r => r.Id)
                 .ToList();
 
-            // Obtener asignaciones activas de los revisores.
-            var asignaciones = await _context.Asignaciones
-                .AsNoTracking()
-                .Where(a =>
-                    usuariosIds.Contains(a.UsuarioId) &&
-                    a.FechaFinalizacion == null &&
-                    a.Propuesta.CicloAcademicoId == cicloId.Value &&
-                    a.EstadoAsignacionId == EstadoAsignacionAsignadoId)
+            var asignaciones = await GetAsignacionesActivasQuery(cicloId.Value)
+                .Where(a => usuariosIds.Contains(a.UsuarioId))
                 .Select(a => new
                 {
                     a.Id,
@@ -74,51 +68,33 @@ public class RevisoresRepository : IRevisoresRepository
                 .Select(a => a.Id)
                 .ToList();
 
-            // Obtener revisiones de las versiones actuales.
-            var revisiones = await _context.Revisiones
-                .AsNoTracking()
-                .Where(r =>
-                    asignacionesIds.Contains(r.AsignacionId) &&
-                    r.VersionPropuesta.EsActual)
-                .Select(r => new
-                {
-                    r.Id,
-                    r.AsignacionId,
-                    r.VersionPropuestaId,
-                    r.FechaRevision,
-                    r.EstadoRevisionId
-                })
-                .ToListAsync();
+            var revisiones = await ObtenerRevisionesActualesAsync(
+                asignacionesIds);
 
-            // Obtener únicamente la última revisión por asignación y versión.
-            var ultimasRevisiones = revisiones
-                .GroupBy(r => new
-                {
-                    r.AsignacionId,
-                    r.VersionPropuestaId
-                })
-                .Select(g => g
-                    .OrderByDescending(r => r.FechaRevision)
-                    .ThenByDescending(r => r.Id)
-                    .First())
-                .ToList();
+            var ultimasRevisiones = ObtenerUltimasRevisiones(revisiones);
 
-            // Construir los indicadores de cada revisor.
+            var asignacionesPorUsuario = asignaciones
+                .GroupBy(a => a.UsuarioId)
+                .ToDictionary(g => g.Key, g => g.Select(a => a.Id).ToHashSet());
+
+            var revisionesPorAsignacion = ultimasRevisiones
+                .GroupBy(r => r.AsignacionId)
+                .ToDictionary(g => g.Key, g => g.ToList());
+
             foreach (var revisor in revisores)
             {
-                var asignacionesRevisor = asignaciones
-                    .Where(a => a.UsuarioId == revisor.Id)
-                    .ToList();
-
-                var asignacionesRevisorIds = asignacionesRevisor
-                    .Select(a => a.Id)
-                    .ToHashSet();
-
-                var revisionesRevisor = ultimasRevisiones
-                    .Where(r => asignacionesRevisorIds.Contains(r.AsignacionId))
-                    .ToList();
+                if (!asignacionesPorUsuario.TryGetValue(
+                    revisor.Id, out var asignacionesRevisor))
+                {
+                    continue;
+                }
 
                 revisor.TotalAsignaciones = asignacionesRevisor.Count;
+
+                var revisionesRevisor = asignacionesRevisor
+                    .Where(revisionesPorAsignacion.ContainsKey)
+                    .SelectMany(id => revisionesPorAsignacion[id])
+                    .ToList();
 
                 revisor.RevisionesPendientes = revisionesRevisor.Count(r =>
                     r.EstadoRevisionId == EstadoRevisionPendienteId);
@@ -130,13 +106,13 @@ public class RevisoresRepository : IRevisoresRepository
                     r.EstadoRevisionId == EstadoRevisionPendienteEstudianteId);
 
                 revisor.RevisionesFinalizadas = revisionesRevisor.Count(r =>
-                    r.EstadoRevisionId == 5 ||
-                    r.EstadoRevisionId == 6);
+                    r.EsFinal);
             }
 
             return revisores;
         });
     }
+
     public async Task<RevisorDetailResponseDto?> GetByIdAsync(int id)
     {
         return await _persistenceService.ExecuteAsync(async () =>
@@ -155,111 +131,132 @@ public class RevisoresRepository : IRevisoresRepository
                     NombreCompleto =
                         u.Persona.Nombres + " " + u.Persona.Apellidos,
                     Correo = u.Persona.CorreoPersonal,
-                    Telefono = u.Persona.Telefono,
-
-                    TotalAsignaciones = u.Asignaciones.Count(a =>
-                        a.FechaFinalizacion == null &&
-                        a.Propuesta.CicloAcademicoId == cicloId.Value &&
-                        a.EstadoAsignacionId == EstadoAsignacionAsignadoId),
-
-                    RevisionesPendientes = u.Asignaciones
-                        .Where(a =>
-                            a.FechaFinalizacion == null &&
-                            a.Propuesta.CicloAcademicoId == cicloId.Value &&
-                            a.EstadoAsignacionId == EstadoAsignacionAsignadoId)
-                        .SelectMany(a => a.Revisiones)
-                        .Count(r =>
-                            r.VersionPropuesta.EsActual &&
-                            r.EstadoRevisionId == EstadoRevisionPendienteId &&
-                            EsUltimaRevision(r)),
-
-                    RevisionesEnProceso = u.Asignaciones
-                        .Where(a =>
-                            a.FechaFinalizacion == null &&
-                            a.Propuesta.CicloAcademicoId == cicloId.Value &&
-                            a.EstadoAsignacionId == EstadoAsignacionAsignadoId)
-                        .SelectMany(a => a.Revisiones)
-                        .Count(r =>
-                            r.VersionPropuesta.EsActual &&
-                            r.EstadoRevisionId == EstadoRevisionEnProcesoId &&
-                            EsUltimaRevision(r)),
-
-                    RevisionesPendientesEstudiante = u.Asignaciones
-                        .Where(a =>
-                            a.FechaFinalizacion == null &&
-                            a.Propuesta.CicloAcademicoId == cicloId.Value &&
-                            a.EstadoAsignacionId == EstadoAsignacionAsignadoId)
-                        .SelectMany(a => a.Revisiones)
-                        .Count(r =>
-                            r.VersionPropuesta.EsActual &&
-                            r.EstadoRevisionId == EstadoRevisionPendienteEstudianteId &&
-                            EsUltimaRevision(r)),
-
-                    RevisionesFinalizadas = u.Asignaciones
-                        .Where(a =>
-                            a.FechaFinalizacion == null &&
-                            a.Propuesta.CicloAcademicoId == cicloId.Value &&
-                            a.EstadoAsignacionId == EstadoAsignacionAsignadoId)
-                        .SelectMany(a => a.Revisiones)
-                        .Count(r =>
-                            r.VersionPropuesta.EsActual &&
-                            r.EstadoRevision.EsFinal &&
-                            EsUltimaRevision(r)),
-
-                    Asignaciones = u.Asignaciones
-                        .Where(a =>
-                            a.FechaFinalizacion == null &&
-                            a.Propuesta.CicloAcademicoId == cicloId.Value &&
-                            a.EstadoAsignacionId == EstadoAsignacionAsignadoId)
-                        .OrderByDescending(a => a.FechaAsignacion)
-                        .Select(a => new RevisorAsignacionResponseDto
-                        {
-                            AsignacionId = a.Id,
-                            PropuestaId = a.PropuestaId,
-
-                            TituloPropuesta = a.Propuesta.Versiones
-                                .Where(v => v.EsActual)
-                                .Select(v => v.Titulo)
-                                .FirstOrDefault() ?? string.Empty,
-
-                            NumeroVersion = a.Revisiones
-                                .Where(r =>
-                                    r.VersionPropuesta.EsActual &&
-                                    EsUltimaRevision(r))
-                                .Select(r =>
-                                    (int?)r.VersionPropuesta.NumeroVersion)
-                                .FirstOrDefault(),
-
-                            EstadoRevision = a.Revisiones
-                                .Where(r =>
-                                    r.VersionPropuesta.EsActual &&
-                                    EsUltimaRevision(r))
-                                .OrderByDescending(r => r.FechaRevision)
-                                .ThenByDescending(r => r.Id)
-                                .Select(r => r.EstadoRevision.Nombre)
-                                .FirstOrDefault() ?? "Sin revisión",
-
-                            FechaAsignacion = a.FechaAsignacion
-                        })
-                        .ToList()
+                    Telefono = u.Persona.Telefono
                 })
                 .FirstOrDefaultAsync();
+
+            if (revisor is null)
+                return null;
+
+            var asignaciones = await GetAsignacionesActivasQuery(cicloId.Value)
+                .Where(a => a.UsuarioId == id)
+                .OrderByDescending(a => a.FechaAsignacion)
+                .Select(a => new RevisorAsignacionResponseDto
+                {
+                    AsignacionId = a.Id,
+                    PropuestaId = a.PropuestaId,
+
+                    TituloPropuesta = a.Propuesta.Versiones
+                        .Where(v => v.EsActual)
+                        .Select(v => v.Titulo)
+                        .FirstOrDefault() ?? string.Empty,
+
+                    FechaAsignacion = a.FechaAsignacion
+                })
+                .ToListAsync();
+
+            revisor.TotalAsignaciones = asignaciones.Count;
+
+            if (asignaciones.Count == 0)
+                return revisor;
+
+            var asignacionesIds = asignaciones
+                .Select(a => a.AsignacionId)
+                .ToList();
+
+            var revisiones = await ObtenerRevisionesActualesAsync(
+                asignacionesIds);
+
+            var ultimasRevisiones = ObtenerUltimasRevisiones(revisiones);
+
+            var revisionesPorAsignacion = ultimasRevisiones
+                .GroupBy(r => r.AsignacionId)
+                .ToDictionary(g => g.Key, g => g.First());
+
+            foreach (var asignacion in asignaciones)
+            {
+                if (!revisionesPorAsignacion.TryGetValue(
+                    asignacion.AsignacionId, out var revision))
+                {
+                    asignacion.EstadoRevision = "Sin revisión";
+                    continue;
+                }
+
+                asignacion.NumeroVersion = revision.NumeroVersion;
+                asignacion.EstadoRevision = revision.NombreEstado;
+            }
+
+            revisor.RevisionesPendientes = ultimasRevisiones.Count(r =>
+                r.EstadoRevisionId == EstadoRevisionPendienteId);
+
+            revisor.RevisionesEnProceso = ultimasRevisiones.Count(r =>
+                r.EstadoRevisionId == EstadoRevisionEnProcesoId);
+
+            revisor.RevisionesPendientesEstudiante = ultimasRevisiones.Count(r =>
+                r.EstadoRevisionId == EstadoRevisionPendienteEstudianteId);
+
+            revisor.RevisionesFinalizadas = ultimasRevisiones.Count(r =>
+                r.EsFinal);
+
+            revisor.Asignaciones = asignaciones;
 
             return revisor;
         });
     }
 
-    private static bool EsUltimaRevision(Revision revision)
+    // ---------------------------------------------------------
+    // CONSULTAS AUXILIARES
+    // ---------------------------------------------------------
+
+    private async Task<List<RevisionResumen>> ObtenerRevisionesActualesAsync(
+        List<int> asignacionesIds)
     {
-        return !revision.Asignacion.Revisiones.Any(otra =>
-            otra.VersionPropuestaId == revision.VersionPropuestaId &&
-            (
-                otra.FechaRevision > revision.FechaRevision ||
-                (
-                    otra.FechaRevision == revision.FechaRevision &&
-                    otra.Id > revision.Id
-                )
-            ));
+        if (asignacionesIds.Count == 0)
+            return [];
+
+        return await _context.Revisiones
+            .AsNoTracking()
+            .Where(r =>
+                asignacionesIds.Contains(r.AsignacionId) &&
+                r.VersionPropuesta.EsActual)
+            .Select(r => new RevisionResumen
+            {
+                Id = r.Id,
+                AsignacionId = r.AsignacionId,
+                VersionPropuestaId = r.VersionPropuestaId,
+                FechaRevision = r.FechaRevision,
+                EstadoRevisionId = r.EstadoRevisionId,
+                NombreEstado = r.EstadoRevision.Nombre,
+                EsFinal = r.EstadoRevision.EsFinal,
+                NumeroVersion = r.VersionPropuesta.NumeroVersion
+            })
+            .ToListAsync();
+    }
+
+    private static List<RevisionResumen> ObtenerUltimasRevisiones(
+        IEnumerable<RevisionResumen> revisiones)
+    {
+        return revisiones
+            .GroupBy(r => new
+            {
+                r.AsignacionId,
+                r.VersionPropuestaId
+            })
+            .Select(g => g
+                .OrderByDescending(r => r.FechaRevision)
+                .ThenByDescending(r => r.Id)
+                .First())
+            .ToList();
+    }
+
+    private IQueryable<Asignacion> GetAsignacionesActivasQuery(int cicloId)
+    {
+        return _context.Asignaciones
+            .AsNoTracking()
+            .Where(a =>
+                a.FechaFinalizacion == null &&
+                a.Propuesta.CicloAcademicoId == cicloId &&
+                a.EstadoAsignacionId == EstadoAsignacionAsignadoId);
     }
 
     private IQueryable<Usuario> GetRevisoresQuery(int cicloId)
@@ -285,5 +282,17 @@ public class RevisoresRepository : IRevisoresRepository
             .Where(c => c.EstadoCicloId == EstadoCicloVigenteId)
             .Select(c => (int?)c.Id)
             .FirstOrDefaultAsync();
+    }
+
+    private sealed class RevisionResumen
+    {
+        public int Id { get; init; }
+        public int AsignacionId { get; init; }
+        public int VersionPropuestaId { get; init; }
+        public DateTime? FechaRevision { get; init; }
+        public int EstadoRevisionId { get; init; }
+        public string NombreEstado { get; init; } = string.Empty;
+        public bool EsFinal { get; init; }
+        public int NumeroVersion { get; init; }
     }
 }

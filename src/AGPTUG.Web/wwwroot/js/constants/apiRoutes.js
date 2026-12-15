@@ -48,7 +48,7 @@ export const API_ROUTES = {
     getDashboardAcademico: "/DashboardAcademico",
   },
   seguimiento: {
-    get: "/seguimiento",
+    get: "/seguimientos",
   },
   revisor: {
     getAll: "/Revisores",

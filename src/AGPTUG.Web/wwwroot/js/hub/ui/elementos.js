@@ -1,6 +1,6 @@
-export const contenedor = document.getElementById("resultadosTesis");
+export const contenedor = document.getElementById("resultadosPropuestas");
 
-export const input = document.getElementById("txtTesis");
+export const input = document.getElementById("txtPropuestas");
 
 export const btnBuscar = document.getElementById("btnBuscar");
 

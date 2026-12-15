@@ -27,7 +27,7 @@ export const buscar = async () => {
   iniciarBusqueda();
 
   try {
-    await connection.send("CompararTesisNombre", nombre);
+    await connection.send("CompararPropuestasNombre", nombre);
   } catch (error) {
     console.error("Error al iniciar la comparación:", error);
 

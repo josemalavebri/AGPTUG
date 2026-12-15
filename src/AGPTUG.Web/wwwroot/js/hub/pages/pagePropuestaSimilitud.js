@@ -25,9 +25,7 @@ const conectar = async () => {
   } catch (error) {
     connectionStatus.textContent = "Desconectado";
     connectionStatus.className = "badge text-bg-secondary";
-
     btnBuscar.disabled = true;
-
     console.error("Error al conectar con SignalR:", error);
   }
 };
