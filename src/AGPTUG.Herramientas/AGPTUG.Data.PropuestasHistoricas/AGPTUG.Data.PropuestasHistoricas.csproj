@@ -10,7 +10,7 @@
 
     
   <ItemGroup>
-    <ProjectReference Include="..\AGPTUG.Models\AGPTUG.Models.csproj" />
+    <ProjectReference Include="..\..\AGPTUG.Models\AGPTUG.Models.csproj" />
   </ItemGroup>
 
   <ItemGroup>

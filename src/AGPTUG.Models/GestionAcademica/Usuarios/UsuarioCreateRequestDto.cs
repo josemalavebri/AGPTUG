@@ -9,7 +9,7 @@ public class UsuarioCreateRequestDto
 
     public string Apellidos { get; set; } = string.Empty;
 
-    public string CorreoPersonal { get; set; } = string.Empty;
+    public string Correo { get; set; } = string.Empty;
 
     public string? Telefono { get; set; }
 

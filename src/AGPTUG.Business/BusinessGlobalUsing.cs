@@ -61,9 +61,9 @@ global using AGPTUG.Data.Repositories.GestionAcademica.Propuestas.Interfaces;
 global using AGPTUG.Data.Repositories.GestionAcademica.TiposTrabajosTitulacion.Interfaces;
 global using AGPTUG.Data.Repositories.GestionAcademica.Usuarios.Interfaces;
 global using AGPTUG.Data.Repositories.RevisionAcademica.Asignaciones.Interfaces;
-global using AGPTUG.Data.Repositories.RevisionAcademica.Revisiones.Implementations;
 global using AGPTUG.Data.Repositories.RevisionAcademica.Revisores.Interfaces;
 global using AGPTUG.Data.Repositories.RevisionAcademica.Seguimientos.Interfaces;
+global using AGPTUG.Data.Repositories.RevisionAcademica.Revisiones.Interfaces;
 
 // AGPTUG - Infrastructure
 global using AGPTUG.Infrastructure.Similitud;

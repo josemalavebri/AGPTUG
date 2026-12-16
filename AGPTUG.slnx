@@ -2,12 +2,12 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/AGPTUG.Business/AGPTUG.Business.csproj" />
-    <Project Path="src/AGPTUG.Data.PropuestasHistoricas/AGPTUG.Data.PropuestasHistoricas.csproj" />
     <Project Path="src/AGPTUG.Data/AGPTUG.Data.csproj" />
+    <Project Path="src/AGPTUG.Herramientas/AGPTUG.Data.PropuestasHistoricas/AGPTUG.Data.PropuestasHistoricas.csproj" />
+    <Project Path="src/AGPTUG.Herramientas/AGPTUG.PropuestasHistoricas.Console/AGPTUG.PropuestasHistoricas.Console.csproj" />
     <Project Path="src/AGPTUG.Infrastructure/AGPTUG.Infrastructure.csproj" />
     <Project Path="src/AGPTUG.Models/AGPTUG.Models.csproj" />
     <Project Path="src/AGPTUG.Shared/AGPTUG.Shared.csproj" />
     <Project Path="src/AGPTUG.Web/AGPTUG.Web.csproj" />
-    <Project Path="src/AGPTUG.PropuestasHistoricas.Console/AGPTUG.PropuestasHistoricas.Console.csproj" />
   </Folder>
 </Solution> 

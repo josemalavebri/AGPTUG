@@ -76,3 +76,4 @@ global using AGPTUG.Web.Services.Context;
 global using AGPTUG.Web.Services.Layout;
 global using AGPTUG.Web.Services.Log;
 global using AGPTUG.Web.Services.Security;
+global using AGPTUG.Web.Infrastructure.Hubs;

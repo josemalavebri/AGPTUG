@@ -47,6 +47,12 @@ public sealed class WebAuthenticationService(
         var user = await _authService.GetAuthUserByIdentificadorAsync(
             identificador);
 
+        if (user is null)
+        {
+            throw new UnauthorizedWebException(
+                "Usuario no encontrado.");
+        }
+
         var claims = new List<Claim>
         {
             new(

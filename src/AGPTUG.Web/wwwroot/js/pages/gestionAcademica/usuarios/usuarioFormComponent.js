@@ -9,6 +9,7 @@ const correoInput = document.querySelector("#correoInput");
 const telefonoInput = document.querySelector("#telefonoInput");
 
 const tipoTrabajoSelect = document.querySelector("#tipoTrabajoSelect");
+const carreraSelect = document.querySelector("#carreraSelect");
 
 const contrasenaInput = document.querySelector("#contrasenaInput");
 const passwordGroup = document.querySelector("#passwordGroup");
@@ -271,9 +272,10 @@ const getData = () => {
     cedula: cedulaInput.value.trim(),
     nombres: nombresInput.value.trim(),
     apellidos: apellidosInput.value.trim(),
-    correoPersonal: correoInput.value.trim(),
+    correo: correoInput.value.trim(),
     telefono: telefonoInput.value.trim() || null,
     tipoTrabajoTitulacionId: Number(tipoTrabajoSelect.value),
+    carreraId: carreraSelect?.value ? Number(carreraSelect.value) : null,
     rolesIds: getSelectedRoleIds(),
   };
 
@@ -308,7 +310,7 @@ const setData = (usuario) => {
   }
 
   if (correoInput) {
-    correoInput.value = usuario.correoPersonal ?? usuario.correo ?? "";
+    correoInput.value = usuario.correo ?? "";
   }
 
   if (telefonoInput) {
@@ -317,6 +319,10 @@ const setData = (usuario) => {
 
   if (tipoTrabajoSelect) {
     tipoTrabajoSelect.value = usuario.tipoTrabajoTitulacionId?.toString() ?? "";
+  }
+
+  if (carreraSelect) {
+    carreraSelect.value = usuario.carreraId?.toString() ?? "";
   }
 
   if (contrasenaInput) {

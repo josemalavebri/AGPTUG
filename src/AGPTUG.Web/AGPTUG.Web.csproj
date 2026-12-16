@@ -13,7 +13,7 @@
     <ProjectReference Include="..\AGPTUG.Data\AGPTUG.Data.csproj" />
     <ProjectReference Include="..\AGPTUG.Business\AGPTUG.Business.csproj" />
     <ProjectReference Include="..\AGPTUG.Infrastructure\AGPTUG.Infrastructure.csproj" />
-    <ProjectReference Include="..\AGPTUG.Data.PropuestasHistoricas\AGPTUG.Data.PropuestasHistoricas.csproj" />
+    <ProjectReference Include="..\AGPTUG.Herramientas\AGPTUG.Data.PropuestasHistoricas\AGPTUG.Data.PropuestasHistoricas.csproj" />
   </ItemGroup>
 
   <ItemGroup>

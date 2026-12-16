@@ -85,7 +85,7 @@ public class PropuestasRepository : IPropuestasRepository
                     CicloAcademicoId = p.CicloAcademicoId,
                     CicloAcademico = p.CicloAcademico.Nombre,
 
-                    EsPiloto = p.PilotoId.HasValue,
+                    TieneAntecedentePiloto = p.PilotoId.HasValue,
 
                     Vigente = p.CicloAcademico.EstadoCicloId
                         == estadoCicloVigenteId,
@@ -94,11 +94,6 @@ public class PropuestasRepository : IPropuestasRepository
                         .Where(v => v.EsActual)
                         .Select(v => v.Titulo)
                         .FirstOrDefault() ?? string.Empty,
-
-                    NumeroVersionActual = p.Versiones
-                        .Where(v => v.EsActual)
-                        .Select(v => v.NumeroVersion)
-                        .FirstOrDefault(),
 
                     Participantes = p.Participaciones
                         .Where(participacion =>
@@ -117,6 +112,7 @@ public class PropuestasRepository : IPropuestasRepository
                 .ToListAsync();
         });
     }
+
 
 
     public async Task<PropuestaDetailResponseDto?> GetByIdAsync(int id)

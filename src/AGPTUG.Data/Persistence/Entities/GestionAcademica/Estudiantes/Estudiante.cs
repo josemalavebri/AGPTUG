@@ -16,6 +16,10 @@ public class Estudiante
 
     public bool Activo { get; set; } = true;
 
+    public int TipoTrabajoTitulacionId { get; set; }
+    public int CarreraId { get; set; }
+    public TipoTrabajoTitulacion TipoTrabajoTitulacion { get; set; } = null!;
+    public Carrera Carrera { get; set; } = null!;
     public ICollection<ParticipacionPropuesta> Participaciones { get; set; }
         = new List<ParticipacionPropuesta>();
 }

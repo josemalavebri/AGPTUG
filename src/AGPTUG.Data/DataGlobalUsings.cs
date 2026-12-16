@@ -17,6 +17,7 @@ global using AGPTUG.Data.Common.Const;
 global using AGPTUG.Data.Common.Exceptions;
 global using AGPTUG.Data.Persistence.Context;
 global using AGPTUG.Data.Persistence.Entities.GestionAcademica.CiclosAcademicos;
+global using AGPTUG.Data.Persistence.Entities.GestionAcademica.Carreras;
 global using AGPTUG.Data.Persistence.Entities.GestionAcademica.Estudiantes;
 global using AGPTUG.Data.Persistence.Entities.GestionAcademica.Investigaciones;
 global using AGPTUG.Data.Persistence.Entities.GestionAcademica.Pilotos;

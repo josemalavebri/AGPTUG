@@ -27,7 +27,7 @@ public class UsuariosRepository : IUsuariosRepository
                     Cedula = u.Persona.Cedula,
                     Nombres = u.Persona.Nombres,
                     Apellidos = u.Persona.Apellidos,
-                    Correo = u.Persona.CorreoPersonal,
+                    Correo = u.Persona.Correo,
                     Activo = u.Activo,
                     TipoTrabajoTitulacion =
                         u.Persona.TipoTrabajoTitulacion.Nombre,
@@ -51,11 +51,13 @@ public class UsuariosRepository : IUsuariosRepository
                     Cedula = u.Persona.Cedula,
                     Nombres = u.Persona.Nombres,
                     Apellidos = u.Persona.Apellidos,
-                    Correo = u.Persona.CorreoPersonal,
+                    Correo = u.Persona.Correo,
                     Telefono = u.Persona.Telefono,
                     Activo = u.Activo,
                     TipoTrabajoTitulacionId =
-                        u.Persona.TipoTrabajoTitulacionId,
+                        u.Persona.TipoTrabajoTitulacionId.HasValue
+                            ? u.Persona.TipoTrabajoTitulacionId.Value
+                            : 0,
                     TipoTrabajoTitulacion =
                         u.Persona.TipoTrabajoTitulacion.Nombre,
                     Roles = u.UsuariosRoles
@@ -78,7 +80,7 @@ public class UsuariosRepository : IUsuariosRepository
             Cedula = request.Cedula,
             Nombres = request.Nombres,
             Apellidos = request.Apellidos,
-            CorreoPersonal = request.CorreoPersonal,
+            Correo = request.Correo,
             Telefono = request.Telefono,
             TipoTrabajoTitulacionId =
                 request.TipoTrabajoTitulacionId,
@@ -115,7 +117,7 @@ public class UsuariosRepository : IUsuariosRepository
             Id = usuario.Id,
             NombreCompleto =
                 $"{persona.Nombres} {persona.Apellidos}",
-            Correo = persona.CorreoPersonal,
+            Correo = persona.Correo,
             Activo = usuario.Activo
         };
     }
@@ -134,7 +136,7 @@ public class UsuariosRepository : IUsuariosRepository
 
         usuario.Persona.Nombres = request.Nombres;
         usuario.Persona.Apellidos = request.Apellidos;
-        usuario.Persona.CorreoPersonal = request.CorreoPersonal;
+        usuario.Persona.Correo = request.Correo;
         usuario.Persona.Telefono = request.Telefono;
         usuario.Persona.TipoTrabajoTitulacionId =
             request.TipoTrabajoTitulacionId;
@@ -183,7 +185,7 @@ public class UsuariosRepository : IUsuariosRepository
             Id = usuario.Id,
             NombreCompleto =
                 $"{usuario.Persona.Nombres} {usuario.Persona.Apellidos}",
-            Correo = usuario.Persona.CorreoPersonal,
+            Correo = usuario.Persona.Correo,
             Activo = usuario.Activo
         };
     }

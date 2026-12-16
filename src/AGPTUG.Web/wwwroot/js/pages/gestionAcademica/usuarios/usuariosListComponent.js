@@ -53,7 +53,7 @@ const createUsuarioElement = (usuario) => {
 
   setContent(clone, ".usuario-name", nombreCompleto);
   setContent(clone, ".usuario-id", `ID: ${usuario.id}`);
-  setContent(clone, ".usuario-email", usuario.correoPersonal ?? usuario.correo);
+  setContent(clone, ".usuario-email", usuario.correo ?? usuario.correo);
   setContent(clone, ".usuario-status", usuario.activo ? "Activo" : "Inactivo");
 
   renderRoles(clone, usuario.roles);

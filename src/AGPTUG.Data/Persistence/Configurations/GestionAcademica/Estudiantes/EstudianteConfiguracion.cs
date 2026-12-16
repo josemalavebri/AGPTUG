@@ -1,3 +1,4 @@
+
 namespace AGPTUG.Data.Persistence.Configurations.GestionAcademica.Estudiantes;
 
 public class EstudianteConfiguracion
@@ -35,6 +36,16 @@ public class EstudianteConfiguracion
 
         builder.HasIndex(e => e.Cedula)
             .IsUnique();
+
+        builder.HasOne(e => e.TipoTrabajoTitulacion)
+            .WithMany(e => e.Estudiantes)
+            .HasForeignKey(e => e.TipoTrabajoTitulacionId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasOne(e => e.Carrera)
+            .WithMany(e => e.Estudiantes)
+            .HasForeignKey(e => e.CarreraId)
+            .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasMany(e => e.Participaciones)
             .WithOne(e => e.Estudiante)

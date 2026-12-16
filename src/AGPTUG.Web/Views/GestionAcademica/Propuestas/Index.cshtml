@@ -4,118 +4,23 @@
 
 <div id="app" class="propuestas-page" data-page="pagePropuesta">
 
-  <!-- ENCABEZADO Y ACCIONES -->
+  <!-- ENCABEZADO -->
   <div class="d-flex justify-content-between align-items-center mb-4">
-
     <a asp-controller="Propuesta" asp-action="CrearPropuesta" class="btn btn-primary">
 
       <i class="bi bi-plus-lg me-1"></i>
       Nueva propuesta
-
     </a>
   </div>
 
   <!-- FILTROS -->
-  <div class="card shadow-sm mb-4">
-    <div class="card-body">
-      <div class="row g-3 align-items-end">
+  <partial name="~/Views/GestionAcademica/Propuestas/Partials/_PropuestaFilters.cshtml" />
 
-        <div class="col-lg-8">
-          <label for="searchInput" class="form-label small fw-semibold">
-            Buscar propuesta
-          </label>
-
-          <div class="input-group">
-            <span class="input-group-text">
-              <i class="bi bi-search"></i>
-            </span>
-
-            <input type="text" id="searchInput" class="form-control"
-                   placeholder="Buscar por título, estudiante o ciclo académico..." />
-          </div>
-        </div>
-
-        <div class="col-lg-2">
-          <label for="estadoFilter" class="form-label small fw-semibold">
-            Estado
-          </label>
-
-          <select id="estadoFilter" class="form-select">
-            <option value="">Todos</option>
-            <option value="true">Activas</option>
-            <option value="false">Inactivas</option>
-          </select>
-        </div>
-
-        <div class="col-lg-2">
-          <button type="button" id="resetFiltersButton" class="btn btn-outline-secondary w-100">
-
-            <i class="bi bi-arrow-counterclockwise me-1"></i>
-            Limpiar
-          </button>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
-  <!-- LISTADO DE PROPUESTAS -->
-  <div class="card shadow-sm">
-    <div class="card-header bg-white py-3">
-      <div class="d-flex justify-content-between align-items-center">
-        <span class="fw-semibold small">Propuestas registradas</span>
-
-        <div class="d-flex align-items-center gap-2">
-          <span class="badge text-bg-primary" id="propuestasCount">
-            0 propuestas
-          </span>
-
-          <button type="button" id="refreshPropuestasButton" class="btn btn-sm btn-outline-secondary"
-                  title="Actualizar listado">
-
-            <i class="bi bi-arrow-clockwise"></i>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <div class="card-body p-0">
-      <div class="table-responsive">
-        <table class="table table-sm table-hover align-middle mb-0">
-          <thead class="table-light">
-            <tr>
-              <th scope="col" class="ps-4">Propuesta</th>
-              <th scope="col">Participantes</th>
-              <th scope="col">Ciclo académico</th>
-              <th scope="col">Registro</th>
-              <th scope="col">Piloto</th>
-              <th scope="col" class="text-center pe-4">Estado</th>
-            </tr>
-          </thead>
-
-          <tbody id="propuestasTableBody">
-            <tr>
-              <td colspan="6" class="text-center py-4 text-muted">
-                Cargando propuestas...
-              </td>
-            </tr>
-          </tbody>
-
-        </table>
-      </div>
-
-      <!-- ESTADO VACÍO -->
-      <div id="emptyState" class="text-center py-5 d-none">
-        <i class="bi bi-folder2-open text-muted fs-1"></i>
-
-        <p class="text-muted mt-3 mb-0">
-          No se encontraron propuestas.
-        </p>
-      </div>
-    </div>
-  </div>
+  <!-- LISTADO -->
+  <partial name="~/Views/GestionAcademica/Propuestas/Partials/_PropuestaList.cshtml" />
 
 </div>
 
+<!-- COMPONENTES AUXILIARES -->
 <partial name="~/Views/GestionAcademica/Propuestas/Partials/_PropuestaItem.cshtml" />
 <partial name="~/Views/GestionAcademica/Propuestas/Partials/_PropuestaForm.cshtml" />

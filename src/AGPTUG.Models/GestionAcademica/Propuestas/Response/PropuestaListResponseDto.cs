@@ -10,14 +10,11 @@ public class PropuestaListResponseDto
 
     public string CicloAcademico { get; set; } = string.Empty;
 
-    public bool EsPiloto { get; set; }
+    public bool TieneAntecedentePiloto { get; set; }
 
     public bool Vigente { get; set; }
 
     public string Titulo { get; set; } = string.Empty;
 
-    public int NumeroVersionActual { get; set; }
-
     public List<PropuestaParticipanteResponseDto> Participantes { get; set; } = [];
-
-}   
+}

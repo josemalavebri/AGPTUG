@@ -36,7 +36,7 @@ public class PilotosRepository : IPilotosRepository
                 {
                     p.Id,
                     p.VersionPropuestaId,
-                    Titulo = p.VersionPropuesta.Titulo,
+                    p.VersionPropuesta.Titulo,
                     p.CicloInicioId,
                     CicloInicio = p.CicloInicio.Nombre,
                     FechaInicioCiclo = p.CicloInicio.FechaInicio,

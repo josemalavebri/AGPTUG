@@ -13,7 +13,7 @@ public class AGPTUGDbContext : DbContext
     public DbSet<CicloAcademico> CiclosAcademicos => Set<CicloAcademico>();
     public DbSet<EstadoCiclo> EstadosCiclo => Set<EstadoCiclo>();
     public DbSet<TipoTrabajoTitulacion> TiposTrabajosTitulacion => Set<TipoTrabajoTitulacion>();
-
+    public DbSet<Carrera> Carreras => Set<Carrera>();
     // Gestión de usuarios y roles
     public DbSet<Persona> Personas => Set<Persona>();
     public DbSet<Usuario> Usuarios => Set<Usuario>();
@@ -42,7 +42,7 @@ public class AGPTUGDbContext : DbContext
     public DbSet<EstadoRevision> EstadosRevision => Set<EstadoRevision>();
     public DbSet<Observacion> Observaciones => Set<Observacion>();
 
-    
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
