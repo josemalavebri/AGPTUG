@@ -1,11 +1,11 @@
-import estudianteService from "../../services/estudianteService.js";
+import estudianteService from "../../../services/gestionAcademica/estudiantes/estudianteService.js";
 
-import { createEstudianteListComponent } from "./estudianteListComponent.js";
+import { createEstudianteListComponent } from "./estudiantesListComponent.js";
 import { createEstudianteFormComponent } from "./estudianteFormComponent.js";
-import { createEstudianteFilterComponent } from "./estudianteFilterComponent.js";
+import { createEstudianteFilterComponent } from "./estudiantesFilterComponent.js";
 
-import alertUI from "../../components/ui/alert.js";
-import { MESSAGES } from "../../constants/messages.js";
+import alertUI from "../../../components/ui/alert.js";
+import { MESSAGES } from "../../../constants/messages.js";
 
 export default {
   async init() {

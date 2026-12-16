@@ -4,18 +4,18 @@ public class UsuarioController : BaseViewController
 {
     public IActionResult Index()
     {
-        return View("~/Views/Usuarios/Usuario/Index.cshtml");
+        return View("~/Views/GestionAcademica/Usuarios/Index.cshtml");
     }
 
     public IActionResult CrearUsuario()
     {
-        return View("~/Views/Usuarios/Usuario/CrearUsuario.cshtml");
+        return View("~/Views/GestionAcademica/Usuarios/CrearUsuario.cshtml");
     }
 
     public IActionResult EditarUsuario(int id)
     {
         ViewBag.UsuarioId = id;
 
-        return View("~/Views/Usuarios/Usuario/EditarUsuario.cshtml");
+        return View("~/Views/GestionAcademica/Usuarios/EditarUsuario.cshtml");
     }
 }

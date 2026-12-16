@@ -1,4 +1,4 @@
-import emptyStateUI from "../../components/ui/emptyState.js";
+import emptyStateUI from "../../../components/ui/emptyState.js";
 
 const usuarioContainer = document.querySelector("#usuarioContainer");
 const usuarioTemplate = document.querySelector("#usuarioTemplate");

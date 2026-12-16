@@ -4,6 +4,6 @@ public class SeguimientoController : BaseViewController
 {
     public IActionResult Index()
     {
-        return View("~/Views/Revisiones/Seguimiento/Index.cshtml");
+        return View("~/Views/RevisionAcademica/Seguimiento/Index.cshtml");
     }
 }

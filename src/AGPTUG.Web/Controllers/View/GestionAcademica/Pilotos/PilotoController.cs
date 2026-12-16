@@ -4,6 +4,6 @@ public class PilotoController : BaseViewController
 {
     public IActionResult Index()
     {
-        return View("~/Views/Propuestas/Piloto/Index.cshtml");
+        return View("~/Views/GestionAcademica/Pilotos/Index.cshtml");
     }
 }

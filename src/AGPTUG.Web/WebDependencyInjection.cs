@@ -156,8 +156,8 @@ public static class WebDependencyInjection
                 options.Cookie.IsEssential = true;
 
                 //Retroalimentar
-                options.LoginPath = "/Account";
-                options.AccessDeniedPath = "/Account/AccessDenied";
+                options.LoginPath = "/Auth";
+                options.AccessDeniedPath = "/Auth/AccessDenied";
 
                 options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
                 options.SlidingExpiration = true;

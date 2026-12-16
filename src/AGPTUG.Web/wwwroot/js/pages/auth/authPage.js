@@ -1,5 +1,5 @@
-import authService from "../../../services/auth/authService.js";
-import alertUI from "../../../components/ui/alert.js";
+import authService from "../../services/auth/authService.js";
+import alertUI from "../../components/ui/alert.js";
 
 const init = async () => {
   const form = document.getElementById("loginForm");
@@ -20,7 +20,8 @@ const init = async () => {
     try {
       await authService.login({ correo, password });
 
-      window.location.href = "/Usuario/Index";
+      const app = document.getElementById("app");
+      window.location.href = app.dataset.redirectUrl;
     } catch (error) {
       const mensaje = "Credenciales incorrectas o no autorizado.";
 

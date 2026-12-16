@@ -1,11 +1,11 @@
-import usuarioService from "../../services/usuarioService.js";
-import rolService from "../../services/rolService.js";
+import usuarioService from "../../../services/gestionAcademica/usuarios/usuarioService.js";
+import rolService from "../../../services/gestionAcademica/usuarios/rolService.js";
 
-import usuarioFormulario from "./usuarioFormularioComponent.js";
+import usuarioFormulario from "./usuarioFormComponent.js";
 
-import alertUI from "../../components/ui/alert.js";
+import alertUI from "../../../components/ui/alert.js";
 
-import { MESSAGES } from "../../constants/messages.js";
+import { MESSAGES } from "../../../constants/messages.js";
 
 const app = document.querySelector("#app");
 

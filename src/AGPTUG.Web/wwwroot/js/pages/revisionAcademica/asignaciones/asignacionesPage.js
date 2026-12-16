@@ -1,11 +1,11 @@
-import propuestaService from "../../services/propuestaService.js";
-import asignacionService from "../../services/asignacionService.js";
-import usuarioService from "../../services/usuarioService.js";
+import propuestaService from "../../../services/gestionAcademica/propuestas/propuestaService.js";
+import asignacionService from "../../../services/revisionAcademica/asignaciones/asignacionService.js";
+import usuarioService from "../../../services/gestionAcademica/usuarios/usuarioService.js";
 
-import { createAsignacionListComponent } from "./asignacionListComponent.js";
+import { createAsignacionListComponent } from "./asignacionesListComponent.js";
 import { createAsignacionFormComponent } from "./asignacionFormComponent.js";
 
-import alertUI from "../../components/ui/alert.js";
+import alertUI from "../../../components/ui/alert.js";
 
 export default {
   async init() {

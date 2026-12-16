@@ -1,11 +1,11 @@
-import pilotoService from "../../services/pilotoService.js";
-import alertUI from "../../components/ui/alert.js";
+import pilotoService from "../../../services/gestionAcademica/pilotos/pilotoService.js";
+import alertUI from "../../../components/ui/alert.js";
 
-import pilotoFilter from "./pilotoFilterComponent.js";
-import pilotoList from "./pilotoListComponent.js";
+import pilotoFilter from "./pilotosFilterComponent.js";
+import pilotoList from "./pilotosListComponent.js";
 import pilotoDetail from "./pilotoDetailComponent.js";
 
-import { MESSAGES } from "../../constants/messages.js";
+import { MESSAGES } from "../../../constants/messages.js";
 
 let pilotos = [];
 

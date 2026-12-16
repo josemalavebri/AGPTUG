@@ -1,8 +1,8 @@
-import revisorService from "../../services/revisorService.js";
+import revisorService from "../../../services/revisionAcademica/revisores/revisorService.js";
 
-import revisorTable from "./revisorTable.js";
-import revisorSummary from "./revisorSummary.js";
-import revisorDetail from "./revisorDetail.js";
+import revisorTable from "./revisoresTableComponent.js";
+import revisorSummary from "./revisorSummaryComponent.js";
+import revisorDetail from "./revisorDetailComponent.js";
 
 let revisores = [];
 

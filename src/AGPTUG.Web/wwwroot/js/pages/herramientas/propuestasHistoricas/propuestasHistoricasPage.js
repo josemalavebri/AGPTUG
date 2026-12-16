@@ -1,11 +1,11 @@
-import propuestasHistoricasService from "../../services/propuestasHistoricasService.js";
-import alertUI from "../../components/ui/alert.js";
+import propuestasHistoricasService from "../../../services/herramientas/propuestasHistoricas/propuestasHistoricasService.js";
+import alertUI from "../../../components/ui/alert.js";
 
 import filterComponent from "./propuestasHistoricasFilterComponent.js";
 import listComponent from "./propuestasHistoricasListComponent.js";
 import paginationComponent from "./propuestasHistoricasPaginationComponent.js";
 
-import { MESSAGES } from "../../constants/messages.js";
+import { MESSAGES } from "../../../constants/messages.js";
 
 let currentPage = 1;
 let pageSize = 10;

@@ -1,16 +1,16 @@
 namespace AGPTUG.Web.Controllers.View.Auth;
 
 [AllowAnonymous]
-public class AccountController : BaseViewController
+public class AuthController : BaseViewController
 {
     [RedirectIfAuth]
     public IActionResult Index()
     {
-        return View("~/Views/Usuarios/Account/Index.cshtml");
+        return View("~/Views/Auth/Index.cshtml");
     }
 
     public IActionResult AccessDenied()
     {
-        return View("~/Views/Usuarios/Account/AccessDenied.cshtml");
+        return View("~/Views/Auth/AccessDenied.cshtml");
     }
 }

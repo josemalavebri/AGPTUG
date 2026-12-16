@@ -4,11 +4,11 @@ public class PropuestaController : BaseViewController
 {
     public IActionResult Index()
     {
-        return View("~/Views/Propuestas/Propuesta/Index.cshtml");
+        return View("~/Views/GestionAcademica/Propuestas/Index.cshtml");
     }
 
     public IActionResult CrearPropuesta()
     {
-        return View("~/Views/Propuestas/Propuesta/CrearPropuesta.cshtml");
+        return View("~/Views/GestionAcademica/Propuestas/CrearPropuesta.cshtml");
     }
 }

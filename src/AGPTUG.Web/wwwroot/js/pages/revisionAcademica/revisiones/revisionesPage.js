@@ -1,10 +1,10 @@
-import revisionService from "../../services/revisionService.js";
-import alertUI from "../../components/ui/alert.js";
+import revisionService from "../../../services/revisionAcademica/revisiones/revisionService.js";
+import alertUI from "../../../components/ui/alert.js";
 
-import revisionFilter from "./revisionFilterComponent.js";
-import revisionList from "./revisionListComponent.js";
+import revisionFilter from "./revisionesFilterComponent.js";
+import revisionList from "./revisionesListComponent.js";
 
-import { MESSAGES } from "../../constants/messages.js";
+import { MESSAGES } from "../../../constants/messages.js";
 
 const revisionTableBody = document.querySelector("#revisionTableBody");
 

@@ -4,6 +4,6 @@ public class CicloAcademicoController : BaseViewController
 {
     public IActionResult Index()
     {
-        return View("~/Views/Academico/CicloAcademico/Index.cshtml");
+        return View("~/Views/GestionAcademica/CiclosAcademicos/Index.cshtml");
     }
 }

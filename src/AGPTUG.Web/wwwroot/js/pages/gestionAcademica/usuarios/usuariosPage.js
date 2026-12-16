@@ -1,11 +1,11 @@
-import usuarioService from "../../services/usuarioService.js";
+import usuarioService from "../../../services/gestionAcademica/usuarios/usuarioService.js";
 
-import alertUI from "../../components/ui/alert.js";
+import alertUI from "../../../components/ui/alert.js";
 
-import usuarioFilter from "./usuarioFilterComponent.js";
-import usuarioList from "./usuarioListComponent.js";
+import usuarioFilter from "./usuariosFilterComponent.js";
+import usuarioList from "./usuariosListComponent.js";
 
-import { MESSAGES } from "../../constants/messages.js";
+import { MESSAGES } from "../../../constants/messages.js";
 
 let usuarios = [];
 

@@ -8,7 +8,7 @@ const pages = {
   // ==========================================
   // AUTENTICACIÓN
   // ==========================================
-  pageLogin: () => import("../pages/auth/login/loginPage.js"),
+  authPage: () => import("../pages/auth/authPage.js"),
 
   // ==========================================
   // DASHBOARD
@@ -27,9 +27,6 @@ const pages = {
     import("../pages/gestionAcademica/usuarios/crearUsuarioPage.js"),
   pageEditarUsuario: () =>
     import("../pages/gestionAcademica/usuarios/editarUsuarioPage.js"),
-
-  // Roles
-  pageRol: () => import("../pages/rol/rolesPage.js"),
 
   // Estudiantes
   pageEstudiante: () =>
@@ -65,9 +62,10 @@ const pages = {
     import("../pages/revisionAcademica/seguimiento/seguimientoPage.js"),
 
   // Revisiones
-  pageRevisiones: () => import("../pages/revisiones/revisionesPage.js"),
+  pageRevisiones: () =>
+    import("../pages/revisionAcademica/revisiones/revisionesPage.js"),
   pageRevisionesDetalle: () =>
-    import("../pages/revisiones/detalle/revisionDetallePage.js"),
+    import("../pages/revisionAcademica/revisiones/detalle/revisionDetallePage.js"),
 
   // ==========================================
   // HERRAMIENTAS

@@ -1,8 +1,8 @@
-import estudianteService from "../../services/estudianteService.js";
-import propuestaService from "../../services/propuestaService.js";
+import estudianteService from "../../../services/gestionAcademica/estudiantes/estudianteService.js";
+import propuestaService from "../../../services/gestionAcademica/propuestas/propuestaService.js";
 import { createPropuestaFormComponent } from "./propuestaFormComponent.js";
-import alertUI from "../../components/ui/alert.js";
-import { MESSAGES } from "../../constants/messages.js";
+import alertUI from "../../../components/ui/alert.js";
+import { MESSAGES } from "../../../constants/messages.js";
 
 const SUBLINEAS = [
   { id: 1, nombre: "Desarrollo de Software", activo: true },

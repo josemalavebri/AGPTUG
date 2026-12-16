@@ -1,4 +1,4 @@
-import revisionService from "../../../services/revisionService.js";
+import revisionService from "../../../../services/revisionAcademica/revisiones/revisionService.js";
 
 import revisionAsignacionComponent from "./revisionAsignacionComponent.js";
 import revisionPropuestaComponent from "./revisionPropuestaComponent.js";

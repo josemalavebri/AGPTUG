@@ -1,4 +1,4 @@
-import emptyStateUI from "../../components/ui/emptyState.js";
+import emptyStateUI from "../../../components/ui/emptyState.js";
 
 const cicloContainer = document.querySelector("#cicloContainer");
 const cicloTemplate = document.querySelector("#cicloTemplate");

@@ -1,7 +1,7 @@
-import propuestaService from "../../services/propuestaService.js";
-import { createPropuestaListComponent } from "./propuestaListComponent.js";
-import alertUI from "../../components/ui/alert.js";
-import { MESSAGES } from "../../constants/messages.js";
+import propuestaService from "../../../services/gestionAcademica/propuestas/propuestaService.js";
+import { createPropuestaListComponent } from "./propuestasListComponent.js";
+import alertUI from "../../../components/ui/alert.js";
+import { MESSAGES } from "../../../constants/messages.js";
 
 const propuestaList = createPropuestaListComponent();
 

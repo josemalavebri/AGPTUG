@@ -4,6 +4,6 @@ public class AsignacionController : BaseViewController
 {
     public IActionResult Index()
     {
-        return View("~/Views/Revisiones/Asignacion/Index.cshtml");
+        return View("~/Views/RevisionAcademica/Asignaciones/index.cshtml");
     }
 }

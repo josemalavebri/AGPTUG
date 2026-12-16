@@ -1,6 +1,6 @@
-import seguimientoService from "../../services/seguimientoService.js";
-import alertUI from "../../components/ui/alert.js";
-import { MESSAGES } from "../../constants/messages.js";
+import seguimientoService from "../../../services/revisionAcademica/seguimiento/seguimientoService.js";
+import alertUI from "../../../components/ui/alert.js";
+import { MESSAGES } from "../../../constants/messages.js";
 
 const elementos = {
   contenido: "#seguimientoContenido",

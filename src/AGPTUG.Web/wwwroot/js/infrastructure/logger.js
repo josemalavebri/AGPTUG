@@ -1,4 +1,4 @@
-import { ENABLE_LOGS } from "./config.js";
+import { ENABLE_LOGS } from "../constants/config.js";
 
 function formatMessage(level, message, data) {
   const timestamp = new Date().toISOString();

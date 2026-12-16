@@ -1,12 +1,12 @@
-import cicloAcademicoService from "../../services/cicloAcademicoService.js";
+import cicloAcademicoService from "../../../services/gestionAcademica/ciclosAcademicos/cicloAcademicoService.js";
 
-import alertUI from "../../components/ui/alert.js";
+import alertUI from "../../../components/ui/alert.js";
 
-import cicloFilter from "./cicloFilterComponent.js";
-import cicloList from "./cicloListComponent.js";
-import cicloForm from "./cicloFormComponent.js";
+import cicloFilter from "./ciclosAcademicosFilterComponent.js";
+import cicloList from "./ciclosAcademicosListComponent.js";
+import cicloForm from "./cicloAcademicoFormComponent.js";
 
-import { MESSAGES } from "../../constants/messages.js";
+import { MESSAGES } from "../../../constants/messages.js";
 
 const createCicloButton = document.querySelector("#createCicloButton");
 

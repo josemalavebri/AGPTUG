@@ -1,6 +1,6 @@
 // Archivo: usuarioFilterComponent.js
 
-import debounce from "../../utils/debounce.js";
+import debounce from "../../../utils/debounce.js";
 
 const searchInput = document.querySelector("#searchInput");
 const resetFiltersButton = document.querySelector("#resetFiltersButton");

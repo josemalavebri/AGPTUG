@@ -1,4 +1,4 @@
-import authService from "../../services/authService.js";
+import authService from "../../services/auth/authService.js";
 import alertUI from "./alert.js";
 
 /**
@@ -172,7 +172,7 @@ const handleLogoutClick = async (event) => {
   try {
     await authService.logout();
 
-    window.location.href = "/Account/Index";
+    window.location.href = "/Auth/Index";
   } catch (error) {
     const message = error?.userMessage || "No se pudo cerrar la sesión.";
 
