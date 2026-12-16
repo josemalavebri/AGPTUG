@@ -1,3 +1,4 @@
+
 namespace AGPTUG.Data.Repositories.RevisionAcademica.Revisiones.Implementations;
 
 public class RevisionesRepository : IRevisionesRepository

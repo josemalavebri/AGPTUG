@@ -1,5 +1,4 @@
-
-namespace AGPTUG.Web.Services.Hubs;
+namespace AGPTUG.Web.Infrastructure.Hubs;
 
 public class BusquedaCancellationManager
 {
