@@ -21,21 +21,10 @@ global using Microsoft.AspNetCore.SignalR;
 
 // AGPTUG - Business
 global using AGPTUG.Business;
-global using AGPTUG.Business.Services.Auth.Interfaces;
 global using AGPTUG.Business.Services.Dashboard.Interfaces;
-global using AGPTUG.Business.Services.GestionAcademica.CiclosAcademicos.Interfaces;
-global using AGPTUG.Business.Services.GestionAcademica.Estudiantes.Interfaces;
-global using AGPTUG.Business.Services.GestionAcademica.Investigaciones.Interfaces;
-global using AGPTUG.Business.Services.GestionAcademica.Pilotos.Interfaces;
-global using AGPTUG.Business.Services.GestionAcademica.Propuestas.Interfaces;
-global using AGPTUG.Business.Services.GestionAcademica.TiposTrabajosTitulacion.Interfaces;
-global using AGPTUG.Business.Services.GestionAcademica.Usuarios.Interfaces;
-global using AGPTUG.Business.Services.Herramientas.PropuestasHistoricas.Interfaces;
-global using AGPTUG.Business.Services.Herramientas.SimilitudPropuestas.Interfaces;
-global using AGPTUG.Business.Services.RevisionAcademica.Asignaciones.Interfaces;
-global using AGPTUG.Business.Services.RevisionAcademica.Revisiones.Interfaces;
-global using AGPTUG.Business.Services.RevisionAcademica.Revisores.Interfaces;
-global using AGPTUG.Business.Services.RevisionAcademica.Seguimientos.Interfaces;
+global using AGPTUG.Business.Services.GestionAcademica.Interfaces;
+global using AGPTUG.Business.Services.Herramientas.Interfaces;
+global using AGPTUG.Business.Services.RevisionAcademica.Interfaces;
 
 // AGPTUG - Data
 global using AGPTUG.Data;
@@ -49,6 +38,7 @@ global using AGPTUG.Models.GestionAcademica.CiclosAcademicos.Request;
 global using AGPTUG.Models.GestionAcademica.Estudiantes.Request;
 global using AGPTUG.Models.GestionAcademica.Investigaciones.Request;
 global using AGPTUG.Models.GestionAcademica.Pilotos;
+global using AGPTUG.Models.GestionAcademica.PerfilDocente.Request;
 global using AGPTUG.Models.GestionAcademica.Propuestas.Request;
 global using AGPTUG.Models.GestionAcademica.TiposTrabajosTitulacion.Request;
 global using AGPTUG.Models.RevisionAcademica.Asignaciones.Request;

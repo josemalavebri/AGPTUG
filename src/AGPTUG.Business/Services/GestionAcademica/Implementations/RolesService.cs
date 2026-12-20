@@ -1,0 +1,29 @@
+namespace AGPTUG.Business.Services.GestionAcademica.Implementations;
+
+public class RolesService : IRolesService
+{
+    private readonly IRolesRepository _rolRepository;
+    private readonly RolesBusinessValidator _validator;
+
+    public RolesService(
+        IRolesRepository rolRepository,
+        RolesBusinessValidator validator)
+    {
+        _rolRepository = rolRepository;
+        _validator = validator;
+    }
+
+    public async Task<List<UsuarioRolResponseDto>> GetAllAsync()
+    {
+        return await _rolRepository.GetAllAsync();
+    }
+
+    public async Task<UsuarioRolResponseDto?> GetByIdAsync(int id)
+    {
+        var rol = await _rolRepository.GetByIdAsync(id);
+
+        _validator.ValidateExists(rol);
+
+        return rol;
+    }
+}

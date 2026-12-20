@@ -11,8 +11,8 @@ global using Microsoft.Extensions.DependencyInjection;
 global using AGPTUG.Data.PropuestasHistoricas.Entities;
 global using AGPTUG.Data.PropuestasHistoricas.Configurations;
 global using AGPTUG.Data.PropuestasHistoricas.Context;
-global using AGPTUG.Data.PropuestasHistoricas.Repositories.Interfaces;
-global using AGPTUG.Data.PropuestasHistoricas.Repositories.Implementations;
+global using AGPTUG.Data.PropuestasHistoricas.Interfaces;
+global using AGPTUG.Data.PropuestasHistoricas.Implementations;
 
 // AGPTUG - Models
 global using AGPTUG.Models.Common.Api;

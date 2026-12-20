@@ -1,0 +1,51 @@
+
+
+namespace AGPTUG.Business.Services.GestionAcademica.Implementations;
+
+public class PerfilDocenteService : IPerfilDocenteService
+{
+    private readonly IPerfilDocenteRepository _repository;
+
+    public PerfilDocenteService(IPerfilDocenteRepository repository)
+    {
+        _repository = repository;
+    }
+
+    public async Task<List<PerfilDocenteListResponseDto>> GetAllAsync()
+    {
+        return await _repository.GetAllAsync();
+    }
+
+    public async Task<PerfilDocenteDetailResponseDto?> GetByIdAsync(int id)
+    {
+        return await _repository.GetByIdAsync(id);
+    }
+
+    public async Task<List<PersonaDisponibleResponseDto>> GetPersonasDisponiblesAsync()
+    {
+        return await _repository.GetPersonasDisponiblesAsync();
+    }
+
+    public async Task<PerfilDocenteResponseDto?> CreateAsync(
+        PerfilDocenteCreateRequestDto request)
+    {
+        return await _repository.CreateAsync(request);
+    }
+
+    public async Task<PerfilDocenteResponseDto?> UpdateAsync(
+        int id,
+        PerfilDocenteUpdateRequestDto request)
+    {
+        return await _repository.UpdateAsync(id, request);
+    }
+
+    public async Task<bool> DeleteAsync(int id)
+    {
+        return await _repository.DeleteAsync(id);
+    }
+
+    public async Task<bool> ExistsAsync(int id)
+    {
+        return await _repository.ExistsAsync(id);
+    }
+}
