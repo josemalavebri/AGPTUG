@@ -10,5 +10,7 @@ public interface IPropuestasService
 
     Task<bool> UpdateAsync(int id, PropuestaUpdateRequestDto request);
 
+    Task<bool> DeleteAsync(int id);
+
     Task<bool> ExistsAsync(int id);
 }

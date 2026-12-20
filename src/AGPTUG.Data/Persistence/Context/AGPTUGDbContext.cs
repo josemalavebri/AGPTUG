@@ -14,11 +14,16 @@ public class AGPTUGDbContext : DbContext
     public DbSet<EstadoCiclo> EstadosCiclo => Set<EstadoCiclo>();
     public DbSet<TipoTrabajoTitulacion> TiposTrabajosTitulacion => Set<TipoTrabajoTitulacion>();
     public DbSet<Carrera> Carreras => Set<Carrera>();
-    // Gestión de usuarios y roles
+
+    // Gestión de usuarios, perfiles y roles
     public DbSet<Persona> Personas => Set<Persona>();
     public DbSet<Usuario> Usuarios => Set<Usuario>();
     public DbSet<Rol> Roles => Set<Rol>();
     public DbSet<UsuarioRol> UsuariosRoles => Set<UsuarioRol>();
+    public DbSet<PerfilDocente> PerfilesDocentes => Set<PerfilDocente>();
+    public DbSet<PerfilDocenteAreaConocimiento> PerfilesDocentesAreasConocimiento
+        => Set<PerfilDocenteAreaConocimiento>();
+    public DbSet<AreaConocimiento> AreasConocimiento => Set<AreaConocimiento>();
 
     // Gestión de investigación
     public DbSet<LineaInvestigacion> LineasInvestigacion => Set<LineaInvestigacion>();

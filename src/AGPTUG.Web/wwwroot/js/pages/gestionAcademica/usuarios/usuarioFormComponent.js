@@ -8,7 +8,6 @@ const cedulaInput = document.querySelector("#cedulaInput");
 const correoInput = document.querySelector("#correoInput");
 const telefonoInput = document.querySelector("#telefonoInput");
 
-const tipoTrabajoSelect = document.querySelector("#tipoTrabajoSelect");
 const carreraSelect = document.querySelector("#carreraSelect");
 
 const contrasenaInput = document.querySelector("#contrasenaInput");
@@ -120,17 +119,6 @@ const validationRules = {
 
       if (!/^[0-9]{10,20}$/.test(value)) {
         return "El teléfono debe contener entre 10 y 20 dígitos.";
-      }
-
-      return null;
-    },
-  },
-
-  tipoTrabajo: {
-    input: tipoTrabajoSelect,
-    validate: (value) => {
-      if (!["1", "2"].includes(value)) {
-        return "Seleccione un tipo de trabajo válido.";
       }
 
       return null;
@@ -274,7 +262,6 @@ const getData = () => {
     apellidos: apellidosInput.value.trim(),
     correo: correoInput.value.trim(),
     telefono: telefonoInput.value.trim() || null,
-    tipoTrabajoTitulacionId: Number(tipoTrabajoSelect.value),
     carreraId: carreraSelect?.value ? Number(carreraSelect.value) : null,
     rolesIds: getSelectedRoleIds(),
   };
@@ -315,10 +302,6 @@ const setData = (usuario) => {
 
   if (telefonoInput) {
     telefonoInput.value = usuario.telefono ?? "";
-  }
-
-  if (tipoTrabajoSelect) {
-    tipoTrabajoSelect.value = usuario.tipoTrabajoTitulacionId?.toString() ?? "";
   }
 
   if (carreraSelect) {

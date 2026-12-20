@@ -33,11 +33,13 @@ const pages = {
     import("../pages/gestionAcademica/estudiantes/estudiantesPage.js"),
 
   // Propuestas
-  pagePropuesta: () =>
+  pagePropuestas: () =>
     import("../pages/gestionAcademica/propuestas/propuestasPage.js"),
   pageCrearPropuesta: () =>
     import("../pages/gestionAcademica/propuestas/crearPropuestaPage.js"),
-
+  pageEditarPropuesta: () =>
+    import("../pages/gestionAcademica/propuestas/editarPropuestaPage.js"),
+  
   // Ciclos académicos
   pageCicloAcademico: () =>
     import("../pages/gestionAcademica/ciclosAcademicos/ciclosAcademicosPage.js"),

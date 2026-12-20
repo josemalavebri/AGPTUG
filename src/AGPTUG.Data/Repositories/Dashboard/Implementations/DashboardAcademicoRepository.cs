@@ -149,7 +149,7 @@ public class DashboardAcademicoRepository : IDashboardAcademicoRepository
                 : 0,
 
             PilotosConvertidosEsteCiclo = await propuestas.CountAsync(p =>
-                p.PilotoId != null),
+                p.PilotoAntecedenteId != null),
 
             PilotosVencidos = cicloVencimiento != null
                 ? await pilotosVencidos.CountAsync(p =>

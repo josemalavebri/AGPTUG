@@ -1,28 +1,56 @@
-<template id="propuestaItemTemplate">
-  <tr>
+<template id="propuestaTemplate">
+
+  <tr class="propuesta-item">
+
+    <!-- PROPUESTA -->
     <td class="ps-4">
-      <div class="fw-semibold text-body" data-field="titulo"></div>
-      <small class="text-muted" data-field="version"></small>
+      <div class="fw-semibold propuesta-title"></div>
+      <small class="text-muted propuesta-id"></small>
     </td>
 
+    <!-- PARTICIPANTES -->
     <td>
-      <div class="small" data-field="participantes"></div>
+      <div class="propuesta-participantes"></div>
     </td>
 
+    <!-- CICLO ACADÉMICO -->
     <td>
-      <span class="small" data-field="ciclo"></span>
+      <span class="propuesta-ciclo"></span>
     </td>
 
+    <!-- PILOTO ANTECEDENTE -->
     <td>
-      <span class="small text-muted" data-field="fecha"></span>
+      <span class="propuesta-piloto-antecedente"></span>
     </td>
 
+    <!-- VIGENCIA -->
     <td>
-      <span class="small" data-field="piloto"></span>
+      <span class="propuesta-vigencia badge"></span>
     </td>
 
-    <td class="text-center pe-4">
-      <span class="badge" data-field="vigencia"></span>
+  
+    <!-- ACCIONES -->
+    <td class="text-end pe-4">
+
+      <div class="btn-group">
+
+        <button type="button" class="btn btn-sm btn-outline-primary" data-action="edit" title="Editar propuesta">
+
+          <i class="bi bi-pencil"></i>
+
+        </button>
+
+        <button type="button" class="btn btn-sm btn-outline-danger" data-action="delete" title="Eliminar propuesta">
+
+          <i class="bi bi-trash"></i>
+
+        </button>
+
+      </div>
+
     </td>
+
+
   </tr>
+
 </template>

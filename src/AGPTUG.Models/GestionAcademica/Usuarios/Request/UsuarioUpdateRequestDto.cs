@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace AGPTUG.Models.GestionAcademica.Usuarios;
+namespace AGPTUG.Models.GestionAcademica.Usuarios.Request;
 
 public class UsuarioUpdateRequestDto
 {
@@ -22,8 +22,7 @@ public class UsuarioUpdateRequestDto
     [StringLength(15)]
     public string? Telefono { get; set; }
 
-    [Required]
-    public int TipoTrabajoTitulacionId { get; set; }
+    public int? CarreraId { get; set; }
 
     // Estado de la cuenta
 

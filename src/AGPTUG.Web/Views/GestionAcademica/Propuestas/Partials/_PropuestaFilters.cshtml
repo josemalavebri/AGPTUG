@@ -1,42 +1,40 @@
-<div class="card shadow-sm mb-4">
-  <div class="card-body">
-    <div class="row g-3 align-items-end">
+<div class="bg-body border rounded-3 p-3 mb-4">
 
-      <div class="col-lg-8">
-        <label for="searchInput" class="form-label small fw-semibold">
-          Buscar propuesta
-        </label>
+  <div class="row g-3 align-items-end">
 
-        <div class="input-group">
-          <span class="input-group-text">
-            <i class="bi bi-search"></i>
-          </span>
+    <div class="col-lg-8">
+      <label for="searchInput" class="form-label">
+        Buscar propuestas
+      </label>
 
-          <input type="text" id="searchInput" class="form-control"
-                 placeholder="Buscar por título, estudiante o ciclo académico..." />
-        </div>
+      <div class="input-group">
+        <span class="input-group-text">
+          <i class="bi bi-search"></i>
+        </span>
+
+        <input type="search" id="searchInput" class="form-control"
+               placeholder="Título, estudiante o ciclo académico..." />
       </div>
-
-      <div class="col-lg-2">
-        <label for="estadoFilter" class="form-label small fw-semibold">
-          Estado
-        </label>
-
-        <select id="estadoFilter" class="form-select">
-          <option value="">Todos</option>
-          <option value="true">Activas</option>
-          <option value="false">Inactivas</option>
-        </select>
-      </div>
-
-      <div class="col-lg-2">
-        <button type="button" id="resetFiltersButton" class="btn btn-outline-secondary w-100">
-
-          <i class="bi bi-arrow-counterclockwise me-1"></i>
-          Limpiar
-        </button>
-      </div>
-
     </div>
+
+    <div class="col-lg-3">
+      <label for="vigenciaFilter" class="form-label">
+        Vigencia
+      </label>
+
+      <select id="vigenciaFilter" class="form-select">
+        <option value="">Todas</option>
+        <option value="true">Vigentes</option>
+        <option value="false">No vigentes</option>
+      </select>
+    </div>
+
+    <div class="col-lg-1">
+      <button type="button" id="resetFiltersButton" class="btn btn-outline-secondary w-100" title="Limpiar filtros">
+        <i class="bi bi-arrow-counterclockwise"></i>
+      </button>
+    </div>
+
   </div>
+
 </div>

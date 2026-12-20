@@ -11,9 +11,9 @@ public class PilotosController : BaseApiController
     }
 
     [HttpGet("coordinacion")]
-    public async Task<IActionResult> GetAll()
+    public async Task<IActionResult> GetAll([FromQuery] PilotoQueryDto query)
     {
-        var pilotos = await _pilotoService.GetAllAsync();
+        var pilotos = await _pilotoService.GetAllAsync(query);
         return Success(pilotos);
     }
 

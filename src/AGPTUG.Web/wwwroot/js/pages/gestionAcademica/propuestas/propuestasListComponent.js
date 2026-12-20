@@ -1,186 +1,202 @@
+import emptyStateUI from "../../../components/ui/emptyState.js";
+
 export function createPropuestaListComponent() {
-  const tableBody = document.querySelector("#propuestasTableBody");
-  const itemTemplate = document.querySelector("#propuestaItemTemplate");
-  const emptyState = document.querySelector("#emptyState");
+  const propuestasContainer = document.querySelector("#propuestasContainer");
+  const propuestaTemplate = document.querySelector("#propuestaTemplate");
+  const emptyStateContainer = document.querySelector("#propuestasEmptyState");
   const propuestasCount = document.querySelector("#propuestasCount");
 
-  const searchInput = document.querySelector("#searchInput");
-  const vigenciaFilter = document.querySelector("#vigenciaFilter");
-  const resetFiltersButton = document.querySelector("#resetFiltersButton");
+  const setContent = (container, selector, value) => {
+    const element = container.querySelector(selector);
 
-  if (!tableBody || !itemTemplate) {
-    console.error("No se encontraron los elementos del listado de propuestas.");
-    return null;
-  }
+    if (element) {
+      element.textContent = value ?? "";
+    }
+  };
 
-  let propuestas = [];
-
-  function formatDate(date) {
-    if (!date) return "—";
-
-    const parsedDate = new Date(date);
-
-    if (Number.isNaN(parsedDate.getTime())) return "—";
-
-    return new Intl.DateTimeFormat("es-EC", {
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-    }).format(parsedDate);
-  }
-
-  function renderParticipantes(participantes = []) {
-    if (!participantes.length) return "Sin participantes";
-
-    return participantes
-      .map((participante) =>
-        `${participante.nombres} ${participante.apellidos}`.trim(),
-      )
-      .join(", ");
-  }
-
-  function createPropuestaRow(propuesta) {
-    const row = itemTemplate.content.firstElementChild.cloneNode(true);
-
-    row.querySelector('[data-field="titulo"]').textContent =
-      propuesta.titulo || "Sin título";
-
-    row.querySelector('[data-field="version"]').textContent =
-      `Versión ${propuesta.numeroVersionActual}`;
-
-    row.querySelector('[data-field="participantes"]').textContent =
-      renderParticipantes(propuesta.participantes);
-
-    row.querySelector('[data-field="ciclo"]').textContent =
-      propuesta.cicloAcademico || "—";
-
-    row.querySelector('[data-field="fecha"]').textContent = formatDate(
-      propuesta.fechaRegistro,
+  const renderParticipantes = (container, participantes = []) => {
+    const participantesContainer = container.querySelector(
+      ".propuesta-participantes",
     );
 
-    const piloto = row.querySelector('[data-field="piloto"]');
+    if (!participantesContainer) return;
 
-    piloto.textContent = propuesta.esPiloto ? "Sí" : "No";
+    participantesContainer.replaceChildren();
 
-    piloto.classList.add(propuesta.esPiloto ? "text-primary" : "text-muted");
+    if (!Array.isArray(participantes) || participantes.length === 0) {
+      const empty = document.createElement("span");
 
-    const vigencia = row.querySelector('[data-field="vigencia"]');
+      empty.className = "text-muted small";
+      empty.textContent = "Sin participantes";
 
-    vigencia.textContent = propuesta.vigente ? "Vigente" : "No vigente";
-
-    vigencia.classList.add(
-      propuesta.vigente ? "text-bg-success" : "text-bg-secondary",
-    );
-
-    row.dataset.vigente = String(propuesta.vigente);
-
-    return row;
-  }
-
-  function updateCount() {
-    if (!propuestasCount) return;
-
-    propuestasCount.textContent = `${propuestas.length} ${
-      propuestas.length === 1 ? "propuesta" : "propuestas"
-    }`;
-  }
-
-  function showEmptyState(message) {
-    if (!emptyState) return;
-
-    emptyState.classList.remove("d-none");
-
-    const description = emptyState.querySelector("p");
-
-    if (description) {
-      description.textContent = message;
-    }
-  }
-
-  function applyFilters() {
-    const search = searchInput?.value.trim().toLowerCase() || "";
-    const vigencia = vigenciaFilter?.value || "";
-
-    const rows = Array.from(tableBody.querySelectorAll("tr"));
-    let visibleRows = 0;
-
-    rows.forEach((row) => {
-      const matchesSearch = row.textContent.toLowerCase().includes(search);
-
-      const matchesVigencia = !vigencia || row.dataset.vigente === vigencia;
-
-      const visible = matchesSearch && matchesVigencia;
-
-      row.classList.toggle("d-none", !visible);
-
-      if (visible) visibleRows++;
-    });
-
-    if (propuestas.length > 0) {
-      if (visibleRows === 0) {
-        showEmptyState("No hay propuestas que coincidan con los filtros.");
-      } else {
-        emptyState?.classList.add("d-none");
-      }
-    }
-  }
-
-  function render(data = []) {
-    propuestas = Array.isArray(data) ? data : [];
-
-    tableBody.replaceChildren();
-    updateCount();
-
-    if (!propuestas.length) {
-      showEmptyState("No hay propuestas registradas.");
+      participantesContainer.appendChild(empty);
       return;
     }
 
-    emptyState?.classList.add("d-none");
+    participantes.forEach((participante) => {
+      const nombre = document.createElement("div");
+
+      nombre.className = "small";
+      nombre.textContent =
+        `${participante.nombres ?? ""} ${participante.apellidos ?? ""}`.trim();
+
+      participantesContainer.appendChild(nombre);
+    });
+  };
+
+  const renderPilotoAntecedente = (container, tieneAntecedentePiloto) => {
+    const element = container.querySelector(".propuesta-piloto-antecedente");
+
+    if (!element) return;
+
+    element.className = "propuesta-piloto-antecedente badge";
+
+    if (tieneAntecedentePiloto) {
+      element.classList.add("text-bg-info");
+      element.textContent = "Con piloto";
+    } else {
+      element.classList.add("text-bg-light", "border");
+      element.textContent = "Sin piloto";
+    }
+  };
+
+  const renderVigencia = (container, vigente) => {
+    const element = container.querySelector(".propuesta-vigencia");
+
+    if (!element) return;
+
+    element.className = "propuesta-vigencia badge";
+
+    if (vigente) {
+      element.classList.add("text-bg-success");
+      element.textContent = "Vigente";
+    } else {
+      element.classList.add("text-bg-secondary");
+      element.textContent = "No vigente";
+    }
+  };
+
+  const createPropuestaElement = (propuesta) => {
+    if (!propuestaTemplate) return null;
+
+    const clone = propuestaTemplate.content.cloneNode(true);
+    const propuestaElement = clone.querySelector(".propuesta-item");
+
+    if (!propuestaElement) return null;
+
+    propuestaElement.dataset.propuestaId = propuesta.id;
+
+    setContent(clone, ".propuesta-title", propuesta.titulo);
+    setContent(clone, ".propuesta-id", `ID: ${propuesta.id}`);
+    setContent(clone, ".propuesta-ciclo", propuesta.cicloAcademico);
+
+    renderParticipantes(clone, propuesta.participantes);
+    renderPilotoAntecedente(clone, propuesta.tieneAntecedentePiloto);
+    renderVigencia(clone, propuesta.vigente);
+
+    return clone;
+  };
+
+  const renderEmptyState = (message = "No se encontraron propuestas.") => {
+    if (!emptyStateContainer) return;
+
+    emptyStateContainer.replaceChildren(
+      emptyStateUI.createEmptyState({
+        icon: "bi-file-earmark-text",
+        title: "No se encontraron propuestas",
+        description: message,
+      }),
+    );
+
+    emptyStateContainer.classList.remove("d-none");
+  };
+
+  const updateCount = (count) => {
+    if (!propuestasCount) return;
+
+    propuestasCount.textContent = `${count} ${count === 1 ? "propuesta" : "propuestas"}`;
+  };
+
+  const render = (propuestas = [], emptyMessage) => {
+    if (!propuestasContainer || !Array.isArray(propuestas)) return;
+
+    propuestasContainer.replaceChildren();
+
+    updateCount(propuestas.length);
+
+    if (propuestas.length === 0) {
+      renderEmptyState(
+        emptyMessage ?? "No hay propuestas que coincidan con la búsqueda.",
+      );
+      return;
+    }
+
+    emptyStateContainer?.classList.add("d-none");
 
     const fragment = document.createDocumentFragment();
 
     propuestas.forEach((propuesta) => {
-      fragment.appendChild(createPropuestaRow(propuesta));
+      const element = createPropuestaElement(propuesta);
+
+      if (element) {
+        fragment.appendChild(element);
+      }
     });
 
-    tableBody.appendChild(fragment);
+    propuestasContainer.appendChild(fragment);
+  };
 
-    applyFilters();
-  }
+  const showMessage = (message) => {
+    if (!propuestasContainer) return;
 
-  function showMessage(message) {
-    tableBody.replaceChildren();
+    propuestasContainer.replaceChildren();
 
-    const row = document.createElement("tr");
-    const cell = document.createElement("td");
+    updateCount(0);
 
-    cell.colSpan = 6;
-    cell.className = "text-center py-4 text-muted";
-    cell.textContent = message;
+    if (!emptyStateContainer) return;
 
-    row.appendChild(cell);
-    tableBody.appendChild(row);
+    emptyStateContainer.replaceChildren();
 
-    emptyState?.classList.add("d-none");
+    const messageElement = document.createElement("div");
 
-    propuestasCount && (propuestasCount.textContent = "— propuestas");
-  }
+    messageElement.className = "text-center text-muted py-5";
+    messageElement.textContent = message;
 
-  function clearFilters() {
-    if (searchInput) searchInput.value = "";
-    if (vigenciaFilter) vigenciaFilter.value = "";
+    emptyStateContainer.appendChild(messageElement);
+    emptyStateContainer.classList.remove("d-none");
+  };
 
-    applyFilters();
-  }
+  const initEvents = ({ onEdit, onDelete } = {}) => {
+    if (!propuestasContainer) return;
 
-  searchInput?.addEventListener("input", applyFilters);
-  vigenciaFilter?.addEventListener("change", applyFilters);
-  resetFiltersButton?.addEventListener("click", clearFilters);
+    propuestasContainer.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-action]");
+
+      if (!button || !propuestasContainer.contains(button)) return;
+
+      const propuestaElement = button.closest(".propuesta-item");
+
+      if (!propuestaElement) return;
+
+      const propuestaId = Number(propuestaElement.dataset.propuestaId);
+
+      if (!Number.isInteger(propuestaId) || propuestaId <= 0) return;
+
+      switch (button.dataset.action) {
+        case "edit":
+          onEdit?.(propuestaId);
+          break;
+
+        case "delete":
+          onDelete?.(propuestaId);
+          break;
+      }
+    });
+  };
 
   return {
     render,
     showMessage,
-    clearFilters,
+    initEvents,
   };
 }

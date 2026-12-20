@@ -12,7 +12,7 @@ public class PropuestaConfiguracion
         builder.Property(e => e.CicloAcademicoId)
             .IsRequired();
 
-        builder.Property(e => e.PilotoId)
+        builder.Property(e => e.PilotoAntecedenteId)
             .IsRequired(false);
 
         builder.Property(e => e.FechaRegistro)
@@ -26,7 +26,7 @@ public class PropuestaConfiguracion
 
         builder.HasIndex(e => e.CicloAcademicoId);
 
-        builder.HasIndex(e => e.PilotoId);
+        builder.HasIndex(e => e.PilotoAntecedenteId);
 
         builder.HasOne(e => e.CicloAcademico)
             .WithMany(e => e.Propuestas)
@@ -35,7 +35,7 @@ public class PropuestaConfiguracion
 
         builder.HasOne(e => e.Piloto)
             .WithMany(e => e.PropuestasDerivadas)
-            .HasForeignKey(e => e.PilotoId)
+            .HasForeignKey(e => e.PilotoAntecedenteId)
             .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasMany(e => e.Asignaciones)

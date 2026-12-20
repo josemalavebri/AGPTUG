@@ -41,7 +41,7 @@ public class RevisoresRepository : IRevisoresRepository
                     Cedula = u.Persona.Cedula,
                     NombreCompleto =
                         u.Persona.Nombres + " " + u.Persona.Apellidos,
-                    Correo = u.Persona.Correo
+                    Correo = u.Persona.CorreoPersonal
                 })
                 .ToListAsync();
 
@@ -130,7 +130,7 @@ public class RevisoresRepository : IRevisoresRepository
                     Cedula = u.Persona.Cedula,
                     NombreCompleto =
                         u.Persona.Nombres + " " + u.Persona.Apellidos,
-                    Correo = u.Persona.Correo,
+                    Correo = u.Persona.CorreoPersonal,
                     Telefono = u.Persona.Telefono
                 })
                 .FirstOrDefaultAsync();

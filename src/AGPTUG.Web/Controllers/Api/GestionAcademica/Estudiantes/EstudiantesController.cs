@@ -11,8 +11,7 @@ public class EstudiantesController : BaseApiController
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetAll(
-        [FromQuery] EstudianteQueryDto query)
+    public async Task<IActionResult> GetAll([FromQuery] EstudianteQueryDto query)
     {
         var estudiantes = await _estudianteService.GetAllAsync(query);
 

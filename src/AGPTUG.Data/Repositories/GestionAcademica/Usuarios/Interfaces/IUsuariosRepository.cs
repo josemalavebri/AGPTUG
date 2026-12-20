@@ -1,3 +1,4 @@
+
 namespace AGPTUG.Data.Repositories.GestionAcademica.Usuarios.Interfaces;
 
 public interface IUsuariosRepository

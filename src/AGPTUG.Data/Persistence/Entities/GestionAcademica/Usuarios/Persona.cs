@@ -10,7 +10,7 @@ public class Persona
 
     public string Apellidos { get; set; } = null!;
 
-    public string Correo { get; set; } = null!;
+    public string CorreoPersonal { get; set; } = null!;
 
     public string Telefono { get; set; } = null!;
 
@@ -20,9 +20,7 @@ public class Persona
 
     public int? CarreraId { get; set; }
 
-    public TipoTrabajoTitulacion? TipoTrabajoTitulacion { get; set; } = null!;
-
     public Usuario? Usuario { get; set; }
-
     public Carrera? Carrera { get; set; }
+    public PerfilDocente? PerfilDocente { get; set; }
 }

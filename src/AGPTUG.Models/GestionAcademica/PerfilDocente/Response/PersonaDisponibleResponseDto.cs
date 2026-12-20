@@ -1,6 +1,6 @@
-namespace AGPTUG.Models.GestionAcademica.Usuarios;
+namespace AGPTUG.Models.GestionAcademica.PerfilDocente.Response;
 
-public class UsuarioListResponseDto
+public class PersonaDisponibleResponseDto
 {
     public int Id { get; set; }
 
@@ -12,9 +12,5 @@ public class UsuarioListResponseDto
 
     public string Correo { get; set; } = string.Empty;
 
-    public bool Activo { get; set; }
-
-    public string TipoTrabajoTitulacion { get; set; } = string.Empty;
-
-    public List<string> Roles { get; set; } = [];
+    public bool TienePerfilInactivo { get; set; }
 }

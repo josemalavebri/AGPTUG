@@ -2,7 +2,7 @@ namespace AGPTUG.Data.Repositories.GestionAcademica.Pilotos.Interfaces;
 
 public interface IPilotosRepository
 {
-    Task<List<PilotoListResponseDto>> GetAllAsync();
+    Task<List<PilotoListResponseDto>> GetAllAsync(PilotoQueryDto query);
 
     Task<PilotoDetailResponseDto?> GetDetailAsync(int id);
 

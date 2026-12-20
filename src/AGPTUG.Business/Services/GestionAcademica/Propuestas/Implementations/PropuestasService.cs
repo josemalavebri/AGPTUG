@@ -64,6 +64,17 @@ public class PropuestasService : IPropuestasService
         return updated;
     }
 
+    public async Task<bool> DeleteAsync(int id)
+    {
+        var propuesta = await _propuestaRepository.GetByIdAsync(id);
+
+        _validator.ValidateExists(propuesta);
+
+        var deleted = await _propuestaRepository.DeleteAsync(id);
+
+        return deleted;
+    }
+    
     public async Task<bool> ExistsAsync(int id)
     {
         return await _propuestaRepository.ExistsAsync(id);

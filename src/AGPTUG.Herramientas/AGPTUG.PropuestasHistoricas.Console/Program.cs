@@ -1,5 +1,4 @@
-﻿
-using AGPTUG.Data.PropuestasHistoricas.Configurations;
+﻿using AGPTUG.Data.PropuestasHistoricas.Configurations;
 using AGPTUG.Data.PropuestasHistoricas.Context;
 using AGPTUG.Data.PropuestasHistoricas.Import;
 using Microsoft.EntityFrameworkCore;

@@ -1,5 +1,4 @@
-
-namespace AGPTUG.Models.GestionAcademica.Usuarios;
+namespace AGPTUG.Models.GestionAcademica.Usuarios.Request;
 
 public class UsuarioCreateRequestDto
 {
@@ -13,7 +12,7 @@ public class UsuarioCreateRequestDto
 
     public string? Telefono { get; set; }
 
-    public int TipoTrabajoTitulacionId { get; set; }
+    public int? CarreraId { get; set; }
 
     public string Password { get; set; } = string.Empty;
 

@@ -1,3 +1,4 @@
+
 namespace AGPTUG.Data.Repositories.GestionAcademica.Usuarios.Implementations;
 
 public class UsuariosRepository : IUsuariosRepository
@@ -27,10 +28,15 @@ public class UsuariosRepository : IUsuariosRepository
                     Cedula = u.Persona.Cedula,
                     Nombres = u.Persona.Nombres,
                     Apellidos = u.Persona.Apellidos,
-                    Correo = u.Persona.Correo,
+                    Correo = u.Persona.CorreoPersonal,
                     Activo = u.Activo,
+
                     TipoTrabajoTitulacion =
-                        u.Persona.TipoTrabajoTitulacion.Nombre,
+                        u.Persona.PerfilDocente != null
+                            ? u.Persona.PerfilDocente
+                                .TipoTrabajoTitulacion.Nombre
+                            : string.Empty,
+
                     Roles = u.UsuariosRoles
                         .Where(ur => ur.Activo)
                         .Select(ur => ur.Rol.Nombre)
@@ -51,15 +57,22 @@ public class UsuariosRepository : IUsuariosRepository
                     Cedula = u.Persona.Cedula,
                     Nombres = u.Persona.Nombres,
                     Apellidos = u.Persona.Apellidos,
-                    Correo = u.Persona.Correo,
+                    Correo = u.Persona.CorreoPersonal,
                     Telefono = u.Persona.Telefono,
                     Activo = u.Activo,
+
+                    CarreraId = u.Persona.CarreraId,
+
                     TipoTrabajoTitulacionId =
-                        u.Persona.TipoTrabajoTitulacionId.HasValue
-                            ? u.Persona.TipoTrabajoTitulacionId.Value
+                        u.Persona.PerfilDocente != null
+                            ? u.Persona.PerfilDocente.TipoTrabajoTitulacionId
                             : 0,
+
                     TipoTrabajoTitulacion =
-                        u.Persona.TipoTrabajoTitulacion.Nombre,
+                        u.Persona.PerfilDocente != null
+                            ? u.Persona.PerfilDocente.TipoTrabajoTitulacion.Nombre
+                            : string.Empty,
+
                     Roles = u.UsuariosRoles
                         .Where(ur => ur.Activo)
                         .Select(ur => new UsuarioRolResponseDto
@@ -72,18 +85,20 @@ public class UsuariosRepository : IUsuariosRepository
                 .FirstOrDefaultAsync());
     }
 
+
     public async Task<UsuarioResponseDto?> CreateAsync(
-        UsuarioCreateRequestDto request)
+      UsuarioCreateRequestDto request)
     {
+        var ahora = DateTime.UtcNow;
+
         var persona = new Persona
         {
             Cedula = request.Cedula,
             Nombres = request.Nombres,
             Apellidos = request.Apellidos,
-            Correo = request.Correo,
-            Telefono = request.Telefono,
-            TipoTrabajoTitulacionId =
-                request.TipoTrabajoTitulacionId,
+            CorreoPersonal = request.Correo,
+            Telefono = request.Telefono ?? string.Empty,
+            CarreraId = request.CarreraId,
             Activo = true
         };
 
@@ -91,7 +106,7 @@ public class UsuariosRepository : IUsuariosRepository
         {
             Persona = persona,
             Activo = true,
-            FechaCreacion = DateTime.UtcNow
+            FechaCreacion = ahora
         };
 
         usuario.ContrasenaHash = _passwordHasher.HashPassword(
@@ -104,7 +119,7 @@ public class UsuariosRepository : IUsuariosRepository
             {
                 RolId = rolId,
                 Activo = true,
-                FechaAsignacion = DateTime.UtcNow
+                FechaAsignacion = ahora
             });
         }
 
@@ -117,11 +132,10 @@ public class UsuariosRepository : IUsuariosRepository
             Id = usuario.Id,
             NombreCompleto =
                 $"{persona.Nombres} {persona.Apellidos}",
-            Correo = persona.Correo,
+            Correo = persona.CorreoPersonal,
             Activo = usuario.Activo
         };
     }
-
     public async Task<UsuarioResponseDto?> UpdateAsync(
         int id,
         UsuarioUpdateRequestDto request)
@@ -134,16 +148,23 @@ public class UsuariosRepository : IUsuariosRepository
         if (usuario is null)
             return null;
 
-        usuario.Persona.Nombres = request.Nombres;
-        usuario.Persona.Apellidos = request.Apellidos;
-        usuario.Persona.Correo = request.Correo;
-        usuario.Persona.Telefono = request.Telefono;
-        usuario.Persona.TipoTrabajoTitulacionId =
-            request.TipoTrabajoTitulacionId;
+        var ahora = DateTime.UtcNow;
+        var persona = usuario.Persona;
 
+        // Datos personales
+        persona.Nombres = request.Nombres;
+        persona.Apellidos = request.Apellidos;
+        persona.CorreoPersonal = request.Correo;
+        persona.Telefono = request.Telefono ?? string.Empty;
+
+        // Carrera
+        persona.CarreraId = request.CarreraId;
+
+        // Estado de la cuenta
         usuario.Activo = request.Activo;
-        usuario.Persona.Activo = request.Activo;
+        persona.Activo = request.Activo;
 
+        // Roles solicitados
         var rolesSolicitados = request.RolesIds
             .Distinct()
             .ToHashSet();
@@ -159,7 +180,7 @@ public class UsuariosRepository : IUsuariosRepository
             if (!usuarioRol.Activo && debeEstarActivo)
             {
                 usuarioRol.Activo = true;
-                usuarioRol.FechaAsignacion = DateTime.UtcNow;
+                usuarioRol.FechaAsignacion = ahora;
             }
         }
 
@@ -174,7 +195,7 @@ public class UsuariosRepository : IUsuariosRepository
                 UsuarioId = usuario.Id,
                 RolId = rolId,
                 Activo = true,
-                FechaAsignacion = DateTime.UtcNow
+                FechaAsignacion = ahora
             });
         }
 
@@ -184,8 +205,8 @@ public class UsuariosRepository : IUsuariosRepository
         {
             Id = usuario.Id,
             NombreCompleto =
-                $"{usuario.Persona.Nombres} {usuario.Persona.Apellidos}",
-            Correo = usuario.Persona.Correo,
+                $"{persona.Nombres} {persona.Apellidos}",
+            Correo = persona.CorreoPersonal,
             Activo = usuario.Activo
         };
     }

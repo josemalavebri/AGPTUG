@@ -18,7 +18,8 @@ public class PilotosRepository : IPilotosRepository
     // CONSULTAS PRINCIPALES
     // =========================================================
 
-    public async Task<List<PilotoListResponseDto>> GetAllAsync()
+    public async Task<List<PilotoListResponseDto>> GetAllAsync(
+        PilotoQueryDto query)
     {
         return await _persistenceService.ExecuteAsync(async () =>
         {
@@ -30,8 +31,13 @@ public class PilotosRepository : IPilotosRepository
                 .ThenBy(c => c.Id)
                 .ToListAsync();
 
-            var pilotos = await _context.Pilotos
+            var pilotosQuery = _context.Pilotos
                 .AsNoTracking()
+                .AsQueryable();
+
+            // Búsqueda opcional
+            AplicarBusqueda(pilotosQuery, query);
+            var pilotos = await pilotosQuery
                 .Select(p => new
                 {
                     p.Id,
@@ -77,6 +83,61 @@ public class PilotosRepository : IPilotosRepository
                 .ThenBy(p => p.Titulo)
                 .ToList();
         });
+    }
+
+    private IQueryable<Piloto> AplicarBusqueda(
+        IQueryable<Piloto> pilotosQuery,
+        PilotoQueryDto query)
+    {
+        Console.WriteLine("========== DEPURACIÓN BÚSQUEDA PILOTOS ==========");
+
+        // Verificar DTO
+        Console.WriteLine($"1. Query es null: {query is null}");
+
+        if (query is null)
+            throw new ArgumentNullException(nameof(query));
+
+        Console.WriteLine($"2. Buscar recibido: '{query.Buscar ?? "NULL"}'");
+
+        // Verificar si existe un término de búsqueda
+        if (string.IsNullOrWhiteSpace(query.Buscar))
+        {
+            Console.WriteLine("3. Búsqueda vacía. Se devuelve la consulta original.");
+            return pilotosQuery;
+        }
+
+        // Obtener término
+        var termino = query.Buscar.Trim();
+
+        Console.WriteLine($"4. Término procesado: '{termino}'");
+
+        // Verificar la consulta
+        Console.WriteLine($"5. pilotosQuery es null: {pilotosQuery is null}");
+
+        if (pilotosQuery is null)
+            throw new ArgumentNullException(nameof(pilotosQuery));
+
+        // Verificar navegación VersionPropuesta
+        Console.WriteLine("6. Verificando VersionPropuesta...");
+
+        // Verificar navegación CicloInicio
+        Console.WriteLine("7. Verificando CicloInicio...");
+
+        // Aplicar búsqueda por título
+        Console.WriteLine("8. Aplicando búsqueda por título...");
+
+        pilotosQuery = pilotosQuery.Where(p =>
+            p.VersionPropuesta.Titulo.Contains(termino));
+
+        // Aplicar búsqueda por ciclo
+        Console.WriteLine("9. Aplicando búsqueda por ciclo...");
+
+        pilotosQuery = pilotosQuery.Where(p =>
+            p.CicloInicio.Nombre.Contains(termino));
+
+        Console.WriteLine("10. Búsqueda aplicada correctamente.");
+
+        return pilotosQuery;
     }
 
     public async Task<PilotoDetailResponseDto?> GetDetailAsync(int id)
@@ -165,7 +226,7 @@ public class PilotosRepository : IPilotosRepository
         return await _context.Set<Propuesta>()
             .AsNoTracking()
             .Include(p => p.CicloAcademico)
-            .Where(p => p.PilotoId == pilotoId)
+            .Where(p => p.PilotoAntecedenteId == pilotoId)
             .OrderBy(p => p.CicloAcademico.FechaInicio)
             .ThenBy(p => p.Id)
             .ToListAsync();

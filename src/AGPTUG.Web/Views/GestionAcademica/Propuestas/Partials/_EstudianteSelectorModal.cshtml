@@ -1,0 +1,108 @@
+<div class="modal fade" id="estudianteSelectorModal" tabindex="-1" aria-labelledby="estudianteSelectorModalLabel"
+     aria-hidden="true">
+
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+
+    <div class="modal-content">
+
+      <div class="modal-header">
+
+        <div>
+          <h5 class="modal-title fw-semibold" id="estudianteSelectorModalLabel">
+            Seleccionar estudiante
+          </h5>
+
+          <p class="text-muted small mb-0">
+            Busca por nombres, apellidos, cédula o correo electrónico.
+          </p>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar">
+        </button>
+
+      </div>
+
+      <div class="modal-body">
+
+        <!-- BÚSQUEDA -->
+        <div class="mb-3">
+
+          <label for="buscarEstudiante" class="form-label">
+            Buscar estudiante
+          </label>
+
+          <div class="input-group">
+
+            <span class="input-group-text">
+              <i class="bi bi-search"></i>
+            </span>
+
+            <input type="search" id="buscarEstudiante" class="form-control" placeholder="Nombre, cédula o correo..."
+                   autocomplete="off" maxlength="100" />
+
+            <button type="button" class="btn btn-outline-secondary" id="limpiarBusquedaEstudiante">
+              Limpiar
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- ESTADO DE CARGA -->
+        <div id="estudianteSearchLoading" class="text-center py-4 d-none">
+
+          <div class="spinner-border spinner-border-sm text-primary" role="status">
+          </div>
+
+          <p class="text-muted small mb-0 mt-2">
+            Buscando estudiantes...
+          </p>
+
+        </div>
+
+        <!-- MENSAJE INICIAL -->
+        <div id="estudianteSearchInitial" class="text-center text-muted py-4">
+
+          <i class="bi bi-search fs-3 d-block mb-2"></i>
+
+          <p class="mb-0">
+            Escribe al menos 2 caracteres para buscar.
+          </p>
+
+        </div>
+
+        <!-- RESULTADOS -->
+        <div id="estudianteSearchResults" class="list-group">
+        </div>
+
+        <!-- SIN RESULTADOS -->
+        <div id="estudianteSearchEmpty" class="text-center text-muted py-4 d-none">
+
+          <i class="bi bi-person-x fs-3 d-block mb-2"></i>
+
+          <p class="mb-0">
+            No se encontraron estudiantes.
+          </p>
+
+        </div>
+
+        <!-- ERROR -->
+        <div id="estudianteSearchError" class="alert alert-danger d-none mb-0" role="alert">
+          No fue posible realizar la búsqueda.
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          Cerrar
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

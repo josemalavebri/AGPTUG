@@ -20,9 +20,14 @@ const update = async (id, request) => {
   await apiClient.put(API_ROUTES.propuesta.update(id), request);
 };
 
+const remove = async (id) => {
+  await apiClient.delete(API_ROUTES.propuesta.delete(id));
+};
+
 export default {
   getAll,
   getById,
   create,
   update,
+  delete: remove,
 };

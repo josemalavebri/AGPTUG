@@ -171,7 +171,7 @@ public class RevisionesRepository : IRevisionesRepository
                     Activa = p.Activo,
                     CicloAcademicoId = p.CicloAcademicoId,
                     CicloAcademico = p.CicloAcademico.Nombre,
-                    PilotoId = p.PilotoId,
+                    PilotoId = p.PilotoAntecedenteId,
 
                     Participantes = p.Participaciones
                         .Where(participacion =>

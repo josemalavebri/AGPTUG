@@ -1,0 +1,75 @@
+<div class="modal fade" id="pilotoSelectorModal" tabindex="-1" aria-labelledby="pilotoSelectorModalLabel"
+     aria-hidden="true">
+
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <h5 class="modal-title fw-semibold" id="pilotoSelectorModalLabel">
+            Seleccionar piloto antecedente
+          </h5>
+          <p class="text-muted small mb-0">
+            Busque el piloto que desea asociar a la propuesta.
+          </p>
+        </div>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar">
+        </button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="input-group mb-3">
+          <span class="input-group-text">
+            <i class="bi bi-search"></i>
+          </span>
+
+          <input type="search" id="buscarPiloto" class="form-control"
+                 placeholder="Buscar por título o ciclo de inicio..." autocomplete="off">
+
+          <button type="button" class="btn btn-outline-secondary" id="limpiarBusquedaPiloto"
+                  aria-label="Limpiar búsqueda">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+
+        <div id="pilotoSearchInitial" class="text-center py-4">
+          <i class="bi bi-search fs-3 text-muted"></i>
+          <p class="text-muted mb-0 mt-2">
+            Escriba al menos 2 caracteres para buscar.
+          </p>
+        </div>
+
+        <div id="pilotoSearchLoading" class="text-center py-4 d-none">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Buscando...</span>
+          </div>
+          <p class="text-muted mt-2 mb-0">Buscando pilotos...</p>
+        </div>
+
+        <div id="pilotoSearchEmpty" class="text-center py-4 d-none">
+          <i class="bi bi-inbox fs-3 text-muted"></i>
+          <p class="text-muted mb-0 mt-2">
+            No se encontraron pilotos.
+          </p>
+        </div>
+
+        <div id="pilotoSearchError" class="alert alert-danger d-none">
+          No fue posible realizar la búsqueda. Inténtelo nuevamente.
+        </div>
+
+        <div id="pilotoSearchResults" class="list-group"></div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+          Cancelar
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -45,4 +45,12 @@ public class PropuestasController : BaseApiController
 
         return SuccessNoContent();
     }
+
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        await _propuestaService.DeleteAsync(id);
+
+        return SuccessNoContent();
+    }
 }

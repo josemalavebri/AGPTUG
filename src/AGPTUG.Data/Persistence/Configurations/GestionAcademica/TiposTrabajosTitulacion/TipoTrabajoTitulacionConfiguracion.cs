@@ -20,11 +20,6 @@ public class TipoTrabajoTitulacionConfiguracion
         builder.HasIndex(e => e.Nombre)
             .IsUnique();
 
-        builder.HasMany(e => e.Personas)
-            .WithOne(e => e.TipoTrabajoTitulacion)
-            .HasForeignKey(e => e.TipoTrabajoTitulacionId)
-            .OnDelete(DeleteBehavior.Restrict);
-
         builder.HasData(
             new TipoTrabajoTitulacion
             {

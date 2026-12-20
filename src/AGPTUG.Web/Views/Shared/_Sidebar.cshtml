@@ -63,6 +63,11 @@
 
           @if (puedeAdministrador)
           {
+
+            <a asp-controller="Usuario" asp-action="Index" class="nav-link @Model.ActiveClass("Usuario", "Index")">
+              <span>Usuarios</span>
+            </a>
+            
             <a asp-controller="CicloAcademico" asp-action="Index"
                class="nav-link @Model.ActiveClass("CicloAcademico", "Index")">
               <span>Ciclos académicos</span>
@@ -76,9 +81,7 @@
               <span>Propuestas</span>
             </a>
 
-            <a asp-controller="Usuario" asp-action="Index" class="nav-link @Model.ActiveClass("Usuario", "Index")">
-              <span>Usuarios</span>
-            </a>
+           
           }
 
           @if (puedeCoordinador)

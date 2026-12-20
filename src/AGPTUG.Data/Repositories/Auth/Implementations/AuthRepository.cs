@@ -29,7 +29,7 @@ public class AuthRepository : IAuthRepository
                     u.Activo &&
                     u.Persona.Activo &&
                     (u.Persona.Cedula == identificador ||
-                     u.Persona.Correo == identificador));
+                     u.Persona.CorreoPersonal == identificador));
 
             if (usuario is null)
                 return false;
@@ -53,14 +53,14 @@ public class AuthRepository : IAuthRepository
                     u.Activo &&
                     u.Persona.Activo &&
                     (u.Persona.Cedula == identificador ||
-                     u.Persona.Correo == identificador))
+                     u.Persona.CorreoPersonal == identificador))
                 .Select(u => new AuthUserResponseDto
                 {
                     UsuarioId = u.Id,
                     Cedula = u.Persona.Cedula,
                     Nombres = u.Persona.Nombres,
                     Apellidos = u.Persona.Apellidos,
-                    Correo = u.Persona.Correo,
+                    Correo = u.Persona.CorreoPersonal,
                     Roles = u.UsuariosRoles
                         .Where(ur => ur.Activo)
                         .Select(ur => ur.Rol.Nombre)

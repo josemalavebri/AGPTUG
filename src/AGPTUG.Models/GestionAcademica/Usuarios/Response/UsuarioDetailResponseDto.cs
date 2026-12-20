@@ -1,4 +1,4 @@
-namespace AGPTUG.Models.GestionAcademica.Usuarios;
+namespace AGPTUG.Models.GestionAcademica.Usuarios.Response;
 
 public class UsuarioDetailResponseDto
 {
@@ -15,6 +15,8 @@ public class UsuarioDetailResponseDto
     public string? Telefono { get; set; }
 
     public bool Activo { get; set; }
+
+    public int? CarreraId { get; set; }
 
     public int TipoTrabajoTitulacionId { get; set; }
 

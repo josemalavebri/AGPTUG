@@ -10,3 +10,4 @@ public interface IPersistenceService
         Func<Task<T>> operation,
         CancellationToken cancellationToken = default);
 }
+ 

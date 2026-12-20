@@ -51,9 +51,9 @@ global using AGPTUG.Models.GestionAcademica.Investigaciones.Request;
 global using AGPTUG.Models.GestionAcademica.Pilotos;
 global using AGPTUG.Models.GestionAcademica.Propuestas.Request;
 global using AGPTUG.Models.GestionAcademica.TiposTrabajosTitulacion.Request;
-global using AGPTUG.Models.GestionAcademica.Usuarios;
 global using AGPTUG.Models.RevisionAcademica.Asignaciones.Request;
 global using AGPTUG.Models.RevisionAcademica.Revisiones.Request;
+global using AGPTUG.Models.GestionAcademica.Usuarios.Request;
 
 // AGPTUG - Shared
 global using AGPTUG.Shared.Constants;

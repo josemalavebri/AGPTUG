@@ -1,8 +1,13 @@
-import estudianteService from "../../../services/gestionAcademica/estudiantes/estudianteService.js";
 import propuestaService from "../../../services/gestionAcademica/propuestas/propuestaService.js";
+
 import { createPropuestaFormComponent } from "./propuestaFormComponent.js";
+
 import alertUI from "../../../components/ui/alert.js";
 import { MESSAGES } from "../../../constants/messages.js";
+
+// --------------------------------------------------
+// SUBLÍNEAS
+// --------------------------------------------------
 
 const SUBLINEAS = [
   { id: 1, nombre: "Desarrollo de Software", activo: true },
@@ -13,25 +18,21 @@ const SUBLINEAS = [
   { id: 6, nombre: "Seguridad Informática", activo: true },
 ];
 
-const propuestaForm = createPropuestaFormComponent();
+let propuestaForm = null;
 
-const loadEstudiantes = async () => {
-  const response = await estudianteService.getAll();
+// --------------------------------------------------
+// CARGAR SUBLÍNEAS
+// --------------------------------------------------
 
-  const estudiantes = Array.isArray(response)
-    ? response
-    : (response?.data ?? []);
-
-  propuestaForm.setStudents(
-    estudiantes.filter((estudiante) => estudiante.activo),
-  );
-};
-
-const loadSublineas = () => {
+function loadSublineas() {
   propuestaForm.setSublineas(SUBLINEAS);
-};
+}
 
-const handleSubmit = async () => {
+// --------------------------------------------------
+// REGISTRAR PROPUESTA
+// --------------------------------------------------
+
+async function handleSubmit() {
   if (!propuestaForm.validate()) {
     return;
   }
@@ -53,16 +54,29 @@ const handleSubmit = async () => {
   } finally {
     propuestaForm.setSubmitting(false);
   }
-};
+}
 
-const initEvents = () => {
+// --------------------------------------------------
+// EVENTOS
+// --------------------------------------------------
+
+function initEvents() {
   propuestaForm.form.addEventListener("submit", async (event) => {
     event.preventDefault();
+
     await handleSubmit();
   });
-};
+}
 
-const init = async () => {
+// --------------------------------------------------
+// INICIALIZACIÓN
+// --------------------------------------------------
+
+async function init() {
+  console.log("[CrearPropuesta] Inicializando página...");
+
+  propuestaForm = createPropuestaFormComponent();
+
   if (!propuestaForm) {
     console.error("No se encontró el formulario de propuestas.");
     return;
@@ -73,12 +87,12 @@ const init = async () => {
 
     loadSublineas();
 
-    await loadEstudiantes();
+    console.log("[CrearPropuesta] Formulario inicializado correctamente.");
   } catch (error) {
     console.error("Error al inicializar el formulario:", error);
 
     alertUI.error(error.userMessage ?? MESSAGES.ERROR.LOAD);
   }
-};
+}
 
 export default { init };

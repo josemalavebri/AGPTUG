@@ -40,7 +40,7 @@ public class PropuestasRepository : IPropuestasRepository
             if (query.PilotoId.HasValue)
             {
                 propuestas = propuestas.Where(p =>
-                    p.PilotoId == query.PilotoId.Value);
+                    p.PilotoAntecedenteId == query.PilotoId.Value);
             }
 
             if (query.Vigente.HasValue)
@@ -85,7 +85,7 @@ public class PropuestasRepository : IPropuestasRepository
                     CicloAcademicoId = p.CicloAcademicoId,
                     CicloAcademico = p.CicloAcademico.Nombre,
 
-                    TieneAntecedentePiloto = p.PilotoId.HasValue,
+                    TieneAntecedentePiloto = p.PilotoAntecedenteId.HasValue,
 
                     Vigente = p.CicloAcademico.EstadoCicloId
                         == estadoCicloVigenteId,
@@ -129,7 +129,7 @@ public class PropuestasRepository : IPropuestasRepository
                     Activa = p.Activo,
                     CicloAcademicoId = p.CicloAcademicoId,
                     CicloAcademico = p.CicloAcademico.Nombre,
-                    PilotoId = p.PilotoId,
+                    PilotoId = p.PilotoAntecedenteId,
 
                     Participantes = p.Participaciones
                         .Where(participacion =>
@@ -278,7 +278,7 @@ public class PropuestasRepository : IPropuestasRepository
         {
             CicloAcademicoId = cicloAcademicoId,
 
-            PilotoId = request.EsPiloto
+            PilotoAntecedenteId = request.EsPiloto
                 ? null
                 : request.PilotoId,
 
@@ -299,10 +299,10 @@ public class PropuestasRepository : IPropuestasRepository
     }
 
     private async Task CreatePilotoAsync(
-    Propuesta propuesta,
-    VersionPropuesta version,
-    int cicloAcademicoId,
-    DateTime fechaActual)
+        Propuesta propuesta,
+        VersionPropuesta version,
+        int cicloAcademicoId,
+        DateTime fechaActual)
     {
         var piloto = new Piloto
         {
@@ -311,8 +311,6 @@ public class PropuestasRepository : IPropuestasRepository
             Activo = true,
             FechaCreacion = fechaActual
         };
-
-        propuesta.Piloto = piloto;
 
         _context.Pilotos.Add(piloto);
     }
@@ -331,7 +329,7 @@ public class PropuestasRepository : IPropuestasRepository
                     FechaRegistro = p.FechaRegistro,
                     Activa = p.Activo,
                     CicloAcademicoId = p.CicloAcademicoId,
-                    PilotoId = p.PilotoId,
+                    PilotoId = p.PilotoAntecedenteId,
 
                     NumeroVersionActual = p.Versiones
                         .Where(v => v.EsActual)
@@ -369,11 +367,29 @@ public class PropuestasRepository : IPropuestasRepository
         if (propuesta is null)
             return false;
 
-        propuesta.Activo = request.Activa;
+        propuesta.Activo = true;
 
         await _persistenceService.SaveChangesAsync();
 
         return true;
+    }
+
+    public async Task<bool> DeleteAsync(int id)
+    {
+        return await _persistenceService.ExecuteAsync(async () =>
+        {
+            var propuesta = await _context.Propuestas
+                .FirstOrDefaultAsync(p => p.Id == id);
+
+            if (propuesta is null)
+                return false;
+
+            propuesta.Activo = false;
+
+            await _persistenceService.SaveChangesAsync();
+
+            return true;
+        });
     }
 
     public async Task<bool> ExistsAsync(int id)

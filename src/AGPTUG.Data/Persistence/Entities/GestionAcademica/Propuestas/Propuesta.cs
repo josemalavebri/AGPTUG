@@ -6,7 +6,7 @@ public class Propuesta
 
     public int CicloAcademicoId { get; set; }
 
-    public int? PilotoId { get; set; }
+    public int? PilotoAntecedenteId { get; set; }
 
     public DateTime FechaRegistro { get; set; }
 

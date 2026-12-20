@@ -16,9 +16,9 @@ public class PilotosService : IPilotosService
         _validator = validator;
     }
 
-    public async Task<List<PilotoListResponseDto>> GetAllAsync()
+    public async Task<List<PilotoListResponseDto>> GetAllAsync(PilotoQueryDto query)
     {
-        return await _pilotoRepository.GetAllAsync();
+        return await _pilotoRepository.GetAllAsync(query);
     }
 
     public async Task<PilotoDetailResponseDto?> GetDetailAsync(int id)

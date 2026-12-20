@@ -21,7 +21,7 @@ public class PersonaConfiguracion
             .HasMaxLength(100)
             .IsRequired();
 
-        builder.Property(e => e.Correo)
+        builder.Property(e => e.CorreoPersonal)
             .HasMaxLength(150)
             .IsRequired();
 
@@ -36,7 +36,7 @@ public class PersonaConfiguracion
         builder.HasIndex(e => e.Cedula)
             .IsUnique();
 
-        builder.HasIndex(e => e.Correo)
+        builder.HasIndex(e => e.CorreoPersonal)
             .IsUnique();
 
         builder.HasOne(e => e.Carrera)
@@ -44,9 +44,5 @@ public class PersonaConfiguracion
             .HasForeignKey(e => e.CarreraId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasOne(e => e.TipoTrabajoTitulacion)
-            .WithMany(e => e.Personas)
-            .HasForeignKey(e => e.TipoTrabajoTitulacionId)
-            .OnDelete(DeleteBehavior.Restrict);
     }
 }

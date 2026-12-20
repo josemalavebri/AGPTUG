@@ -29,6 +29,7 @@ export const API_ROUTES = {
     getById: (id) => `/Propuestas/${id}`,
     create: "/Propuestas",
     update: (id) => `/Propuestas/${id}`,
+    delete: (id) => `/Propuestas/${id}`,
   },
   asignacion: {
     getAll: "/Asignaciones",
