@@ -1,4 +1,4 @@
-namespace AGPTUG.Web.Controllers.View.GestionAcademica.Estudiantes;
+namespace AGPTUG.Web.Controllers.View.GestionAcademica;
 
 public class EstudianteController : BaseViewController
 {

@@ -1,4 +1,4 @@
-namespace AGPTUG.Web.Controllers.View.GestionAcademica.CiclosAcademicos;
+namespace AGPTUG.Web.Controllers.View.GestionAcademica;
 
 public class CicloAcademicoController : BaseViewController
 {

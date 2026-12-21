@@ -1,0 +1,90 @@
+@model bool
+
+<input type="hidden" id="perfilDocenteId" />
+
+<div class="row g-3">
+
+  <!-- PERSONA -->
+  <div class="col-md-6">
+
+    <label for="personaSelect" class="form-label">
+      Docente
+    </label>
+
+    <select id="personaSelect" class="form-select" required disabled="@(!Model)">
+      <option value="">Seleccione un docente</option>
+    </select>
+
+    <div class="invalid-feedback"></div>
+
+    @if (!Model)
+    {
+      <small class="text-muted">
+        La Persona asociada al perfil no puede modificarse.
+      </small>
+    }
+
+  </div>
+
+  <!-- TÍTULO ACADÉMICO -->
+  <div class="col-md-6">
+
+    <label for="tituloAcademicoInput" class="form-label">
+      Título académico
+    </label>
+
+    <input type="text" id="tituloAcademicoInput" class="form-control" maxlength="200" required />
+
+    <div class="invalid-feedback"></div>
+
+  </div>
+
+  <!-- ESPECIALIDAD -->
+  <div class="col-md-6">
+
+    <label for="especialidadInput" class="form-label">
+      Especialidad
+    </label>
+
+    <input type="text" id="especialidadInput" class="form-control" maxlength="200" required />
+
+    <div class="invalid-feedback"></div>
+
+  </div>
+
+  <!-- TIPO DE TRABAJO -->
+  <div class="col-md-6">
+
+    <label for="tipoTrabajoSelect" class="form-label">
+      Tipo de trabajo de titulación
+    </label>
+
+    <select id="tipoTrabajoSelect" class="form-select" required>
+
+      <option value="">Seleccione un tipo</option>
+
+    </select>
+
+    <div class="invalid-feedback"></div>
+
+  </div>
+
+  <!-- ÁREAS DE CONOCIMIENTO -->
+  <div class="col-12">
+
+    <label for="areasConocimientoSelect" class="form-label">
+      Áreas de conocimiento
+    </label>
+
+    <select id="areasConocimientoSelect" class="form-select" multiple required>
+    </select>
+
+    <div class="form-text">
+      Puedes seleccionar varias áreas de conocimiento.
+    </div>
+
+    <div class="invalid-feedback"></div>
+
+  </div>
+
+</div>

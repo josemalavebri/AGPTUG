@@ -28,6 +28,16 @@ const pages = {
   pageEditarUsuario: () =>
     import("../pages/gestionAcademica/usuarios/editarUsuarioPage.js"),
 
+  // Perfiles docentes
+  pagePerfilDocente: () =>
+    import("../pages/gestionAcademica/perfilesDocentes/perfilesDocentesPage.js"),
+
+  pageCrearPerfilDocente: () =>
+    import("../pages/gestionAcademica/perfilesDocentes/crearPerfilDocentePage.js"),
+
+  pageEditarPerfilDocente: () =>
+    import("../pages/gestionAcademica/perfilesDocentes/editarPerfilDocentePage.js"),
+
   // Estudiantes
   pageEstudiante: () =>
     import("../pages/gestionAcademica/estudiantes/estudiantesPage.js"),
@@ -39,7 +49,7 @@ const pages = {
     import("../pages/gestionAcademica/propuestas/crearPropuestaPage.js"),
   pageEditarPropuesta: () =>
     import("../pages/gestionAcademica/propuestas/editarPropuestaPage.js"),
-  
+
   // Ciclos académicos
   pageCicloAcademico: () =>
     import("../pages/gestionAcademica/ciclosAcademicos/ciclosAcademicosPage.js"),

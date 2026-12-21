@@ -1,4 +1,4 @@
-namespace AGPTUG.Web.Controllers.View.GestionAcademica.Pilotos;
+namespace AGPTUG.Web.Controllers.View.GestionAcademica;
 
 public class PilotoController : BaseViewController
 {
