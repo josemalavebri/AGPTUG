@@ -48,6 +48,8 @@ global using AGPTUG.Models.GestionAcademica.Investigaciones.Response;
 global using AGPTUG.Models.GestionAcademica.Pilotos;
 global using AGPTUG.Models.GestionAcademica.PerfilDocente.Request;
 global using AGPTUG.Models.GestionAcademica.PerfilDocente.Response;
+global using AGPTUG.Models.GestionAcademica.PerfilUsuario.Request;
+global using AGPTUG.Models.GestionAcademica.PerfilUsuario.Response;
 
 global using AGPTUG.Models.GestionAcademica.Propuestas.Request;
 global using AGPTUG.Models.GestionAcademica.Propuestas.Response;

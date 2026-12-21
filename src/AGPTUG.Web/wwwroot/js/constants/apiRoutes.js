@@ -37,6 +37,13 @@ export const API_ROUTES = {
     delete: (id) => `/PerfilDocente/${id}`,
   },
 
+  // Perfil de usuario
+  perfilUsuario: {
+    getProfile: "/PerfilUsuario",
+    updateProfile: "/PerfilUsuario",
+    updatePassword: "/PerfilUsuario/password",
+  },
+
   // Roles
   rol: {
     getAll: "/roles",

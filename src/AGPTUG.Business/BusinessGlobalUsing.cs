@@ -60,6 +60,8 @@ global using AGPTUG.Models.GestionAcademica.PerfilDocente.Request;
 global using AGPTUG.Models.GestionAcademica.PerfilDocente.Response;
 global using AGPTUG.Models.GestionAcademica.Usuarios.Request;
 global using AGPTUG.Models.GestionAcademica.Usuarios.Response;
+global using AGPTUG.Models.GestionAcademica.PerfilUsuario.Request;
+global using AGPTUG.Models.GestionAcademica.PerfilUsuario.Response;
 
 global using AGPTUG.Models.RevisionAcademica.Asignaciones.Request;
 global using AGPTUG.Models.RevisionAcademica.Asignaciones.Response;

@@ -25,13 +25,17 @@
         @Model.UserRole
       </small>
     </div>
-
+    
     <!-- Avatar de Iniciales -->
-    <div id="currentUserAvatar"
-         class="user-avatar rounded-circle d-flex align-items-center justify-content-center fw-bold text-white shadow-sm"
-         aria-hidden="true">
-      @Model.UserInitials
-    </div>
+    <a href="/PerfilUsuario" class="text-decoration-none" title="Mi perfil" aria-label="Ir a mi perfil">
+
+      <div id="currentUserAvatar"
+           class="user-avatar rounded-circle d-flex align-items-center justify-content-center fw-bold text-white shadow-sm"
+           aria-hidden="true">
+        @Model.UserInitials
+      </div>
+
+    </a>
 
   </div>
 

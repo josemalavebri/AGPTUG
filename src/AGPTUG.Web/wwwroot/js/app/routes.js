@@ -1,3 +1,4 @@
+//  routes.js
 const pages = {
   // ==========================================
   // HUBS
@@ -27,6 +28,10 @@ const pages = {
     import("../pages/gestionAcademica/usuarios/crearUsuarioPage.js"),
   pageEditarUsuario: () =>
     import("../pages/gestionAcademica/usuarios/editarUsuarioPage.js"),
+
+  // Perfil de usuario
+  pagePerfilUsuario: () =>
+    import("../pages/gestionAcademica/perfilUsuario/perfilUsuarioPage.js"),
 
   // Perfiles docentes
   pagePerfilDocente: () =>

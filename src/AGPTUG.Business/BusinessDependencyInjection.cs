@@ -1,3 +1,5 @@
+using AGPTUG.Business.Services.GestionAcademica.PerfilUsuario;
+
 namespace AGPTUG.Business;
 
 public static class BusinessDependencyInjection
@@ -33,6 +35,7 @@ public static class BusinessDependencyInjection
         services.AddScoped<IVersionesPropuestasService, VersionesPropuestasService>();
         services.AddScoped<IPilotosService, PilotosService>();
         services.AddScoped<IPropuestasHistoricasService, PropuestasHistoricasService>();
+        services.AddScoped<IPerfilUsuarioService, PerfilUsuarioService>();
         services.AddScoped<ISimilitudesService, SimilitudesService>();
 
         // ==========================================
