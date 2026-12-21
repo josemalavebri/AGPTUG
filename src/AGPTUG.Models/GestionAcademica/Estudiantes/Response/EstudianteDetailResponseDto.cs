@@ -14,5 +14,9 @@ public class EstudianteDetailResponseDto
 
     public string? Telefono { get; set; }
 
+    public int CarreraId { get; set; }
+
+    public string Carrera { get; set; } = string.Empty;
+
     public bool Activo { get; set; }
 }

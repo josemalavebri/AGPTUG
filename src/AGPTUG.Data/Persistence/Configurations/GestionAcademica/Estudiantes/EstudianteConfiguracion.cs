@@ -37,10 +37,8 @@ public class EstudianteConfiguracion
         builder.HasIndex(e => e.Cedula)
             .IsUnique();
 
-        builder.HasOne(e => e.TipoTrabajoTitulacion)
-            .WithMany(e => e.Estudiantes)
-            .HasForeignKey(e => e.TipoTrabajoTitulacionId)
-            .OnDelete(DeleteBehavior.Restrict);
+        builder.Property(e => e.CarreraId)
+            .IsRequired();
 
         builder.HasOne(e => e.Carrera)
             .WithMany(e => e.Estudiantes)

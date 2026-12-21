@@ -4,8 +4,12 @@ const form = document.querySelector("#perfilDocenteForm");
 
 const perfilDocenteIdInput = document.querySelector("#perfilDocenteId");
 const personaSelect = document.querySelector("#personaSelect");
-const tituloAcademicoInput = document.querySelector("#tituloAcademicoInput");
-const especialidadInput = document.querySelector("#especialidadInput");
+const tituloTercerNivelInput = document.querySelector(
+  "#tituloTercerNivelInput",
+);
+const tituloCuartoNivelInput = document.querySelector(
+  "#tituloCuartoNivelInput",
+);
 const tipoTrabajoSelect = document.querySelector("#tipoTrabajoSelect");
 const areasConocimientoSelect = document.querySelector(
   "#areasConocimientoSelect",
@@ -15,6 +19,10 @@ const saveButton = document.querySelector("#savePerfilDocenteButton");
 const defaultButtonHtml = saveButton?.innerHTML;
 
 let personasDisponibles = [];
+
+// ======================================================
+// VALIDACIONES
+// ======================================================
 
 const setFieldValidation = (input, error) => {
   if (!input) return;
@@ -50,10 +58,6 @@ const validateField = (input, validate) => {
   return !error;
 };
 
-// ======================================================
-// VALIDACIONES
-// ======================================================
-
 const validationRules = {
   persona: {
     input: personaSelect,
@@ -63,26 +67,13 @@ const validationRules = {
         : "Debe seleccionar una persona.",
   },
 
-  tituloAcademico: {
-    input: tituloAcademicoInput,
+  tituloTercerNivel: {
+    input: tituloTercerNivelInput,
     validate: (value) => {
-      if (!value) return "El título académico es obligatorio.";
+      if (!value) return "El título de tercer nivel es obligatorio.";
 
       if (value.length > 200) {
-        return "El título académico no puede superar los 200 caracteres.";
-      }
-
-      return null;
-    },
-  },
-
-  especialidad: {
-    input: especialidadInput,
-    validate: (value) => {
-      if (!value) return "La especialidad es obligatoria.";
-
-      if (value.length > 200) {
-        return "La especialidad no puede superar los 200 caracteres.";
+        return "El título de tercer nivel no puede superar los 200 caracteres.";
       }
 
       return null;
@@ -97,6 +88,10 @@ const validationRules = {
         : "Debe seleccionar un tipo de trabajo de titulación.",
   },
 };
+
+// ======================================================
+// ÁREAS DE CONOCIMIENTO
+// ======================================================
 
 const getSelectedAreaIds = () =>
   Array.from(areasConocimientoSelect?.selectedOptions ?? []).map((option) =>
@@ -227,8 +222,8 @@ const loadCatalogs = async ({ personas = false } = {}) => {
 
 const getData = () => ({
   personaId: Number(personaSelect.value),
-  tituloAcademico: tituloAcademicoInput.value.trim(),
-  especialidad: especialidadInput.value.trim(),
+  tituloTercerNivel: tituloTercerNivelInput.value.trim(),
+  tituloCuartoNivel: tituloCuartoNivelInput.value.trim() || null,
   tipoTrabajoTitulacionId: Number(tipoTrabajoSelect.value),
   areasConocimientoIds: getSelectedAreaIds(),
 });
@@ -244,12 +239,12 @@ const setData = (perfil) => {
     perfilDocenteIdInput.value = perfil.id ?? "";
   }
 
-  if (tituloAcademicoInput) {
-    tituloAcademicoInput.value = perfil.tituloAcademico ?? "";
+  if (tituloTercerNivelInput) {
+    tituloTercerNivelInput.value = perfil.tituloTercerNivel ?? "";
   }
 
-  if (especialidadInput) {
-    especialidadInput.value = perfil.especialidad ?? "";
+  if (tituloCuartoNivelInput) {
+    tituloCuartoNivelInput.value = perfil.tituloCuartoNivel ?? "";
   }
 
   if (tipoTrabajoSelect) {
@@ -257,12 +252,10 @@ const setData = (perfil) => {
   }
 
   renderAreasConocimiento(
-    perfil.areasConocimientoIds?.length
-      ? Array.from(areasConocimientoSelect.options).map((option) => ({
-          id: Number(option.value),
-          nombre: option.textContent,
-        }))
-      : [],
+    Array.from(areasConocimientoSelect.options).map((option) => ({
+      id: Number(option.value),
+      nombre: option.textContent,
+    })),
     perfil.areasConocimientoIds ?? [],
   );
 

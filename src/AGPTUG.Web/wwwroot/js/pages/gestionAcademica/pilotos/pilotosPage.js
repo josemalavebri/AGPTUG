@@ -27,7 +27,7 @@ const handleDetail = async (id) => {
     pilotoDetail.open(piloto);
   } catch (error) {
     console.error(error);
-    alertUI.error("No fue posible cargar el detalle del piloto.");
+    await alertUI.error("No fue posible cargar el detalle del piloto.");
   }
 };
 
@@ -47,7 +47,7 @@ const init = async () => {
     await loadPilotos();
   } catch (error) {
     console.error(error);
-    alertUI.error("No fue posible cargar los pilotos.");
+    await alertUI.error("No fue posible cargar los pilotos.");
   }
 };
 

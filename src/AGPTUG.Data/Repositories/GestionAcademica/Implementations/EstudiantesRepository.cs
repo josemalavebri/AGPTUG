@@ -36,7 +36,8 @@ public class EstudiantesRepository : IEstudiantesRepository
                     e.Cedula.Contains(termino) ||
                     e.Nombres.Contains(termino) ||
                     e.Apellidos.Contains(termino) ||
-                    e.Correo.Contains(termino));
+                    e.Correo.Contains(termino) ||
+                    e.Carrera.Nombre.Contains(termino));
             }
 
             return await consulta
@@ -50,6 +51,8 @@ public class EstudiantesRepository : IEstudiantesRepository
                     Apellidos = e.Apellidos,
                     Telefono = e.Telefono ?? string.Empty,
                     Correo = e.Correo,
+                    CarreraId = e.CarreraId,
+                    Carrera = e.Carrera.Nombre,
                     Activo = e.Activo
                 })
                 .ToListAsync();
@@ -70,6 +73,8 @@ public class EstudiantesRepository : IEstudiantesRepository
                     Apellidos = e.Apellidos,
                     Correo = e.Correo,
                     Telefono = e.Telefono,
+                    CarreraId = e.CarreraId,
+                    Carrera = e.Carrera.Nombre,
                     Activo = e.Activo
                 })
                 .FirstOrDefaultAsync());
@@ -88,13 +93,14 @@ public class EstudiantesRepository : IEstudiantesRepository
                     Cedula = e.Cedula,
                     Nombres = e.Nombres,
                     Apellidos = e.Apellidos,
-                    Correo = e.Correo
+                    Correo = e.Correo,
+                    CarreraId = e.CarreraId,
+                    Carrera = e.Carrera.Nombre
                 })
                 .FirstOrDefaultAsync());
     }
 
-    public async Task<EstudianteResponseDto?> CreateAsync(
-        EstudianteCreateRequestDto request)
+    public async Task<EstudianteResponseDto?> CreateAsync(EstudianteCreateRequestDto request)
     {
         var estudiante = new Estudiante
         {
@@ -103,6 +109,7 @@ public class EstudiantesRepository : IEstudiantesRepository
             Apellidos = request.Apellidos,
             Correo = request.Correo,
             Telefono = request.Telefono,
+            CarreraId = request.CarreraId,
             Activo = true
         };
 
@@ -116,7 +123,9 @@ public class EstudiantesRepository : IEstudiantesRepository
             Cedula = estudiante.Cedula,
             Nombres = estudiante.Nombres,
             Apellidos = estudiante.Apellidos,
-            Correo = estudiante.Correo
+            Correo = estudiante.Correo,
+            Telefono = estudiante.Telefono,
+            CarreraId = estudiante.CarreraId
         };
     }
 
@@ -134,6 +143,8 @@ public class EstudiantesRepository : IEstudiantesRepository
         estudiante.Apellidos = request.Apellidos;
         estudiante.Correo = request.Correo;
         estudiante.Telefono = request.Telefono;
+        estudiante.Cedula = request.Cedula;
+        estudiante.CarreraId = request.CarreraId;
         estudiante.Activo = request.Activo;
 
         await _persistenceService.SaveChangesAsync();
@@ -144,7 +155,9 @@ public class EstudiantesRepository : IEstudiantesRepository
             Cedula = estudiante.Cedula,
             Nombres = estudiante.Nombres,
             Apellidos = estudiante.Apellidos,
-            Correo = estudiante.Correo
+            Correo = estudiante.Correo,
+            Telefono = estudiante.Telefono,
+            CarreraId = estudiante.CarreraId
         };
     }
 

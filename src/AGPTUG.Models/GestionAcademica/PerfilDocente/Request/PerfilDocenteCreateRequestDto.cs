@@ -4,9 +4,9 @@ public class PerfilDocenteCreateRequestDto
 {
     public int PersonaId { get; set; }
 
-    public string TituloAcademico { get; set; } = string.Empty;
+    public string TituloTercerNivel { get; set; } = string.Empty;
 
-    public string Especialidad { get; set; } = string.Empty;
+    public string? TituloCuartoNivel { get; set; }
 
     public int TipoTrabajoTitulacionId { get; set; }
 

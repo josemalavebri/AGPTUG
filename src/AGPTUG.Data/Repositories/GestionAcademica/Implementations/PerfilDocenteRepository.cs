@@ -26,8 +26,8 @@ public class PerfilDocenteRepository : IPerfilDocenteRepository
                     Cedula = p.Persona.Cedula,
                     Nombres = p.Persona.Nombres,
                     Apellidos = p.Persona.Apellidos,
-                    TituloAcademico = p.TituloAcademico,
-                    Especialidad = p.Especialidad,
+                    TituloTercerNivel = p.TituloTercerNivel,
+                    TituloCuartoNivel = p.TituloCuartoNivel,
                     TipoTrabajoTitulacion =
                         p.TipoTrabajoTitulacion.Nombre
                 })
@@ -50,8 +50,10 @@ public class PerfilDocenteRepository : IPerfilDocenteRepository
                     Nombres = p.Persona.Nombres,
                     Apellidos = p.Persona.Apellidos,
                     Correo = p.Persona.CorreoPersonal,
-                    TituloAcademico = p.TituloAcademico,
-                    Especialidad = p.Especialidad,
+
+                    TituloTercerNivel = p.TituloTercerNivel,
+                    TituloCuartoNivel = p.TituloCuartoNivel,
+
                     TipoTrabajoTitulacionId = p.TipoTrabajoTitulacionId,
                     TipoTrabajoTitulacion =
                         p.TipoTrabajoTitulacion.Nombre,
@@ -105,12 +107,12 @@ public class PerfilDocenteRepository : IPerfilDocenteRepository
         return await _persistenceService.ExecuteInTransactionAsync(async () =>
         {
             // Verificar que la Persona exista y esté activa.
-            var personaExiste = await _context.Personas
-                .AnyAsync(p =>
+            var persona = await _context.Personas
+                .FirstOrDefaultAsync(p =>
                     p.Id == request.PersonaId &&
                     p.Activo);
 
-            if (!personaExiste)
+            if (persona is null)
                 return null;
 
             // Buscar también perfiles inactivos.
@@ -149,10 +151,12 @@ public class PerfilDocenteRepository : IPerfilDocenteRepository
                 // Reactivar el perfil existente.
                 perfil = perfilExistente;
 
-                perfil.TituloAcademico = request.TituloAcademico;
-                perfil.Especialidad = request.Especialidad;
+                perfil.TituloTercerNivel = request.TituloTercerNivel;
+                perfil.TituloCuartoNivel = request.TituloCuartoNivel;
+
                 perfil.TipoTrabajoTitulacionId =
                     request.TipoTrabajoTitulacionId;
+
                 perfil.Activo = true;
 
                 perfil.AreasConocimiento.Clear();
@@ -163,10 +167,13 @@ public class PerfilDocenteRepository : IPerfilDocenteRepository
                 perfil = new PerfilDocente
                 {
                     PersonaId = request.PersonaId,
-                    TituloAcademico = request.TituloAcademico,
-                    Especialidad = request.Especialidad,
+
+                    TituloTercerNivel = request.TituloTercerNivel,
+                    TituloCuartoNivel = request.TituloCuartoNivel,
+
                     TipoTrabajoTitulacionId =
                         request.TipoTrabajoTitulacionId,
+
                     Activo = true
                 };
 
@@ -189,7 +196,7 @@ public class PerfilDocenteRepository : IPerfilDocenteRepository
             {
                 Id = perfil.Id,
                 NombreCompleto =
-                    $"{perfilExistente?.Persona?.Nombres ?? await ObtenerNombreCompletoPersonaAsync(request.PersonaId)}",
+                    $"{persona.Nombres} {persona.Apellidos}",
                 Activo = perfil.Activo
             };
         });
@@ -209,12 +216,14 @@ public class PerfilDocenteRepository : IPerfilDocenteRepository
             if (perfil is null)
                 return null;
 
+            // Validar tipo de trabajo de titulación.
             var tipoValido = await _context.TiposTrabajosTitulacion
                 .AnyAsync(t => t.Id == request.TipoTrabajoTitulacionId);
 
             if (!tipoValido)
                 return null;
 
+            // Validar áreas de conocimiento.
             var areasIds = request.AreasConocimientoIds
                 .Distinct()
                 .ToList();
@@ -225,8 +234,9 @@ public class PerfilDocenteRepository : IPerfilDocenteRepository
             if (areasValidas != areasIds.Count)
                 return null;
 
-            perfil.TituloAcademico = request.TituloAcademico;
-            perfil.Especialidad = request.Especialidad;
+            perfil.TituloTercerNivel = request.TituloTercerNivel;
+            perfil.TituloCuartoNivel = request.TituloCuartoNivel;
+
             perfil.TipoTrabajoTitulacionId =
                 request.TipoTrabajoTitulacionId;
 
@@ -280,13 +290,5 @@ public class PerfilDocenteRepository : IPerfilDocenteRepository
             return await _context.PerfilesDocentes
                 .AnyAsync(p => p.Id == id);
         });
-    }
-
-    private async Task<string> ObtenerNombreCompletoPersonaAsync(int personaId)
-    {
-        return await _context.Personas
-            .Where(p => p.Id == personaId)
-            .Select(p => $"{p.Nombres} {p.Apellidos}")
-            .FirstOrDefaultAsync() ?? string.Empty;
     }
 }

@@ -12,9 +12,9 @@ public class PerfilDocenteListResponseDto
 
     public string Apellidos { get; set; } = string.Empty;
 
-    public string TituloAcademico { get; set; } = string.Empty;
+    public string TituloTercerNivel { get; set; } = string.Empty;
 
-    public string Especialidad { get; set; } = string.Empty;
+    public string? TituloCuartoNivel { get; set; }
 
     public string TipoTrabajoTitulacion { get; set; } = string.Empty;
 }

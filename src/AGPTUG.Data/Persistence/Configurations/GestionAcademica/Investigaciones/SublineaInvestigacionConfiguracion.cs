@@ -33,5 +33,50 @@ public class SublineaInvestigacionConfiguracion
             .WithMany(e => e.Sublineas)
             .HasForeignKey(e => e.LineaInvestigacionId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasData(
+            new SublineaInvestigacion
+            {
+                Id = 1,
+                Nombre = "Desarrollo de Software",
+                LineaInvestigacionId = 1,
+                Activo = true
+            },
+            new SublineaInvestigacion
+            {
+                Id = 2,
+                Nombre = "Inteligencia Artificial",
+                LineaInvestigacionId = 2,
+                Activo = true
+            },
+            new SublineaInvestigacion
+            {
+                Id = 3,
+                Nombre = "Bases de Datos",
+                LineaInvestigacionId = 1,
+                Activo = true
+            },
+            new SublineaInvestigacion
+            {
+                Id = 4,
+                Nombre = "Redes y Telecomunicaciones",
+                LineaInvestigacionId = 1,
+                Activo = true
+            },
+            new SublineaInvestigacion
+            {
+                Id = 5,
+                Nombre = "Ingeniería de Software",
+                LineaInvestigacionId = 1,
+                Activo = true
+            },
+            new SublineaInvestigacion
+            {
+                Id = 6,
+                Nombre = "Seguridad Informática",
+                LineaInvestigacionId = 1,
+                Activo = true
+            }
+        );
     }
 }

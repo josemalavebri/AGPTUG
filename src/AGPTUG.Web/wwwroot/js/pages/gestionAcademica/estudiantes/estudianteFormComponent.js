@@ -8,6 +8,7 @@ export function createEstudianteFormComponent() {
     cedula: document.querySelector("#estudianteCedula"),
     nombres: document.querySelector("#estudianteNombres"),
     apellidos: document.querySelector("#estudianteApellidos"),
+    carrera: document.querySelector("#estudianteCarrera"),
     correo: document.querySelector("#estudianteCorreo"),
     telefono: document.querySelector("#estudianteTelefono"),
   };
@@ -18,14 +19,33 @@ export function createEstudianteFormComponent() {
   function reset() {
     form.reset();
     form.classList.remove("was-validated");
+
     fields.id.value = "";
+
     setSubmitting(false);
+  }
+
+  function setCarreras(carreras) {
+    fields.carrera.innerHTML = `
+      <option value="">Selecciona una carrera</option>
+    `;
+
+    carreras.forEach((carrera) => {
+      const option = document.createElement("option");
+
+      option.value = carrera.id;
+      option.textContent = carrera.nombre;
+
+      fields.carrera.appendChild(option);
+    });
   }
 
   function openCreate() {
     reset();
+
     title.textContent = "Nuevo estudiante";
     saveButton.textContent = "Guardar estudiante";
+
     modal.show();
   }
 
@@ -39,8 +59,9 @@ export function createEstudianteFormComponent() {
     fields.cedula.value = estudiante.cedula;
     fields.nombres.value = estudiante.nombres;
     fields.apellidos.value = estudiante.apellidos;
+    fields.carrera.value = estudiante.carreraId;
     fields.correo.value = estudiante.correo;
-    fields.telefono.value = estudiante.telefono;
+    fields.telefono.value = estudiante.telefono ?? "";
 
     modal.show();
   }
@@ -50,6 +71,7 @@ export function createEstudianteFormComponent() {
       cedula: fields.cedula.value.trim(),
       nombres: fields.nombres.value.trim(),
       apellidos: fields.apellidos.value.trim(),
+      carreraId: Number(fields.carrera.value),
       correo: fields.correo.value.trim(),
       telefono: fields.telefono.value.trim(),
     };
@@ -61,11 +83,13 @@ export function createEstudianteFormComponent() {
 
   function validate() {
     form.classList.add("was-validated");
+
     return form.checkValidity();
   }
 
   function setSubmitting(isSubmitting) {
     saveButton.disabled = isSubmitting;
+
     saveButton.innerHTML = isSubmitting
       ? '<span class="spinner-border spinner-border-sm me-2"></span>Guardando...'
       : getId()
@@ -87,6 +111,7 @@ export function createEstudianteFormComponent() {
     getId,
     validate,
     setSubmitting,
+    setCarreras,
     close,
   };
 }

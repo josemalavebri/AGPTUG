@@ -25,13 +25,13 @@ public static class WebDependencyInjection
         //services.AddValidatorsFromAssemblyContaining<ValidatorUsuarioCreateRequest>();
         return services;
     }
+
     private static IServiceCollection AddWebSignalR(this IServiceCollection services)
     {
         services.AddSignalR();
         //services.AddValidatorsFromAssemblyContaining<ValidatorUsuarioCreateRequest>();
         return services;
     }
-
 
     private static IServiceCollection AddWebInfrastructure(this IServiceCollection services)
     {

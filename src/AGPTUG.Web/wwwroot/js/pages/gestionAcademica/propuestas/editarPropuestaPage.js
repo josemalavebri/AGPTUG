@@ -117,7 +117,7 @@ async function handleSubmit() {
   } catch (error) {
     console.error("Error al actualizar la propuesta:", error);
 
-    alertUI.error(error.userMessage ?? MESSAGES.ERROR.UPDATE);
+    await alertUI.error(error.userMessage ?? MESSAGES.ERROR.UPDATE);
   } finally {
     propuestaForm.setSubmitting(false);
   }
@@ -135,7 +135,7 @@ async function init() {
   if (!propuestaForm) return;
 
   if (!Number.isInteger(propuestaId) || propuestaId <= 0) {
-    alertUI.error("El identificador de la propuesta no es válido.");
+    await alertUI.error("El identificador de la propuesta no es válido.");
     return;
   }
 
@@ -150,7 +150,7 @@ async function init() {
   } catch (error) {
     console.error("Error al inicializar la edición:", error);
 
-    alertUI.error(error.userMessage ?? MESSAGES.ERROR.LOAD);
+    await alertUI.error(error.userMessage ?? MESSAGES.ERROR.LOAD);
   }
 }
 

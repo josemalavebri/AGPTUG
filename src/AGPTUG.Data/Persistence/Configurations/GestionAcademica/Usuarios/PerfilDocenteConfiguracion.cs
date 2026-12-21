@@ -8,11 +8,11 @@ public class PerfilDocenteConfiguracion : IEntityTypeConfiguration<PerfilDocente
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.TituloAcademico)
+        builder.Property(x => x.TituloTercerNivel)
             .IsRequired()
             .HasMaxLength(200);
 
-        builder.Property(x => x.Especialidad)
+        builder.Property(x => x.TituloCuartoNivel)
             .IsRequired()
             .HasMaxLength(200);
 

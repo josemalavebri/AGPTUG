@@ -53,7 +53,7 @@ export default {
       } catch (error) {
         console.error("Error al cargar las propuestas:", error);
 
-        alertUI.error(
+        await alertUI.error(
           "No fue posible cargar la información de las propuestas.",
         );
       }
@@ -102,7 +102,7 @@ export default {
       } catch (error) {
         console.error("Error al asignar la propuesta:", error);
 
-        alertUI.error(error.message || "No fue posible asignar la propuesta.");
+        await alertUI.error(error.message || "No fue posible asignar la propuesta.");
       } finally {
         confirmAssignmentButton.disabled = false;
         confirmAssignmentButton.textContent = "Confirmar";

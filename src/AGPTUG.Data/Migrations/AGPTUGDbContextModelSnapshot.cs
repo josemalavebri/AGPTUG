@@ -177,17 +177,12 @@ namespace AGPTUG.Data.Migrations
                         .HasMaxLength(15)
                         .HasColumnType("nvarchar(15)");
 
-                    b.Property<int>("TipoTrabajoTitulacionId")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
 
                     b.HasIndex("CarreraId");
 
                     b.HasIndex("Cedula")
                         .IsUnique();
-
-                    b.HasIndex("TipoTrabajoTitulacionId");
 
                     b.ToTable("Estudiantes", (string)null);
                 });
@@ -219,6 +214,20 @@ namespace AGPTUG.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("LineasInvestigacion", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Activo = true,
+                            Nombre = "Desarrollo"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Activo = true,
+                            Nombre = "Investigación"
+                        });
                 });
 
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Investigaciones.SublineaInvestigacion", b =>
@@ -251,6 +260,50 @@ namespace AGPTUG.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("SublineasInvestigacion", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Activo = true,
+                            LineaInvestigacionId = 1,
+                            Nombre = "Desarrollo de Software"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Activo = true,
+                            LineaInvestigacionId = 2,
+                            Nombre = "Inteligencia Artificial"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Activo = true,
+                            LineaInvestigacionId = 1,
+                            Nombre = "Bases de Datos"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Activo = true,
+                            LineaInvestigacionId = 1,
+                            Nombre = "Redes y Telecomunicaciones"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Activo = true,
+                            LineaInvestigacionId = 1,
+                            Nombre = "Ingeniería de Software"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Activo = true,
+                            LineaInvestigacionId = 1,
+                            Nombre = "Seguridad Informática"
+                        });
                 });
 
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Pilotos.Piloto", b =>
@@ -549,18 +602,18 @@ namespace AGPTUG.Data.Migrations
                         .HasColumnType("bit")
                         .HasDefaultValue(true);
 
-                    b.Property<string>("Especialidad")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
                     b.Property<int>("PersonaId")
                         .HasColumnType("int");
 
                     b.Property<int>("TipoTrabajoTitulacionId")
                         .HasColumnType("int");
 
-                    b.Property<string>("TituloAcademico")
+                    b.Property<string>("TituloCuartoNivel")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("TituloTercerNivel")
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
@@ -990,15 +1043,7 @@ namespace AGPTUG.Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.TiposTrabajosTitulacion.TipoTrabajoTitulacion", "TipoTrabajoTitulacion")
-                        .WithMany("Estudiantes")
-                        .HasForeignKey("TipoTrabajoTitulacionId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
                     b.Navigation("Carrera");
-
-                    b.Navigation("TipoTrabajoTitulacion");
                 });
 
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Investigaciones.SublineaInvestigacion", b =>
@@ -1310,8 +1355,6 @@ namespace AGPTUG.Data.Migrations
 
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.TiposTrabajosTitulacion.TipoTrabajoTitulacion", b =>
                 {
-                    b.Navigation("Estudiantes");
-
                     b.Navigation("Personas");
                 });
 

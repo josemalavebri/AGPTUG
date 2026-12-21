@@ -14,8 +14,8 @@ const filterPerfilesDocentes = (perfiles = []) => {
     const nombres = perfil.nombres?.toLowerCase() ?? "";
     const apellidos = perfil.apellidos?.toLowerCase() ?? "";
     const cedula = perfil.cedula?.toLowerCase() ?? "";
-    const titulo = perfil.tituloAcademico?.toLowerCase() ?? "";
-    const especialidad = perfil.especialidad?.toLowerCase() ?? "";
+    const tituloTercerNivel = perfil.tituloTercerNivel?.toLowerCase() ?? "";
+    const tituloCuartoNivel = perfil.tituloCuartoNivel?.toLowerCase() ?? "";
     const tipoTrabajo = perfil.tipoTrabajoTitulacion?.toLowerCase() ?? "";
 
     return (
@@ -23,8 +23,8 @@ const filterPerfilesDocentes = (perfiles = []) => {
       apellidos.includes(search) ||
       `${nombres} ${apellidos}`.includes(search) ||
       cedula.includes(search) ||
-      titulo.includes(search) ||
-      especialidad.includes(search) ||
+      tituloTercerNivel.includes(search) ||
+      tituloCuartoNivel.includes(search) ||
       tipoTrabajo.includes(search)
     );
   });

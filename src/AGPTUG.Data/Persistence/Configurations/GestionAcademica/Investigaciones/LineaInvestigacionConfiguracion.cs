@@ -27,5 +27,20 @@ public class LineaInvestigacionConfiguracion
             .WithOne(e => e.LineaInvestigacion)
             .HasForeignKey(e => e.LineaInvestigacionId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasData(
+            new LineaInvestigacion
+            {
+                Id = 1,
+                Nombre = "Desarrollo",
+                Activo = true
+            },
+            new LineaInvestigacion
+            {
+                Id = 2,
+                Nombre = "Investigación",
+                Activo = true
+            }
+        );
     }
 }

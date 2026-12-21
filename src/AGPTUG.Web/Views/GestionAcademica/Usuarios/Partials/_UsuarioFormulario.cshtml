@@ -35,11 +35,9 @@
   </div>
 
   <div class="col-md-6">
-    <label for="carreraSelect" class="form-label">
-      Carrera
-    </label>
-    <select id="carreraSelect" class="form-select">
-      <option value="">Sin carrera asignada</option>
+    <label for="carreraSelect" class="form-label">Carrera</label>
+    <select id="carreraSelect" class="form-select" required>
+      <option value="">Seleccione una carrera</option>
       <option value="1">Sistemas</option>
       <option value="2">Software</option>
     </select>
@@ -53,7 +51,7 @@
       <input type="password" id="contrasenaInput" class="form-control" autocomplete="new-password" />
       <div class="invalid-feedback"></div>
     </div>
-  }
+  } 
 
   <div class="col-12">
     <label for="rolesSelect" class="form-label">Roles</label>

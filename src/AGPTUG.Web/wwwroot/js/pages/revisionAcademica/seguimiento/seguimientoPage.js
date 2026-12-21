@@ -264,7 +264,7 @@ const loadSeguimiento = async () => {
   } catch (error) {
     console.error("Error al cargar el seguimiento de gestión:", error);
 
-    alertUI.error(MESSAGES.ERROR.GENERIC);
+    await alertUI.error(MESSAGES.ERROR.GENERIC);
   }
 };
 

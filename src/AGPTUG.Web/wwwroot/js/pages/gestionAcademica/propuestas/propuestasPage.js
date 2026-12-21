@@ -79,7 +79,7 @@ async function loadPropuestas() {
 
     propuestaList.showMessage("No fue posible cargar las propuestas.");
 
-    alertUI.error(error.userMessage ?? MESSAGES.ERROR.LOAD);
+    await alertUI.error(error.userMessage ?? MESSAGES.ERROR.LOAD);
   }
 }
 
@@ -104,11 +104,11 @@ async function handleDelete(id) {
 
     renderPropuestas(propuestaFilters.getFilters());
 
-    alertUI.success("Propuesta eliminada correctamente.");
+    await alertUI.success("Propuesta eliminada correctamente.");
   } catch (error) {
     console.error("Error al eliminar propuesta:", error);
 
-    alertUI.error(error.userMessage ?? "No fue posible eliminar la propuesta.");
+    await alertUI.error(error.userMessage ?? "No fue posible eliminar la propuesta.");
   }
 }
 

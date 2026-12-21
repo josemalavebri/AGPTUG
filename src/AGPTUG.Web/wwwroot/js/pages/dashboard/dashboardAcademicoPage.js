@@ -123,7 +123,7 @@ const loadDashboard = async () => {
   } catch (error) {
     console.error("Error al cargar el dashboard académico:", error);
 
-    alertUI.error(MESSAGES.ERROR.GENERIC);
+    await alertUI.error(MESSAGES.ERROR.GENERIC);
   }
 };
 

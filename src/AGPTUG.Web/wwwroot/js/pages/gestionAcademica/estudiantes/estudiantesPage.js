@@ -12,6 +12,13 @@ export default {
     const estudianteList = createEstudianteListComponent();
     const estudianteForm = createEstudianteFormComponent();
 
+    const carreras = [
+      { id: 1, nombre: "Sistemas" },
+      { id: 2, nombre: "Software" },
+    ];
+
+    estudianteForm.setCarreras(carreras);
+
     let estudiantes = [];
 
     // ==========================================
@@ -42,7 +49,7 @@ export default {
         estudianteList.render([]);
         estudianteList.setCount(0);
 
-        alertUI.error(error.message || MESSAGES.ERROR.LOAD);
+        await alertUI.error(error.message || MESSAGES.ERROR.LOAD);
       }
     }
 
@@ -64,11 +71,11 @@ export default {
 
         await loadEstudiantes();
 
-        alertUI.success("Estudiante registrado correctamente.");
+        await alertUI.success("Estudiante registrado correctamente.");
       } catch (error) {
         console.error("Error al registrar estudiante:", error);
 
-        alertUI.error(error.message || MESSAGES.ERROR.CREATE);
+        await alertUI.error(error.message || MESSAGES.ERROR.CREATE);
       } finally {
         estudianteForm.setSubmitting(false);
       }
@@ -83,7 +90,7 @@ export default {
         const estudiante = await estudianteService.getById(id);
 
         if (!estudiante) {
-          alertUI.error("No se encontró el estudiante.");
+          await alertUI.error("No se encontró el estudiante.");
           return;
         }
 
@@ -91,7 +98,7 @@ export default {
       } catch (error) {
         console.error("Error al consultar estudiante:", error);
 
-        alertUI.error(error.message || MESSAGES.ERROR.LOAD);
+        await alertUI.error(error.message || MESSAGES.ERROR.LOAD);
       }
     }
 
@@ -113,11 +120,11 @@ export default {
 
         await loadEstudiantes();
 
-        alertUI.success("Estudiante actualizado correctamente.");
+        await alertUI.success("Estudiante actualizado correctamente.");
       } catch (error) {
         console.error("Error al actualizar estudiante:", error);
 
-        alertUI.error(error.message || MESSAGES.ERROR.UPDATE);
+        await alertUI.error(error.message || MESSAGES.ERROR.UPDATE);
       } finally {
         estudianteForm.setSubmitting(false);
       }
@@ -141,11 +148,11 @@ export default {
 
         await loadEstudiantes();
 
-        alertUI.success("Estudiante eliminado correctamente.");
+        await alertUI.success("Estudiante eliminado correctamente.");
       } catch (error) {
         console.error("Error al eliminar estudiante:", error);
 
-        alertUI.error(error.message || MESSAGES.ERROR.DELETE);
+        await alertUI.error(error.message || MESSAGES.ERROR.DELETE);
       }
     }
 

@@ -44,13 +44,13 @@ async function handleSubmit() {
   try {
     await propuestaService.create(request);
 
-    alertUI.success("Propuesta registrada correctamente.");
+    await alertUI.success("Propuesta registrada correctamente.");
 
     window.location.href = "/Propuesta";
   } catch (error) {
     console.error("Error al registrar propuesta:", error);
 
-    alertUI.error(error.userMessage ?? MESSAGES.ERROR.CREATE);
+    await alertUI.error(error.userMessage ?? MESSAGES.ERROR.CREATE);
   } finally {
     propuestaForm.setSubmitting(false);
   }
@@ -86,12 +86,9 @@ async function init() {
     initEvents();
 
     loadSublineas();
-
-    console.log("[CrearPropuesta] Formulario inicializado correctamente.");
   } catch (error) {
     console.error("Error al inicializar el formulario:", error);
-
-    alertUI.error(error.userMessage ?? MESSAGES.ERROR.LOAD);
+    await alertUI.error(error.userMessage ?? MESSAGES.ERROR.LOAD);
   }
 }
 

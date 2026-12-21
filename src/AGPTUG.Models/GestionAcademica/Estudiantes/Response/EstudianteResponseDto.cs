@@ -10,5 +10,12 @@ public class EstudianteResponseDto
 
     public string Apellidos { get; set; } = string.Empty;
 
+    public string Telefono { get; set; } = string.Empty;
+
     public string Correo { get; set; } = string.Empty;
+
+    public int CarreraId { get; set; }
+
+    public string Carrera { get; set; } = string.Empty;
+
 }

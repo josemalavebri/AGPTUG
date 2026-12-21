@@ -3,6 +3,7 @@ import emptyStateUI from "../../../components/ui/emptyState.js";
 const perfilDocenteContainer = document.querySelector(
   "#perfilDocenteContainer",
 );
+
 const perfilDocenteTemplate = document.querySelector("#perfilDocenteTemplate");
 const emptyStateContainer = document.querySelector("#emptyState");
 
@@ -29,12 +30,27 @@ const createPerfilDocenteElement = (perfil) => {
 
   setContent(clone, ".perfil-docente-name", nombreCompleto);
   setContent(clone, ".perfil-docente-cedula", perfil.cedula);
-  setContent(clone, ".perfil-docente-titulo", perfil.tituloAcademico);
-  setContent(clone, ".perfil-docente-especialidad", perfil.especialidad);
+
+  setContent(
+    clone,
+    ".perfil-docente-titulo-tercer-nivel",
+    perfil.tituloTercerNivel,
+  );
+
+  setContent(
+    clone,
+    ".perfil-docente-titulo-cuarto-nivel",
+    perfil.tituloCuartoNivel || "No registrado",
+  );
+
   setContent(clone, ".perfil-docente-tipo", perfil.tipoTrabajoTitulacion);
 
   return clone;
 };
+
+// ======================================================
+// ESTADO VACÍO
+// ======================================================
 
 const renderEmptyState = () => {
   if (!emptyStateContainer) return;
@@ -49,6 +65,10 @@ const renderEmptyState = () => {
 
   emptyStateContainer.classList.remove("d-none");
 };
+
+// ======================================================
+// RENDERIZAR
+// ======================================================
 
 const renderPerfilesDocentes = (perfiles = []) => {
   if (!perfilDocenteContainer || !Array.isArray(perfiles)) return;
@@ -74,6 +94,10 @@ const renderPerfilesDocentes = (perfiles = []) => {
 
   perfilDocenteContainer.appendChild(fragment);
 };
+
+// ======================================================
+// EVENTOS
+// ======================================================
 
 const initEvents = ({ onEdit, onDelete } = {}) => {
   if (!perfilDocenteContainer) return;
