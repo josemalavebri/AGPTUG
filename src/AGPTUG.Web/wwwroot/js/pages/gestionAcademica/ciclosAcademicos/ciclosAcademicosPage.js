@@ -1,4 +1,4 @@
-import cicloAcademicoService from "../../../services/gestionAcademica/ciclosAcademicos/cicloAcademicoService.js";
+import cicloAcademicoService from "../../../services/gestionAcademica/cicloAcademicoService.js";
 
 import alertUI from "../../../components/ui/alert.js";
 

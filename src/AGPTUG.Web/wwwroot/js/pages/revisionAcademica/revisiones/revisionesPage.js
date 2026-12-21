@@ -1,4 +1,4 @@
-import revisionService from "../../../services/revisionAcademica/revisiones/revisionService.js";
+import revisionService from "../../../services/revisionAcademica/revisionService.js";
 import alertUI from "../../../components/ui/alert.js";
 
 import revisionFilter from "./revisionesFilterComponent.js";

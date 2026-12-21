@@ -1,4 +1,4 @@
-import propuestasHistoricasService from "../../../services/herramientas/propuestasHistoricas/propuestasHistoricasService.js";
+import propuestasHistoricasService from "../../../services/herramientas/propuestasHistoricasService.js";
 import alertUI from "../../../components/ui/alert.js";
 
 import filterComponent from "./propuestasHistoricasFilterComponent.js";

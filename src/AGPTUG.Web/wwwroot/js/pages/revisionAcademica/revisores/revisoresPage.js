@@ -1,4 +1,4 @@
-import revisorService from "../../../services/revisionAcademica/revisores/revisorService.js";
+import revisorService from "../../../services/revisionAcademica/revisorService.js";
 
 import revisorTable from "./revisoresTableComponent.js";
 import revisorSummary from "./revisorSummaryComponent.js";

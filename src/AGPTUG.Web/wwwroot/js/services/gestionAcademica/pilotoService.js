@@ -1,5 +1,5 @@
-import apiClient from "../../../infrastructure/apiClient.js";
-import { API_ROUTES } from "../../../constants/apiRoutes.js";
+import apiClient from "../../infrastructure/apiClient.js";
+import { API_ROUTES } from "../../constants/apiRoutes.js";
 const getAll = async (params = {}) => {
   const response = await apiClient.getParams(
     API_ROUTES.piloto.getAllCoordinacion,

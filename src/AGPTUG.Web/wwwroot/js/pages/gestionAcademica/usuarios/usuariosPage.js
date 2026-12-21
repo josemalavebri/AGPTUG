@@ -1,4 +1,4 @@
-import usuarioService from "../../../services/gestionAcademica/usuarios/usuarioService.js";
+import usuarioService from "../../../services/gestionAcademica/usuarioService.js";
 
 import alertUI from "../../../components/ui/alert.js";
 

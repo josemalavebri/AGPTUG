@@ -1,4 +1,4 @@
-import estudianteService from "../../../services/gestionAcademica/estudiantes/estudianteService.js";
+import estudianteService from "../../../services/gestionAcademica/estudianteService.js";
 
 import { createEstudianteListComponent } from "./estudiantesListComponent.js";
 import { createEstudianteFormComponent } from "./estudianteFormComponent.js";

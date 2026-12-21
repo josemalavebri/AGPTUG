@@ -1,4 +1,4 @@
-import propuestaService from "../../../services/gestionAcademica/propuestas/propuestaService.js";
+import propuestaService from "../../../services/gestionAcademica/propuestaService.js";
 
 import { createPropuestaListComponent } from "./propuestasListComponent.js";
 import { createPropuestaFiltersComponent } from "./propuestaFiltersComponent.js";

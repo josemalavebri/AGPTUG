@@ -1,4 +1,4 @@
-import seguimientoService from "../../../services/revisionAcademica/seguimiento/seguimientoService.js";
+import seguimientoService from "../../../services/revisionAcademica/seguimientoService.js";
 import alertUI from "../../../components/ui/alert.js";
 import { MESSAGES } from "../../../constants/messages.js";
 

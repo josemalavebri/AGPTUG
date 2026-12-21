@@ -1,4 +1,4 @@
-import estudianteService from "../../../services/gestionAcademica/estudiantes/estudianteService.js";
+import estudianteService from "../../../services/gestionAcademica/estudianteService.js";
 
 export function createEstudianteSelectorModalComponent({ onSelect }) {
   const modalElement = document.querySelector("#estudianteSelectorModal");

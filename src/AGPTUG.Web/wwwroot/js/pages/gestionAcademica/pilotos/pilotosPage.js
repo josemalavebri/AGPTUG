@@ -1,4 +1,4 @@
-import pilotoService from "../../../services/gestionAcademica/pilotos/pilotoService.js";
+import pilotoService from "../../../services/gestionAcademica/pilotoService.js";
 import alertUI from "../../../components/ui/alert.js";
 
 import pilotoFilter from "./pilotosFilterComponent.js";

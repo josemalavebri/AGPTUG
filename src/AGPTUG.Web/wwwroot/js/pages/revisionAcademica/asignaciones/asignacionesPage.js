@@ -1,6 +1,6 @@
-import propuestaService from "../../../services/gestionAcademica/propuestas/propuestaService.js";
-import asignacionService from "../../../services/revisionAcademica/asignaciones/asignacionService.js";
-import usuarioService from "../../../services/gestionAcademica/usuarios/usuarioService.js";
+import propuestaService from "../../../services/gestionAcademica/propuestaService.js";
+import asignacionService from "../../../services/revisionAcademica/asignacionService.js";
+import usuarioService from "../../../services/gestionAcademica/usuarioService.js";
 
 import { createAsignacionListComponent } from "./asignacionesListComponent.js";
 import { createAsignacionFormComponent } from "./asignacionFormComponent.js";

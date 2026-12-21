@@ -1,5 +1,5 @@
-import usuarioService from "../../../services/gestionAcademica/usuarios/usuarioService.js";
-import rolService from "../../../services/gestionAcademica/usuarios/rolService.js";
+import usuarioService from "../../../services/gestionAcademica/usuarioService.js";
+import rolService from "../../../services/gestionAcademica/rolService.js";
 
 import usuarioFormulario from "./usuarioFormComponent.js";
 

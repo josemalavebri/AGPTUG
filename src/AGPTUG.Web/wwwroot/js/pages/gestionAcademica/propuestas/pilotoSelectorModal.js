@@ -1,4 +1,4 @@
-import pilotoService from "../../../services/gestionAcademica/pilotos/pilotoService.js";
+import pilotoService from "../../../services/gestionAcademica/pilotoService.js";
 
 export function createPilotoSelectorModalComponent({ onSelect }) {
   const modalElement = document.querySelector("#pilotoSelectorModal");
