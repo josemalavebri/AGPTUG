@@ -1,8 +1,24 @@
 export const API_ROUTES = {
+  // ==========================================
+  // AUTENTICACIÓN
+  // ==========================================
   auth: {
     login: "/auth",
     logout: "/auth/logout",
   },
+
+  // ==========================================
+  // DASHBOARD
+  // ==========================================
+  dashboardAcademico: {
+    getDashboardAcademico: "/DashboardAcademico",
+  },
+
+  // ==========================================
+  // GESTIÓN ACADÉMICA
+  // ==========================================
+
+  // Usuarios
   usuario: {
     getAll: "/usuarios",
     getById: (id) => `/usuarios/${id}`,
@@ -10,6 +26,18 @@ export const API_ROUTES = {
     update: (id) => `/usuarios/${id}`,
     delete: (id) => `/usuarios/${id}`,
   },
+
+  // Perfiles docentes
+  perfilDocente: {
+    getAll: "/PerfilDocente",
+    getById: (id) => `/PerfilDocente/${id}`,
+    getPersonasDisponibles: "/PerfilDocente/personas-disponibles",
+    create: "/PerfilDocente",
+    update: (id) => `/PerfilDocente/${id}`,
+    delete: (id) => `/PerfilDocente/${id}`,
+  },
+
+  // Roles
   rol: {
     getAll: "/roles",
     getById: (id) => `/rol/${id}`,
@@ -17,6 +45,8 @@ export const API_ROUTES = {
     update: (id) => `/rol/${id}`,
     delete: (id) => `/rol/${id}`,
   },
+
+  // Estudiantes
   estudiante: {
     getAll: "/Estudiantes",
     getById: (id) => `/Estudiantes/${id}`,
@@ -24,6 +54,8 @@ export const API_ROUTES = {
     update: (id) => `/Estudiantes/${id}`,
     delete: (id) => `/Estudiantes/${id}`,
   },
+
+  // Propuestas
   propuesta: {
     getAll: "/Propuestas",
     getById: (id) => `/Propuestas/${id}`,
@@ -31,12 +63,8 @@ export const API_ROUTES = {
     update: (id) => `/Propuestas/${id}`,
     delete: (id) => `/Propuestas/${id}`,
   },
-  asignacion: {
-    getAll: "/Asignaciones",
-    getById: (id) => `/Asignaciones/${id}`,
-    create: "/Asignaciones",
-  },
 
+  // Ciclos académicos
   cicloAcademico: {
     getAll: "/CiclosAcademicos",
     getById: (id) => `/CiclosAcademicos/${id}`,
@@ -45,20 +73,31 @@ export const API_ROUTES = {
     update: (id) => `/CiclosAcademicos/${id}`,
     delete: (id) => `/CiclosAcademicos/${id}`,
   },
-  dashboardAcademico: {
-    getDashboardAcademico: "/DashboardAcademico",
-  },
-  seguimiento: {
-    get: "/seguimientos",
-  },
-  revisor: {
-    getAll: "/Revisores",
-    getById: (id) => `/Revisores/${id}`,
-  },
+
+  // Pilotos
   piloto: {
     getAllCoordinacion: "/Pilotos/coordinacion",
     getDetailCoordinacion: (id) => `/Pilotos/coordinacion/${id}`,
   },
+
+  // ==========================================
+  // REVISIÓN ACADÉMICA
+  // ==========================================
+
+  // Revisores
+  revisor: {
+    getAll: "/Revisores",
+    getById: (id) => `/Revisores/${id}`,
+  },
+
+  // Asignaciones
+  asignacion: {
+    getAll: "/Asignaciones",
+    getById: (id) => `/Asignaciones/${id}`,
+    create: "/Asignaciones",
+  },
+
+  // Revisiones
   revision: {
     getAllUsuarios: "/Revisiones/usuarios",
 
@@ -70,6 +109,17 @@ export const API_ROUTES = {
     requestReviewerChange: (asignacionId) =>
       `/Revisiones/asignaciones/${asignacionId}/solicitar-cambio-revisor`,
   },
+
+  // Seguimiento
+  seguimiento: {
+    get: "/seguimientos",
+  },
+
+  // ==========================================
+  // HERRAMIENTAS
+  // ==========================================
+
+  // Propuestas históricas
   propuestasHistoricas: {
     getAll: "/PropuestasHistoricas",
     getById: (id) => `/PropuestasHistoricas/${id}`,

@@ -13,7 +13,6 @@ const perfilDocenteId = Number(app?.dataset.perfilDocenteId);
 // ======================================================
 // ACTUALIZAR
 // ======================================================
-
 const handleSubmit = async (request) => {
   perfilDocenteForm.setLoading(true);
 
