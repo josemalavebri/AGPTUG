@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Persistence.Entities.GestionAcademica.Usuarios;
+namespace AGPTUG.Data.Persistence.Entities.GestionUsuarios;
 
 public class Persona
 {

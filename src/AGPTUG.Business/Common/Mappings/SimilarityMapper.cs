@@ -3,8 +3,8 @@ namespace AGPTUG.Business.Common.Mapping;
 public static class SimilarityMapper
 {
     public static void AsignarSimilitudes(
-        List<PropuestaSimilitudDto> propuestas,
-        List<SimilitudBatchRes> similitudes)
+        List<PropuestaSimilitudResponseDto> propuestas,
+        List<SimilitudBatch> similitudes)
     {
         foreach (var resultado in similitudes)
         {

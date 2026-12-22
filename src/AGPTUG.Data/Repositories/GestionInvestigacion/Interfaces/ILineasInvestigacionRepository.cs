@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Repositories.GestionAcademica.Interfaces;
+namespace AGPTUG.Data.Repositories.GestionInvestigacion.Interfaces;
 
 public interface ILineasInvestigacionRepository
 {

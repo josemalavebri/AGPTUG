@@ -1,5 +1,5 @@
 
-namespace AGPTUG.Data.Repositories.GestionAcademica.Interfaces;
+namespace AGPTUG.Data.Repositories.GestionUsuarios.Interfaces;
 
 public interface IUsuariosRepository
 {

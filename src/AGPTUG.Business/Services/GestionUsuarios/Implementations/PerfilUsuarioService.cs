@@ -1,5 +1,5 @@
 
-namespace AGPTUG.Business.Services.GestionAcademica.PerfilUsuario;
+namespace AGPTUG.Business.Services.GestionUsuarios.PerfilUsuario;
 
 public class PerfilUsuarioService : IPerfilUsuarioService
 {

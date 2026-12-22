@@ -1,9 +1,9 @@
 
-using AGPTUG.Data.Persistence.Entities.GestionAcademica.Usuarios;
+using AGPTUG.Data.Persistence.Entities.GestionInvestigacion;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace AGPTUG.Data.Persistence.Configurations.GestionAcademica.Usuarios;
+namespace AGPTUG.Data.Persistence.Configurations.GestionInvestigacion;
 
 public class AreaConocimientoConfiguration
     : IEntityTypeConfiguration<AreaConocimiento>

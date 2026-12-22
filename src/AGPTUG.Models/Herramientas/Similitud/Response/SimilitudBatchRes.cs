@@ -2,7 +2,7 @@ using System.Text.Json.Serialization;
 
 namespace AGPTUG.Models.Herramientas.Similitud.Response;
 
-public class SimilitudBatchRes
+public class SimilitudBatch
 {
     [JsonPropertyName("indice")]
     public int Indice { get; set; }

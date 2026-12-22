@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Persistence.Entities.GestionAcademica.Investigaciones;
+namespace AGPTUG.Data.Persistence.Entities.GestionInvestigacion;
 
 public class SublineaInvestigacion
 {

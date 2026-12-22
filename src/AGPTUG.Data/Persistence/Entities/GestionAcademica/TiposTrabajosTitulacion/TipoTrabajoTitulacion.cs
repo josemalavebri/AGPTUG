@@ -10,6 +10,4 @@ public class TipoTrabajoTitulacion
 
     public ICollection<Persona> Personas { get; set; }
         = new List<Persona>();
-
-
 }

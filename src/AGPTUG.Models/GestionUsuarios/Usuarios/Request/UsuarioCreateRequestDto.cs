@@ -1,0 +1,20 @@
+namespace AGPTUG.Models.GestionUsuarios.Usuarios.Request;
+
+public class UsuarioCreateRequestDto
+{
+    public string Cedula { get; set; } = string.Empty;
+
+    public string Nombres { get; set; } = string.Empty;
+
+    public string Apellidos { get; set; } = string.Empty;
+
+    public string Correo { get; set; } = string.Empty;
+
+    public string? Telefono { get; set; }
+
+    public int? CarreraId { get; set; }
+
+    public string Password { get; set; } = string.Empty;
+
+    public List<int> RolesIds { get; set; } = [];
+}

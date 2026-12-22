@@ -3,7 +3,7 @@ namespace AGPTUG.Infrastructure.Similitud;
 
 public interface ISimilitudesApiClient
 {
-    Task<List<SimilitudBatchRes>> ObtenerSimilitudes(
+    Task<List<SimilitudBatch>> ObtenerSimilitudes(
         SimilitudBatchReq request,
         CancellationToken cancellationToken);
 }

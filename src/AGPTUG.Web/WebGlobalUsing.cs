@@ -23,6 +23,8 @@ global using Microsoft.AspNetCore.SignalR;
 global using AGPTUG.Business;
 global using AGPTUG.Business.Services.Dashboard.Interfaces;
 global using AGPTUG.Business.Services.GestionAcademica.Interfaces;
+global using AGPTUG.Business.Services.GestionInvestigacion.Interfaces;
+global using AGPTUG.Business.Services.GestionUsuarios.Interfaces;
 global using AGPTUG.Business.Services.Herramientas.Interfaces;
 global using AGPTUG.Business.Services.RevisionAcademica.Interfaces;
 
@@ -36,15 +38,15 @@ global using AGPTUG.Data.PropuestasHistoricas;
 global using AGPTUG.Models.Auth;
 global using AGPTUG.Models.GestionAcademica.CiclosAcademicos.Request;
 global using AGPTUG.Models.GestionAcademica.Estudiantes.Request;
-global using AGPTUG.Models.GestionAcademica.Investigaciones.Request;
+global using AGPTUG.Models.GestionInvestigacion.Investigaciones.Request;
 global using AGPTUG.Models.GestionAcademica.Pilotos;
-global using AGPTUG.Models.GestionAcademica.PerfilDocente.Request;
+global using AGPTUG.Models.GestionUsuarios.PerfilDocente.Request;
 global using AGPTUG.Models.GestionAcademica.Propuestas.Request;
 global using AGPTUG.Models.GestionAcademica.TiposTrabajosTitulacion.Request;
 global using AGPTUG.Models.RevisionAcademica.Asignaciones.Request;
 global using AGPTUG.Models.RevisionAcademica.Revisiones.Request;
-global using AGPTUG.Models.GestionAcademica.Usuarios.Request;
-global using AGPTUG.Models.GestionAcademica.PerfilUsuario.Request;
+global using AGPTUG.Models.GestionUsuarios.Usuarios.Request;
+global using AGPTUG.Models.GestionUsuarios.PerfilUsuario.Request;
 
 // AGPTUG - Shared
 global using AGPTUG.Shared.Constants;

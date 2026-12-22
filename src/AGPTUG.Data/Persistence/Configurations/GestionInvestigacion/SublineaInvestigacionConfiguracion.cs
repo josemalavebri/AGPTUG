@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Persistence.Configurations.GestionAcademica.Investigaciones;
+namespace AGPTUG.Data.Persistence.Configurations.GestionInvestigacion;
 
 public class SublineaInvestigacionConfiguracion
     : IEntityTypeConfiguration<SublineaInvestigacion>

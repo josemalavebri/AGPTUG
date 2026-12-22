@@ -1,4 +1,4 @@
-namespace AGPTUG.Business.Validations.GestionAcademica.Usuarios;
+namespace AGPTUG.Business.Validations.GestionUsuarios;
 
 public class RolesBusinessValidator
 {

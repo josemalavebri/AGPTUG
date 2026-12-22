@@ -10,7 +10,7 @@ public class SimilitudesApiClient : ISimilitudesApiClient
         _httpClient = httpClient;
     }
 
-    public async Task<List<SimilitudBatchRes>> ObtenerSimilitudes(
+    public async Task<List<SimilitudBatch>> ObtenerSimilitudes(
         SimilitudBatchReq request,
         CancellationToken cancellationToken)
     {
@@ -28,7 +28,7 @@ public class SimilitudesApiClient : ISimilitudesApiClient
         Console.WriteLine(json);
 
         var resultados = await response.Content
-            .ReadFromJsonAsync<List<SimilitudBatchRes>>(
+            .ReadFromJsonAsync<List<SimilitudBatch>>(
                 cancellationToken: cancellationToken);
 
         return resultados

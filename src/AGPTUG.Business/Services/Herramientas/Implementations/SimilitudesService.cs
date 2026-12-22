@@ -18,12 +18,12 @@ public class SimilitudesService : ISimilitudesService
         _similitudApi = similitudApi;
     }
 
-    public async IAsyncEnumerable<IReadOnlyCollection<PropuestaSimilitudDto>>
+    public async IAsyncEnumerable<IReadOnlyCollection<PropuestaSimilitudResponseDto>>
         CompararPropuestasNombre(
             string nombre,
             [EnumeratorCancellation] CancellationToken cancellationToken)
     {
-        var top100 = new List<PropuestaSimilitudDto>();
+        var top100 = new List<PropuestaSimilitudResponseDto>();
         var page = 1;
 
         while (true)
@@ -67,9 +67,9 @@ public class SimilitudesService : ISimilitudesService
         }
     }
 
-    private static List<PropuestaSimilitudDto> ActualizarTop100(
-        List<PropuestaSimilitudDto> top100,
-        List<PropuestaSimilitudDto> nuevasPropuestas)
+    private static List<PropuestaSimilitudResponseDto> ActualizarTop100(
+        List<PropuestaSimilitudResponseDto> top100,
+        List<PropuestaSimilitudResponseDto> nuevasPropuestas)
     {
         return top100
             .Concat(nuevasPropuestas)

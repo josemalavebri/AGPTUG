@@ -1,5 +1,5 @@
 
-namespace AGPTUG.Data.Persistence.Configurations.GestionAcademica.Usuarios;
+namespace AGPTUG.Data.Persistence.Configurations.GestionUsuarios;
 
 public class PerfilDocenteAreaConocimientoConfiguracion
     : IEntityTypeConfiguration<PerfilDocenteAreaConocimiento>

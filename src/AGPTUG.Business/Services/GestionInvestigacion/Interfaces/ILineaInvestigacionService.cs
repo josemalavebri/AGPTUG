@@ -1,4 +1,4 @@
-namespace AGPTUG.Business.Services.GestionAcademica.Interfaces;
+namespace AGPTUG.Business.Services.GestionInvestigacion.Interfaces;
 
 public interface ILineaInvestigacionService
 {

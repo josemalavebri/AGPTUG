@@ -9,3 +9,4 @@ public class EstadoAsignacion
     public ICollection<Asignacion> Asignaciones { get; set; }
         = new List<Asignacion>();
 }
+    

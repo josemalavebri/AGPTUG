@@ -6,4 +6,9 @@ public class AsignacionController : BaseViewController
     {
         return View("~/Views/RevisionAcademica/Asignaciones/index.cshtml");
     }
+    
+    public IActionResult Asignar()
+    {
+        return View("~/Views/RevisionAcademica/Asignaciones/Asignar.cshtml");
+    }
 }

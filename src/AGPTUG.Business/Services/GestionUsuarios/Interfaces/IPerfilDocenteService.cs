@@ -1,5 +1,5 @@
 
-namespace AGPTUG.Business.Services.GestionAcademica.Interfaces;
+namespace AGPTUG.Business.Services.GestionUsuarios.Interfaces;
 
 public interface IPerfilDocenteService
 {

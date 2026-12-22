@@ -1,0 +1,270 @@
+@{
+  ViewData["Title"] = "Asignar revisor";
+  ViewData["Description"] = "Selecciona un revisor para evaluar la propuesta.";
+}
+
+<div id="app" data-page="pageAsignarRevisor">
+
+  <main class="container-fluid py-4">
+
+    <div class="row g-4">
+
+      <!-- CONTENIDO PRINCIPAL -->
+      <div class="col-lg-8">
+
+        <!-- BUSCADOR Y FILTROS -->
+        <section class="card shadow-sm mb-4">
+
+          <div class="card-header bg-transparent py-3">
+            <h5 class="mb-1">
+              <i class="bi bi-search me-2"></i>
+              Buscar revisor
+            </h5>
+
+            <small class="text-muted">
+              Busca y filtra docentes según su perfil académico.
+            </small>
+          </div>
+
+          <div class="card-body">
+
+
+            <div class="row g-3 mb-4">
+
+              <!-- BUSCADOR -->
+              <div class="col-md-6">
+
+                <label for="buscarRevisor" class="form-label">
+                  Buscar docente
+                </label>
+
+                <div class="input-group">
+                  <span class="input-group-text">
+                    <i class="bi bi-search"></i>
+                  </span>
+
+                  <input type="text" id="buscarRevisor" class="form-control"
+                         placeholder="Cédula, nombres o apellidos...">
+                </div>
+
+              </div>
+
+              <!-- TIPO DE TRABAJO DE TITULACIÓN -->
+              <div class="col-md-6">
+
+                <label for="filtroTipoTrabajoTitulacion" class="form-label">
+                  Tipo de trabajo de titulación
+                </label>
+
+                <select id="filtroTipoTrabajoTitulacion" class="form-select">
+
+                  <option value="">Todos los tipos</option>
+
+                  <!-- Opciones generadas mediante JavaScript -->
+
+                </select>
+
+              </div>
+
+              <!-- CARRERA -->
+              <div class="col-md-6">
+
+                <label for="filtroCarrera" class="form-label">
+                  Carrera
+                </label>
+
+                <select id="filtroCarrera" class="form-select">
+
+                  <option value="">Todas las carreras</option>
+
+                  <!-- Opciones generadas mediante JavaScript -->
+
+                </select>
+
+              </div>
+
+              <!-- ÁREA DE CONOCIMIENTO -->
+              <div class="col-md-6">
+
+                <label for="filtroAreaConocimiento" class="form-label">
+                  Área de conocimiento
+                </label>
+
+                <select id="filtroAreaConocimiento" class="form-select">
+
+                  <option value="">Todas las áreas</option>
+                  <option value="3">Bases de datos</option>
+                  <option value="1">Desarrollo de software</option>
+                  <option value="5">Ingeniería de software</option>
+                  <option value="2">Inteligencia artificial</option>
+                  <option value="4">Redes y telecomunicaciones</option>
+                  <option value="6">Seguridad informática</option>
+
+                </select>
+
+              </div>
+
+            </div>
+
+            <!-- RESULTADOS -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+
+              <h6 class="mb-0">Resultados</h6>
+
+              <span class="text-muted small" id="totalRevisores">
+              </span>
+
+            </div>
+
+            <div id="resultadosRevisores">
+
+              <!-- Resultados generados mediante JavaScript -->
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- DATOS DE LA PROPUESTA -->
+        <section class="card shadow-sm">
+
+          <div class="card-header bg-transparent py-3">
+            <h5 class="mb-0">
+              <i class="bi bi-file-earmark-text me-2"></i>
+              Datos de la propuesta
+            </h5>
+          </div>
+
+          <div class="card-body">
+
+            <div class="row g-3">
+
+              <div class="col-12">
+                <label class="form-label text-muted">
+                  Título
+                </label>
+                <p class="fw-semibold mb-0" id="tituloPropuesta">
+                </p>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label text-muted">
+                  Sub línea de investigación
+                </label>
+                <p class="mb-0" id="sublineaInvestigacion">
+                </p>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label text-muted">
+                  Ciclo académico
+                </label>
+                <p class="mb-0" id="cicloAcademico"></p>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label text-muted">
+                  Objetivo general
+                </label>
+                <p class="mb-0" id="objetivoGeneral"></p>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label text-muted">
+                  Objetivos específicos
+                </label>
+                <p class="mb-0" id="objetivosEspecificos">
+                </p>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label text-muted">
+                  Alcance
+                </label>
+                <p class="mb-0" id="alcance"></p>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label text-muted">
+                  Docente auspiciante
+                </label>
+                <p class="mb-0" id="docenteAuspicia"></p>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label text-muted">
+                  Proyecto FCI
+                </label>
+                <p class="mb-0" id="proyectoFci"></p>
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+      </div>
+
+      <!-- SIDEBAR DE ASIGNACIÓN -->
+      <div class="col-lg-4">
+
+        <aside class="card shadow-sm sticky-top" style="top: 1rem;">
+
+          <div class="card-header bg-transparent py-3">
+            <h5 class="mb-0">
+              <i class="bi bi-person-check me-2"></i>
+              Asignación
+            </h5>
+          </div>
+
+          <div class="card-body">
+
+            <div class="mb-3">
+              <label class="form-label text-muted">
+                Propuesta
+              </label>
+
+              <p class="fw-semibold mb-0" id="tituloPropuestaSidebar">
+              </p>
+            </div>
+
+            <hr>
+
+            <h6 class="mb-3">Revisor seleccionado</h6>
+
+            <div id="revisorSeleccionado">
+
+              <div class="text-center py-4">
+
+                <i class="bi bi-person-circle display-4 text-muted"></i>
+
+                <p class="text-muted mt-2 mb-0">
+                  No has seleccionado un revisor.
+                </p>
+
+              </div>
+
+            </div>
+
+            <hr>
+
+            <button type="button" id="btnAsignarRevisor" class="btn btn-primary w-100" disabled>
+
+              <i class="bi bi-person-plus me-1"></i>
+              Asignar revisor
+
+            </button>
+
+          </div>
+
+        </aside>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>

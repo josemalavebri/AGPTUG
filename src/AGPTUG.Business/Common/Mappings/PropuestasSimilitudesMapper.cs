@@ -2,10 +2,10 @@ namespace AGPTUG.Business.Common.Mapping;
 
 public static class PropuestasSimilitudesMapper
 {
-    public static PropuestaSimilitudDto ToDto(
+    public static PropuestaSimilitudResponseDto ToDto(
         PropuestaHistoricaDto propuesta)
     {
-        return new PropuestaSimilitudDto
+        return new PropuestaSimilitudResponseDto
         {
             Id = propuesta.Id.ToString(),
             Nombre = propuesta.Titulo,
@@ -14,7 +14,7 @@ public static class PropuestasSimilitudesMapper
         };
     }
 
-    public static List<PropuestaSimilitudDto> ToDto(IEnumerable<PropuestaHistoricaDto> propuestas)
+    public static List<PropuestaSimilitudResponseDto> ToDto(IEnumerable<PropuestaHistoricaDto> propuestas)
     {
         return propuestas
             .Select(ToDto)

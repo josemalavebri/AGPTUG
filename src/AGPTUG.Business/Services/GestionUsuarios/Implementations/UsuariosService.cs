@@ -1,4 +1,4 @@
-namespace AGPTUG.Business.Services.GestionAcademica.Implementations;
+namespace AGPTUG.Business.Services.GestionUsuarios.Implementations;
 
 public class UsuariosService : IUsuariosService
 {

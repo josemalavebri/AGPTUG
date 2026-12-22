@@ -1,6 +1,6 @@
 namespace AGPTUG.Models.Herramientas.Similitud.Response;
 
-public class PropuestaSimilitudDto
+public class PropuestaSimilitudResponseDto
 {
     public string Id { get; set; } = string.Empty;
 
