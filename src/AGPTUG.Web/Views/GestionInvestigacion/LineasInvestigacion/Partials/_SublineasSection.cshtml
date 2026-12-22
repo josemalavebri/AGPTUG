@@ -1,0 +1,23 @@
+<template id="sublineasSectionTemplate">
+  <section class="bg-body-tertiary p-3">
+    <div class="mb-3">
+      <div>
+        <h2 class="h6 mb-0">Sublíneas de <span data-field="lineaNombre"></span></h2>
+        <small class="text-muted">Cada sublínea pertenece a esta línea.</small>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-sm table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Sublínea</th>
+            <th>Descripción</th>
+            <th class="text-end">Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="sublineas-table-body"></tbody>
+      </table>
+    </div>
+    <div class="sublineas-empty-state d-none"></div>
+  </section>
+</template>

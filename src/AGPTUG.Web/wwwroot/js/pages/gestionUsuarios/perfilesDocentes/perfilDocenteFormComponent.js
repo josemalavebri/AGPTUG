@@ -1,4 +1,4 @@
-import perfilDocenteService from "../../../services/gestionAcademica/perfilDocenteService.js";
+import perfilDocenteService from "../../../services/gestionUsuarios/perfilDocenteService.js";
 
 const form = document.querySelector("#perfilDocenteForm");
 

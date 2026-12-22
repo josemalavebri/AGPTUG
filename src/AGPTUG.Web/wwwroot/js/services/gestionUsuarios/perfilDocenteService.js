@@ -1,5 +1,6 @@
 import apiClient from "../../infrastructure/apiClient.js";
 import { API_ROUTES } from "../../constants/apiRoutes.js";
+import areasConocimientoService from "../gestionInvestigacion/areasConocimientoService.js";
 
 const getAll = async () => {
   const response = await apiClient.get(API_ROUTES.perfilDocente.getAll);
@@ -40,14 +41,7 @@ const getTiposTrabajoTitulacion = async () => [
   { id: 2, nombre: "Investigación" },
 ];
 
-const getAreasConocimiento = async () => [
-  { id: 1, nombre: "Desarrollo de software" },
-  { id: 2, nombre: "Inteligencia artificial" },
-  { id: 3, nombre: "Bases de datos" },
-  { id: 4, nombre: "Redes y telecomunicaciones" },
-  { id: 5, nombre: "Ingeniería de software" },
-  { id: 6, nombre: "Seguridad informática" },
-];
+const getAreasConocimiento = async () => areasConocimientoService.getAll();
 
 export default {
   getAll,

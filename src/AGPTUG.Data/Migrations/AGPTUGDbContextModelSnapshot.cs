@@ -425,6 +425,11 @@ namespace AGPTUG.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<bool>("Activo")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
                     b.Property<string>("Nombre")
                         .IsRequired()
                         .HasMaxLength(150)
@@ -441,31 +446,37 @@ namespace AGPTUG.Data.Migrations
                         new
                         {
                             Id = 1,
+                            Activo = true,
                             Nombre = "Desarrollo de software"
                         },
                         new
                         {
                             Id = 2,
+                            Activo = true,
                             Nombre = "Inteligencia artificial"
                         },
                         new
                         {
                             Id = 3,
+                            Activo = true,
                             Nombre = "Bases de datos"
                         },
                         new
                         {
                             Id = 4,
+                            Activo = true,
                             Nombre = "Redes y telecomunicaciones"
                         },
                         new
                         {
                             Id = 5,
+                            Activo = true,
                             Nombre = "Ingeniería de software"
                         },
                         new
                         {
                             Id = 6,
+                            Activo = true,
                             Nombre = "Seguridad informática"
                         });
                 });

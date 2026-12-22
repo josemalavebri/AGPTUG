@@ -1,4 +1,4 @@
-import perfilDocenteService from "../../../services/gestionAcademica/perfilDocenteService.js";
+import perfilDocenteService from "../../../services/gestionUsuarios/perfilDocenteService.js";
 
 import perfilDocenteForm from "./perfilDocenteFormComponent.js";
 

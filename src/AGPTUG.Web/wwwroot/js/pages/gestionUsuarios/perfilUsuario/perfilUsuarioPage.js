@@ -1,4 +1,4 @@
-import perfilUsuarioService from "../../../services/gestionAcademica/perfilUsuarioService.js";
+import perfilUsuarioService from "../../../services/gestionUsuarios/perfilUsuarioService.js";
 
 import alertUI from "../../../components/ui/alert.js";
 import { MESSAGES } from "../../../constants/messages.js";

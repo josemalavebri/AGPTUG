@@ -1,0 +1,23 @@
+<div class="modal fade" id="areaFormModal" tabindex="-1"
+     aria-labelledby="areaFormModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <form id="areaForm" novalidate>
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="areaFormModalTitle">Nueva área de conocimiento</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="areaId" />
+          <label for="areaNombre" class="form-label">Nombre</label>
+          <input id="areaNombre" class="form-control" maxlength="150" required />
+          <div class="invalid-feedback"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="saveAreaButton">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

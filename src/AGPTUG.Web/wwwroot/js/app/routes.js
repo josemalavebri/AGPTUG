@@ -18,30 +18,34 @@ const pages = {
     import("../pages/dashboard/dashboardAcademicoPage.js"),
 
   // ==========================================
-  // GESTIÓN ACADÉMICA
+  // GESTIÓN DE USUARIOS
   // ==========================================
 
   // Usuarios
   pageUsuario: () =>
-    import("../pages/gestionAcademica/usuarios/usuariosPage.js"),
+    import("../pages/gestionUsuarios/usuarios/usuariosPage.js"),
   pageCrearUsuario: () =>
-    import("../pages/gestionAcademica/usuarios/crearUsuarioPage.js"),
+    import("../pages/gestionUsuarios/usuarios/crearUsuarioPage.js"),
   pageEditarUsuario: () =>
-    import("../pages/gestionAcademica/usuarios/editarUsuarioPage.js"),
+    import("../pages/gestionUsuarios/usuarios/editarUsuarioPage.js"),
 
   // Perfil de usuario
   pagePerfilUsuario: () =>
-    import("../pages/gestionAcademica/perfilUsuario/perfilUsuarioPage.js"),
+    import("../pages/gestionUsuarios/perfilUsuario/perfilUsuarioPage.js"),
 
   // Perfiles docentes
   pagePerfilDocente: () =>
-    import("../pages/gestionAcademica/perfilesDocentes/perfilesDocentesPage.js"),
+    import("../pages/gestionUsuarios/perfilesDocentes/perfilesDocentesPage.js"),
 
   pageCrearPerfilDocente: () =>
-    import("../pages/gestionAcademica/perfilesDocentes/crearPerfilDocentePage.js"),
+    import("../pages/gestionUsuarios/perfilesDocentes/crearPerfilDocentePage.js"),
 
   pageEditarPerfilDocente: () =>
-    import("../pages/gestionAcademica/perfilesDocentes/editarPerfilDocentePage.js"),
+    import("../pages/gestionUsuarios/perfilesDocentes/editarPerfilDocentePage.js"),
+
+  // ==========================================
+  // GESTIÓN ACADÉMICA
+  // ==========================================
 
   // Estudiantes
   pageEstudiante: () =>
@@ -61,6 +65,18 @@ const pages = {
 
   // Pilotos
   pagePilotos: () => import("../pages/gestionAcademica/pilotos/pilotosPage.js"),
+
+  // ==========================================
+  // GESTIÓN DE INVESTIGACIÓN
+  // ==========================================
+  pageLineasInvestigacion: () =>
+    import(
+      "../pages/gestionInvestigacion/lineasInvestigacion/lineasInvestigacionPage.js"
+    ),
+  pageAreasConocimiento: () =>
+    import(
+      "../pages/gestionInvestigacion/areasConocimiento/areasConocimientoPage.js"
+    ),
 
   // ==========================================
   // REVISIÓN ACADÉMICA

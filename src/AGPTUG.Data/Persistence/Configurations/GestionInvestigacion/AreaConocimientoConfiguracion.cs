@@ -1,8 +1,3 @@
-
-using AGPTUG.Data.Persistence.Entities.GestionInvestigacion;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
-
 namespace AGPTUG.Data.Persistence.Configurations.GestionInvestigacion;
 
 public class AreaConocimientoConfiguration
@@ -21,6 +16,11 @@ public class AreaConocimientoConfiguration
         builder.HasIndex(x => x.Nombre)
             .IsUnique();
 
+        builder.Property(x => x.Activo)
+            .IsRequired()
+            .HasDefaultValue(true);
+
+        
         builder.HasData(
             new AreaConocimiento
             {

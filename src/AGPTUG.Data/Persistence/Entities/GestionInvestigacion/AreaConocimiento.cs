@@ -7,6 +7,8 @@ public class AreaConocimiento
 
     public string Nombre { get; set; } = null!;
 
+    public bool Activo { get; set; } = true;
+
     public ICollection<PerfilDocenteAreaConocimiento> PerfilesDocentes { get; set; }
         = new List<PerfilDocenteAreaConocimiento>();
 }

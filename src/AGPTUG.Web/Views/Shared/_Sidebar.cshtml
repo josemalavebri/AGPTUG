@@ -14,6 +14,11 @@
         "CicloAcademico", "Estudiante", "Propuesta", "Piloto", "Usuario", "PerfilDocente"
     }.Contains(controlador);
 
+  var investigacionActiva = new[]
+  {
+        "LineaInvestigacion", "AreaConocimiento"
+    }.Contains(controlador);
+
   var revisionActiva = new[]
   {
         "Revisor", "Asignacion", "Revision", "Seguimiento"
@@ -100,6 +105,33 @@
             </a>
           }
 
+        </div>
+      </div>
+    }
+
+    @* Gestión de investigación *@
+    @if (puedeAdministrador)
+    {
+      <button class="nav-link sidebar-menu-toggle @(investigacionActiva ? "active" : "")" type="button"
+              data-bs-toggle="collapse" data-bs-target="#menuInvestigacion"
+              aria-expanded="@investigacionActiva.ToString().ToLower()"
+              aria-controls="menuInvestigacion">
+
+        <i class="bi bi-lightbulb"></i>
+        <span>Gestión de investigación</span>
+        <i class="bi bi-chevron-down menu-chevron"></i>
+      </button>
+
+      <div class="collapse @(investigacionActiva ? "show" : "")" id="menuInvestigacion">
+        <div class="sidebar-submenu">
+          <a asp-controller="LineaInvestigacion" asp-action="Index"
+             class="nav-link @Model.ActiveClass("LineaInvestigacion", "Index")">
+            <span>Líneas de investigación</span>
+          </a>
+          <a asp-controller="AreaConocimiento" asp-action="Index"
+             class="nav-link @Model.ActiveClass("AreaConocimiento", "Index")">
+            <span>Áreas de conocimiento</span>
+          </a>
         </div>
       </div>
     }
