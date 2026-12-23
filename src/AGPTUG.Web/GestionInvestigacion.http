@@ -1,0 +1,112 @@
+@baseUrl = https://localhost:7001
+@identificador = usuario
+@password = cambiar-esto
+@authCookie = AGPTUG.Auth=pegar-valor-de-la-cookie
+@areaId = 1
+@lineaId = 1
+@sublineaId = 1
+
+### Inicia sesión y copia el valor de AGPTUG.Auth en @authCookie
+POST {{baseUrl}}/api/Auth
+Content-Type: application/json
+
+{
+  "identificador": "{{identificador}}",
+  "password": "{{password}}"
+}
+
+### Listar áreas de conocimiento
+GET {{baseUrl}}/api/AreasConocimiento
+Cookie: {{authCookie}}
+
+### Obtener un área
+GET {{baseUrl}}/api/AreasConocimiento/{{areaId}}
+Cookie: {{authCookie}}
+
+### Crear un área
+POST {{baseUrl}}/api/AreasConocimiento
+Cookie: {{authCookie}}
+Content-Type: application/json
+
+{
+  "nombre": "Ciencias de la computación"
+}
+
+### Actualizar un área
+PUT {{baseUrl}}/api/AreasConocimiento/{{areaId}}
+Cookie: {{authCookie}}
+Content-Type: application/json
+
+{
+  "nombre": "Ciencias computacionales"
+}
+
+### Desactivar un área (baja lógica)
+DELETE {{baseUrl}}/api/AreasConocimiento/{{areaId}}
+Cookie: {{authCookie}}
+
+### Listar líneas de investigación
+GET {{baseUrl}}/api/LineasInvestigacion
+Cookie: {{authCookie}}
+
+### Listar sublíneas activas
+GET {{baseUrl}}/api/LineasInvestigacion/sublineas
+Cookie: {{authCookie}}
+
+### Obtener una línea con sus sublíneas
+GET {{baseUrl}}/api/LineasInvestigacion/{{lineaId}}
+Cookie: {{authCookie}}
+
+### Obtener una sublínea
+GET {{baseUrl}}/api/LineasInvestigacion/sublineas/{{sublineaId}}
+Cookie: {{authCookie}}
+
+### Crear una línea
+POST {{baseUrl}}/api/LineasInvestigacion
+Cookie: {{authCookie}}
+Content-Type: application/json
+
+{
+  "nombre": "Inteligencia artificial",
+  "descripcion": "Investigación en sistemas inteligentes."
+}
+
+### Actualizar una línea
+PUT {{baseUrl}}/api/LineasInvestigacion/{{lineaId}}
+Cookie: {{authCookie}}
+Content-Type: application/json
+
+{
+  "nombre": "Inteligencia artificial aplicada",
+  "descripcion": "Investigación en sistemas inteligentes."
+}
+
+### Desactivar una línea (baja lógica)
+DELETE {{baseUrl}}/api/LineasInvestigacion/{{lineaId}}
+Cookie: {{authCookie}}
+
+### Crear una sublínea
+POST {{baseUrl}}/api/LineasInvestigacion/sublineas
+Cookie: {{authCookie}}
+Content-Type: application/json
+
+{
+  "nombre": "Aprendizaje automático",
+  "descripcion": "Modelos que aprenden a partir de datos.",
+  "lineaInvestigacionId": {{lineaId}}
+}
+
+### Actualizar una sublínea
+PUT {{baseUrl}}/api/LineasInvestigacion/sublineas/{{sublineaId}}
+Cookie: {{authCookie}}
+Content-Type: application/json
+
+{
+  "nombre": "Aprendizaje profundo",
+  "descripcion": "Redes neuronales profundas.",
+  "lineaInvestigacionId": {{lineaId}}
+}
+
+### Desactivar una sublínea (baja lógica)
+DELETE {{baseUrl}}/api/LineasInvestigacion/sublineas/{{sublineaId}}
+Cookie: {{authCookie}}

@@ -49,6 +49,8 @@ global using AGPTUG.Models.GestionAcademica.Estudiantes.Request;
 global using AGPTUG.Models.GestionAcademica.Estudiantes.Response;
 global using AGPTUG.Models.GestionInvestigacion.Investigaciones.Request;
 global using AGPTUG.Models.GestionInvestigacion.Investigaciones.Response;
+global using AGPTUG.Models.GestionInvestigacion.AreasConocimiento.Request;
+global using AGPTUG.Models.GestionInvestigacion.AreasConocimiento.Response;
 global using AGPTUG.Models.GestionAcademica.Pilotos;
 global using AGPTUG.Models.GestionUsuarios.PerfilDocente.Request;
 global using AGPTUG.Models.GestionUsuarios.PerfilDocente.Response;

@@ -1,5 +1,3 @@
-using AGPTUG.Models.Common.Api;
-
 namespace AGPTUG.Business.Services.Herramientas.Interfaces;
 
 public interface IPropuestasHistoricasService

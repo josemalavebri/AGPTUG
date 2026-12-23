@@ -89,6 +89,8 @@ const pages = {
   // Asignaciones
   pageAsignacion: () =>
     import("../pages/revisionAcademica/asignaciones/asignacionesPage.js"),
+  pageAsignarRevisor: () =>
+    import("../pages/revisionAcademica/asignaciones/asignarRevisorPage.js"),
 
   // Seguimiento
   pageSeguimiento: () =>

@@ -19,6 +19,16 @@ public class LineasInvestigacionController : BaseApiController
         return Success(lineas);
     }
 
+    [HttpGet("sublineas")]
+    public async Task<IActionResult> GetAllSublineas(
+        CancellationToken cancellationToken)
+    {
+        var sublineas = await _lineaService
+            .GetAllSublineasAsync(cancellationToken);
+
+        return Success(sublineas);
+    }
+
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id)
     {
@@ -54,6 +64,14 @@ public class LineasInvestigacionController : BaseApiController
         return SuccessNoContent();
     }
 
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        await _lineaService.DeleteAsync(id);
+
+        return SuccessNoContent();
+    }
+
     [HttpPost("sublineas")]
     public async Task<IActionResult> CreateSublinea(
         SublineaInvestigacionCreateRequestDto request)
@@ -69,6 +87,14 @@ public class LineasInvestigacionController : BaseApiController
         SublineaInvestigacionUpdateRequestDto request)
     {
         await _lineaService.UpdateSublineaAsync(id, request);
+
+        return SuccessNoContent();
+    }
+
+    [HttpDelete("sublineas/{id:int}")]
+    public async Task<IActionResult> DeleteSublinea(int id)
+    {
+        await _lineaService.DeleteSublineaAsync(id);
 
         return SuccessNoContent();
     }

@@ -81,6 +81,29 @@ export const API_ROUTES = {
     delete: (id) => `/CiclosAcademicos/${id}`,
   },
 
+  // Gestión de investigación
+  areaConocimiento: {
+    getAll: "/AreasConocimiento",
+    getById: (id) => `/AreasConocimiento/${id}`,
+    create: "/AreasConocimiento",
+    update: (id) => `/AreasConocimiento/${id}`,
+    delete: (id) => `/AreasConocimiento/${id}`,
+  },
+  lineaInvestigacion: {
+    getAll: "/LineasInvestigacion",
+    getById: (id) => `/LineasInvestigacion/${id}`,
+    create: "/LineasInvestigacion",
+    update: (id) => `/LineasInvestigacion/${id}`,
+    delete: (id) => `/LineasInvestigacion/${id}`,
+  },
+  sublineaInvestigacion: {
+    getAll: "/LineasInvestigacion/sublineas",
+    getById: (id) => `/LineasInvestigacion/sublineas/${id}`,
+    create: "/LineasInvestigacion/sublineas",
+    update: (id) => `/LineasInvestigacion/sublineas/${id}`,
+    delete: (id) => `/LineasInvestigacion/sublineas/${id}`,
+  },
+
   // Pilotos
   piloto: {
     getAllCoordinacion: "/Pilotos/coordinacion",
@@ -95,6 +118,7 @@ export const API_ROUTES = {
   revisor: {
     getAll: "/Revisores",
     getById: (id) => `/Revisores/${id}`,
+    getCandidatesForAssignment: "/Revisores/candidatos",
   },
 
   // Asignaciones

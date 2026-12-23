@@ -30,6 +30,7 @@ public static class BusinessDependencyInjection
         services.AddScoped<IPerfilDocenteService, PerfilDocenteService>();
         services.AddScoped<ICiclosAcademicosService, CiclosAcademicosService>();
         services.AddScoped<ITiposTrabajosTitulacionService, TiposTrabajosTitulacionService>();
+        services.AddScoped<IAreasConocimientoService, AreasConocimientoService>();
         services.AddScoped<ILineaInvestigacionService, LineaInvestigacionService>();
         services.AddScoped<IPropuestasService, PropuestasService>();
         services.AddScoped<IVersionesPropuestasService, VersionesPropuestasService>();
@@ -57,6 +58,7 @@ public static class BusinessDependencyInjection
         services.AddScoped<RolesBusinessValidator>();
         services.AddScoped<CiclosAcademicosBusinessValidator>();
         services.AddScoped<TiposTrabajosTitulacionBusinessValidator>();
+        services.AddScoped<AreasConocimientoBusinessValidator>();
         services.AddScoped<LineasInvestigacionesBusinessValidator>();
         services.AddScoped<PilotosBusinessValidator>();
         services.AddScoped<PropuestaBusinessValidator>();

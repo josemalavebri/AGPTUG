@@ -12,7 +12,17 @@ const getById = async (id) => {
   return response.data;
 };
 
+const getCandidatesForAssignment = async (propuestaId) => {
+  const response = await apiClient.getParams(
+    API_ROUTES.revisor.getCandidatesForAssignment,
+    { propuestaId },
+  );
+
+  return response.data;
+};
+
 export default {
   getAll,
   getById,
+  getCandidatesForAssignment,
 };

@@ -1,0 +1,117 @@
+namespace AGPTUG.Data.Repositories.GestionInvestigacion.Implementations;
+
+public class AreasConocimientoRepository : IAreasConocimientoRepository
+{
+    private readonly AGPTUGDbContext _context;
+    private readonly IPersistenceService _persistenceService;
+
+    public AreasConocimientoRepository(
+        AGPTUGDbContext context,
+        IPersistenceService persistenceService)
+    {
+        _context = context;
+        _persistenceService = persistenceService;
+    }
+
+    public async Task<List<AreaConocimientoResponseDto>> GetAllAsync()
+    {
+        return await _persistenceService.ExecuteAsync(async () =>
+            await _context.AreasConocimiento
+                .AsNoTracking()
+                .OrderBy(area => area.Nombre)
+                .Select(area => new AreaConocimientoResponseDto
+                {
+                    Id = area.Id,
+                    Nombre = area.Nombre
+                })
+                .ToListAsync());
+    }
+
+    public async Task<AreaConocimientoResponseDto?> GetByIdAsync(int id)
+    {
+        return await _persistenceService.ExecuteAsync(async () =>
+            await _context.AreasConocimiento
+                .AsNoTracking()
+                .Where(area => area.Id == id)
+                .Select(area => new AreaConocimientoResponseDto
+                {
+                    Id = area.Id,
+                    Nombre = area.Nombre
+                })
+                .FirstOrDefaultAsync());
+    }
+
+    public async Task<AreaConocimientoResponseDto> CreateAsync(
+        AreaConocimientoCreateRequestDto request)
+    {
+        var area = new AreaConocimiento
+        {
+            Nombre = request.Nombre.Trim(),
+            Activo = true
+        };
+
+        _context.AreasConocimiento.Add(area);
+        await _persistenceService.SaveChangesAsync();
+
+        return new AreaConocimientoResponseDto
+        {
+            Id = area.Id,
+            Nombre = area.Nombre
+        };
+    }
+
+    public async Task<bool> UpdateAsync(
+        int id,
+        AreaConocimientoUpdateRequestDto request)
+    {
+        var area = await _context.AreasConocimiento
+            .FirstOrDefaultAsync(item => item.Id == id);
+
+        if (area is null)
+            return false;
+
+        area.Nombre = request.Nombre.Trim();
+        await _persistenceService.SaveChangesAsync();
+
+        return true;
+    }
+
+    public async Task<bool> DeactivateAsync(int id)
+    {
+        var area = await _context.AreasConocimiento
+            .FirstOrDefaultAsync(item => item.Id == id);
+
+        if (area is null)
+            return false;
+
+        area.Activo = false;
+        await _persistenceService.SaveChangesAsync();
+
+        return true;
+    }
+
+    public async Task<bool> ExistsByNombreAsync(
+        string nombre,
+        int? excludedId = null)
+    {
+        var nombreNormalizado = nombre.Trim().ToUpperInvariant();
+        var query = _context.AreasConocimiento
+            .IgnoreQueryFilters()
+            .AsQueryable();
+
+        if (excludedId.HasValue)
+            query = query.Where(area => area.Id != excludedId.Value);
+
+        return await _persistenceService.ExecuteAsync(
+            () => query.AnyAsync(area =>
+                area.Nombre.ToUpper() == nombreNormalizado));
+    }
+
+    public async Task<bool> HasPerfilesDocentesAsync(int areaId)
+    {
+        return await _persistenceService.ExecuteAsync(
+            () => _context.PerfilesDocentesAreasConocimiento
+                .AnyAsync(relationship =>
+                    relationship.AreaConocimientoId == areaId));
+    }
+}

@@ -1,22 +1,10 @@
 import propuestaService from "../../../services/gestionAcademica/propuestaService.js";
+import sublineasService from "../../../services/gestionInvestigacion/sublineasInvestigacionService.js";
 
 import { createPropuestaFormComponent } from "./propuestaFormComponent.js";
 
 import alertUI from "../../../components/ui/alert.js";
 import { MESSAGES } from "../../../constants/messages.js";
-
-// --------------------------------------------------
-// SUBLÍNEAS
-// --------------------------------------------------
-
-const SUBLINEAS = [
-  { id: 1, nombre: "Desarrollo de Software", activo: true },
-  { id: 2, nombre: "Inteligencia Artificial", activo: true },
-  { id: 3, nombre: "Bases de Datos", activo: true },
-  { id: 4, nombre: "Redes y Telecomunicaciones", activo: true },
-  { id: 5, nombre: "Ingeniería de Software", activo: true },
-  { id: 6, nombre: "Seguridad Informática", activo: true },
-];
 
 let propuestaForm = null;
 
@@ -24,8 +12,9 @@ let propuestaForm = null;
 // CARGAR SUBLÍNEAS
 // --------------------------------------------------
 
-function loadSublineas() {
-  propuestaForm.setSublineas(SUBLINEAS);
+async function loadSublineas() {
+  const sublineas = await sublineasService.getAll();
+  propuestaForm.setSublineas(sublineas);
 }
 
 // --------------------------------------------------
@@ -85,7 +74,7 @@ async function init() {
   try {
     initEvents();
 
-    loadSublineas();
+    await loadSublineas();
   } catch (error) {
     console.error("Error al inicializar el formulario:", error);
     await alertUI.error(error.userMessage ?? MESSAGES.ERROR.LOAD);

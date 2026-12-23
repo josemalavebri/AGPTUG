@@ -134,13 +134,9 @@ export function createPropuestaFormComponent() {
   // --------------------------------------------------
 
   function setSublineas(sublineas = []) {
-    const availableSublineas = sublineas.filter(
-      (sublinea) => sublinea.activo === true,
-    );
-
     populateSelect(
       sublineaInvestigacion,
-      availableSublineas,
+      sublineas,
       "Seleccione una sublínea",
     );
   }

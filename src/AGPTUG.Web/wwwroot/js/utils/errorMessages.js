@@ -17,12 +17,13 @@ const ERROR_MESSAGES = {
   Concurrency: MESSAGES.ERROR.CONCURRENCY,
 
   InvalidCredentials: MESSAGES.ERROR.INVALID_CREDENTIALS,
-
   InternalError: MESSAGES.ERROR.INTERNAL,
 };
 
 function getErrorMessage(error) {
-  return ERROR_MESSAGES[error.code] ?? MESSAGES.ERROR.GENERIC;
+  return (
+    error?.message || ERROR_MESSAGES[error?.code] || MESSAGES.ERROR.GENERIC
+  );
 }
 
 export default {

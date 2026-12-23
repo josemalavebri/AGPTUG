@@ -4,40 +4,147 @@ public class LineasInvestigacionesBusinessValidator
 {
     public void ValidateExists(LineaInvestigacionDetailResponseDto? linea)
     {
-        // Validar que la línea de investigación exista.
+        if (linea is null)
+        {
+            throw new BusinessException(
+                ErrorCode.NotFound,
+                "No se encontró la línea de investigación.");
+        }
     }
 
     public void ValidateSublineaExists(
         SublineaInvestigacionResponseDto? sublinea)
     {
-        // Validar que la sublínea exista.
+        if (sublinea is null)
+        {
+            throw new BusinessException(
+                ErrorCode.NotFound,
+                "No se encontró la sublínea de investigación.");
+        }
     }
 
     public void ValidateCreate(LineaInvestigacionCreateRequestDto request)
     {
-        // Validar los datos de creación.
+        ValidateNombre(request.Nombre, "de la línea");
+        ValidateDescripcion(request.Descripcion);
     }
 
     public void ValidateUpdate(LineaInvestigacionUpdateRequestDto request)
     {
-        // Validar los datos de actualización.
+        ValidateNombre(request.Nombre, "de la línea");
+        ValidateDescripcion(request.Descripcion);
     }
 
     public void ValidateCreateSublinea(
         SublineaInvestigacionCreateRequestDto request)
     {
-        // Validar los datos de creación de la sublínea.
-        // Validar la línea de investigación asociada.
+        ValidateNombre(request.Nombre, "de la sublínea");
+        ValidateDescripcion(request.Descripcion);
+        ValidateLineaId(request.LineaInvestigacionId);
     }
 
     public void ValidateUpdateSublinea(
         SublineaInvestigacionUpdateRequestDto request)
     {
-        // Validar los datos de actualización de la sublínea.
+        ValidateNombre(request.Nombre, "de la sublínea");
+        ValidateDescripcion(request.Descripcion);
+        ValidateLineaId(request.LineaInvestigacionId);
     }
 
-    public void ValidateUpdateResult(bool updated)
+    public void ValidateOperationResult(bool succeeded)
     {
-        // Validar el resultado de la actualización.
+        if (!succeeded)
+        {
+            throw new BusinessException(
+                ErrorCode.NotFound,
+                "No se encontró el registro solicitado.");
+        }
+    }
+
+    public void ValidateLineaExists(bool exists)
+    {
+        if (!exists)
+        {
+            throw new BusinessException(
+                ErrorCode.NotFound,
+                "No se encontró la línea de investigación activa seleccionada.");
+        }
+    }
+
+    public void ValidateLineaNameIsUnique(bool exists)
+    {
+        if (exists)
+        {
+            throw new BusinessException(
+                ErrorCode.Conflict,
+                "Ya existe una línea con ese nombre.");
+        }
+    }
+
+    public void ValidateSublineaNameIsUnique(bool exists)
+    {
+        if (exists)
+        {
+            throw new BusinessException(
+                ErrorCode.Conflict,
+                "Ya existe una sublínea con ese nombre dentro de la línea seleccionada.");
+        }
+    }
+
+    public void ValidateCanDeleteLinea(bool hasSublineas)
+    {
+        if (hasSublineas)
+        {
+            throw new BusinessException(
+                ErrorCode.Conflict,
+                "No se puede desactivar la línea mientras tenga sublíneas asociadas.");
+        }
+    }
+
+    public void ValidateCanDeleteSublinea(bool hasVersiones)
+    {
+        if (hasVersiones)
+        {
+            throw new BusinessException(
+                ErrorCode.Conflict,
+                "No se puede desactivar la sublínea mientras tenga versiones de propuestas asociadas.");
+        }
+    }
+
+    private static void ValidateNombre(string? nombre, string etiqueta)
+    {
+        if (string.IsNullOrWhiteSpace(nombre))
+        {
+            throw new BusinessException(
+                ErrorCode.Validation,
+                $"El nombre {etiqueta} es obligatorio.");
+        }
+
+        if (nombre.Trim().Length > 150)
+        {
+            throw new BusinessException(
+                ErrorCode.Validation,
+                "El nombre no puede superar los 150 caracteres.");
+        }
+    }
+
+    private static void ValidateDescripcion(string? descripcion)
+    {
+        if (descripcion?.Length > 500)
+        {
+            throw new BusinessException(
+                ErrorCode.Validation,
+                "La descripción no puede superar los 500 caracteres.");
+        }
+    }
+
+    private static void ValidateLineaId(int lineaId)
+    {
+        if (lineaId <= 0)
+        {
+            throw new BusinessException(
+                ErrorCode.Validation,
+                "Debe seleccionar una línea de investigación válida.");
+        }
     }
 }
