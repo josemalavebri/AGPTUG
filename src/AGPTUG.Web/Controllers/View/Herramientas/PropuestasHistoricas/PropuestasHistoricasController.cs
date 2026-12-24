@@ -4,6 +4,6 @@ public class PropuestasHistoricasController : BaseViewController
 {
     public IActionResult Index()
     {
-        return View("~/Views/Herramientas/PropuestasHistoricas/Index.cshtml");
+        return View("~/Views/Herramientas/PropuestasHistoricas/PropuestasHistoricasPage.cshtml");
     }
 }

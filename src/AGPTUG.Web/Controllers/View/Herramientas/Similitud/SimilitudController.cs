@@ -4,6 +4,6 @@ public class SimilitudController : BaseViewController
 {
     public IActionResult Index()
     {
-        return View("~/Views/Herramientas/Similitud/Index.cshtml");
+        return View("~/Views/Herramientas/Similitud/SimilitudPage.cshtml");
     }
 }

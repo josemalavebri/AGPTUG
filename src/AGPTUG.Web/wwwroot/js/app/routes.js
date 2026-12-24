@@ -3,8 +3,8 @@ const pages = {
   // ==========================================
   // HUBS
   // ==========================================
-  pagePropuestaSimilitud: () =>
-    import("../hub/pages/pagePropuestaSimilitud.js"),
+  similitudPage: () =>
+    import("../hub/pages/similitudPage.js"),
 
   // ==========================================
   // AUTENTICACIÓN
@@ -14,33 +14,33 @@ const pages = {
   // ==========================================
   // DASHBOARD
   // ==========================================
-  pageDashboardAcademico: () =>
-    import("../pages/dashboard/dashboardAcademicoPage.js"),
+  dashboardPage: () =>
+    import("../pages/dashboard/dashboardPage.js"),
 
   // ==========================================
   // GESTIÓN DE USUARIOS
   // ==========================================
 
   // Usuarios
-  pageUsuario: () =>
+  usuariosPage: () =>
     import("../pages/gestionUsuarios/usuarios/usuariosPage.js"),
-  pageCrearUsuario: () =>
+  crearUsuarioPage: () =>
     import("../pages/gestionUsuarios/usuarios/crearUsuarioPage.js"),
-  pageEditarUsuario: () =>
+  editarUsuarioPage: () =>
     import("../pages/gestionUsuarios/usuarios/editarUsuarioPage.js"),
 
   // Perfil de usuario
-  pagePerfilUsuario: () =>
+  perfilUsuarioPage: () =>
     import("../pages/gestionUsuarios/perfilUsuario/perfilUsuarioPage.js"),
 
   // Perfiles docentes
-  pagePerfilDocente: () =>
+  perfilesDocentesPage: () =>
     import("../pages/gestionUsuarios/perfilesDocentes/perfilesDocentesPage.js"),
 
-  pageCrearPerfilDocente: () =>
+  crearPerfilDocentePage: () =>
     import("../pages/gestionUsuarios/perfilesDocentes/crearPerfilDocentePage.js"),
 
-  pageEditarPerfilDocente: () =>
+  editarPerfilDocentePage: () =>
     import("../pages/gestionUsuarios/perfilesDocentes/editarPerfilDocentePage.js"),
 
   // ==========================================
@@ -48,32 +48,32 @@ const pages = {
   // ==========================================
 
   // Estudiantes
-  pageEstudiante: () =>
+  estudiantesPage: () =>
     import("../pages/gestionAcademica/estudiantes/estudiantesPage.js"),
 
   // Propuestas
-  pagePropuestas: () =>
+  propuestasPage: () =>
     import("../pages/gestionAcademica/propuestas/propuestasPage.js"),
-  pageCrearPropuesta: () =>
+  crearPropuestaPage: () =>
     import("../pages/gestionAcademica/propuestas/crearPropuestaPage.js"),
-  pageEditarPropuesta: () =>
+  editarPropuestaPage: () =>
     import("../pages/gestionAcademica/propuestas/editarPropuestaPage.js"),
 
   // Ciclos académicos
-  pageCicloAcademico: () =>
+  ciclosAcademicosPage: () =>
     import("../pages/gestionAcademica/ciclosAcademicos/ciclosAcademicosPage.js"),
 
   // Pilotos
-  pagePilotos: () => import("../pages/gestionAcademica/pilotos/pilotosPage.js"),
+  pilotosPage: () => import("../pages/gestionAcademica/pilotos/pilotosPage.js"),
 
   // ==========================================
   // GESTIÓN DE INVESTIGACIÓN
   // ==========================================
-  pageLineasInvestigacion: () =>
+  lineasInvestigacionPage: () =>
     import(
       "../pages/gestionInvestigacion/lineasInvestigacion/lineasInvestigacionPage.js"
     ),
-  pageAreasConocimiento: () =>
+  areasConocimientoPage: () =>
     import(
       "../pages/gestionInvestigacion/areasConocimiento/areasConocimientoPage.js"
     ),
@@ -83,39 +83,39 @@ const pages = {
   // ==========================================
 
   // Revisores
-  pageRevisor: () =>
+  revisoresPage: () =>
     import("../pages/revisionAcademica/revisores/revisoresPage.js"),
 
   // Asignaciones
-  pageAsignacion: () =>
+  asignacionesPage: () =>
     import("../pages/revisionAcademica/asignaciones/asignacionesPage.js"),
-  pageAsignarRevisor: () =>
+  asignarRevisorPage: () =>
     import("../pages/revisionAcademica/asignaciones/asignarRevisorPage.js"),
 
   // Seguimiento
-  pageSeguimiento: () =>
+  seguimientoPage: () =>
     import("../pages/revisionAcademica/seguimiento/seguimientoPage.js"),
 
   // Revisiones
-  pageRevisiones: () =>
+  revisionesPage: () =>
     import("../pages/revisionAcademica/revisiones/revisionesPage.js"),
-  pageRevisionesDetalle: () =>
-    import("../pages/revisionAcademica/revisiones/detalle/revisionDetallePage.js"),
+  revisionesDetallePage: () =>
+    import("../pages/revisionAcademica/revisiones/detalle/revisionesDetallePage.js"),
 
   // ==========================================
   // HERRAMIENTAS
   // ==========================================
 
   // Propuestas históricas
-  pagePropuestasHistoricas: () =>
+  propuestasHistoricasPage: () =>
     import("../pages/herramientas/propuestasHistoricas/propuestasHistoricasPage.js"),
 };
 
 const publicPages = [
-  "pageLogin",
-  "pageNotFound",
-  "pageError",
-  "pageAccessDenied",
+  "authPage",
+  "notFoundPage",
+  "errorPage",
+  "accessDeniedPage",
 ];
 
 export { pages, publicPages };

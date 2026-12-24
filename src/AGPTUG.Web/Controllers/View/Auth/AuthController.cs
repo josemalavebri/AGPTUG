@@ -6,11 +6,11 @@ public class AuthController : BaseViewController
     [RedirectIfAuth]
     public IActionResult Index()
     {
-        return View("~/Views/Auth/Index.cshtml");
+        return View("~/Views/Auth/AuthPage.cshtml");
     }
 
     public IActionResult AccessDenied()
     {
-        return View("~/Views/Auth/AccessDenied.cshtml");
+        return View("~/Views/Auth/AccessDeniedPage.cshtml");
     }
 }

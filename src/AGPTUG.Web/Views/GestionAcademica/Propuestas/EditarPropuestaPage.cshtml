@@ -1,0 +1,35 @@
+@{
+  ViewData["Title"] = "Editar propuesta";
+}
+
+<div id="app" data-page="editarPropuestaPage" data-propuesta-id="@ViewBag.PropuestaId">
+
+  <div class="container-fluid py-4">
+
+    <div class="d-flex align-items-center gap-3 mb-4">
+      <a asp-controller="Propuesta" asp-action="Index" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i>
+      </a>
+
+    </div>
+
+    <form id="propuestaForm" novalidate>
+
+      <partial name="~/Views/GestionAcademica/Propuestas/Partials/_PropuestaForm.cshtml" model="false" />
+
+      <div class="d-flex justify-content-end gap-2 mt-4">
+        <a asp-controller="Propuesta" asp-action="Index" class="btn btn-outline-secondary">
+          Cancelar
+        </a>
+
+        <button type="submit" class="btn btn-primary" id="guardarPropuestaButton">
+          <i class="bi bi-check-lg me-1"></i>
+          Guardar cambios
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

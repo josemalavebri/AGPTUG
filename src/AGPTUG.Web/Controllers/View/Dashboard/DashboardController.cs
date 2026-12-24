@@ -4,6 +4,6 @@ public class DashboardController : BaseViewController
 {
     public IActionResult Index()
     {
-        return View("~/Views/Dashboard/Index.cshtml");
+        return View("~/Views/Dashboard/DashboardPage.cshtml");
     }
 }

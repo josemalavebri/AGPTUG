@@ -1,3 +1,5 @@
+using AGPTUG.Models.GestionUsuarios.PerfilUsuario.Response.Options;
+
 namespace AGPTUG.Models.GestionUsuarios.PerfilUsuario.Response;
 
 public class PerfilUsuarioEditResponseDto

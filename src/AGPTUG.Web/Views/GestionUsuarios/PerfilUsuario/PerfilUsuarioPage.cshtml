@@ -1,0 +1,166 @@
+@{
+  ViewData["Title"] = "Mi perfil";
+  ViewData["Description"] = "Consulta y administra tu información personal y académica.";
+}
+
+<div id="app" data-page="perfilUsuarioPage">
+
+  <main class="container-fluid py-4">
+
+
+    <!-- INFORMACIÓN PERSONAL Y ACADÉMICA -->
+
+    <div class="card shadow-sm mb-4">
+
+      <div class="card-body p-4">
+
+        <form id="formPerfilUsuario" novalidate>
+
+          <h5 class="mb-3">Información personal</h5>
+
+          <div class="row g-3">
+
+            <div class="col-md-6">
+              <label for="cedula" class="form-label">Cédula</label>
+              <input type="text" id="cedula" name="Cedula" class="form-control" maxlength="10" required />
+            </div>
+
+            <div class="col-md-6">
+              <label for="nombres" class="form-label">Nombres</label>
+              <input type="text" id="nombres" name="Nombres" class="form-control" required />
+            </div>
+
+            <div class="col-md-6">
+              <label for="apellidos" class="form-label">Apellidos</label>
+              <input type="text" id="apellidos" name="Apellidos" class="form-control" required />
+            </div>
+
+            <div class="col-md-6">
+              <label for="correo" class="form-label">Correo personal</label>
+              <input type="email" id="correo" name="Correo" class="form-control" required />
+            </div>
+
+            <div class="col-md-6">
+              <label for="telefono" class="form-label">Teléfono</label>
+              <input type="text" id="telefono" name="Telefono" class="form-control" required />
+            </div>
+
+          </div>
+
+          <hr class="my-4" />
+
+          <h5 class="mb-3">Información académica</h5>
+
+          <div class="row g-3">
+
+            <div class="col-md-6">
+              <label for="tituloTercerNivel" class="form-label">
+                Título académico de tercer nivel
+              </label>
+              <input type="text" id="tituloTercerNivel" name="TituloTercerNivel" class="form-control" required />
+            </div>
+
+            <div class="col-md-6">
+              <label for="tituloCuartoNivel" class="form-label">
+                Título académico de cuarto nivel
+              </label>
+              <input type="text" id="tituloCuartoNivel" name="TituloCuartoNivel" class="form-control" required />
+            </div>
+
+            <div class="col-md-6">
+              <label for="tipoTrabajoTitulacionId" class="form-label">
+                Tipo de trabajo de titulación
+              </label>
+              <select id="tipoTrabajoTitulacionId" name="TipoTrabajoTitulacionId" class="form-select" required>
+                <option value="">Seleccione un tipo</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label for="areasConocimientoIds" class="form-label">
+                Áreas de conocimiento
+              </label>
+              <select id="areasConocimientoIds" name="AreasConocimientoIds" class="form-select" multiple required>
+              </select>
+              <div class="form-text">
+                Puedes seleccionar varias áreas de conocimiento.
+              </div>
+            </div>
+
+          </div>
+
+          <div class="d-flex justify-content-end gap-2 mt-4">
+
+            <button type="submit" id="btnGuardarPerfil" class="btn btn-primary">
+              <i class="bi bi-check-lg me-1"></i>
+              Guardar cambios
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+    <!-- SEGURIDAD -->
+
+    <div class="card shadow-sm">
+
+      <div class="card-body p-4">
+
+        <h5 class="mb-3">Seguridad</h5>
+
+        <p class="text-muted">
+          Actualiza la contraseña de tu cuenta.
+        </p>
+
+        <form id="formCambiarContrasena" novalidate>
+
+          <div class="row g-3">
+
+            <div class="col-md-6">
+              <label for="contrasenaActual" class="form-label">
+                Contraseña actual
+              </label>
+              <input type="password" id="contrasenaActual" name="ContrasenaActual" class="form-control"
+                     autocomplete="current-password" required />
+            </div>
+
+            <div class="col-md-6">
+              <label for="nuevaContrasena" class="form-label">
+                Nueva contraseña
+              </label>
+              <input type="password" id="nuevaContrasena" name="NuevaContrasena" class="form-control"
+                     autocomplete="new-password" required />
+            </div>
+
+            <div class="col-md-6">
+              <label for="confirmarContrasena" class="form-label">
+                Confirmar nueva contraseña
+              </label>
+              <input type="password" id="confirmarContrasena" name="ConfirmarContrasena" class="form-control"
+                     autocomplete="new-password" required />
+            </div>
+
+          </div>
+
+          <div class="d-flex justify-content-end gap-2 mt-4">
+
+            <button type="submit" id="btnCambiarContrasena" class="btn btn-primary">
+              <i class="bi bi-shield-lock me-1"></i>
+              Cambiar contraseña
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>

@@ -1,3 +1,5 @@
+using AGPTUG.Models.GestionUsuarios.PerfilUsuario.Response.Options;
+
 namespace AGPTUG.Data.Repositories.GestionUsuarios.Implementations;
 
 public class PerfilUsuarioRepository : IPerfilUsuarioRepository

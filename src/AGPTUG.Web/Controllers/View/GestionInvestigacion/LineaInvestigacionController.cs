@@ -5,6 +5,6 @@ public class LineaInvestigacionController : BaseViewController
     public IActionResult Index()
     {
         return View(
-            "~/Views/GestionInvestigacion/LineasInvestigacion/Index.cshtml");
+            "~/Views/GestionInvestigacion/LineasInvestigacion/LineasInvestigacionPage.cshtml");
     }
 }

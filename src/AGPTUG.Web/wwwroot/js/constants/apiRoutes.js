@@ -82,6 +82,9 @@ export const API_ROUTES = {
   },
 
   // Gestión de investigación
+  tipoTrabajoTitulacion: {
+    getAll: "/TiposTrabajoTitulacion",
+  },
   areaConocimiento: {
     getAll: "/AreasConocimiento",
     getById: (id) => `/AreasConocimiento/${id}`,

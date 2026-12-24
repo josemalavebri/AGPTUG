@@ -1,4 +1,4 @@
-namespace AGPTUG.Infrastructure.Excel.Interfaces;
+namespace AGPTUG.Infrastructure.Excel;
 
 public interface IExcelReader
 {

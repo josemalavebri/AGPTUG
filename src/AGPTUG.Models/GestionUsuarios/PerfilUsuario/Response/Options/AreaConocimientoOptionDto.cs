@@ -1,4 +1,4 @@
-namespace AGPTUG.Models.GestionUsuarios.PerfilUsuario.Response;
+namespace AGPTUG.Models.GestionUsuarios.PerfilUsuario.Response.Options;
 
 public class AreaConocimientoOptionDto
 {

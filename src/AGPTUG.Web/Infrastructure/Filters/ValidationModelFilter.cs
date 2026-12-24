@@ -6,6 +6,8 @@ public sealed class ValidationModelFilter : IAsyncActionFilter
         ActionExecutingContext context,
         ActionExecutionDelegate next)
     {
+        var errors = new Dictionary<string, string[]>();
+
         foreach (var argument in context.ActionArguments.Values)
         {
             if (argument is null)
@@ -26,21 +28,70 @@ public sealed class ValidationModelFilter : IAsyncActionFilter
                 new ValidationContext<object>(argument);
 
             var validationResult =
-                await validator.ValidateAsync(validationContext);
+                await validator.ValidateAsync(
+                    validationContext,
+                    context.HttpContext.RequestAborted);
 
             if (!validationResult.IsValid)
             {
-                var message = string.Join(
-                    " ",
-                    validationResult.Errors.Select(e =>
-                        string.IsNullOrWhiteSpace(e.ErrorMessage)
+                var validatorErrors = validationResult.Errors
+                    .GroupBy(error => ToJsonFieldName(error.PropertyName))
+                    .ToDictionary(
+                        group => group.Key,
+                        group => group.Select(error => string.IsNullOrWhiteSpace(error.ErrorMessage)
                             ? "El valor enviado no es válido."
-                            : e.ErrorMessage));
+                            : error.ErrorMessage).ToArray());
 
-                throw new ValidationWebException(message);
+                foreach (var error in validatorErrors)
+                    errors[error.Key] = error.Value;
             }
         }
 
+        var hasJsonError = context.ModelState.Keys.Any(key => key.StartsWith('$'));
+        var parameterNames = context.ActionDescriptor.Parameters
+            .Select(parameter => parameter.Name)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var entry in context.ModelState.Where(entry => entry.Value?.Errors.Count > 0))
+        {
+            if (hasJsonError && parameterNames.Contains(entry.Key))
+                continue;
+
+            var fieldName = ToJsonFieldName(entry.Key);
+
+            if (errors.ContainsKey(fieldName))
+                continue;
+
+            errors[fieldName] = entry.Value!.Errors
+                .Select(error => entry.Key.StartsWith('$')
+                    ? "El valor enviado no tiene el formato esperado."
+                    : string.IsNullOrWhiteSpace(error.ErrorMessage)
+                    ? "El valor enviado no es válido."
+                    : error.ErrorMessage)
+                .ToArray();
+        }
+
+        if (errors.Count > 0)
+            throw new ValidationWebException(
+                "La solicitud contiene datos inválidos.", errors);
+
         await next();
+    }
+
+    private static string ToJsonFieldName(string propertyName)
+    {
+        if (string.IsNullOrWhiteSpace(propertyName) || propertyName == "$")
+            return propertyName;
+
+        if (propertyName.StartsWith("$.", StringComparison.Ordinal))
+            propertyName = propertyName[2..];
+
+        var separator = propertyName.IndexOfAny(['.', '[']);
+        var firstSegment = separator < 0
+            ? propertyName
+            : propertyName[..separator];
+
+        return JsonNamingPolicy.CamelCase.ConvertName(firstSegment)
+            + (separator < 0 ? string.Empty : propertyName[separator..]);
     }
 }

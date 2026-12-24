@@ -4,18 +4,18 @@ public class PropuestaController : BaseViewController
 {
     public IActionResult Index()
     {
-        return View("~/Views/GestionAcademica/Propuestas/Index.cshtml");
+        return View("~/Views/GestionAcademica/Propuestas/PropuestasPage.cshtml");
     }
 
     public IActionResult CrearPropuesta()
     {
-        return View("~/Views/GestionAcademica/Propuestas/CrearPropuesta.cshtml");
+        return View("~/Views/GestionAcademica/Propuestas/CrearPropuestaPage.cshtml");
     }
 
     public IActionResult EditarPropuesta(int id)
     {
         ViewBag.PropuestaId = id;
 
-        return View("~/Views/GestionAcademica/Propuestas/EditarPropuesta.cshtml");
+        return View("~/Views/GestionAcademica/Propuestas/EditarPropuestaPage.cshtml");
     }
 }

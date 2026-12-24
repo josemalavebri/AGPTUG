@@ -16,9 +16,9 @@ public sealed class ErrorController : BaseViewController
 
             Response.StatusCode = StatusCodes.Status404NotFound;
 
-            return View("~/Views/General/Error/NotFound.cshtml");
+            return View("~/Views/General/Error/NotFoundPage.cshtml");
         }
 
-        return View("~/Views/General/Error/Index.cshtml");
+        return View("~/Views/General/Error/ErrorPage.cshtml");
     }
 }

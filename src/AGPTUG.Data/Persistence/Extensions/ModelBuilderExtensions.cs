@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Persistence.Extension;
+namespace AGPTUG.Data.Persistence.Extensions;
 
 public static class ModelBuilderExtensions
 {

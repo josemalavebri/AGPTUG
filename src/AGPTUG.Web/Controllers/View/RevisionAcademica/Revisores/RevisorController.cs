@@ -4,6 +4,6 @@ public class RevisorController : BaseViewController
 {
     public IActionResult Index()
     {
-        return View("~/Views/RevisionAcademica/Revisores/Index.cshtml");
+        return View("~/Views/RevisionAcademica/Revisores/RevisoresPage.cshtml");
     }
 }

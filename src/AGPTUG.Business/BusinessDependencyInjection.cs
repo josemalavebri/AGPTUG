@@ -1,4 +1,4 @@
-using AGPTUG.Business.Services.GestionUsuarios.PerfilUsuario;
+using AGPTUG.Business.Services.GestionUsuarios.Implementations;
 
 namespace AGPTUG.Business;
 

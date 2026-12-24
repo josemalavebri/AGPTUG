@@ -22,14 +22,14 @@ public static class WebDependencyInjection
 
     private static IServiceCollection AddWebValidation(this IServiceCollection services)
     {
-        //services.AddValidatorsFromAssemblyContaining<ValidatorUsuarioCreateRequest>();
+        services.AddValidatorsFromAssemblyContaining<
+            Infrastructure.Validations.Auth.AuthLoginRequestValidator>();
         return services;
     }
 
     private static IServiceCollection AddWebSignalR(this IServiceCollection services)
     {
         services.AddSignalR();
-        //services.AddValidatorsFromAssemblyContaining<ValidatorUsuarioCreateRequest>();
         return services;
     }
 

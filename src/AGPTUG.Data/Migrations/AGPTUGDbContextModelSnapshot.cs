@@ -22,7 +22,7 @@ namespace AGPTUG.Data.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Carreras.Carrera", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Carrera", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -62,7 +62,7 @@ namespace AGPTUG.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.CiclosAcademicos.CicloAcademico", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.CicloAcademico", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -99,7 +99,7 @@ namespace AGPTUG.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.CiclosAcademicos.EstadoCiclo", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.EstadoCiclo", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -137,7 +137,7 @@ namespace AGPTUG.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Estudiantes.Estudiante", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Estudiante", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -187,7 +187,7 @@ namespace AGPTUG.Data.Migrations
                     b.ToTable("Estudiantes", (string)null);
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Pilotos.Piloto", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Piloto", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -221,7 +221,7 @@ namespace AGPTUG.Data.Migrations
                     b.ToTable("Pilotos", (string)null);
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Propuestas.ParticipacionPropuesta", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.ParticipacionPropuesta", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -250,7 +250,7 @@ namespace AGPTUG.Data.Migrations
                     b.ToTable("ParticipacionesPropuestas", (string)null);
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Propuestas.Propuesta", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Propuesta", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -283,7 +283,7 @@ namespace AGPTUG.Data.Migrations
                     b.ToTable("Propuestas", (string)null);
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Propuestas.VersionPropuesta", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.VersionPropuesta", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -377,7 +377,7 @@ namespace AGPTUG.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.TiposTrabajosTitulacion.TipoTrabajoTitulacion", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionInvestigacion.TipoTrabajoTitulacion", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -833,7 +833,7 @@ namespace AGPTUG.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.RevisionAcademica.Revisiones.Asignacion", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.RevisionAcademica.Asignacion", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -872,7 +872,7 @@ namespace AGPTUG.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.RevisionAcademica.Revisiones.EstadoAsignacion", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.RevisionAcademica.EstadoAsignacion", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -910,7 +910,7 @@ namespace AGPTUG.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.RevisionAcademica.Revisiones.EstadoRevision", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.RevisionAcademica.EstadoRevision", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -974,7 +974,7 @@ namespace AGPTUG.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.RevisionAcademica.Revisiones.Observacion", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.RevisionAcademica.Observacion", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1002,7 +1002,7 @@ namespace AGPTUG.Data.Migrations
                     b.ToTable("Observaciones", (string)null);
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.RevisionAcademica.Revisiones.Revision", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.RevisionAcademica.Revision", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1035,9 +1035,9 @@ namespace AGPTUG.Data.Migrations
                     b.ToTable("Revisiones", (string)null);
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.CiclosAcademicos.CicloAcademico", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.CicloAcademico", b =>
                 {
-                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.CiclosAcademicos.EstadoCiclo", "EstadoCiclo")
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.EstadoCiclo", "EstadoCiclo")
                         .WithMany("CiclosAcademicos")
                         .HasForeignKey("EstadoCicloId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1046,9 +1046,9 @@ namespace AGPTUG.Data.Migrations
                     b.Navigation("EstadoCiclo");
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Estudiantes.Estudiante", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Estudiante", b =>
                 {
-                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.Carreras.Carrera", "Carrera")
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.Carrera", "Carrera")
                         .WithMany("Estudiantes")
                         .HasForeignKey("CarreraId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1057,17 +1057,17 @@ namespace AGPTUG.Data.Migrations
                     b.Navigation("Carrera");
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Pilotos.Piloto", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Piloto", b =>
                 {
-                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.CiclosAcademicos.CicloAcademico", "CicloInicio")
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.CicloAcademico", "CicloInicio")
                         .WithMany("Pilotos")
                         .HasForeignKey("CicloInicioId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.Propuestas.VersionPropuesta", "VersionPropuesta")
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.VersionPropuesta", "VersionPropuesta")
                         .WithOne("Piloto")
-                        .HasForeignKey("AGPTUG.Data.Persistence.Entities.GestionAcademica.Pilotos.Piloto", "VersionPropuestaId")
+                        .HasForeignKey("AGPTUG.Data.Persistence.Entities.GestionAcademica.Piloto", "VersionPropuestaId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -1076,21 +1076,21 @@ namespace AGPTUG.Data.Migrations
                     b.Navigation("VersionPropuesta");
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Propuestas.ParticipacionPropuesta", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.ParticipacionPropuesta", b =>
                 {
-                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.CiclosAcademicos.CicloAcademico", "CicloAcademico")
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.CicloAcademico", "CicloAcademico")
                         .WithMany("Participaciones")
                         .HasForeignKey("CicloAcademicoId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.Estudiantes.Estudiante", "Estudiante")
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.Estudiante", "Estudiante")
                         .WithMany("Participaciones")
                         .HasForeignKey("EstudianteId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.Propuestas.Propuesta", "Propuesta")
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.Propuesta", "Propuesta")
                         .WithMany("Participaciones")
                         .HasForeignKey("PropuestaId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1103,15 +1103,15 @@ namespace AGPTUG.Data.Migrations
                     b.Navigation("Propuesta");
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Propuestas.Propuesta", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Propuesta", b =>
                 {
-                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.CiclosAcademicos.CicloAcademico", "CicloAcademico")
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.CicloAcademico", "CicloAcademico")
                         .WithMany("Propuestas")
                         .HasForeignKey("CicloAcademicoId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.Pilotos.Piloto", "Piloto")
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.Piloto", "Piloto")
                         .WithMany("PropuestasDerivadas")
                         .HasForeignKey("PilotoAntecedenteId")
                         .OnDelete(DeleteBehavior.Restrict);
@@ -1121,9 +1121,9 @@ namespace AGPTUG.Data.Migrations
                     b.Navigation("Piloto");
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Propuestas.VersionPropuesta", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.VersionPropuesta", b =>
                 {
-                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.Propuestas.Propuesta", "Propuesta")
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.Propuesta", "Propuesta")
                         .WithMany("Versiones")
                         .HasForeignKey("PropuestaId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1135,7 +1135,7 @@ namespace AGPTUG.Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.Propuestas.VersionPropuesta", "VersionAnterior")
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.VersionPropuesta", "VersionAnterior")
                         .WithMany("VersionesPosteriores")
                         .HasForeignKey("VersionAnteriorId")
                         .OnDelete(DeleteBehavior.Restrict);
@@ -1166,7 +1166,7 @@ namespace AGPTUG.Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.TiposTrabajosTitulacion.TipoTrabajoTitulacion", "TipoTrabajoTitulacion")
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionInvestigacion.TipoTrabajoTitulacion", "TipoTrabajoTitulacion")
                         .WithMany()
                         .HasForeignKey("TipoTrabajoTitulacionId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1198,12 +1198,12 @@ namespace AGPTUG.Data.Migrations
 
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionUsuarios.Persona", b =>
                 {
-                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.Carreras.Carrera", "Carrera")
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.Carrera", "Carrera")
                         .WithMany("Personas")
                         .HasForeignKey("CarreraId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.TiposTrabajosTitulacion.TipoTrabajoTitulacion", null)
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionInvestigacion.TipoTrabajoTitulacion", null)
                         .WithMany("Personas")
                         .HasForeignKey("TipoTrabajoTitulacionId");
 
@@ -1240,15 +1240,15 @@ namespace AGPTUG.Data.Migrations
                     b.Navigation("Usuario");
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.RevisionAcademica.Revisiones.Asignacion", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.RevisionAcademica.Asignacion", b =>
                 {
-                    b.HasOne("AGPTUG.Data.Persistence.Entities.RevisionAcademica.Revisiones.EstadoAsignacion", "EstadoAsignacion")
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.RevisionAcademica.EstadoAsignacion", "EstadoAsignacion")
                         .WithMany("Asignaciones")
                         .HasForeignKey("EstadoAsignacionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.Propuestas.Propuesta", "Propuesta")
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.Propuesta", "Propuesta")
                         .WithMany("Asignaciones")
                         .HasForeignKey("PropuestaId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1267,9 +1267,9 @@ namespace AGPTUG.Data.Migrations
                     b.Navigation("Usuario");
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.RevisionAcademica.Revisiones.Observacion", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.RevisionAcademica.Observacion", b =>
                 {
-                    b.HasOne("AGPTUG.Data.Persistence.Entities.RevisionAcademica.Revisiones.Revision", "Revision")
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.RevisionAcademica.Revision", "Revision")
                         .WithMany("Observaciones")
                         .HasForeignKey("RevisionId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1278,21 +1278,21 @@ namespace AGPTUG.Data.Migrations
                     b.Navigation("Revision");
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.RevisionAcademica.Revisiones.Revision", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.RevisionAcademica.Revision", b =>
                 {
-                    b.HasOne("AGPTUG.Data.Persistence.Entities.RevisionAcademica.Revisiones.Asignacion", "Asignacion")
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.RevisionAcademica.Asignacion", "Asignacion")
                         .WithMany("Revisiones")
                         .HasForeignKey("AsignacionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("AGPTUG.Data.Persistence.Entities.RevisionAcademica.Revisiones.EstadoRevision", "EstadoRevision")
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.RevisionAcademica.EstadoRevision", "EstadoRevision")
                         .WithMany("Revisiones")
                         .HasForeignKey("EstadoRevisionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.Propuestas.VersionPropuesta", "VersionPropuesta")
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.VersionPropuesta", "VersionPropuesta")
                         .WithMany("Revisiones")
                         .HasForeignKey("VersionPropuestaId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1305,14 +1305,14 @@ namespace AGPTUG.Data.Migrations
                     b.Navigation("VersionPropuesta");
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Carreras.Carrera", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Carrera", b =>
                 {
                     b.Navigation("Estudiantes");
 
                     b.Navigation("Personas");
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.CiclosAcademicos.CicloAcademico", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.CicloAcademico", b =>
                 {
                     b.Navigation("Participaciones");
 
@@ -1321,22 +1321,22 @@ namespace AGPTUG.Data.Migrations
                     b.Navigation("Propuestas");
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.CiclosAcademicos.EstadoCiclo", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.EstadoCiclo", b =>
                 {
                     b.Navigation("CiclosAcademicos");
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Estudiantes.Estudiante", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Estudiante", b =>
                 {
                     b.Navigation("Participaciones");
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Pilotos.Piloto", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Piloto", b =>
                 {
                     b.Navigation("PropuestasDerivadas");
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Propuestas.Propuesta", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Propuesta", b =>
                 {
                     b.Navigation("Asignaciones");
 
@@ -1345,7 +1345,7 @@ namespace AGPTUG.Data.Migrations
                     b.Navigation("Versiones");
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Propuestas.VersionPropuesta", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.VersionPropuesta", b =>
                 {
                     b.Navigation("Piloto");
 
@@ -1354,7 +1354,7 @@ namespace AGPTUG.Data.Migrations
                     b.Navigation("VersionesPosteriores");
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.TiposTrabajosTitulacion.TipoTrabajoTitulacion", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionInvestigacion.TipoTrabajoTitulacion", b =>
                 {
                     b.Navigation("Personas");
                 });
@@ -1398,22 +1398,22 @@ namespace AGPTUG.Data.Migrations
                     b.Navigation("UsuariosRoles");
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.RevisionAcademica.Revisiones.Asignacion", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.RevisionAcademica.Asignacion", b =>
                 {
                     b.Navigation("Revisiones");
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.RevisionAcademica.Revisiones.EstadoAsignacion", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.RevisionAcademica.EstadoAsignacion", b =>
                 {
                     b.Navigation("Asignaciones");
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.RevisionAcademica.Revisiones.EstadoRevision", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.RevisionAcademica.EstadoRevision", b =>
                 {
                     b.Navigation("Revisiones");
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.RevisionAcademica.Revisiones.Revision", b =>
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.RevisionAcademica.Revision", b =>
                 {
                     b.Navigation("Observaciones");
                 });

@@ -5,7 +5,7 @@ public class RevisionController : BaseViewController
 {
     public IActionResult Index()
     {
-        return View("~/Views/RevisionAcademica/Revisiones/Index.cshtml");
+        return View("~/Views/RevisionAcademica/Revisiones/RevisionesPage.cshtml");
     }
 
     [HttpGet("Detalle/{asignacionId:int}")]
@@ -13,6 +13,6 @@ public class RevisionController : BaseViewController
     {
         ViewBag.AsignacionId = asignacionId;
 
-        return View("~/Views/RevisionAcademica/Revisiones/Detalle.cshtml");
+        return View("~/Views/RevisionAcademica/Revisiones/RevisionesDetallePage.cshtml");
     }
 }

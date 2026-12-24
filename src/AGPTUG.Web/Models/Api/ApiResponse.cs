@@ -26,13 +26,15 @@ public class ApiResponse<T>
 
     public static ApiResponse<T> Fail(
         ErrorCode code,
-        string message)
+        string message,
+        IReadOnlyDictionary<string, string[]>? validationErrors = null)
         => new()
         {
             Error = new ErrorResponse
             {
                 Code = code,
-                Message = message
+                Message = message,
+                ValidationErrors = validationErrors
             }
         };
 }

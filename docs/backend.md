@@ -23,6 +23,8 @@ En C# sigue los espacios de nombres de archivo, cuatro espacios de indentación,
 
 Para errores de negocio sigue `BusinessException` y los códigos de `AGPTUG.Shared`. Por ejemplo, un área ausente usa `ErrorCode.NotFound` y un nombre duplicado usa `ErrorCode.Conflict`. Conserva la traducción central de excepciones en `ExceptionMiddleware`. Comprueba el registro efectivo de validadores en `WebDependencyInjection.cs` antes de depender de validación automática.
 
+Las solicitudes de la API se validan mediante `ValidationModelFilter`, que resuelve los validadores FluentValidation registrados por `WebDependencyInjection`. Las reglas de entrada deben respetar las restricciones de las configuraciones de Data. Una respuesta 400 por validación conserva `error.code` y `error.message` y añade `error.validationErrors`, un objeto cuyas claves son los campos JSON y cuyos valores son listas de mensajes. Los errores de formato JSON también usan este contrato.
+
 ## EF Core y SQL Server
 
 - Define entidades en `AGPTUG.Data/Persistence/Entities/<Dominio>` y mapeos en `Configurations/<Dominio>` con `IEntityTypeConfiguration<T>`. Revisa el `DbSet` de `Persistence/Context/AGPTUGDbContext.cs`. El contexto descubre configuraciones por ensamblado y aplica filtros globales.

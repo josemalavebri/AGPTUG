@@ -1,0 +1,95 @@
+@{
+  ViewData["Title"] = "Comparación de propuestas";
+}
+
+<div id="app" class="propuestas-page" data-page="similitudPage">
+
+
+  <!-- BÚSQUEDA -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+
+      <div class="row g-3 align-items-end">
+
+        <div class="col-lg-8">
+
+          <label for="txtPropuestas" class="form-label small fw-semibold">
+            Nombre de la propuestas
+          </label>
+
+          <div class="input-group">
+
+            <span class="input-group-text">
+              <i class="bi bi-search"></i>
+            </span>
+
+            <input type="text" id="txtPropuestas" class="form-control"
+                   placeholder="Ingrese el título de la propuestas..." autocomplete="off" />
+
+          </div>
+
+        </div>
+
+        <div class="col-lg-2">
+
+          <button type="button" id="btnBuscar" class="btn btn-primary w-100">
+
+            <i class="bi bi-search me-1"></i>
+            Comparar
+
+          </button>
+
+        </div>
+
+        <div class="col-lg-2">
+          <button type="button" id="btnCancelar" class="btn btn-outline-danger w-100" disabled>
+
+            <i class="bi bi-x-circle me-1"></i>
+            Cancelar
+
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RESULTADOS -->
+  <div class="card shadow-sm">
+
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+
+      <div>
+        <h6 class="mb-0">Resultados de similitud</h6>
+        <small class="text-muted">
+          Se muestran las 100 propuestas más similares.
+        </small>
+      </div>
+
+      <span id="connectionStatus" class="badge text-bg-secondary">
+        Desconectado
+      </span>
+
+    </div>
+
+    <div class="card-body">
+
+      <div id="resultadosPropuestas">
+
+        <div class="text-center py-5">
+
+          <i class="bi bi-file-earmark-search text-muted fs-1"></i>
+
+          <p class="text-muted mt-3 mb-0">
+            Ingresa un título para comenzar la comparación.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

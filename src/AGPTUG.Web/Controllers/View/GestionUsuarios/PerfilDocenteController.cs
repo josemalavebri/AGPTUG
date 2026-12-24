@@ -5,12 +5,12 @@ public class PerfilDocenteController : Controller
 {
     public IActionResult Index()
     {
-        return View("~/Views/GestionUsuarios/PerfilesDocentes/Index.cshtml");
+        return View("~/Views/GestionUsuarios/PerfilesDocentes/PerfilesDocentesPage.cshtml");
     }
 
     public IActionResult Crear()
     {
-        return View("~/Views/GestionUsuarios/PerfilesDocentes/CrearPerfilDocente.cshtml");
+        return View("~/Views/GestionUsuarios/PerfilesDocentes/CrearPerfilDocentePage.cshtml");
     }
 
     public IActionResult Editar(int id)
@@ -20,6 +20,6 @@ public class PerfilDocenteController : Controller
 
         ViewBag.PerfilDocenteId = id;
 
-        return View("~/Views/GestionUsuarios/PerfilesDocentes/EditarPerfilDocente.cshtml");
+        return View("~/Views/GestionUsuarios/PerfilesDocentes/EditarPerfilDocentePage.cshtml");
     }
 }

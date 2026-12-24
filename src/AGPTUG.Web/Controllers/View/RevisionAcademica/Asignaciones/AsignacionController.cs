@@ -4,11 +4,11 @@ public class AsignacionController : BaseViewController
 {
     public IActionResult Index()
     {
-        return View("~/Views/RevisionAcademica/Asignaciones/index.cshtml");
+        return View("~/Views/RevisionAcademica/Asignaciones/AsignacionesPage.cshtml");
     }
     
     public IActionResult Asignar()
     {
-        return View("~/Views/RevisionAcademica/Asignaciones/Asignar.cshtml");
+        return View("~/Views/RevisionAcademica/Asignaciones/AsignarRevisorPage.cshtml");
     }
 }

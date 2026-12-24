@@ -43,7 +43,7 @@ global using AGPTUG.Models.GestionInvestigacion.AreasConocimiento.Request;
 global using AGPTUG.Models.GestionAcademica.Pilotos;
 global using AGPTUG.Models.GestionUsuarios.PerfilDocente.Request;
 global using AGPTUG.Models.GestionAcademica.Propuestas.Request;
-global using AGPTUG.Models.GestionAcademica.TiposTrabajosTitulacion.Request;
+global using AGPTUG.Models.GestionInvestigacion.TiposTrabajosTitulacion.Request;
 global using AGPTUG.Models.RevisionAcademica.Asignaciones.Request;
 global using AGPTUG.Models.RevisionAcademica.Revisiones.Request;
 global using AGPTUG.Models.GestionUsuarios.Usuarios.Request;

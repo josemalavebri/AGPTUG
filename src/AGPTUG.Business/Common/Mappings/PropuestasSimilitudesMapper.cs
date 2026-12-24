@@ -1,4 +1,4 @@
-namespace AGPTUG.Business.Common.Mapping;
+namespace AGPTUG.Business.Common.Mappings;
 
 public static class PropuestasSimilitudesMapper
 {

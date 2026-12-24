@@ -5,10 +5,10 @@ Rutas relativas a `src/AGPTUG.Web`. La aplicación usa vistas MVC Razor, Bootstr
 ## Cómo añadir una página
 
 1. Localiza la acción en `Controllers/View/<Dominio>`. Sigue `BaseViewController` y la ruta de vista del módulo. Revisa `Infrastructure/Routes/RouteConfig.cs` cuando cambie la navegación. La ruta MVC y el endpoint de datos se resuelven por separado.
-2. En `Views/<Dominio>/<Modulo>/`, define `ViewData["Title"]` y usa el layout que corresponda al contexto público, autenticado o de acceso. Reutiliza `Views/Shared` y los servicios de `Services/Layout` al cambiar navegación.
+2. En `Views/<Dominio>/<Modulo>/`, nombra la vista principal `<Modulo>Page.cshtml` y las vistas adicionales según su acción o contexto, con sufijo `Page.cshtml`. Define `ViewData["Title"]` y usa el layout que corresponda al contexto público, autenticado o de acceso. Reutiliza `Views/Shared` y los servicios de `Services/Layout` al cambiar navegación.
 3. Para páginas interactivas, coloca un único contenedor `#app` con `data-page`. Separa filtros, lista, fila y formulario en `Partials/_Nombre.cshtml` cuando tengan responsabilidades propias. Mantén los identificadores de los elementos sincronizados con sus selectores.
-4. Registra la clave exacta de `data-page` en `wwwroot/js/app/routes.js` mediante importación dinámica. `app/main.js` espera que el módulo exporte por defecto un objeto con `init`. Evita registrar un segundo arranque global.
-5. Comprueba el recorrido completo. Por ejemplo, `Views/GestionInvestigacion/AreasConocimiento/Index.cshtml` declara `pageAreasConocimiento`, que carga `wwwroot/js/pages/gestionInvestigacion/areasConocimiento/areasConocimientoPage.js`.
+4. Usa el nombre de la vista en camelCase para `data-page`, la clave de `wwwroot/js/app/routes.js` y el archivo `*Page.js` correspondiente. `app/main.js` espera que el módulo exporte por defecto un objeto con `init`. Evita registrar un segundo arranque global.
+5. Comprueba el recorrido completo. Por ejemplo, `Views/GestionInvestigacion/AreasConocimiento/AreasConocimientoPage.cshtml` declara `areasConocimientoPage`, que carga `wwwroot/js/pages/gestionInvestigacion/areasConocimiento/areasConocimientoPage.js`.
 
 ## JavaScript y datos
 

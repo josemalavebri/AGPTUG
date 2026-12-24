@@ -1,4 +1,4 @@
-using AGPTUG.Business.Common.Mapping;
+using AGPTUG.Business.Common.Mappings;
 
 namespace AGPTUG.Business.Services.Herramientas.Implementations;
 

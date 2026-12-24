@@ -1,6 +1,7 @@
 import apiClient from "../../infrastructure/apiClient.js";
 import { API_ROUTES } from "../../constants/apiRoutes.js";
 import areasConocimientoService from "../gestionInvestigacion/areasConocimientoService.js";
+import tiposTrabajosTitulacionService from "../gestionInvestigacion/tiposTrabajosTitulacionService.js";
 
 const getAll = async () => {
   const response = await apiClient.get(API_ROUTES.perfilDocente.getAll);
@@ -33,13 +34,11 @@ const remove = async (id) => {
 };
 
 // ======================================================
-// CATÁLOGOS TEMPORALES
+// CATÁLOGOS
 // ======================================================
 
-const getTiposTrabajoTitulacion = async () => [
-  { id: 1, nombre: "Desarrollo" },
-  { id: 2, nombre: "Investigación" },
-];
+const getTiposTrabajoTitulacion = async () =>
+  tiposTrabajosTitulacionService.getAll();
 
 const getAreasConocimiento = async () => areasConocimientoService.getAll();
 

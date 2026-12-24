@@ -5,12 +5,12 @@ public class HomeController : BaseViewController
 {
     public IActionResult Index()
     {
-        return View("~/Views/General/Home/Index.cshtml");
+        return View("~/Views/General/Home/HomePage.cshtml");
     }
 
     public IActionResult Privacy()
     {
-        return View("~/Views/General/Home/Privacy.cshtml");
+        return View("~/Views/General/Home/PrivacyPage.cshtml");
     }
 
     [ResponseCache(
@@ -20,7 +20,7 @@ public class HomeController : BaseViewController
     public IActionResult Error()
     {
         return View(
-            "~/Views/Shared/Error.cshtml",
+            "~/Views/Shared/ErrorPage.cshtml",
             new ErrorViewModel
             {
                 RequestId = Activity.Current?.Id
