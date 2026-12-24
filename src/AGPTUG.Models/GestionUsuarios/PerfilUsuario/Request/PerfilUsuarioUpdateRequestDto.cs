@@ -14,7 +14,7 @@ public class PerfilUsuarioUpdateRequestDto
 
     public string TituloTercerNivel { get; set; } = string.Empty;
 
-    public string TituloCuartoNivel { get; set; } = string.Empty;
+    public string? TituloCuartoNivel { get; set; }
 
     public int TipoTrabajoTitulacionId { get; set; }
 

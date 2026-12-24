@@ -13,7 +13,7 @@ public class PerfilDocenteConfiguracion : IEntityTypeConfiguration<PerfilDocente
             .HasMaxLength(200);
 
         builder.Property(x => x.TituloCuartoNivel)
-            .IsRequired()
+            .IsRequired(false)
             .HasMaxLength(200);
 
         builder.Property(x => x.Activo)

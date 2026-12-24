@@ -75,7 +75,9 @@ export default {
       } catch (error) {
         console.error("Error al registrar estudiante:", error);
 
-        await alertUI.error(error.message || MESSAGES.ERROR.CREATE);
+        if (!estudianteForm.showServerErrors(error)) {
+          await alertUI.error(error.userMessage ?? MESSAGES.ERROR.CREATE);
+        }
       } finally {
         estudianteForm.setSubmitting(false);
       }
@@ -124,7 +126,9 @@ export default {
       } catch (error) {
         console.error("Error al actualizar estudiante:", error);
 
-        await alertUI.error(error.message || MESSAGES.ERROR.UPDATE);
+        if (!estudianteForm.showServerErrors(error)) {
+          await alertUI.error(error.userMessage ?? MESSAGES.ERROR.UPDATE);
+        }
       } finally {
         estudianteForm.setSubmitting(false);
       }

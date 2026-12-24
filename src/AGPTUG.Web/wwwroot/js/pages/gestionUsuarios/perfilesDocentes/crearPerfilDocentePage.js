@@ -20,7 +20,9 @@ const handleSubmit = async (request) => {
 
     window.location.href = "/PerfilDocente";
   } catch (error) {
-    await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
+    if (!perfilDocenteForm.showServerErrors(error)) {
+      await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
+    }
   } finally {
     perfilDocenteForm.setLoading(false);
   }

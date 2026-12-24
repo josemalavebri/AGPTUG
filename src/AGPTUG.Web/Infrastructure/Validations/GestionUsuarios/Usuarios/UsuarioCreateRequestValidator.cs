@@ -7,12 +7,12 @@ public sealed class UsuarioCreateRequestValidator : AbstractValidator<UsuarioCre
     public UsuarioCreateRequestValidator()
     {
         RuleFor(x => x.Cedula).RequiredCedula();
-        RuleFor(x => x.Nombres).RequiredText("Los nombres", 100);
-        RuleFor(x => x.Apellidos).RequiredText("Los apellidos", 100);
+        RuleFor(x => x.Nombres).RequiredPersonName("Los nombres");
+        RuleFor(x => x.Apellidos).RequiredPersonName("Los apellidos");
         RuleFor(x => x.Correo).RequiredEmail(150);
-        RuleFor(x => x.Telefono).OptionalText("El teléfono", 15);
-        RuleFor(x => x.CarreraId).OptionalPositiveId("La carrera");
-        RuleFor(x => x.Password).NotEmpty().WithMessage("La contraseña es obligatoria.");
+        RuleFor(x => x.Telefono).RequiredPhone();
+        RuleFor(x => x.CarreraId).PositiveId("La carrera");
+        RuleFor(x => x.Password).StrongPassword();
         RuleFor(x => x.RolesIds).NotEmpty().WithMessage("Debe seleccionar al menos un rol.")
             .Must(ids => ids is not null && ids.Distinct().Count() == ids.Count)
             .WithMessage("No se permiten roles duplicados.");

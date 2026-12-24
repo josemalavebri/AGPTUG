@@ -1,3 +1,5 @@
+import showValidationErrors from "../../../components/ui/validationErrors.js";
+
 const form = document.querySelector("#cicloForm");
 const modalElement = document.querySelector("#cicloModal");
 
@@ -166,6 +168,14 @@ const validateForm = () => {
   return isValid;
 };
 
+const showServerErrors = (error) =>
+  showValidationErrors(form, error, {
+    nombre: nombreInput,
+    fechaInicio: fechaInicioInput,
+    fechaFin: fechaFinInput,
+    estadoCicloId: estadoCicloSelect,
+  });
+
 // ======================================================
 // VALIDACIÓN EN TIEMPO REAL
 // ======================================================
@@ -304,4 +314,5 @@ export default {
   openEdit,
   close,
   setLoading,
+  showServerErrors,
 };

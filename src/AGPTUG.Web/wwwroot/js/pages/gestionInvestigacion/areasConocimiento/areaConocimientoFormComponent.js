@@ -1,3 +1,5 @@
+import showValidationErrors from "../../../components/ui/validationErrors.js";
+
 const form = document.querySelector("#areaForm");
 const modalElement = document.querySelector("#areaFormModal");
 const modalTitle = document.querySelector("#areaFormModalTitle");
@@ -43,6 +45,9 @@ const validateName = () => {
   setFieldError(nombreInput, message);
   return !message;
 };
+
+const showServerErrors = (error) =>
+  showValidationErrors(form, error, { nombre: nombreInput });
 
 const getFormData = () => ({
   id: Number(areaIdInput.value) || null,
@@ -93,4 +98,5 @@ export default {
   openEdit,
   close,
   setLoading,
+  showServerErrors,
 };

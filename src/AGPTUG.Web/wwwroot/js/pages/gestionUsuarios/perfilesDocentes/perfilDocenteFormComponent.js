@@ -1,4 +1,5 @@
 import perfilDocenteService from "../../../services/gestionUsuarios/perfilDocenteService.js";
+import showValidationErrors from "../../../components/ui/validationErrors.js";
 
 const form = document.querySelector("#perfilDocenteForm");
 
@@ -307,6 +308,15 @@ const clearValidation = () => {
   });
 };
 
+const showServerErrors = (error) =>
+  showValidationErrors(form, error, {
+    personaId: personaSelect,
+    tituloTercerNivel: tituloTercerNivelInput,
+    tituloCuartoNivel: tituloCuartoNivelInput,
+    tipoTrabajoTitulacionId: tipoTrabajoSelect,
+    areasConocimientoIds: areasConocimientoSelect,
+  });
+
 const reset = () => {
   form?.reset();
 
@@ -367,4 +377,5 @@ export default {
   reset,
   validate,
   clearValidation,
+  showServerErrors,
 };

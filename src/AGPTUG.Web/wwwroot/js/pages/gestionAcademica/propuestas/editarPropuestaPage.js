@@ -110,7 +110,9 @@ async function handleSubmit() {
   } catch (error) {
     console.error("Error al actualizar la propuesta:", error);
 
-    await alertUI.error(error.userMessage ?? MESSAGES.ERROR.UPDATE);
+    if (!propuestaForm.showServerErrors(error)) {
+      await alertUI.error(error.userMessage ?? MESSAGES.ERROR.UPDATE);
+    }
   } finally {
     propuestaForm.setSubmitting(false);
   }

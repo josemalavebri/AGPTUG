@@ -5,6 +5,7 @@ function createBackendError(status, data) {
     status,
     code: backendError?.code ?? "HTTP_ERROR",
     message: backendError?.message ?? "Ocurrió un error.",
+    validationErrors: backendError?.validationErrors ?? null,
     data,
   };
 }

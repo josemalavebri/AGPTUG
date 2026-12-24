@@ -9,8 +9,8 @@ public sealed class CicloAcademicoCreateRequestValidator : AbstractValidator<Cic
         RuleFor(x => x.Nombre).RequiredText("El nombre", 100);
         RuleFor(x => x.FechaInicio).NotEmpty().WithMessage("La fecha de inicio es obligatoria.");
         RuleFor(x => x.FechaFin).NotEmpty().WithMessage("La fecha de fin es obligatoria.")
-            .GreaterThanOrEqualTo(x => x.FechaInicio)
-            .WithMessage("La fecha de fin no puede ser anterior a la fecha de inicio.");
+            .GreaterThan(x => x.FechaInicio)
+            .WithMessage("La fecha de fin debe ser posterior a la fecha de inicio.");
         RuleFor(x => x.EstadoCicloId).PositiveId("El estado del ciclo");
     }
 }

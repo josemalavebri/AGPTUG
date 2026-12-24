@@ -14,6 +14,7 @@ public class SublineaInvestigacionConfiguracion
             .IsRequired();
 
         builder.Property(e => e.Descripcion)
+            .HasMaxLength(500)
             .IsRequired(false);
 
         builder.Property(e => e.LineaInvestigacionId)

@@ -220,7 +220,7 @@ public class PerfilUsuarioRepository : IPerfilUsuarioRepository
                     request.TituloTercerNivel.Trim();
 
                 perfilDocente.TituloCuartoNivel =
-                    request.TituloCuartoNivel.Trim();
+                    request.TituloCuartoNivel?.Trim();
 
                 perfilDocente.TipoTrabajoTitulacionId =
                     request.TipoTrabajoTitulacionId;

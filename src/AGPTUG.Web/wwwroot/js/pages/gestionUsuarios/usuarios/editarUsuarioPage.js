@@ -21,7 +21,9 @@ const handleSubmit = async (request) => {
 
     window.location.href = "/Usuario";
   } catch (error) {
-    await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
+    if (!usuarioFormulario.showServerErrors(error)) {
+      await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
+    }
   } finally {
     usuarioFormulario.setLoading(false);
   }

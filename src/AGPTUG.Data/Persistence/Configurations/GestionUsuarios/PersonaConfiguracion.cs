@@ -26,7 +26,10 @@ public class PersonaConfiguracion
             .IsRequired();
 
         builder.Property(e => e.Telefono)
-            .HasMaxLength(15)
+            .HasMaxLength(10)
+            .IsRequired();
+
+        builder.Property(e => e.CarreraId)
             .IsRequired();
 
         builder.Property(e => e.Activo)

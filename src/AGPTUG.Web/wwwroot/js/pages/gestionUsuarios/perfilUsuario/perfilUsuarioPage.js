@@ -1,6 +1,7 @@
 import perfilUsuarioService from "../../../services/gestionUsuarios/perfilUsuarioService.js";
 
 import alertUI from "../../../components/ui/alert.js";
+import showValidationErrors from "../../../components/ui/validationErrors.js";
 import { MESSAGES } from "../../../constants/messages.js";
 
 let perfilUsuario = null;
@@ -113,7 +114,7 @@ const getProfileRequest = () => {
     telefono: elements.telefono.value.trim(),
 
     tituloTercerNivel: elements.tituloTercerNivel.value.trim(),
-    tituloCuartoNivel: elements.tituloCuartoNivel.value.trim(),
+    tituloCuartoNivel: elements.tituloCuartoNivel.value.trim() || null,
 
     tipoTrabajoTitulacionId: Number(elements.tipoTrabajoTitulacionId.value),
 
@@ -138,6 +139,11 @@ const getPasswordRequest = () => {
 const handleUpdateProfile = async (event) => {
   event.preventDefault();
 
+  if (!elements.formPerfil.checkValidity()) {
+    elements.formPerfil.reportValidity();
+    return;
+  }
+
   try {
     const request = getProfileRequest();
 
@@ -147,7 +153,9 @@ const handleUpdateProfile = async (event) => {
 
     await loadProfile();
   } catch (error) {
-    await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
+    if (!showValidationErrors(elements.formPerfil, error, elements)) {
+      await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
+    }
   }
 };
 
@@ -157,6 +165,11 @@ const handleUpdateProfile = async (event) => {
 
 const handleUpdatePassword = async (event) => {
   event.preventDefault();
+
+  if (!elements.formContrasena.checkValidity()) {
+    elements.formContrasena.reportValidity();
+    return;
+  }
 
   const request = getPasswordRequest();
 
@@ -173,7 +186,9 @@ const handleUpdatePassword = async (event) => {
 
     elements.formContrasena.reset();
   } catch (error) {
-    await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
+    if (!showValidationErrors(elements.formContrasena, error, elements)) {
+      await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
+    }
   }
 };
 

@@ -7,9 +7,11 @@ public sealed class PerfilDocenteUpdateRequestValidator : AbstractValidator<Perf
     public PerfilDocenteUpdateRequestValidator()
     {
         RuleFor(x => x.TituloTercerNivel).RequiredText("El título de tercer nivel", 200);
-        RuleFor(x => x.TituloCuartoNivel).RequiredNullableText("El título de cuarto nivel", 200);
+        RuleFor(x => x.TituloCuartoNivel).OptionalText("El título de cuarto nivel", 200);
         RuleFor(x => x.TipoTrabajoTitulacionId).PositiveId("El tipo de trabajo de titulación");
         RuleForEach(x => x.AreasConocimientoIds).GreaterThan(0)
             .WithMessage("El identificador del área debe ser mayor que cero.");
+        RuleFor(x => x.AreasConocimientoIds).NotEmpty()
+            .WithMessage("Debe seleccionar al menos un área de conocimiento.");
     }
 }

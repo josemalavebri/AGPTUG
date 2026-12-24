@@ -63,7 +63,9 @@ const handleSubmit = async ({ id, request }) => {
     areaForm.close();
     await loadAreas();
   } catch (error) {
-    await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
+    if (!areaForm.showServerErrors(error)) {
+      await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
+    }
   } finally {
     areaForm.setLoading(false);
   }

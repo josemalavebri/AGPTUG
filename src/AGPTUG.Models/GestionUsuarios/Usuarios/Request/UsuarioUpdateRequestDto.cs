@@ -19,10 +19,12 @@ public class UsuarioUpdateRequestDto
     [StringLength(150)]
     public string Correo { get; set; } = string.Empty;
 
-    [StringLength(15)]
-    public string? Telefono { get; set; }
+    [Required]
+    [StringLength(10)]
+    public string Telefono { get; set; } = string.Empty;
 
-    public int? CarreraId { get; set; }
+    [Range(1, int.MaxValue)]
+    public int CarreraId { get; set; }
 
     // Estado de la cuenta
 

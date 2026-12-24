@@ -1,3 +1,5 @@
+import showValidationErrors from "../../../components/ui/validationErrors.js";
+
 export function createEstudianteFormComponent() {
   const modalElement = document.querySelector("#estudianteModal");
   const form = document.querySelector("#estudianteForm");
@@ -87,6 +89,17 @@ export function createEstudianteFormComponent() {
     return form.checkValidity();
   }
 
+  function showServerErrors(error) {
+    return showValidationErrors(form, error, {
+      cedula: fields.cedula,
+      nombres: fields.nombres,
+      apellidos: fields.apellidos,
+      correo: fields.correo,
+      telefono: fields.telefono,
+      carreraId: fields.carrera,
+    });
+  }
+
   function setSubmitting(isSubmitting) {
     saveButton.disabled = isSubmitting;
 
@@ -110,6 +123,7 @@ export function createEstudianteFormComponent() {
     getFormData,
     getId,
     validate,
+    showServerErrors,
     setSubmitting,
     setCarreras,
     close,

@@ -12,6 +12,17 @@ public class VersionPropuestaConfiguracion
                 "CK_VersionesPropuestas_VersionAnterior",
                 "([NumeroVersion] = 1 AND [VersionAnteriorId] IS NULL) OR " +
                 "([NumeroVersion] = 2 AND [VersionAnteriorId] IS NOT NULL)");
+
+            table.HasCheckConstraint(
+                "CK_VersionesPropuestas_DocenteAuspiciante",
+                "[TieneDocenteAuspiciante] = 0 OR " +
+                "LEN(LTRIM(RTRIM([DocenteAuspicia]))) > 0");
+
+            table.HasCheckConstraint(
+                "CK_VersionesPropuestas_NombreFci",
+                "[EsProyectoFci] = 0 OR " +
+                "([NombreFci] IS NOT NULL AND " +
+                "LEN(LTRIM(RTRIM([NombreFci]))) > 0)");
         });
 
         builder.HasKey(e => e.Id);
@@ -53,15 +64,12 @@ public class VersionPropuestaConfiguracion
             .IsRequired();
 
         builder.Property(e => e.ObjetivoGeneral)
-            .HasMaxLength(2000)
             .IsRequired();
 
         builder.Property(e => e.ObjetivosEspecificos)
-            .HasMaxLength(4000)
             .IsRequired();
 
         builder.Property(e => e.Alcance)
-            .HasMaxLength(4000)
             .IsRequired();
 
         builder.Property(e => e.Documento)

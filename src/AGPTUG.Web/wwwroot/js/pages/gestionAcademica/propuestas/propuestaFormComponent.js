@@ -1,5 +1,6 @@
 import { createEstudianteSelectorModalComponent } from "./estudianteSelectorModal.js";
 import { createPilotoSelectorModalComponent } from "./pilotoSelectorModal.js";
+import showValidationErrors from "../../../components/ui/validationErrors.js";
 
 export function createPropuestaFormComponent() {
   const form = document.querySelector("#propuestaForm");
@@ -206,6 +207,20 @@ export function createPropuestaFormComponent() {
     return form.checkValidity() && validStudents;
   }
 
+  function showServerErrors(error) {
+    return showValidationErrors(form, error, {
+      estudiantesIds: estudiante1,
+      pilotoId: pilotoAnterior,
+      sublineaInvestigacionId: sublineaInvestigacion,
+      docenteAuspicia,
+      nombreFci,
+      titulo: propuestaTitulo,
+      objetivoGeneral,
+      objetivosEspecificos,
+      alcance,
+    });
+  }
+
   // --------------------------------------------------
   // OBTENER DATOS
   // --------------------------------------------------
@@ -314,6 +329,7 @@ export function createPropuestaFormComponent() {
     form,
     reset,
     validate,
+    showServerErrors,
     getFormData,
     setSublineas,
     setSubmitting,

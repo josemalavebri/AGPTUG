@@ -1,3 +1,5 @@
+import showValidationErrors from "../../../components/ui/validationErrors.js";
+
 const form = document.querySelector("#usuarioForm");
 
 const usuarioIdInput = document.querySelector("#usuarioId");
@@ -52,15 +54,6 @@ const validationRules = {
     input: nombresInput,
     validate: (value) => {
       if (!value) return "Los nombres son obligatorios.";
-
-      if (value.length > 100) {
-        return "Los nombres no pueden superar los 100 caracteres.";
-      }
-
-      if (!/^[\p{L}\p{M}]+(?:[ '-][\p{L}\p{M}]+)*$/u.test(value)) {
-        return "Los nombres contienen caracteres no válidos.";
-      }
-
       return null;
     },
   },
@@ -69,15 +62,6 @@ const validationRules = {
     input: apellidosInput,
     validate: (value) => {
       if (!value) return "Los apellidos son obligatorios.";
-
-      if (value.length > 100) {
-        return "Los apellidos no pueden superar los 100 caracteres.";
-      }
-
-      if (!/^[\p{L}\p{M}]+(?:[ '-][\p{L}\p{M}]+)*$/u.test(value)) {
-        return "Los apellidos contienen caracteres no válidos.";
-      }
-
       return null;
     },
   },
@@ -86,11 +70,6 @@ const validationRules = {
     input: cedulaInput,
     validate: (value) => {
       if (!value) return "La cédula es obligatoria.";
-
-      if (!/^[0-9]{10}$/.test(value)) {
-        return "La cédula debe contener exactamente 10 dígitos.";
-      }
-
       return null;
     },
   },
@@ -99,15 +78,6 @@ const validationRules = {
     input: correoInput,
     validate: (value) => {
       if (!value) return "El correo electrónico es obligatorio.";
-
-      if (value.length > 150) {
-        return "El correo no puede superar los 150 caracteres.";
-      }
-
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-        return "El correo electrónico no tiene un formato válido.";
-      }
-
       return null;
     },
   },
@@ -115,25 +85,20 @@ const validationRules = {
   telefono: {
     input: telefonoInput,
     validate: (value) => {
-      if (!value) return null;
-
-      if (!/^[0-9]{10,20}$/.test(value)) {
-        return "El teléfono debe contener entre 10 y 20 dígitos.";
-      }
-
+      if (!value) return "El teléfono es obligatorio.";
       return null;
     },
+  },
+
+  carrera: {
+    input: carreraSelect,
+    validate: (value) => (value ? null : "Debe seleccionar una carrera."),
   },
 
   contrasena: {
     input: contrasenaInput,
     validate: (value) => {
       if (!value) return "La contraseña es obligatoria.";
-
-      if (value.length < 8) {
-        return "La contraseña debe contener al menos 8 caracteres.";
-      }
-
       return null;
     },
   },
@@ -345,6 +310,18 @@ const clearValidation = () => {
   });
 };
 
+const showServerErrors = (error) =>
+  showValidationErrors(form, error, {
+    cedula: cedulaInput,
+    nombres: nombresInput,
+    apellidos: apellidosInput,
+    correo: correoInput,
+    telefono: telefonoInput,
+    carreraId: carreraSelect,
+    password: contrasenaInput,
+    rolesIds: rolesSelect,
+  });
+
 const reset = () => {
   form?.reset();
 
@@ -408,4 +385,5 @@ export default {
   reset,
   validate,
   clearValidation,
+  showServerErrors,
 };

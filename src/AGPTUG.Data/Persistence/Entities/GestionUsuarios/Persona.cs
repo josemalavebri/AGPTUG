@@ -16,9 +16,9 @@ public class Persona
 
     public bool Activo { get; set; } = true;
 
-    public int? CarreraId { get; set; }
+    public int CarreraId { get; set; }
 
     public Usuario? Usuario { get; set; }
-    public Carrera? Carrera { get; set; }
+    public Carrera Carrera { get; set; } = null!;
     public PerfilDocente? PerfilDocente { get; set; }
 }

@@ -10,7 +10,7 @@ public class PerfilDocente
 
     public string TituloTercerNivel { get; set; } = null!;
 
-    public string TituloCuartoNivel { get; set; } = null!;
+    public string? TituloCuartoNivel { get; set; }
 
     public bool Activo { get; set; } = true;
 

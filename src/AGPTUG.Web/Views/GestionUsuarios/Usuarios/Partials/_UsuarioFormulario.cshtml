@@ -6,31 +6,31 @@
 
   <div class="col-md-6">
     <label for="nombresInput" class="form-label">Nombres</label>
-    <input type="text" id="nombresInput" class="form-control" required />
+    <input type="text" id="nombresInput" class="form-control" maxlength="100" required />
     <div class="invalid-feedback"></div>
   </div>
 
   <div class="col-md-6">
     <label for="apellidosInput" class="form-label">Apellidos</label>
-    <input type="text" id="apellidosInput" class="form-control" required />
+    <input type="text" id="apellidosInput" class="form-control" maxlength="100" required />
     <div class="invalid-feedback"></div>
   </div>
 
   <div class="col-md-6">
     <label for="cedulaInput" class="form-label">Cédula</label>
-    <input type="text" id="cedulaInput" class="form-control" required />
+    <input type="text" id="cedulaInput" class="form-control" maxlength="10" required />
     <div class="invalid-feedback"></div>
   </div>
 
   <div class="col-md-6">
     <label for="correoInput" class="form-label">Correo electrónico</label>
-    <input type="email" id="correoInput" class="form-control" required />
+    <input type="email" id="correoInput" class="form-control" maxlength="150" required />
     <div class="invalid-feedback"></div>
   </div>
 
   <div class="col-md-6">
     <label for="telefonoInput" class="form-label">Teléfono</label>
-    <input type="text" id="telefonoInput" class="form-control" />
+    <input type="tel" id="telefonoInput" class="form-control" maxlength="10" required />
     <div class="invalid-feedback"></div>
   </div>
 
@@ -48,7 +48,7 @@
   {
     <div class="col-md-6" id="passwordGroup">
       <label for="contrasenaInput" class="form-label">Contraseña</label>
-      <input type="password" id="contrasenaInput" class="form-control" autocomplete="new-password" />
+      <input type="password" id="contrasenaInput" class="form-control" autocomplete="new-password" required />
       <div class="invalid-feedback"></div>
     </div>
   } 

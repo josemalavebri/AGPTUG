@@ -39,7 +39,9 @@ async function handleSubmit() {
   } catch (error) {
     console.error("Error al registrar propuesta:", error);
 
-    await alertUI.error(error.userMessage ?? MESSAGES.ERROR.CREATE);
+    if (!propuestaForm.showServerErrors(error)) {
+      await alertUI.error(error.userMessage ?? MESSAGES.ERROR.CREATE);
+    }
   } finally {
     propuestaForm.setSubmitting(false);
   }

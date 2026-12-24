@@ -174,8 +174,9 @@ namespace AGPTUG.Data.Migrations
                         .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("Telefono")
-                        .HasMaxLength(15)
-                        .HasColumnType("nvarchar(15)");
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
 
                     b.HasKey("Id");
 
@@ -185,6 +186,35 @@ namespace AGPTUG.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("Estudiantes", (string)null);
+                });
+
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.ParticipacionPropuesta", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CicloAcademicoId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("EstudianteId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PropuestaId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CicloAcademicoId");
+
+                    b.HasIndex("EstudianteId", "CicloAcademicoId");
+
+                    b.HasIndex("PropuestaId", "EstudianteId", "CicloAcademicoId")
+                        .IsUnique();
+
+                    b.ToTable("ParticipacionesPropuestas", (string)null);
                 });
 
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Piloto", b =>
@@ -219,35 +249,6 @@ namespace AGPTUG.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("Pilotos", (string)null);
-                });
-
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.ParticipacionPropuesta", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("CicloAcademicoId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("EstudianteId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("PropuestaId")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("CicloAcademicoId");
-
-                    b.HasIndex("EstudianteId", "CicloAcademicoId");
-
-                    b.HasIndex("PropuestaId", "EstudianteId", "CicloAcademicoId")
-                        .IsUnique();
-
-                    b.ToTable("ParticipacionesPropuestas", (string)null);
                 });
 
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Propuesta", b =>
@@ -293,8 +294,7 @@ namespace AGPTUG.Data.Migrations
 
                     b.Property<string>("Alcance")
                         .IsRequired()
-                        .HasMaxLength(4000)
-                        .HasColumnType("nvarchar(4000)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("DocenteAuspicia")
                         .IsRequired()
@@ -329,13 +329,11 @@ namespace AGPTUG.Data.Migrations
 
                     b.Property<string>("ObjetivoGeneral")
                         .IsRequired()
-                        .HasMaxLength(2000)
-                        .HasColumnType("nvarchar(2000)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ObjetivosEspecificos")
                         .IsRequired()
-                        .HasMaxLength(4000)
-                        .HasColumnType("nvarchar(4000)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("PropuestaId")
                         .HasColumnType("int");
@@ -373,47 +371,11 @@ namespace AGPTUG.Data.Migrations
 
                     b.ToTable("VersionesPropuestas", null, t =>
                         {
+                            t.HasCheckConstraint("CK_VersionesPropuestas_DocenteAuspiciante", "[TieneDocenteAuspiciante] = 0 OR LEN(LTRIM(RTRIM([DocenteAuspicia]))) > 0");
+
+                            t.HasCheckConstraint("CK_VersionesPropuestas_NombreFci", "[EsProyectoFci] = 0 OR ([NombreFci] IS NOT NULL AND LEN(LTRIM(RTRIM([NombreFci]))) > 0)");
+
                             t.HasCheckConstraint("CK_VersionesPropuestas_VersionAnterior", "([NumeroVersion] = 1 AND [VersionAnteriorId] IS NULL) OR ([NumeroVersion] = 2 AND [VersionAnteriorId] IS NOT NULL)");
-                        });
-                });
-
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionInvestigacion.TipoTrabajoTitulacion", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<bool>("Activo")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bit")
-                        .HasDefaultValue(true);
-
-                    b.Property<string>("Nombre")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Nombre")
-                        .IsUnique();
-
-                    b.ToTable("TiposTrabajosTitulacion", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Activo = true,
-                            Nombre = "Desarrollo"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Activo = true,
-                            Nombre = "Investigación"
                         });
                 });
 
@@ -495,7 +457,8 @@ namespace AGPTUG.Data.Migrations
                         .HasDefaultValue(true);
 
                     b.Property<string>("Descripcion")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("Nombre")
                         .IsRequired()
@@ -538,7 +501,8 @@ namespace AGPTUG.Data.Migrations
                         .HasDefaultValue(true);
 
                     b.Property<string>("Descripcion")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.Property<int>("LineaInvestigacionId")
                         .HasColumnType("int");
@@ -600,6 +564,46 @@ namespace AGPTUG.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionInvestigacion.TipoTrabajoTitulacion", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Activo")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Nombre")
+                        .IsUnique();
+
+                    b.ToTable("TiposTrabajosTitulacion", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Activo = true,
+                            Nombre = "Desarrollo"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Activo = true,
+                            Nombre = "Investigación"
+                        });
+                });
+
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionUsuarios.PerfilDocente", b =>
                 {
                     b.Property<int>("Id")
@@ -620,7 +624,6 @@ namespace AGPTUG.Data.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("TituloCuartoNivel")
-                        .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
@@ -672,7 +675,7 @@ namespace AGPTUG.Data.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.Property<int?>("CarreraId")
+                    b.Property<int>("CarreraId")
                         .HasColumnType("int");
 
                     b.Property<string>("Cedula")
@@ -692,8 +695,8 @@ namespace AGPTUG.Data.Migrations
 
                     b.Property<string>("Telefono")
                         .IsRequired()
-                        .HasMaxLength(15)
-                        .HasColumnType("nvarchar(15)");
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
 
                     b.Property<int?>("TipoTrabajoTitulacionId")
                         .HasColumnType("int");
@@ -1057,25 +1060,6 @@ namespace AGPTUG.Data.Migrations
                     b.Navigation("Carrera");
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Piloto", b =>
-                {
-                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.CicloAcademico", "CicloInicio")
-                        .WithMany("Pilotos")
-                        .HasForeignKey("CicloInicioId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.VersionPropuesta", "VersionPropuesta")
-                        .WithOne("Piloto")
-                        .HasForeignKey("AGPTUG.Data.Persistence.Entities.GestionAcademica.Piloto", "VersionPropuestaId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("CicloInicio");
-
-                    b.Navigation("VersionPropuesta");
-                });
-
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.ParticipacionPropuesta", b =>
                 {
                     b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.CicloAcademico", "CicloAcademico")
@@ -1101,6 +1085,25 @@ namespace AGPTUG.Data.Migrations
                     b.Navigation("Estudiante");
 
                     b.Navigation("Propuesta");
+                });
+
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Piloto", b =>
+                {
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.CicloAcademico", "CicloInicio")
+                        .WithMany("Pilotos")
+                        .HasForeignKey("CicloInicioId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.VersionPropuesta", "VersionPropuesta")
+                        .WithOne("Piloto")
+                        .HasForeignKey("AGPTUG.Data.Persistence.Entities.GestionAcademica.Piloto", "VersionPropuestaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("CicloInicio");
+
+                    b.Navigation("VersionPropuesta");
                 });
 
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionAcademica.Propuesta", b =>
@@ -1201,7 +1204,8 @@ namespace AGPTUG.Data.Migrations
                     b.HasOne("AGPTUG.Data.Persistence.Entities.GestionAcademica.Carrera", "Carrera")
                         .WithMany("Personas")
                         .HasForeignKey("CarreraId")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.HasOne("AGPTUG.Data.Persistence.Entities.GestionInvestigacion.TipoTrabajoTitulacion", null)
                         .WithMany("Personas")
@@ -1354,11 +1358,6 @@ namespace AGPTUG.Data.Migrations
                     b.Navigation("VersionesPosteriores");
                 });
 
-            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionInvestigacion.TipoTrabajoTitulacion", b =>
-                {
-                    b.Navigation("Personas");
-                });
-
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionInvestigacion.AreaConocimiento", b =>
                 {
                     b.Navigation("PerfilesDocentes");
@@ -1372,6 +1371,11 @@ namespace AGPTUG.Data.Migrations
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionInvestigacion.SublineaInvestigacion", b =>
                 {
                     b.Navigation("VersionesPropuesta");
+                });
+
+            modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionInvestigacion.TipoTrabajoTitulacion", b =>
+                {
+                    b.Navigation("Personas");
                 });
 
             modelBuilder.Entity("AGPTUG.Data.Persistence.Entities.GestionUsuarios.PerfilDocente", b =>

@@ -13,5 +13,5 @@ public class EstudianteCreateRequestDto
 
     public int CarreraId { get; set; }
 
-    public string? Telefono { get; set; }
+    public string Telefono { get; set; } = string.Empty;
 }

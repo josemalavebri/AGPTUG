@@ -17,11 +17,17 @@ public sealed class PropuestaCreateRequestValidator : AbstractValidator<Propuest
         RuleFor(x => x.SublineaInvestigacionId).PositiveId("La sublínea de investigación");
         RuleFor(x => x.DocenteAuspicia).NotNull().WithMessage("El docente auspiciante es obligatorio.")
             .MaximumLength(150).WithMessage("El docente auspiciante no puede superar los 150 caracteres.");
+        RuleFor(x => x.DocenteAuspicia).NotEmpty()
+            .When(x => x.TieneDocenteAuspiciante)
+            .WithMessage("El nombre del docente auspiciante es obligatorio.");
         RuleFor(x => x.NombreFci).OptionalText("El nombre FCI", 200);
+        RuleFor(x => x.NombreFci).NotEmpty()
+            .When(x => x.EsProyectoFci)
+            .WithMessage("El nombre del proyecto FCI es obligatorio.");
         RuleFor(x => x.Titulo).RequiredText("El título", 250);
-        RuleFor(x => x.ObjetivoGeneral).RequiredText("El objetivo general", 2000);
-        RuleFor(x => x.ObjetivosEspecificos).RequiredText("Los objetivos específicos", 4000);
-        RuleFor(x => x.Alcance).RequiredText("El alcance", 4000);
+        RuleFor(x => x.ObjetivoGeneral).NotEmpty().WithMessage("El objetivo general es obligatorio.");
+        RuleFor(x => x.ObjetivosEspecificos).NotEmpty().WithMessage("Los objetivos específicos son obligatorios.");
+        RuleFor(x => x.Alcance).NotEmpty().WithMessage("El alcance es obligatorio.");
         RuleFor(x => x.Documento).OptionalText("El documento", 500);
     }
 }

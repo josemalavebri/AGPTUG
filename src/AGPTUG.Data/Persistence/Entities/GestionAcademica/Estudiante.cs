@@ -12,7 +12,7 @@ public class Estudiante
 
     public string Correo { get; set; } = string.Empty;
 
-    public string? Telefono { get; set; }
+    public string Telefono { get; set; } = string.Empty;
 
     public bool Activo { get; set; } = true;
 

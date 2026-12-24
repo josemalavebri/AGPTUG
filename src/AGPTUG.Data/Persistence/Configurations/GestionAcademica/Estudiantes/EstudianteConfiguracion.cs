@@ -27,8 +27,8 @@ public class EstudianteConfiguracion
             .IsRequired();
 
         builder.Property(e => e.Telefono)
-            .HasMaxLength(15)
-            .IsRequired(false);
+            .HasMaxLength(10)
+            .IsRequired();
 
         builder.Property(e => e.Activo)
             .HasDefaultValue(true)

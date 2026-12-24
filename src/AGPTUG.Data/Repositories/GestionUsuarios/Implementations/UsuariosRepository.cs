@@ -97,7 +97,7 @@ public class UsuariosRepository : IUsuariosRepository
             Nombres = request.Nombres,
             Apellidos = request.Apellidos,
             CorreoPersonal = request.Correo,
-            Telefono = request.Telefono ?? string.Empty,
+            Telefono = request.Telefono,
             CarreraId = request.CarreraId,
             Activo = true
         };
@@ -155,7 +155,7 @@ public class UsuariosRepository : IUsuariosRepository
         persona.Nombres = request.Nombres;
         persona.Apellidos = request.Apellidos;
         persona.CorreoPersonal = request.Correo;
-        persona.Telefono = request.Telefono ?? string.Empty;
+        persona.Telefono = request.Telefono;
 
         // Carrera
         persona.CarreraId = request.CarreraId;

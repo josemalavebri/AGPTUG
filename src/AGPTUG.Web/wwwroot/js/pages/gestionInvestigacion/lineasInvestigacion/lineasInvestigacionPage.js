@@ -126,7 +126,9 @@ const handleSaveLinea = async ({ id, request }) => {
     lineaForm.close();
     await loadLineas();
   } catch (error) {
-    await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
+    if (!lineaForm.showServerErrors(error)) {
+      await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
+    }
   } finally {
     lineaForm.setLoading(false);
   }
@@ -148,7 +150,9 @@ const handleSaveSublinea = async ({ id, request }) => {
     sublineaForm.close();
     await loadLineas();
   } catch (error) {
-    await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
+    if (!sublineaForm.showServerErrors(error)) {
+      await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
+    }
   } finally {
     sublineaForm.setLoading(false);
   }

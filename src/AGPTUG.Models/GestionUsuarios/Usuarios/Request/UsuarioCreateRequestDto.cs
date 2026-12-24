@@ -10,9 +10,9 @@ public class UsuarioCreateRequestDto
 
     public string Correo { get; set; } = string.Empty;
 
-    public string? Telefono { get; set; }
+    public string Telefono { get; set; } = string.Empty;
 
-    public int? CarreraId { get; set; }
+    public int CarreraId { get; set; }
 
     public string Password { get; set; } = string.Empty;
 

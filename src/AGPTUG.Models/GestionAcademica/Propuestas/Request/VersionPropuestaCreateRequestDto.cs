@@ -12,15 +12,12 @@ public class VersionPropuestaCreateRequestDto
     public string Titulo { get; set; } = string.Empty;
 
     [Required]
-    [StringLength(2000)]
     public string ObjetivoGeneral { get; set; } = string.Empty;
 
     [Required]
-    [StringLength(4000)]
     public string ObjetivosEspecificos { get; set; } = string.Empty;
 
     [Required]
-    [StringLength(4000)]
     public string Alcance { get; set; } = string.Empty;
 
     [StringLength(500)]

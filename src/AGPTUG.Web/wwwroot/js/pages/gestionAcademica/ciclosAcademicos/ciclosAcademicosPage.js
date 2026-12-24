@@ -111,7 +111,9 @@ const handleSubmit = async ({ id, request }) => {
 
     await loadCiclos();
   } catch (error) {
-    await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
+    if (!cicloForm.showServerErrors(error)) {
+      await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
+    }
   } finally {
     cicloForm.setLoading(false);
   }

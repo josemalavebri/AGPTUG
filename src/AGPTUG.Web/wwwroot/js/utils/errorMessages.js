@@ -21,6 +21,11 @@ const ERROR_MESSAGES = {
 };
 
 function getErrorMessage(error) {
+  if (error?.code === "Validation" && error.validationErrors) {
+    const messages = Object.values(error.validationErrors).flat();
+    if (messages.length) return messages.join("\n");
+  }
+
   return (
     error?.message || ERROR_MESSAGES[error?.code] || MESSAGES.ERROR.GENERIC
   );

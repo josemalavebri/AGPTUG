@@ -8,8 +8,7 @@ public sealed class PerfilUsuarioPasswordUpdateRequestValidator : AbstractValida
     {
         RuleFor(x => x.ContrasenaActual).NotEmpty()
             .WithMessage("La contraseña actual es obligatoria.");
-        RuleFor(x => x.NuevaContrasena).NotEmpty()
-            .WithMessage("La nueva contraseña es obligatoria.");
+        RuleFor(x => x.NuevaContrasena).StrongPassword();
         RuleFor(x => x.ConfirmarContrasena).NotEmpty()
             .WithMessage("La confirmación de la contraseña es obligatoria.")
             .Equal(x => x.NuevaContrasena)

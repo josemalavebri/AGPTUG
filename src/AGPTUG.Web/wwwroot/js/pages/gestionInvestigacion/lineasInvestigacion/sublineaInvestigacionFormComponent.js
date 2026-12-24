@@ -1,3 +1,5 @@
+import showValidationErrors from "../../../components/ui/validationErrors.js";
+
 const form = document.querySelector("#sublineaForm");
 const modalElement = document.querySelector("#sublineaFormModal");
 const modalTitle = document.querySelector("#sublineaFormModalTitle");
@@ -58,6 +60,13 @@ const validateLinea = () => {
   setFieldError(lineaSelect, message);
   return !message;
 };
+
+const showServerErrors = (error) =>
+  showValidationErrors(form, error, {
+    nombre: nombreInput,
+    descripcion: descripcionInput,
+    lineaInvestigacionId: lineaSelect,
+  });
 
 const reset = () => {
   form.reset();
@@ -144,4 +153,5 @@ export default {
   openEdit,
   close,
   setLoading,
+  showServerErrors,
 };

@@ -10,14 +10,6 @@ internal static class RequestValidationRules
             .WithMessage($"El valor de «{field}» no puede superar los {maxLength} caracteres.");
     }
 
-    public static IRuleBuilderOptions<T, string?> RequiredNullableText<T>(
-        this IRuleBuilder<T, string?> rule, string field, int maxLength)
-    {
-        return rule.NotEmpty().WithMessage($"El valor de «{field}» es obligatorio.")
-            .MaximumLength(maxLength)
-            .WithMessage($"El valor de «{field}» no puede superar los {maxLength} caracteres.");
-    }
-
     public static IRuleBuilderOptions<T, string?> OptionalText<T>(
         this IRuleBuilder<T, string?> rule, string field, int maxLength)
     {
@@ -38,6 +30,36 @@ internal static class RequestValidationRules
         return rule.NotEmpty().WithMessage("La cédula es obligatoria.")
             .Matches("^[0-9]{10}$")
             .WithMessage("La cédula debe contener exactamente 10 dígitos.");
+    }
+
+    public static IRuleBuilderOptions<T, string> RequiredPhone<T>(
+        this IRuleBuilder<T, string> rule)
+    {
+        return rule.NotEmpty().WithMessage("El teléfono es obligatorio.")
+            .Matches("^[0-9]{10}$")
+            .WithMessage("El teléfono debe contener exactamente 10 dígitos.");
+    }
+
+    public static IRuleBuilderOptions<T, string> RequiredPersonName<T>(
+        this IRuleBuilder<T, string> rule, string field)
+    {
+        return rule.RequiredText(field, 100)
+            .Matches(@"^[\p{L}\p{M}]+(?:[ '-][\p{L}\p{M}]+)*$")
+            .WithMessage($"El valor de «{field}» contiene caracteres no válidos.");
+    }
+
+    public static IRuleBuilderOptions<T, string> StrongPassword<T>(
+        this IRuleBuilder<T, string> rule)
+    {
+        return rule.NotEmpty().WithMessage("La contraseña es obligatoria.")
+            .MinimumLength(8)
+            .WithMessage("La contraseña debe tener al menos 8 caracteres.")
+            .Matches(@"\p{Lu}")
+            .WithMessage("La contraseña debe incluir una mayúscula.")
+            .Matches(@"\p{Ll}")
+            .WithMessage("La contraseña debe incluir una minúscula.")
+            .Matches("[0-9]")
+            .WithMessage("La contraseña debe incluir un número.");
     }
 
     public static IRuleBuilderOptions<T, int> PositiveId<T>(

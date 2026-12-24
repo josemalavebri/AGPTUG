@@ -25,7 +25,7 @@ public class PropuestaCreateRequestDto
     public string? NombreFci { get; set; }
 
     [Required]
-    [StringLength(500)]
+    [StringLength(250)]
     public string Titulo { get; set; } = string.Empty;
 
     [Required]
