@@ -19,6 +19,26 @@ public class AuthController : BaseApiController
         return Success(authResponse);
     }
 
+    [HttpGet("session")]
+    [Authorize]
+    public async Task<IActionResult> Session()
+    {
+        var authentication = await HttpContext.AuthenticateAsync(
+            CookieAuthenticationDefaults.AuthenticationScheme);
+        var expiresUtc = authentication.Properties?.ExpiresUtc;
+        if (!authentication.Succeeded || expiresUtc is null)
+        {
+            return Challenge();
+        }
+
+        var remainingMilliseconds = Math.Max(
+            0,
+            (long)(expiresUtc.Value - DateTimeOffset.UtcNow).TotalMilliseconds);
+
+        Response.Headers.CacheControl = "no-store";
+        return Success(new { remainingMilliseconds });
+    }
+
     [HttpPost("logout")]
     [Authorize]
     public async Task<IActionResult> Logout()

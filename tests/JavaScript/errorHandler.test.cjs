@@ -86,6 +86,7 @@ async function runMain({ init, importError, globalError, pageName = 'examplePage
       'components/ui/alert.js': { default: { error: async message => errors.push(message) } },
       'components/ui/loader.js': { default: { init() { if (globalError) throw globalError; } } },
       'components/ui/sidebar.js': { initSidebar() {} },
+      'auth/sessionWatcher.js': { default: { init() {} } },
       'app/routes.js': { publicPages: ['errorPage', 'notFoundPage', 'accessDeniedPage'], pages: { examplePage: async () => {
         if (importError) throw importError;
         if (missingInit) return { default: {} };
@@ -172,6 +173,14 @@ test('un estado de autenticación no se representa como validación aunque el c�
   assert.equal(validations, 0);
   assert.equal(result.handled, true);
   assert.equal(shown[0], 'No autorizado, inicie sesión nuevamente');
+});
+
+test('una sesión expirada atendida por el modal no muestra otra alerta', async () => {
+  const { shown, handleError } = await createHandler();
+  const result = await handleError({ status: 401, sessionExpired: true });
+  assert.equal(result.reason, 'sessionExpired');
+  assert.equal(result.handled, true);
+  assert.equal(shown.length, 0);
 });
 
 test('si fallan ambas alertas, el error queda atendido sin rechazo ni reintento de main', async () => {

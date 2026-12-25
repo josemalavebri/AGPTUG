@@ -5,6 +5,7 @@
 import loader from "../components/ui/loader.js";
 import { initSidebar } from "../components/ui/sidebar.js";
 import errorHandler from "../components/ui/errorHandlerComponent.js";
+import sessionWatcher from "../auth/sessionWatcher.js";
 import { pages, publicPages } from "./routes.js";
 
 // ======================================================
@@ -26,6 +27,7 @@ const getCurrentPage = () => {
 const initializeGlobalComponents = () => {
   loader.init();
   initSidebar();
+  sessionWatcher.init();
   return true;
 };
 
@@ -63,6 +65,10 @@ const initializeApplication = async () => {
   const dependencies = createDependencies();
   try {
     const pageName = getCurrentPage();
+    console.log("[AGPTUG sesión] Aplicación iniciada", {
+      pagina: pageName ?? null,
+      layoutAutenticado: Boolean(document.getElementById("appShell")),
+    });
     initializeGlobalComponents();
     return await loadPage(pageName, dependencies);
   } catch (error) {

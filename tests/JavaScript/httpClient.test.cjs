@@ -64,3 +64,37 @@ test('una escritura 204 termina correctamente sin intentar leer un cuerpo JSON',
   assert.equal(await fixture.api.post('/prueba', { nombre: 'Área' }), null);
   assert.deepEqual(fixture.loader(), { shown: 1, hidden: 1 });
 });
+
+test('un 401 en una página autenticada abre el aviso de sesión y conserva el error', async () => {
+  let opened = 0;
+  const { default: api } = await loadJavaScript('infrastructure/apiClient.js', {
+    globals: { document: { getElementById: id => id === 'appShell' ? {} : null } },
+    stubs: {
+      'infrastructure/httpClient.js': { default: { get: async () => { throw { status: 401, code: 'HTTP_ERROR' }; } } },
+      'components/ui/loader.js': { default: { show() {}, hide() {} } },
+      'components/ui/sessionExpired.js': { default: { show() { opened++; } } },
+    },
+  });
+
+  await assert.rejects(api.get('/prueba'), error => error.status === 401 && error.sessionExpired === true);
+  assert.equal(opened, 1);
+});
+
+test('el acceso y los errores de permisos no abren el aviso de sesión', async () => {
+  let opened = 0;
+  const { default: api } = await loadJavaScript('infrastructure/apiClient.js', {
+    globals: { document: { getElementById: () => ({}) } },
+    stubs: {
+      'infrastructure/httpClient.js': { default: {
+        post: async () => { throw { status: 401, code: 'InvalidCredentials' }; },
+        get: async () => { throw { status: 403, code: 'Forbidden' }; },
+      } },
+      'components/ui/loader.js': { default: { show() {}, hide() {} } },
+      'components/ui/sessionExpired.js': { default: { show() { opened++; } } },
+    },
+  });
+
+  await assert.rejects(api.post('/auth', {}), error => error.sessionExpired === undefined);
+  await assert.rejects(api.get('/prueba'), error => error.status === 403 && error.sessionExpired === undefined);
+  assert.equal(opened, 0);
+});

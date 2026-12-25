@@ -12,8 +12,7 @@ public sealed class CookieAuthenticationService(
         var properties = new AuthenticationProperties
         {
             IsPersistent = true,
-            AllowRefresh = true,
-            ExpiresUtc = DateTimeOffset.UtcNow.AddMinutes(30)
+            AllowRefresh = true
         };
 
         return _currentHttpContext.SignInAsync(

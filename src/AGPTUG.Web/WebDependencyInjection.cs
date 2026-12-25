@@ -158,7 +158,7 @@ public static class WebDependencyInjection
                 options.LoginPath = "/Auth";
                 options.AccessDeniedPath = "/Auth/AccessDenied";
 
-                options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
+                options.ExpireTimeSpan = TimeSpan.FromMinutes(1);
                 options.SlidingExpiration = true;
 
                 options.Events.OnRedirectToLogin = context =>

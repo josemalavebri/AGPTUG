@@ -4,6 +4,7 @@ export const API_ROUTES = {
   // ==========================================
   auth: {
     login: "/auth",
+    session: "/auth/session",
     logout: "/auth/logout",
   },
 
