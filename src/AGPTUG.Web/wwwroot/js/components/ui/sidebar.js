@@ -174,6 +174,8 @@ const handleLogoutClick = async (event) => {
 
     window.location.href = "/Auth/Index";
   } catch (error) {
+    if (error?.sessionExpired) return;
+
     const message = error?.userMessage || "No se pudo cerrar la sesión.";
 
     alertUI.toast(message, "warning");

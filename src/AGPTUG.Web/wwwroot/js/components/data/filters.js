@@ -1,3 +1,4 @@
+import { renderOptions } from "../ui/selectOptions.js";
 import debounce from "../../utils/debounce.js";
 
 const searchInput = document.querySelector("#searchInput");
@@ -19,16 +20,8 @@ const getFilters = () => {
 };
 
 const renderCategories = (categories = []) => {
-  if (!categoryFilter) return;
-
-  categoryFilter.innerHTML = '<option value="">Todas las categorías</option>';
-
-  categories.forEach((category) => {
-    const option = document.createElement("option");
-    option.value = category.idCategoria;
-    option.textContent = category.nombre;
-    categoryFilter.appendChild(option);
-  });
+  const options = categories.map(({ idCategoria, nombre }) => ({ value: idCategoria, label: nombre }));
+  return renderOptions(categoryFilter, options, { placeholder: { label: "Todas las categorías" } });
 };
 
 const reset = (onFilter) => {

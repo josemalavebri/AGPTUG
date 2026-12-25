@@ -82,7 +82,7 @@ const handleTableBodyClick = async (context, onEdit, onDelete, event) => {
     return true;
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 // ======================================================

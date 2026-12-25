@@ -1,6 +1,7 @@
-// ======================================================
-// IMPORTACIONES
-// ======================================================
+import { getPilotReviewClass } from "../../../constants/reviewStatus.js";
+import { formatLocalizedDate } from "../../../utils/date.js";
+import { setText as writeText } from "../../../utils/dom.js";
+
 // ======================================================
 // DEPENDENCIAS Y ESTADO
 // ======================================================
@@ -17,14 +18,6 @@ const initializeState = (context) => {
     Vencido: "text-bg-danger",
     "Sin ciclo vigente": "text-bg-secondary"
   };
-  context.state.estadoRevisionClasses = {
-    1: "text-bg-secondary",
-    2: "text-bg-primary",
-    3: "text-bg-warning",
-    4: "text-bg-warning",
-    5: "text-bg-success",
-    6: "text-bg-danger"
-  };
   return true;
 };
 // ======================================================
@@ -38,26 +31,22 @@ const validateDom = (dom) => {
 // HELPERS INTERNOS
 // ======================================================
 
-const formatDate = (context, date) => {
-  if (!date)
-    return "No disponible";
-  return new Intl.DateTimeFormat("es-EC", {
+const formatDate = (date) => {
+  return formatLocalizedDate(date, {
     day: "2-digit",
     month: "short",
     year: "numeric"
-  }).format(new Date(date));
+  }, "No disponible");
 };
 
-const formatDateTime = (context, date) => {
-  if (!date)
-    return "No disponible";
-  return new Intl.DateTimeFormat("es-EC", {
+const formatDateTime = (date) => {
+  return formatLocalizedDate(date, {
     day: "2-digit",
     month: "short",
     year: "numeric",
     hour: "2-digit",
     minute: "2-digit"
-  }).format(new Date(date));
+  }, "No disponible");
 };
 
 const setBadge = (context, selector, value, classes) => {
@@ -87,11 +76,7 @@ const initializeModal = (context) => {
 // ======================================================
 
 const setText = (context, selector, value, fallback = "No disponible") => {
-  const element = context.dom.bySelector[selector];
-  if (element) {
-    element.textContent = value ?? fallback;
-  }
-  return true;
+  return writeText(context.dom.bySelector[selector], value, fallback);
 };
 
 const renderCiclos = (context, ciclos = []) => {
@@ -113,7 +98,7 @@ const renderCiclos = (context, ciclos = []) => {
       header.append(badge);
     }
     const dates = createElement(context, "div", "small text-muted");
-    dates.append(createElement(context, "div", "", `Inicio: ${formatDate(context, ciclo.fechaInicio)}`), createElement(context, "div", "", `Fin: ${formatDate(context, ciclo.fechaFin)}`));
+    dates.append(createElement(context, "div", "", `Inicio: ${formatDate(ciclo.fechaInicio)}`), createElement(context, "div", "", `Fin: ${formatDate(ciclo.fechaFin)}`));
     content.append(header, dates);
     card.append(content);
     container.append(card);
@@ -131,7 +116,7 @@ const renderObservaciones = (context, observaciones = []) => {
   const list = createElement(context, "div", "d-flex flex-column gap-2");
   observaciones.forEach((observacion) => {
     const item = createElement(context, "div", "border-start border-3 ps-3 py-1");
-    item.append(createElement(context, "p", "small mb-1", observacion.contenido), createElement(context, "span", "text-muted", formatDateTime(context, observacion.fechaObservacion)));
+    item.append(createElement(context, "p", "small mb-1", observacion.contenido), createElement(context, "span", "text-muted", formatDateTime(observacion.fechaObservacion)));
     list.append(item);
   });
   container.append(list);
@@ -155,9 +140,9 @@ const renderRevisiones = (context, revisiones = []) => {
     button.dataset.bsTarget = `#revision-${revision.id}`;
     button.setAttribute("aria-expanded", "false");
     const headerContent = createElement(context, "div", "d-flex flex-column flex-md-row align-items-md-center gap-2 w-100 pe-3");
-    const status = createElement(context, "span", `badge ${context.state.estadoRevisionClasses[revision.estadoRevisionId] ?? "text-bg-secondary"}`, revision.estadoRevision ?? "Sin estado");
+    const status = createElement(context, "span", `badge ${getPilotReviewClass(revision.estadoRevisionId)}`, revision.estadoRevision ?? "Sin estado");
     const reviewer = createElement(context, "span", "small text-muted", revision.revisor ?? "Sin revisor");
-    const date = createElement(context, "span", "small text-muted ms-md-auto", formatDateTime(context, revision.fechaRevision));
+    const date = createElement(context, "span", "small text-muted ms-md-auto", formatDateTime(revision.fechaRevision));
     headerContent.append(status, reviewer, date);
     button.append(headerContent);
     header.append(button);
@@ -165,7 +150,7 @@ const renderRevisiones = (context, revisiones = []) => {
     collapse.id = `revision-${revision.id}`;
     collapse.dataset.bsParent = `#versionRevisionAccordion-${revision.versionPropuestaId ?? revision.id}`;
     const body = createElement(context, "div", "accordion-body");
-    body.append(createElement(context, "p", "small mb-2", `Revisión registrada: ${formatDateTime(context, revision.fechaRevision)}`), renderObservaciones(context, revision.observaciones ?? []));
+    body.append(createElement(context, "p", "small mb-2", `Revisión registrada: ${formatDateTime(revision.fechaRevision)}`), renderObservaciones(context, revision.observaciones ?? []));
     collapse.append(body);
     item.append(header, collapse);
     accordion.append(item);
@@ -196,7 +181,7 @@ const renderVersion = (context, version) => {
       "Proyecto FCI",
       version.esProyectoFci ? (version.nombreFci ?? "Sí") : "No",
     ],
-    ["Fecha de creación", formatDateTime(context, version.fechaCreacion)],
+    ["Fecha de creación", formatDateTime(version.fechaCreacion)],
   ];
   fields.forEach(([label, value]) => {
     const column = createElement(context, "div", "col-md-6");
@@ -234,7 +219,7 @@ const renderPropuesta = (context, propuesta, tituloSeccion) => {
   const fields = [
     ["Título", versionPrincipal?.titulo],
     ["Ciclo académico", propuesta.cicloAcademico],
-    ["Fecha de registro", formatDate(context, propuesta.fechaRegistro)],
+    ["Fecha de registro", formatDate(propuesta.fechaRegistro)],
     ["Estado", propuesta.activo ? "Activa" : "Inactiva"],
   ];
   fields.forEach(([label, value]) => {
@@ -282,7 +267,7 @@ const renderDetail = (context, piloto) => {
     return;
   setText(context, "#pilotoDetalleSubtitle", `Piloto #${piloto.id}`);
   setText(context, "#detalleCicloInicio", piloto.cicloInicio);
-  setText(context, "#detalleFechaCreacion", formatDateTime(context, piloto.fechaCreacion));
+  setText(context, "#detalleFechaCreacion", formatDateTime(piloto.fechaCreacion));
   setBadge(context, "#detalleActivo", piloto.activo ? "Activo" : "Inactivo", {
     Activo: "text-bg-success",
     Inactivo: "text-bg-secondary"

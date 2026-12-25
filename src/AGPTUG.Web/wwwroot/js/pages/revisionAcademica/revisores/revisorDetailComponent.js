@@ -1,6 +1,7 @@
-// ======================================================
-// IMPORTACIONES
-// ======================================================
+import { getReviewerBadgeClass } from "../../../constants/reviewStatus.js";
+import { formatLocalizedDate } from "../../../utils/date.js";
+import { escapeHtml } from "../../../utils/text.js";
+
 // ======================================================
 // DEPENDENCIAS Y ESTADO
 // ======================================================
@@ -19,43 +20,19 @@ const validateDom = (dom) => {
 // HELPERS INTERNOS
 // ======================================================
 
-const escapeHtml = (context, value) => {
-  return String(value ?? "").replace(/[&<>"']/g, (character) => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[character]);
-};
-
-const formatDate = (context, value) => {
-  if (!value)
-    return "No disponible";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime()))
-    return "No disponible";
-  return date.toLocaleDateString("es-EC", {
+const formatDate = (value) => {
+  return formatLocalizedDate(value, {
     day: "2-digit",
     month: "short",
     year: "numeric"
-  });
+  }, "No disponible");
 };
 
 const getStatusBadge = (context, estado) => {
-  const normalized = (estado ?? "").trim().toLowerCase();
-  const statuses = {
-    pendiente: "bg-warning-subtle text-warning-emphasis",
-    "en proceso": "bg-info-subtle text-info-emphasis",
-    cambio: "bg-danger-subtle text-danger-emphasis",
-    "pendiente-estudiante": "bg-secondary-subtle text-secondary-emphasis",
-    aprobado: "bg-success-subtle text-success-emphasis",
-    rechazado: "bg-danger-subtle text-danger-emphasis"
-  };
-  const cssClass = statuses[normalized] ?? "bg-secondary-subtle text-secondary-emphasis";
+  const cssClass = getReviewerBadgeClass(estado);
   return `
 <span class="badge rounded-pill ${cssClass}">
-${escapeHtml(context, estado || "Sin revisión")}
+${escapeHtml(estado || "Sin revisión")}
 </span>
 `;
 };
@@ -78,7 +55,7 @@ const renderError = (context, message) => {
   context.dom.revisorDetailContentElement.innerHTML = `
 <div class="alert alert-danger mb-0" role="alert">
 <i class="bi bi-exclamation-circle me-2"></i>
-${escapeHtml(context, message || "No fue posible cargar el detalle.")}
+${escapeHtml(message || "No fue posible cargar el detalle.")}
 </div>
 `;
 };
@@ -89,7 +66,7 @@ const render = (context, revisor) => {
 <tr>
  <td>
  <div class="fw-semibold">
- ${escapeHtml(context, asignacion.tituloPropuesta)}
+ ${escapeHtml(asignacion.tituloPropuesta)}
  </div>
  <small class="text-secondary">
  Propuesta #${asignacion.propuestaId}
@@ -105,7 +82,7 @@ const render = (context, revisor) => {
  </td>
 
  <td class="text-nowrap">
- ${formatDate(context, asignacion.fechaAsignacion)}
+ ${formatDate(asignacion.fechaAsignacion)}
  </td>
 </tr>
 `).join("") : `
@@ -126,10 +103,10 @@ const render = (context, revisor) => {
 
  <div>
  <h3 class="h6 fw-bold mb-1">
- ${escapeHtml(context, revisor.nombreCompleto)}
+ ${escapeHtml(revisor.nombreCompleto)}
  </h3>
  <div class="small text-secondary">
- ${escapeHtml(context, revisor.cedula)}
+ ${escapeHtml(revisor.cedula)}
  </div>
  </div>
 </div>
@@ -138,14 +115,14 @@ const render = (context, revisor) => {
  <div class="col-md-6">
  <div class="small text-secondary">Correo electrónico</div>
  <div class="small fw-medium text-break">
- ${escapeHtml(context, revisor.correo)}
+ ${escapeHtml(revisor.correo)}
  </div>
  </div>
 
  <div class="col-md-6">
  <div class="small text-secondary">Teléfono</div>
  <div class="small fw-medium">
- ${escapeHtml(context, revisor.telefono || "No registrado")}
+ ${escapeHtml(revisor.telefono || "No registrado")}
  </div>
  </div>
 </div>

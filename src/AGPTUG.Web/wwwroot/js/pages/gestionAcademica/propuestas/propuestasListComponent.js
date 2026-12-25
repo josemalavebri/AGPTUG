@@ -2,6 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
+import { setTextIn } from "../../../utils/dom.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
@@ -21,14 +22,6 @@ const validateDom = (dom) => {
 // ======================================================
 // HELPERS INTERNOS
 // ======================================================
-
-const setContent = (context, container, selector, value) => {
-  const element = container.querySelector(selector);
-  if (element) {
-    element.textContent = value ?? "";
-  }
-  return true;
-};
 
 const showMessage = (context, message) => {
   if (!context.dom.propuestasContainer)
@@ -140,9 +133,9 @@ const createPropuestaElement = (context, propuesta) => {
   if (!propuestaElement)
     return null;
   propuestaElement.dataset.propuestaId = propuesta.id;
-  setContent(context, clone, ".propuesta-title", propuesta.titulo);
-  setContent(context, clone, ".propuesta-id", `ID: ${propuesta.id}`);
-  setContent(context, clone, ".propuesta-ciclo", propuesta.cicloAcademico);
+  setTextIn(clone, ".propuesta-title", propuesta.titulo);
+  setTextIn(clone, ".propuesta-id", `ID: ${propuesta.id}`);
+  setTextIn(clone, ".propuesta-ciclo", propuesta.cicloAcademico);
   renderParticipantes(context, clone, propuesta.participantes);
   renderPilotoAntecedente(context, clone, propuesta.tieneAntecedentePiloto);
   renderVigencia(context, clone, propuesta.vigente);
@@ -178,7 +171,7 @@ const handlePropuestasContainerClick = async (context, onEdit, onDelete, event) 
     return true;
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 // ======================================================

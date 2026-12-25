@@ -1,13 +1,22 @@
 const debounce = (callback, delay) => {
   let timeoutId;
 
-  return (...args) => {
+  const cancel = () => {
     clearTimeout(timeoutId);
-
-    timeoutId = setTimeout(() => {
-      callback(...args);
-    }, delay);
+    timeoutId = undefined;
   };
+
+  const schedule = (...args) => {
+    cancel();
+    timeoutId = setTimeout(() => {
+      timeoutId = undefined;
+      return callback(...args);
+    }, delay);
+    return true;
+  };
+
+  schedule.cancel = cancel;
+  return schedule;
 };
 
 export default debounce;

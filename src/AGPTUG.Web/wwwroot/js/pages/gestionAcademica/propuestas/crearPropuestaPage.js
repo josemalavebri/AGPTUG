@@ -54,7 +54,7 @@ const validateDom = (dom) => {
 // ======================================================
 
 const handleModuleError = (context, error, options = {}) => {
-  return context.dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error), options);
+  return context.dependencies.handleError(errors.normalizeClientError(error), options);
 };
 
 const loadSublineas = async (context) => {
@@ -94,7 +94,7 @@ const handleFormSubmit = async (context, event) => {
     return await handleSubmit(context);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
   finally {
     context.state.pendingSubmissions.delete("handleFormSubmit");
@@ -151,7 +151,7 @@ const init = async (options = {}) => {
     return { success: true };
   }
   catch (error) {
-    return dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error));
+    return dependencies.handleError(errors.normalizeClientError(error));
   }
 };
 

@@ -2,6 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
+import { normalizeSearchText } from "../../../utils/text.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
@@ -22,7 +23,7 @@ const validateDom = (dom) => {
 // ======================================================
 
 const getSearchTerm = (context) => {
-  return context.dom.searchInput?.value.trim().toLowerCase() ?? "";
+  return normalizeSearchText(context.dom.searchInput?.value);
 };
 
 const filterUsers = (context, users = []) => {
@@ -30,13 +31,13 @@ const filterUsers = (context, users = []) => {
   if (!search)
     return users;
   return users.filter((user) => {
-    const nombres = user.nombres?.toLowerCase() ?? "";
-    const apellidos = user.apellidos?.toLowerCase() ?? "";
-    const cedula = user.cedula?.toLowerCase() ?? "";
-    const correo = user.correo?.toLowerCase() ?? "";
+    const nombres = normalizeSearchText(user.nombres);
+    const apellidos = normalizeSearchText(user.apellidos);
+    const cedula = normalizeSearchText(user.cedula);
+    const correo = normalizeSearchText(user.correo);
     const roles = user.roles
       ?.filter((role) => role.activo)
-      .map((role) => role.nombre?.toLowerCase() ?? "")
+      .map((role) => normalizeSearchText(role.nombre))
       .join(" ") ?? "";
     return (nombres.includes(search) ||
       apellidos.includes(search) ||
@@ -63,7 +64,7 @@ const handleDebouncedFilter = async (context, onFilter, ...args) => {
     return await onFilter(...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -72,7 +73,7 @@ const handleSearchInput = async (context, debouncedFilter, ...args) => {
     return await debouncedFilter(...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -82,7 +83,7 @@ const handleResetFiltersClick = async (context, onFilter) => {
     return true;
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 // ======================================================

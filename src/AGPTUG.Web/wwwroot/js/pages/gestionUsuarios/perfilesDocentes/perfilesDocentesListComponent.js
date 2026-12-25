@@ -2,6 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
+import { setTextIn } from "../../../utils/dom.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
@@ -17,17 +18,6 @@ const createContext = (dom, dependencies, onError) => {
 const validateDom = (dom) => {
   return Boolean(dom && dom.perfilDocenteContainer && dom.perfilDocenteTemplate) &&
     Boolean(dom.perfilDocenteTemplate?.content?.firstElementChild);
-};
-// ======================================================
-// HELPERS INTERNOS
-// ======================================================
-
-const setContent = (context, container, selector, value) => {
-  const element = container.querySelector(selector);
-  if (element) {
-    element.textContent = value ?? "";
-  }
-  return true;
 };
 // ======================================================
 // RENDERIZADO
@@ -75,11 +65,11 @@ const createPerfilDocenteElement = (context, perfil) => {
     return null;
   perfilElement.dataset.perfilDocenteId = perfil.id;
   const nombreCompleto = `${perfil.nombres ?? ""} ${perfil.apellidos ?? ""}`.trim();
-  setContent(context, clone, ".perfil-docente-name", nombreCompleto);
-  setContent(context, clone, ".perfil-docente-cedula", perfil.cedula);
-  setContent(context, clone, ".perfil-docente-titulo-tercer-nivel", perfil.tituloTercerNivel);
-  setContent(context, clone, ".perfil-docente-titulo-cuarto-nivel", perfil.tituloCuartoNivel || "No registrado");
-  setContent(context, clone, ".perfil-docente-tipo", perfil.tipoTrabajoTitulacion);
+  setTextIn(clone, ".perfil-docente-name", nombreCompleto);
+  setTextIn(clone, ".perfil-docente-cedula", perfil.cedula);
+  setTextIn(clone, ".perfil-docente-titulo-tercer-nivel", perfil.tituloTercerNivel);
+  setTextIn(clone, ".perfil-docente-titulo-cuarto-nivel", perfil.tituloCuartoNivel || "No registrado");
+  setTextIn(clone, ".perfil-docente-tipo", perfil.tipoTrabajoTitulacion);
   return clone;
 };
 
@@ -105,7 +95,7 @@ const handlePerfilDocenteContainerClick = async (context, onEdit, onDelete, even
     return true;
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 // ======================================================

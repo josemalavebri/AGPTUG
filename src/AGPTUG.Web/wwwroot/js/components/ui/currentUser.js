@@ -1,14 +1,6 @@
+import { getUserName, getUserInitials } from "../../utils/user.js";
 import authStorage from "../../auth/authStorage.js";
 
-const getInitials = (user) => {
-  const nombre = user?.nombre ?? "";
-  const apellido = user?.apellido ?? "";
-
-  const firstName = nombre.charAt(0);
-  const firstLastName = apellido.charAt(0);
-
-  return `${firstName}${firstLastName}`.toUpperCase();
-};
 
 const render = () => {
   const nameElement = document.getElementById("currentUserName");
@@ -29,7 +21,7 @@ const render = () => {
   }
 
   if (nameElement) {
-    nameElement.textContent = `${user.nombre} ${user.apellido}`;
+    nameElement.textContent = getUserName(user, "");
   }
 
   if (roleElement) {
@@ -37,7 +29,7 @@ const render = () => {
   }
 
   if (avatarElement) {
-    avatarElement.textContent = getInitials(user);
+    avatarElement.textContent = getUserInitials(user, "");
   }
 };
 

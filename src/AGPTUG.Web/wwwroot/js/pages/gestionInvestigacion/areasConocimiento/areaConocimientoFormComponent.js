@@ -2,6 +2,8 @@
 // IMPORTACIONES
 // ======================================================
 
+import { renderBusyButton } from "../../../components/ui/busyButton.js";
+import { renderFieldError, clearFormValidation } from "../../../components/ui/formValidation.js";
 import errors from "../../../infrastructure/errors.js";
 
 // ======================================================
@@ -62,21 +64,15 @@ const getFormData = (context) => {
 // RENDERIZADO Y VALIDACIÓN VISUAL
 // ======================================================
 
-const renderNameError = (context, message) => {
-  context.dom.nombreInput.classList.toggle("is-invalid", Boolean(message));
-  context.dom.nombreFeedback.textContent = message;
-};
-
 const renderResetForm = (context) => {
   context.dom.form.reset();
   context.dom.idInput.value = "";
-  renderNameError(context, "");
-  context.dom.form.querySelector("[data-validation-summary]")?.remove();
+  clearFormValidation(context.dom.form);
 };
 
 const validateName = (context) => {
   const message = getNameError(context);
-  renderNameError(context, message);
+  renderFieldError(context.dom.nombreInput, message, context.dom.nombreFeedback);
   return message.length === 0;
 };
 
@@ -88,8 +84,7 @@ const renderServerErrors = (context, error) => {
 
 const renderLoading = (context, loading) => {
   context.state.submitting = loading;
-  context.dom.saveButton.disabled = loading;
-  context.dom.saveButton.textContent = loading ? "Guardando..." : "Guardar";
+  return renderBusyButton(context.dom.saveButton, loading);
 };
 
 // ======================================================

@@ -2,6 +2,8 @@
 // IMPORTACIONES
 // ======================================================
 
+import { formatCalendarDate } from "../../../utils/date.js";
+import { setTextIn } from "../../../utils/dom.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
@@ -22,15 +24,6 @@ const validateDom = (dom) => {
 // HELPERS INTERNOS
 // ======================================================
 
-const formatDate = (context, value) => {
-  if (!value)
-    return "—";
-  const [year, month, day] = value.split("-");
-  if (!year || !month || !day)
-    return value;
-  return `${day}/${month}/${year}`;
-};
-
 const getEstadoClass = (context, estado) => {
   const normalized = estado?.trim().toLowerCase();
   const classes = {
@@ -41,13 +34,6 @@ const getEstadoClass = (context, estado) => {
   return classes[normalized] ?? "text-bg-light";
 };
 
-const setContent = (context, container, selector, value) => {
-  const element = container.querySelector(selector);
-  if (element) {
-    element.textContent = value ?? "";
-  }
-  return true;
-};
 // ======================================================
 // RENDERIZADO
 // ======================================================
@@ -93,10 +79,10 @@ const createCicloElement = (context, ciclo) => {
   if (cicloElement) {
     cicloElement.dataset.cicloId = ciclo.id;
   }
-  setContent(context, clone, ".ciclo-name", ciclo.nombre);
-  setContent(context, clone, ".ciclo-id", `ID: ${ciclo.id}`);
-  setContent(context, clone, ".ciclo-fecha-inicio", formatDate(context, ciclo.fechaInicio));
-  setContent(context, clone, ".ciclo-fecha-fin", formatDate(context, ciclo.fechaFin));
+  setTextIn(clone, ".ciclo-name", ciclo.nombre);
+  setTextIn(clone, ".ciclo-id", `ID: ${ciclo.id}`);
+  setTextIn(clone, ".ciclo-fecha-inicio", formatCalendarDate(ciclo.fechaInicio, "—"));
+  setTextIn(clone, ".ciclo-fecha-fin", formatCalendarDate(ciclo.fechaFin, "—"));
   const estadoElement = clone.querySelector(".ciclo-estado");
   if (estadoElement) {
     estadoElement.textContent = ciclo.estadoCiclo ?? "Sin estado";
@@ -125,7 +111,7 @@ const handleCicloContainerClick = async (context, onEdit, onDelete, event) => {
     return true;
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 // ======================================================

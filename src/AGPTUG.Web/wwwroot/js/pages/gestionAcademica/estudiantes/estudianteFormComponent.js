@@ -2,6 +2,8 @@
 // IMPORTACIONES
 // ======================================================
 
+import { renderOptions } from "../../../components/ui/selectOptions.js";
+import { renderBusyButtonHtml } from "../../../components/ui/busyButton.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
@@ -59,16 +61,8 @@ const validate = (context) => {
 };
 
 const setCarreras = (context, carreras) => {
-  context.dom.fields.carrera.innerHTML = `
-<option value="">Selecciona una carrera</option>
-`;
-  carreras.forEach((carrera) => {
-    const option = context.dependencies.root.createElement("option");
-    option.value = carrera.id;
-    option.textContent = carrera.nombre;
-    context.dom.fields.carrera.appendChild(option);
-  });
-  return true;
+  const options = carreras.map(({ id, nombre }) => ({ value: id, label: nombre }));
+  return renderOptions(context.dom.fields.carrera, options, { placeholder: { label: "Selecciona una carrera" } });
 };
 
 const showServerErrors = (context, error) => {
@@ -86,9 +80,7 @@ const showServerErrors = (context, error) => {
 // ======================================================
 
 const setSubmitting = (context, isSubmitting) => {
-  context.dom.saveButton.disabled = isSubmitting;
-  context.dom.saveButton.innerHTML = isSubmitting ? "<span class=\"spinner-border spinner-border-sm me-2\"></span>Guardando..." : getId(context) ? "Guardar cambios" : "Guardar estudiante";
-  return true;
+  return renderBusyButtonHtml(context.dom.saveButton, isSubmitting, getId(context) ? "Guardar cambios" : "Guardar estudiante");
 };
 // ======================================================
 // ACCIONES Y MANEJADORES
@@ -127,7 +119,7 @@ const handleFormHiddenBsModal = async (context, ...args) => {
     return await reset(context, ...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 // ======================================================

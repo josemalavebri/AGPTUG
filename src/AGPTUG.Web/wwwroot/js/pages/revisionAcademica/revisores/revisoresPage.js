@@ -2,6 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
+import { normalizeSearchText } from "../../../utils/text.js";
 import revisorTable from "./revisoresTableComponent.js";
 import revisorSummary from "./revisorSummaryComponent.js";
 import revisorDetail from "./revisorDetailComponent.js";
@@ -46,21 +47,15 @@ const validateDom = (dom) => {
 // HELPERS INTERNOS
 // ======================================================
 
-const normalizeText = (context, value) => {
-  return String(value ?? "")
-    .trim()
-    .toLowerCase();
-};
-
 const filterRevisores = (context) => {
-  const search = normalizeText(context, context.dom.revisorSearchElement.value);
+  const search = normalizeSearchText(context.dom.revisorSearchElement.value);
   const carga = context.dom.revisorCargaFilterElement.value;
   return context.state.revisores.filter((revisor) => {
     const matchesSearch = [
       revisor.nombreCompleto,
       revisor.cedula,
       revisor.correo,
-    ].some((value) => normalizeText(context, value).includes(search));
+    ].some((value) => normalizeSearchText(value).includes(search));
     const matchesCarga = (() => {
       switch (carga) {
         case "pendientes": return revisor.revisionesPendientes > 0;
@@ -107,7 +102,7 @@ const renderRevisores = (context) => {
 // ======================================================
 
 const handleModuleError = (context, error, options = {}) => {
-  return context.dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error), options);
+  return context.dependencies.handleError(errors.normalizeClientError(error), options);
 };
 
 const loadRevisores = async (context) => {
@@ -142,7 +137,7 @@ const handleSearchInput = async (context, ...args) => {
     return await renderRevisores(context, ...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -151,7 +146,7 @@ const handleTableBodyClick = async (context, ...args) => {
     return await handleTableClick(context, ...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -160,7 +155,7 @@ const handleRetryClick = async (context, ...args) => {
     return await loadRevisores(context, ...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 // ======================================================
@@ -244,7 +239,7 @@ const init = async (options = {}) => {
     return { success: true };
   }
   catch (error) {
-    return dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error));
+    return dependencies.handleError(errors.normalizeClientError(error));
   }
 };
 

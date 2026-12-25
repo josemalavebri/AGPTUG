@@ -2,6 +2,9 @@
 // IMPORTACIONES
 // ======================================================
 
+import { renderOptions } from "../../../components/ui/selectOptions.js";
+import { renderBusyButton } from "../../../components/ui/busyButton.js";
+import { validateField } from "../../../components/ui/formValidation.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
@@ -67,19 +70,10 @@ const validateDom = (dom) => {
 // HELPERS INTERNOS
 // ======================================================
 
-const validateField = (context, rule) => {
-  if (!rule.input)
-    return false;
-  const value = rule.input.value.trim();
-  const error = rule.validate(value);
-  setFieldValidation(context, rule.input, error);
-  return !error;
-};
-
 const validateForm = (context) => {
   let isValid = true;
   Object.values(context.state.validationRules).forEach((rule) => {
-    if (!validateField(context, rule)) {
+    if (!validateField(rule.input, rule.validate)) {
       isValid = false;
     }
   });
@@ -110,24 +104,6 @@ const getFormData = (context) => {
   return { id, request };
 };
 
-const setFieldValidation = (context, input, error) => {
-  if (!input)
-    return;
-  const feedback = input.nextElementSibling;
-  input.classList.remove("is-valid", "is-invalid");
-  if (error) {
-    input.classList.add("is-invalid");
-    if (feedback?.classList.contains("invalid-feedback")) {
-      feedback.textContent = error;
-    }
-    return;
-  }
-  input.classList.add("is-valid");
-  if (feedback?.classList.contains("invalid-feedback")) {
-    feedback.textContent = "";
-  }
-};
-
 const showServerErrors = (context, error) => {
   return context.dependencies.showValidationErrors(context.dom.form, error, {
     nombre: context.dom.nombreInput,
@@ -155,31 +131,12 @@ const configureEditMode = (context) => {
 // ======================================================
 
 const renderEstados = (context, estados = [], selectedId = null) => {
-  if (!context.dom.estadoCicloSelect)
-    return;
-  context.dom.estadoCicloSelect.replaceChildren();
-  const defaultOption = context.dependencies.root.createElement("option");
-  defaultOption.value = "";
-  defaultOption.textContent = "Seleccione un estado";
-  defaultOption.disabled = true;
-  context.dom.estadoCicloSelect.appendChild(defaultOption);
-  estados.forEach((estado) => {
-    const option = context.dependencies.root.createElement("option");
-    option.value = estado.id;
-    option.textContent = estado.nombre;
-    option.selected = Number(estado.id) === Number(selectedId);
-    context.dom.estadoCicloSelect.appendChild(option);
-  });
-  if (selectedId === null) {
-    context.dom.estadoCicloSelect.value = "";
-  }
+  const options = estados.map(({ id, nombre }) => ({ value: Number(id), label: nombre }));
+  return renderOptions(context.dom.estadoCicloSelect, options, { placeholder: { label: "Seleccione un estado", disabled: true, selected: selectedId === null }, selectedIds: [Number(selectedId)] });
 };
 
 const setLoading = (context, loading) => {
-  if (!context.dom.saveButton)
-    return;
-  context.dom.saveButton.disabled = loading;
-  context.dom.saveButton.textContent = loading ? "Guardando..." : "Guardar";
+  return renderBusyButton(context.dom.saveButton, loading);
 };
 // ======================================================
 // ACCIONES Y MANEJADORES
@@ -213,14 +170,14 @@ const close = (context) => {
 
 const handleInput = async (context, rule) => {
   try {
-    validateField(context, rule);
+    validateField(rule.input, rule.validate);
     if (rule.input === context.dom.fechaInicioInput) {
-      validateField(context, context.state.validationRules.fechaFin);
+      validateField(context.state.validationRules.fechaFin.input, context.state.validationRules.fechaFin.validate);
     }
     return true;
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -238,7 +195,7 @@ const handleFormSubmit = async (context, onSubmit, event) => {
     return await onSubmit?.({ id, request });
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
   finally {
     context.state.pendingSubmissions.delete("handleFormSubmit");

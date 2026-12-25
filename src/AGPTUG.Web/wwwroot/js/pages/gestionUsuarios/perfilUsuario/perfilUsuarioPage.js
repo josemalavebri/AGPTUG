@@ -2,6 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
+import { renderOptions, getSelectedNumericValues } from "../../../components/ui/selectOptions.js";
 import perfilUsuarioService from "../../../services/gestionUsuarios/perfilUsuarioService.js";
 import alertUI from "../../../components/ui/alert.js";
 import showValidationErrors from "../../../components/ui/validationErrors.js";
@@ -45,10 +46,6 @@ const validateDom = (dom) => {
 // HELPERS INTERNOS
 // ======================================================
 
-const getResponseData = (context, response) => {
-  return response?.data ?? response;
-};
-
 const getProfileRequest = (context) => {
   return {
     cedula: context.dom.elements.cedula.value.trim(),
@@ -59,7 +56,7 @@ const getProfileRequest = (context) => {
     tituloTercerNivel: context.dom.elements.tituloTercerNivel.value.trim(),
     tituloCuartoNivel: context.dom.elements.tituloCuartoNivel.value.trim() || null,
     tipoTrabajoTitulacionId: Number(context.dom.elements.tipoTrabajoTitulacionId.value),
-    areasConocimientoIds: Array.from(context.dom.elements.areasConocimientoIds.selectedOptions).map((option) => Number(option.value))
+    areasConocimientoIds: getSelectedNumericValues(context.dom.elements.areasConocimientoIds)
   };
 };
 
@@ -88,26 +85,18 @@ const renderProfile = (context) => {
 
 const renderTiposTrabajo = (context) => {
   const tipos = context.state.perfilUsuario.tiposTrabajosTitulacion ?? [];
-  context.dom.elements.tipoTrabajoTitulacionId.innerHTML = "<option value=\"\">Seleccione un tipo</option>";
-  tipos.forEach((tipo) => {
-    const option = context.dependencies.root.createElement("option");
-    option.value = tipo.id;
-    option.textContent = tipo.nombre;
-    context.dom.elements.tipoTrabajoTitulacionId.appendChild(option);
+  const options = tipos.map(({ id, nombre }) => ({ value: id, label: nombre }));
+  renderOptions(context.dom.elements.tipoTrabajoTitulacionId, options, {
+    placeholder: { label: "Seleccione un tipo" },
   });
   context.dom.elements.tipoTrabajoTitulacionId.value = context.state.perfilUsuario.tipoTrabajoTitulacionId ?? "";
 };
 
 const renderAreasConocimiento = (context) => {
   const areas = context.state.perfilUsuario.areasConocimientoDisponibles ?? [];
-  const areasSeleccionadas = context.state.perfilUsuario.areasConocimientoIds ?? [];
-  context.dom.elements.areasConocimientoIds.innerHTML = "";
-  areas.forEach((area) => {
-    const option = context.dependencies.root.createElement("option");
-    option.value = area.id;
-    option.textContent = area.nombre;
-    option.selected = areasSeleccionadas.includes(area.id);
-    context.dom.elements.areasConocimientoIds.appendChild(option);
+  const options = areas.map(({ id, nombre }) => ({ value: id, label: nombre }));
+  return renderOptions(context.dom.elements.areasConocimientoIds, options, {
+    selectedIds: context.state.perfilUsuario.areasConocimientoIds ?? [],
   });
 };
 // ======================================================
@@ -115,13 +104,12 @@ const renderAreasConocimiento = (context) => {
 // ======================================================
 
 const handleModuleError = (context, error, options = {}) => {
-  return context.dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error), options);
+  return context.dependencies.handleError(errors.normalizeClientError(error), options);
 };
 
 const loadProfile = async (context) => {
   try {
-    const response = await context.dependencies.perfilUsuarioService.getProfile();
-    context.state.perfilUsuario = getResponseData(context, response);
+    context.state.perfilUsuario = await context.dependencies.perfilUsuarioService.getProfile();
     if (!context.state.perfilUsuario) {
       throw new Error("No se pudo obtener la información del perfil.");
     }
@@ -186,7 +174,7 @@ const handleFormPerfilSubmit = async (context, ...args) => {
     return await handleUpdateProfile(context, ...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
   finally {
     context.state.pendingSubmissions.delete("handleFormPerfilSubmit");
@@ -203,7 +191,7 @@ const handleFormContrasenaSubmit = async (context, ...args) => {
     return await handleUpdatePassword(context, ...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
   finally {
     context.state.pendingSubmissions.delete("handleFormContrasenaSubmit");
@@ -259,7 +247,7 @@ const init = async (options = {}) => {
     return { success: true };
   }
   catch (error) {
-    return dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error));
+    return dependencies.handleError(errors.normalizeClientError(error));
   }
 };
 

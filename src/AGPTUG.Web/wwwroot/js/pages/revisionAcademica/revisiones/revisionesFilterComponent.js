@@ -2,6 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
+import { normalizeSearchText } from "../../../utils/text.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
@@ -22,10 +23,10 @@ const validateDom = (dom) => {
 // ======================================================
 
 const filterRevisions = (context, revisiones) => {
-  const search = context.dom.searchInput?.value.trim().toLowerCase() ?? "";
+  const search = normalizeSearchText(context.dom.searchInput?.value);
   const estado = context.dom.estadoFilter?.value ?? "";
   return revisiones.filter((revision) => {
-    const titulo = (revision.titulo ?? "").toLowerCase();
+    const titulo = normalizeSearchText(revision.titulo);
     const estudiantes = (revision.estudiantes ?? [])
       .map((estudiante) => `${estudiante.nombres ?? ""} ${estudiante.apellidos ?? ""}`)
       .join(" ")
@@ -46,7 +47,7 @@ const handleSearchInput = async (context, onFilter, ...args) => {
     return await onFilter(...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -59,7 +60,7 @@ const handleResetFiltersClick = async (context, onFilter) => {
     return await onFilter();
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 // ======================================================

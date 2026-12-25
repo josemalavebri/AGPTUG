@@ -1,6 +1,5 @@
-// ======================================================
-// IMPORTACIONES
-// ======================================================
+import { formatMediumDateTime } from "../../../../utils/date.js";
+
 // ======================================================
 // DEPENDENCIAS Y ESTADO
 // ======================================================
@@ -19,15 +18,6 @@ const validateDom = (dom) => {
 // HELPERS INTERNOS
 // ======================================================
 
-const formatDate = (context, date) => {
-  if (!date)
-    return "—";
-  return new Intl.DateTimeFormat("es-EC", {
-    dateStyle: "medium",
-    timeStyle: "short"
-  }).format(new Date(date));
-};
-
 const getStatusClass = (context, estado) => {
   const classes = {
     Pendiente: "bg-secondary",
@@ -44,8 +34,8 @@ const render = (context, asignacion) => {
   context.dom.asignacionRevisor.textContent = asignacion.revisor || "—";
   context.dom.asignacionEstado.textContent = asignacion.estadoAsignacion || "Sin estado";
   context.dom.asignacionEstado.className = `badge ${getStatusClass(context, asignacion.estadoAsignacion)}`;
-  context.dom.asignacionFecha.textContent = formatDate(context, asignacion.fechaAsignacion);
-  context.dom.asignacionFechaFinalizacion.textContent = formatDate(context, asignacion.fechaFinalizacion);
+  context.dom.asignacionFecha.textContent = formatMediumDateTime(asignacion.fechaAsignacion);
+  context.dom.asignacionFechaFinalizacion.textContent = formatMediumDateTime(asignacion.fechaFinalizacion);
 };
 // ======================================================
 // INICIALIZACIÓN DEL MÓDULO

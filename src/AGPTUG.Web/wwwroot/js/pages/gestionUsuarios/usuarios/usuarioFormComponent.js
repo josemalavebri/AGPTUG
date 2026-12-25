@@ -2,6 +2,9 @@
 // IMPORTACIONES
 // ======================================================
 
+import { renderOptions, getSelectedNumericValues } from "../../../components/ui/selectOptions.js";
+import { renderBusyButtonHtml } from "../../../components/ui/busyButton.js";
+import { validateField, renderFieldValidation, clearFormValidation } from "../../../components/ui/formValidation.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
@@ -82,16 +85,7 @@ const validateDom = (dom) => {
 // ======================================================
 
 const getSelectedRoleIds = (context) => {
-  return Array.from(context.dom.rolesSelect.selectedOptions).map((option) => Number(option.value));
-};
-
-const validateField = (context, rule) => {
-  if (!rule.input)
-    return false;
-  const value = rule.input.value.trim();
-  const error = rule.validate(value);
-  setFieldValidation(context, rule.input, error);
-  return !error;
+  return getSelectedNumericValues(context.dom.rolesSelect);
 };
 
 const validateRoles = (context) => {
@@ -106,7 +100,7 @@ const validateRoles = (context) => {
   else if (new Set(ids).size !== ids.length) {
     error = "No se permiten roles duplicados.";
   }
-  setFieldValidation(context, context.dom.rolesSelect, error);
+  renderFieldValidation(context.dom.rolesSelect, error);
   return !error;
 };
 
@@ -115,7 +109,7 @@ const validate = (context) => {
   Object.entries(context.state.validationRules).forEach(([key, rule]) => {
     if (key === "contrasena" && !context.state.requirePassword)
       return;
-    if (!validateField(context, rule)) {
+    if (!validateField(rule.input, rule.validate)) {
       isValid = false;
     }
   });
@@ -154,26 +148,8 @@ const reset = (context) => {
   if (context.dom.contrasenaInput) {
     context.dom.contrasenaInput.value = "";
   }
-  clearValidation(context);
+  clearFormValidation(context.dom.form);
   return true;
-};
-
-const setFieldValidation = (context, input, error) => {
-  if (!input)
-    return;
-  const feedback = input.nextElementSibling;
-  input.classList.remove("is-valid", "is-invalid");
-  if (error) {
-    input.classList.add("is-invalid");
-    if (feedback?.classList.contains("invalid-feedback")) {
-      feedback.textContent = error;
-    }
-    return;
-  }
-  input.classList.add("is-valid");
-  if (feedback?.classList.contains("invalid-feedback")) {
-    feedback.textContent = "";
-  }
 };
 
 const setData = (context, usuario) => {
@@ -215,17 +191,7 @@ const setData = (context, usuario) => {
     }));
     renderRoles(context, roles, selectedIds.map(Number));
   }
-  clearValidation(context);
-};
-
-const clearValidation = (context) => {
-  context.dom.form?.querySelectorAll(".is-valid, .is-invalid").forEach((input) => {
-    input.classList.remove("is-valid", "is-invalid");
-  });
-  context.dom.form?.querySelectorAll(".invalid-feedback").forEach((feedback) => {
-    feedback.textContent = "";
-  });
-  return true;
+  clearFormValidation(context.dom.form);
 };
 
 const showServerErrors = (context, error) => {
@@ -257,23 +223,12 @@ const configurePassword = (context, required) => {
 // ======================================================
 
 const renderRoles = (context, roles = [], selectedIds = []) => {
-  if (!context.dom.rolesSelect)
-    return;
-  context.dom.rolesSelect.replaceChildren();
-  roles.forEach((role) => {
-    const option = context.dependencies.root.createElement("option");
-    option.value = Number(role.id);
-    option.textContent = role.nombre;
-    option.selected = selectedIds.includes(Number(role.id));
-    context.dom.rolesSelect.appendChild(option);
-  });
+  const options = roles.map(({ id, nombre }) => ({ value: Number(id), label: nombre }));
+  return renderOptions(context.dom.rolesSelect, options, { selectedIds });
 };
 
 const setLoading = (context, loading) => {
-  if (!context.dom.saveButton)
-    return;
-  context.dom.saveButton.disabled = loading;
-  context.dom.saveButton.innerHTML = loading ? "<span class=\"spinner-border spinner-border-sm me-2\"></span>Guardando..." : context.state.defaultButtonHtml;
+  return renderBusyButtonHtml(context.dom.saveButton, loading, context.state.defaultButtonHtml);
 };
 // ======================================================
 // ACCIONES Y MANEJADORES
@@ -281,11 +236,11 @@ const setLoading = (context, loading) => {
 
 const handleInput = async (context, rule) => {
   try {
-    validateField(context, rule);
+    validateField(rule.input, rule.validate);
     return true;
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -294,7 +249,7 @@ const handleRolesSelectChange = async (context, ...args) => {
     return await validateRoles(context, ...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -311,7 +266,7 @@ const handleFormSubmit = async (context, onSubmit, event) => {
     return await onSubmit?.(getData(context));
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
   finally {
     context.state.pendingSubmissions.delete("handleFormSubmit");
@@ -374,4 +329,4 @@ const init = (dom, dependencies, onError) => {
   return context;
 };
 
-export default { init, initEvents, getData, setData, renderRoles, setLoading, reset, validate, clearValidation, showServerErrors, validateDom };
+export default { init, initEvents, getData, setData, renderRoles, setLoading, reset, validate, showServerErrors, validateDom };

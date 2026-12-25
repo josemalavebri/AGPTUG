@@ -2,6 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
+import { normalizeSearchText } from "../../../utils/text.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
@@ -25,26 +26,18 @@ const validateDom = (dom) => {
 // HELPERS INTERNOS
 // ======================================================
 
-const normalize = (context, value) => {
-  return String(value ?? "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .trim();
-};
-
 const filter = (context, estudiantes, search) => {
-  const term = normalize(context, search);
+  const term = normalizeSearchText(search, { ignoreAccents: true });
   if (!term)
     return estudiantes;
   return estudiantes.filter((estudiante) => {
-    const searchableText = normalize(context, [
+    const searchableText = normalizeSearchText([
       estudiante.cedula,
       estudiante.nombres,
       estudiante.apellidos,
       estudiante.correo,
       estudiante.telefono,
-    ].join(" "));
+    ].join(" "), { ignoreAccents: true });
     return searchableText.includes(term);
   });
 };
@@ -64,7 +57,7 @@ const handleSearchInput = async (context, estudiantesProvider) => {
     return await context.options.onFilter(filtered);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 // ======================================================

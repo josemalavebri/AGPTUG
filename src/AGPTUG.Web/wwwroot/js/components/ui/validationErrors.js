@@ -1,3 +1,5 @@
+import errors from "../../infrastructure/errors.js";
+import { clearFormValidation, renderFieldError as writeFieldError } from "./formValidation.js";
 import { MESSAGES } from "../../constants/messages.js";
 
 // ======================================================
@@ -49,8 +51,7 @@ const renderSummary = (form, messages) => {
 
 const renderFieldError = (input, messages) => {
   const feedback = findFeedback(input);
-  feedback.textContent = messages.join(" ");
-  input.classList.add("is-invalid");
+  writeFieldError(input, messages.join(" "), feedback);
 
   const clear = () => {
     input.classList.remove("is-invalid");
@@ -60,24 +61,17 @@ const renderFieldError = (input, messages) => {
   input.addEventListener("change", clear, { once: true });
 };
 
-const renderClearErrors = (form) => {
-  form.querySelector("[data-validation-summary]")?.remove();
-  form.querySelectorAll(".is-invalid").forEach((input) => input.classList.remove("is-invalid"));
-  form.querySelectorAll(".invalid-feedback").forEach((feedback) => { feedback.textContent = ""; });
-};
-
 // ======================================================
 // PRESENTACIÓN DE LA VALIDACIÓN
 // ======================================================
 
 const showValidationErrors = (form, error, fields = {}) => {
-  if (!form || error?.code !== "Validation") return false;
-  if (error.status != null && error.status !== 400) return false;
+  if (!form || !errors.isValidationError(error)) return false;
 
-  renderClearErrors(form);
-  const errors = error.validationErrors;
-  const entries = errors && typeof errors === "object" && !Array.isArray(errors)
-    ? Object.entries(errors) : [];
+  clearFormValidation(form, { clearValid: false });
+  const fieldErrors = error.validationErrors;
+  const entries = fieldErrors && typeof fieldErrors === "object" && !Array.isArray(fieldErrors)
+    ? Object.entries(fieldErrors) : [];
   const summaryMessages = [];
   let firstInvalid = null;
 

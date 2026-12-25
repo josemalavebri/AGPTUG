@@ -2,6 +2,8 @@
 // IMPORTACIONES
 // ======================================================
 
+import { createOption, renderOptions } from "../../../components/ui/selectOptions.js";
+import { renderBusyButtonHtml } from "../../../components/ui/busyButton.js";
 import estudianteSelectorModal from "./estudianteSelectorModal.js";
 import pilotoSelectorModal from "./pilotoSelectorModal.js";
 import errors from "../../../infrastructure/errors.js";
@@ -35,20 +37,9 @@ const getSelectValue = (context, select) => {
   return select?.value ? Number(select.value) : null;
 };
 
-const populateSelect = (context, select, items, placeholder) => {
-  if (!select)
-    return;
-  select.replaceChildren();
-  const defaultOption = context.dependencies.root.createElement("option");
-  defaultOption.value = "";
-  defaultOption.textContent = placeholder;
-  select.appendChild(defaultOption);
-  items.forEach((item) => {
-    const option = context.dependencies.root.createElement("option");
-    option.value = item.id;
-    option.textContent = item.nombre;
-    select.appendChild(option);
-  });
+const populateSelect = (select, items, placeholder) => {
+  const options = items.map(({ id, nombre }) => ({ value: id, label: nombre }));
+  return renderOptions(select, options, { placeholder: { label: placeholder } });
 };
 
 const validate = (context) => {
@@ -95,7 +86,7 @@ const reset = (context) => {
 };
 
 const setSublineas = (context, sublineas = []) => {
-  populateSelect(context, context.dom.sublineaInvestigacion, sublineas, "Seleccione una sublínea");
+  populateSelect(context.dom.sublineaInvestigacion, sublineas, "Seleccione una sublínea");
   return true;
 };
 
@@ -104,8 +95,8 @@ const setStudents = (context, estudiantes = []) => {
     id: estudiante.id,
     nombre: `${estudiante.nombres ?? ""} ${estudiante.apellidos ?? ""} - ${estudiante.cedula ?? ""}`.trim()
   }));
-  populateSelect(context, context.dom.estudiante1, options, "Seleccione un estudiante");
-  populateSelect(context, context.dom.estudiante2, options, "Seleccione un estudiante");
+  populateSelect(context.dom.estudiante1, options, "Seleccione un estudiante");
+  populateSelect(context.dom.estudiante2, options, "Seleccione un estudiante");
   return true;
 };
 
@@ -116,9 +107,7 @@ const setData = (context, propuesta) => {
     const participante = participantes[index];
     const id = participante?.estudianteId ?? participante?.id ?? propuesta.estudiantesIds?.[index];
     if (id && !Array.from(select.options).some((option) => Number(option.value) === Number(id))) {
-      const option = context.dependencies.root.createElement("option");
-      option.value = String(id);
-      option.textContent = `${participante?.nombres ?? "Estudiante"} ${participante?.apellidos ?? ""}`.trim();
+      const option = createOption(context.dependencies.root, String(id), `${participante?.nombres ?? "Estudiante"} ${participante?.apellidos ?? ""}`.trim());
       select.appendChild(option);
     }
     select.value = id ? String(id) : "";
@@ -158,10 +147,7 @@ const showServerErrors = (context, error) => {
 // ======================================================
 
 const setSubmitting = (context, isSubmitting) => {
-  if (!context.dom.saveButton)
-    return;
-  context.dom.saveButton.disabled = isSubmitting;
-  context.dom.saveButton.innerHTML = isSubmitting ? `<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Guardando...` : context.state.defaultButtonHtml;
+  return renderBusyButtonHtml(context.dom.saveButton, isSubmitting, context.state.defaultButtonHtml, `<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Guardando...`);
 };
 // ======================================================
 // ACCIONES Y MANEJADORES
@@ -204,9 +190,7 @@ const handleStudentSelection = (context, { select, estudiante }) => {
     return false;
   }
   const nombre = `${estudiante.nombres ?? ""} ${estudiante.apellidos ?? ""}`.trim();
-  const option = context.dependencies.root.createElement("option");
-  option.value = estudiante.id;
-  option.textContent = `${nombre} - ${estudiante.cedula ?? ""}`;
+  const option = createOption(context.dependencies.root, estudiante.id, `${nombre} - ${estudiante.cedula ?? ""}`);
   select.replaceChildren(select.options[0], option);
   select.value = String(estudiante.id);
   select.dispatchEvent(new Event("change", { bubbles: true }));
@@ -217,9 +201,7 @@ const handleStudentSelection = (context, { select, estudiante }) => {
 const handlePilotoSelection = (context, piloto) => {
   if (!context.dom.pilotoAnterior)
     return false;
-  const option = context.dependencies.root.createElement("option");
-  option.value = piloto.id;
-  option.textContent = piloto.titulo;
+  const option = createOption(context.dependencies.root, piloto.id, piloto.titulo);
   context.dom.pilotoAnterior.replaceChildren(context.dom.pilotoAnterior.options[0], option);
   context.dom.pilotoAnterior.value = String(piloto.id);
   context.dom.pilotoAnterior.dispatchEvent(new Event("change", { bubbles: true }));
@@ -231,7 +213,7 @@ const handleEstudiante1Change = async (context, ...args) => {
     return await updateStudentOptions(context, ...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -240,7 +222,7 @@ const handleTieneDocenteAuspicianteChange = async (context, ...args) => {
     return await updateConditionalFields(context, ...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -254,7 +236,7 @@ const handleResetFormFields = async (context) => {
     return true;
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -264,7 +246,7 @@ const handleFormReset = async (context) => {
     return true;
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 // ======================================================

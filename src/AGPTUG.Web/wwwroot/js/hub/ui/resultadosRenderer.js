@@ -1,26 +1,14 @@
+import { escapeHtml } from "../../utils/text.js";
 import errors from "../../infrastructure/errors.js";
 // HELPERS Y RENDERIZADO
 
 const TAMANO_PAGINA = 10;
 
-const escaparHtml = (context, valor) => {
-  return String(valor ?? "").replace(/[&<>"']/g, (caracter) => {
-    const entidades = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;",
-    };
-    return entidades[caracter];
-  });
-};
-
 const obtenerUrlSegura = (context, valor) => {
   try {
     const url = new URL(valor);
     if (url.protocol === "http:" || url.protocol === "https:") {
-      return escaparHtml(context, url.href);
+      return escapeHtml(url.href);
     }
     return null;
   }
@@ -136,8 +124,8 @@ const renderResultados = (context) => {
   const resultadosPagina = context.state.resultadosActuales.slice(inicio, inicio + TAMANO_PAGINA);
   const filas = resultadosPagina
     .map((tesis, index) => {
-    const nombre = escaparHtml(context, tesis.nombre);
-    const porcentaje = escaparHtml(context, tesis.porcentajeSimilitud);
+    const nombre = escapeHtml(tesis.nombre);
+    const porcentaje = escapeHtml(tesis.porcentajeSimilitud);
     const uri = obtenerUrlSegura(context, tesis.uri);
     return `
   <tr>

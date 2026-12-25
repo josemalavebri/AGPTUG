@@ -2,6 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
+import { normalizeSearchText } from "../../../utils/text.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
@@ -22,7 +23,7 @@ const validateDom = (dom) => {
 // ======================================================
 
 const getSearchTerm = (context) => {
-  return context.dom.searchInput?.value.trim().toLowerCase() ?? "";
+  return normalizeSearchText(context.dom.searchInput?.value);
 };
 
 const filterPerfilesDocentes = (context, perfiles = []) => {
@@ -30,12 +31,12 @@ const filterPerfilesDocentes = (context, perfiles = []) => {
   if (!search)
     return perfiles;
   return perfiles.filter((perfil) => {
-    const nombres = perfil.nombres?.toLowerCase() ?? "";
-    const apellidos = perfil.apellidos?.toLowerCase() ?? "";
-    const cedula = perfil.cedula?.toLowerCase() ?? "";
-    const tituloTercerNivel = perfil.tituloTercerNivel?.toLowerCase() ?? "";
-    const tituloCuartoNivel = perfil.tituloCuartoNivel?.toLowerCase() ?? "";
-    const tipoTrabajo = perfil.tipoTrabajoTitulacion?.toLowerCase() ?? "";
+    const nombres = normalizeSearchText(perfil.nombres);
+    const apellidos = normalizeSearchText(perfil.apellidos);
+    const cedula = normalizeSearchText(perfil.cedula);
+    const tituloTercerNivel = normalizeSearchText(perfil.tituloTercerNivel);
+    const tituloCuartoNivel = normalizeSearchText(perfil.tituloCuartoNivel);
+    const tipoTrabajo = normalizeSearchText(perfil.tipoTrabajoTitulacion);
     return (nombres.includes(search) ||
       apellidos.includes(search) ||
       `${nombres} ${apellidos}`.includes(search) ||
@@ -62,7 +63,7 @@ const handleDebouncedFilter = async (context, onFilter, ...args) => {
     return await onFilter(...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -71,7 +72,7 @@ const handleSearchInput = async (context, debouncedFilter, ...args) => {
     return await debouncedFilter(...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -81,7 +82,7 @@ const handleResetFiltersClick = async (context, onFilter) => {
     return true;
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 // ======================================================

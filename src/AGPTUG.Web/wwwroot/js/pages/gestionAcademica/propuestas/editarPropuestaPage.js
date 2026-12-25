@@ -54,10 +54,6 @@ const validateDom = (dom) => {
 // HELPERS INTERNOS
 // ======================================================
 
-const getData = (context, response) => {
-  return response?.data ?? response;
-};
-
 const populateForm = (context, propuesta) => {
   propuestaFormComponent.setData(context.components.propuestaForm, propuesta);
   return true;
@@ -67,14 +63,11 @@ const populateForm = (context, propuesta) => {
 // ======================================================
 
 const handleModuleError = (context, error, options = {}) => {
-  return context.dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error), options);
+  return context.dependencies.handleError(errors.normalizeClientError(error), options);
 };
 
 const loadEstudiantes = async (context) => {
-  const response = await context.dependencies.estudianteService.getAll();
-  const estudiantes = Array.isArray(response)
-    ? response
-    : (response?.data ?? []);
+  const estudiantes = await context.dependencies.estudianteService.getAll();
   propuestaFormComponent.setStudents(context.components.propuestaForm, estudiantes.filter((estudiante) => estudiante.activo === true));
   return { success: true };
 };
@@ -86,8 +79,7 @@ const loadSublineas = async (context) => {
 };
 
 const loadPropuesta = async (context) => {
-  const response = await context.dependencies.propuestaService.getById(context.state.propuestaId);
-  context.state.propuestaActual = getData(context, response);
+  context.state.propuestaActual = await context.dependencies.propuestaService.getById(context.state.propuestaId);
   if (!context.state.propuestaActual) {
     throw new Error("No se encontró la propuesta solicitada.");
   }
@@ -125,7 +117,7 @@ const handleFormSubmit = async (context, event) => {
     return await handleSubmit(context);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
   finally {
     context.state.pendingSubmissions.delete("handleFormSubmit");
@@ -194,7 +186,7 @@ const init = async (options = {}) => {
     return { success: true };
   }
   catch (error) {
-    return dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error));
+    return dependencies.handleError(errors.normalizeClientError(error));
   }
 };
 

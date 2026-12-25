@@ -2,6 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
+import debounce from "../../../utils/debounce.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
@@ -17,7 +18,7 @@ const createOptions = ({ onSelect }) => {
 
 const initializeState = (context) => {
   context.state.modal = context.dependencies.bootstrap.Modal.getOrCreateInstance(context.dom.modalElement);
-  context.state.debounceTimer = null;
+  context.state.scheduleSearch = debounce(handlePilotoSearchTimeout.bind(null, context), 350);
   context.state.requestId = 0;
   return true;
 };
@@ -33,7 +34,7 @@ const validateDom = (dom) => {
 // ======================================================
 
 const reset = (context) => {
-  clearTimeout(context.state.debounceTimer);
+  context.state.scheduleSearch.cancel();
   context.state.requestId++;
   context.dom.searchInput.value = "";
   clearResults(context);
@@ -46,12 +47,11 @@ const search = async (context, term) => {
   showState(context, "loading");
   clearResults(context);
   try {
-    const response = await context.dependencies.pilotoService.getAll({
+    const pilotos = await context.dependencies.pilotoService.getAll({
       buscar: term
     });
     if (currentRequestId !== context.state.requestId)
       return false;
-    const pilotos = Array.isArray(response) ? response : (response?.data ?? []);
     const availablePilotos = pilotos.filter((piloto) => piloto.activo === true && piloto.estadoVigencia !== "Vencido");
     if (availablePilotos.length === 0) {
       showState(context, "empty");
@@ -110,7 +110,7 @@ const createResult = (context, piloto) => {
 };
 
 const handleSearch = (context) => {
-  clearTimeout(context.state.debounceTimer);
+  context.state.scheduleSearch.cancel();
   const term = context.dom.searchInput.value.trim();
   context.state.requestId++;
   clearResults(context);
@@ -118,7 +118,7 @@ const handleSearch = (context) => {
     showState(context, "initial");
     return false;
   }
-  context.state.debounceTimer = setTimeout(handlePilotoSearchTimeout.bind(null, context, term), 350);
+  context.state.scheduleSearch(term);
   return true;
 };
 
@@ -135,7 +135,7 @@ const handleSelectPiloto = async (context, piloto) => {
     return true;
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -144,7 +144,7 @@ const handlePilotoSearchTimeout = async (context, term) => {
     return await search(context, term);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -153,7 +153,7 @@ const handleSearchInput = async (context, ...args) => {
     return await handleSearch(context, ...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -162,7 +162,7 @@ const handleClearClick = async (context, ...args) => {
     return await handleClear(context, ...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -172,7 +172,7 @@ const handleModalElementShownBsModal = async (context) => {
     return true;
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -181,7 +181,7 @@ const handleModalElementHiddenBsModal = async (context, ...args) => {
     return await reset(context, ...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -190,7 +190,7 @@ const handleBuscarPilotoClick = async (context, ...args) => {
     return await open(context, ...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 // ======================================================

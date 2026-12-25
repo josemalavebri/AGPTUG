@@ -2,6 +2,9 @@
 // IMPORTACIONES
 // ======================================================
 
+import { getReviewProgressClass } from "../../../constants/reviewStatus.js";
+import { normalizeSearchText } from "../../../utils/text.js";
+import { formatLocalizedDate } from "../../../utils/date.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
@@ -31,19 +34,13 @@ const validateDom = (dom) => {
 // HELPERS INTERNOS
 // ======================================================
 
-const formatDate = (context, value) => {
-  if (!value)
-    return "—";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) {
-    return value;
-  }
-  return new Intl.DateTimeFormat("es-EC", {
+const formatDate = (value) => {
+  return formatLocalizedDate(value, {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
     timeZone: "UTC"
-  }).format(date);
+  }, "—", value);
 };
 
 const getAsignacion = (context, propuestaId) => {
@@ -72,7 +69,7 @@ const renderRow = (context, propuesta) => {
   const titleCell = createCell(context, propuesta.titulo || "Sin título", "ps-4 fw-semibold");
   const estudiantes = getEstudiantes(context, propuesta);
   const studentsCell = createCell(context, estudiantes.join(" / ") || "Sin estudiantes");
-  const dateCell = createCell(context, formatDate(context, propuesta.fechaRegistro));
+  const dateCell = createCell(context, formatDate(propuesta.fechaRegistro));
   const reviewerCell = createCell(context, asignacion?.revisor || "Sin asignar", asignacion ? "fw-medium" : "text-muted");
   const assignmentCell = context.dependencies.root.createElement("td");
   assignmentCell.append(createAssignmentBadge(context, asignacion));
@@ -86,7 +83,7 @@ const renderRow = (context, propuesta) => {
 };
 
 const render = (context) => {
-  const search = context.dom.searchInput?.value.trim().toLowerCase() || "";
+  const search = normalizeSearchText(context.dom.searchInput?.value);
   const filteredPropuestas = context.state.propuestas.filter((propuesta) => {
     const asignacion = getAsignacion(context, propuesta.id);
     const estudiantes = getEstudiantes(context, propuesta).join(" ");
@@ -161,22 +158,7 @@ const createRevisionBadge = (context, asignacion) => {
   }
   const badge = context.dependencies.root.createElement("span");
   const estado = asignacion.estadoRevision || "Sin estado";
-  const normalized = estado.toLowerCase();
-  badge.className = "badge";
-  if (normalized.includes("aprob")) {
-    badge.classList.add("bg-success-subtle", "text-success");
-  }
-  else if (normalized.includes("rechaz")) {
-    badge.classList.add("bg-danger-subtle", "text-danger");
-  }
-  else if (normalized.includes("observ") ||
-    normalized.includes("pendient") ||
-    normalized.includes("cambio")) {
-    badge.classList.add("bg-warning-subtle", "text-warning-emphasis");
-  }
-  else {
-    badge.classList.add("bg-secondary-subtle", "text-secondary");
-  }
+  badge.className = "badge " + getReviewProgressClass(estado, { assignmentList: true });
   badge.textContent = estado;
   return badge;
 };
@@ -215,7 +197,7 @@ const handleAssignReviewer = async (context, propuesta) => {
     return await context.options.onAssign(propuesta);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -224,7 +206,7 @@ const handleSearchInput = async (context, ...args) => {
     return await render(context, ...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 // ======================================================

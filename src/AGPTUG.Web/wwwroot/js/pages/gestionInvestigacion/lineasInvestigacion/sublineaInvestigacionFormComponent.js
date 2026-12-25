@@ -2,6 +2,9 @@
 // IMPORTACIONES
 // ======================================================
 
+import { renderOptions } from "../../../components/ui/selectOptions.js";
+import { renderBusyButton } from "../../../components/ui/busyButton.js";
+import { renderFieldError, clearFormValidation } from "../../../components/ui/formValidation.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
@@ -35,13 +38,13 @@ const validateName = (context) => {
   else if (value.length > 150) {
     message = "El nombre no puede superar los 150 caracteres.";
   }
-  setFieldError(context, context.dom.nombreInput, message);
+  renderFieldError(context.dom.nombreInput, message);
   return !message;
 };
 
 const validateDescription = (context) => {
   const message = context.dom.descripcionInput.value.length > 500 ? "La descripción no puede superar los 500 caracteres." : "";
-  setFieldError(context, context.dom.descripcionInput, message);
+  renderFieldError(context.dom.descripcionInput, message);
   return !message;
 };
 
@@ -50,14 +53,14 @@ const validateLinea = (context) => {
   const message = Number.isInteger(lineaId) && lineaId > 0
     ? ""
     : "Seleccione una línea de investigación.";
-  setFieldError(context, context.dom.lineaSelect, message);
+  renderFieldError(context.dom.lineaSelect, message);
   return !message;
 };
 
 const reset = (context) => {
   context.dom.form.reset();
   context.dom.idInput.value = "";
-  clearValidation(context);
+  clearFormValidation(context.dom.form, { clearValid: false });
   return true;
 };
 
@@ -72,25 +75,6 @@ const getFormData = (context) => {
   });
 };
 
-const clearValidation = (context) => {
-  context.dom.form?.querySelectorAll(".is-invalid").forEach((input) => {
-    input.classList.remove("is-invalid");
-  });
-  context.dom.form?.querySelectorAll(".invalid-feedback").forEach((feedback) => {
-    feedback.textContent = "";
-  });
-  return true;
-};
-
-const setFieldError = (context, input, message) => {
-  input.classList.toggle("is-invalid", Boolean(message));
-  const feedback = input.nextElementSibling;
-  if (feedback?.classList.contains("invalid-feedback")) {
-    feedback.textContent = message ?? "";
-  }
-  return true;
-};
-
 const showServerErrors = (context, error) => {
   return context.dependencies.showValidationErrors(context.dom.form, error, {
     nombre: context.dom.nombreInput,
@@ -103,24 +87,12 @@ const showServerErrors = (context, error) => {
 // ======================================================
 
 const renderLineas = (context, lineas, selectedId = "") => {
-  context.dom.lineaSelect.replaceChildren();
-  const placeholder = context.dependencies.root.createElement("option");
-  placeholder.value = "";
-  placeholder.textContent = "Seleccione una línea";
-  context.dom.lineaSelect.appendChild(placeholder);
-  lineas.forEach((linea) => {
-    const option = context.dependencies.root.createElement("option");
-    option.value = linea.id;
-    option.textContent = linea.nombre;
-    option.selected = Number(selectedId) === Number(linea.id);
-    context.dom.lineaSelect.appendChild(option);
-  });
+  const options = lineas.map(({ id, nombre }) => ({ value: Number(id), label: nombre }));
+  return renderOptions(context.dom.lineaSelect, options, { placeholder: { label: "Seleccione una línea" }, selectedIds: [Number(selectedId)] });
 };
 
 const setLoading = (context, loading) => {
-  context.dom.saveButton.disabled = loading;
-  context.dom.saveButton.textContent = loading ? "Guardando..." : "Guardar";
-  return true;
+  return renderBusyButton(context.dom.saveButton, loading);
 };
 // ======================================================
 // ACCIONES Y MANEJADORES
@@ -154,7 +126,7 @@ const handleNombreInput = async (context, ...args) => {
     return await validateName(context, ...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -163,7 +135,7 @@ const handleDescripcionInput = async (context, ...args) => {
     return await validateDescription(context, ...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -172,7 +144,7 @@ const handleLineaSelectInput = async (context, ...args) => {
     return await validateLinea(context, ...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -191,7 +163,7 @@ const handleFormSubmit = async (context, onSubmit, event) => {
     return await onSubmit?.(getFormData(context));
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
   finally {
     context.state.pendingSubmissions.delete("handleFormSubmit");

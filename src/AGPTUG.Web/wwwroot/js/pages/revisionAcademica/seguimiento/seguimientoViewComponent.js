@@ -1,3 +1,7 @@
+import { getReviewProgressClass } from "../../../constants/reviewStatus.js";
+import { formatLocalizedDate } from "../../../utils/date.js";
+import { setText } from "../../../utils/dom.js";
+
 // ======================================================
 // DEPENDENCIAS Y ESTADO
 // ======================================================
@@ -31,17 +35,12 @@ const select = (context, selector) => {
   return context.dom.bySelector[selector];
 };
 
-const formatDate = (context, value) => {
-  if (!value)
-    return "--/--/----";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime()))
-    return "--/--/----";
-  return new Intl.DateTimeFormat("es-EC", {
+const formatDate = (value) => {
+  return formatLocalizedDate(value, {
     day: "2-digit",
     month: "2-digit",
     year: "numeric"
-  }).format(date);
+  }, "--/--/----");
 };
 
 const getPrioridadClass = (context, prioridad) => {
@@ -70,36 +69,15 @@ const getTipoClass = (context, tipo) => {
   return true;
 };
 
-const getEstadoRevisionClass = (context, estado) => {
-  const normalized = estado?.toLowerCase();
-  if (normalized?.includes("aprobado")) {
-    return "bg-success-subtle text-success";
-  }
-  if (normalized?.includes("rechazado")) {
-    return "bg-danger-subtle text-danger";
-  }
-  if (normalized?.includes("proceso")) {
-    return "bg-primary-subtle text-primary";
-  }
-  if (normalized?.includes("estudiante") || normalized?.includes("pendiente")) {
-    return "bg-warning-subtle text-warning-emphasis";
-  }
-  return "bg-secondary-subtle text-secondary";
-};
 // ======================================================
 // RENDERIZADO
 // ======================================================
-
-const setText = (context, element, value) => {
-  element.textContent = value ?? "";
-  return true;
-};
 
 const renderNovedades = (context, novedades = []) => {
   const container = select(context, context.state.elementos.novedadesContainer);
   const emptyState = select(context, context.state.elementos.novedadesEmpty);
   container.replaceChildren();
-  setText(context, select(context, context.state.elementos.novedadesCount), novedades.length);
+  setText(select(context, context.state.elementos.novedadesCount), novedades.length);
   emptyState.classList.toggle("d-none", novedades.length > 0);
   novedades.forEach((novedad) => {
     const item = context.dependencies.root.createElement("div");
@@ -108,18 +86,18 @@ const renderNovedades = (context, novedades = []) => {
     header.className = "d-flex justify-content-between align-items-start gap-2";
     const title = context.dependencies.root.createElement("div");
     title.className = "fw-semibold small";
-    setText(context, title, novedad.tituloPropuesta);
+    setText(title, novedad.tituloPropuesta);
     const badge = createBadge(context, novedad.prioridad, getPrioridadClass(context, novedad.prioridad));
     header.append(title, badge);
     const type = context.dependencies.root.createElement("div");
     type.className = `small fw-semibold mt-2 ${getTipoClass(context, novedad.tipo)}`;
-    setText(context, type, novedad.tipo);
+    setText(type, novedad.tipo);
     const description = context.dependencies.root.createElement("p");
     description.className = "small text-muted mb-1 mt-1";
-    setText(context, description, novedad.descripcion);
+    setText(description, novedad.descripcion);
     const date = context.dependencies.root.createElement("small");
     date.className = "text-muted";
-    setText(context, date, formatDate(context, novedad.fecha));
+    setText(date, formatDate(novedad.fecha));
     item.append(header, type, description, date);
     container.appendChild(item);
   });
@@ -137,8 +115,8 @@ const renderRevisiones = (context, revisiones = []) => {
     const version = createCell(context, `V${revision.numeroVersion}`);
     const revisor = createCell(context, revision.revisor);
     const estado = context.dependencies.root.createElement("td");
-    estado.appendChild(createBadge(context, revision.estadoRevision, getEstadoRevisionClass(context, revision.estadoRevision)));
-    const fecha = createCell(context, formatDate(context, revision.fechaRevision), "pe-3");
+    estado.appendChild(createBadge(context, revision.estadoRevision, getReviewProgressClass(revision.estadoRevision)));
+    const fecha = createCell(context, formatDate(revision.fechaRevision), "pe-3");
     row.append(title, version, revisor, estado, fecha);
     tbody.appendChild(row);
   });
@@ -182,14 +160,14 @@ const createCell = (context, value, className = "") => {
   if (className) {
     cell.className = className;
   }
-  setText(context, cell, value);
+  setText(cell, value);
   return cell;
 };
 
 const createBadge = (context, text, className) => {
   const badge = context.dependencies.root.createElement("span");
   badge.className = `badge ${className}`;
-  setText(context, badge, text);
+  setText(badge, text);
   return badge;
 };
 // ======================================================

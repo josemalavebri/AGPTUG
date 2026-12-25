@@ -2,6 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
+import { setTextIn } from "../../../utils/dom.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
@@ -17,17 +18,6 @@ const createContext = (dom, dependencies, onError) => {
 const validateDom = (dom) => {
   return Boolean(dom && dom.usuarioContainer && dom.usuarioTemplate) &&
     Boolean(dom.usuarioTemplate?.content?.firstElementChild);
-};
-// ======================================================
-// HELPERS INTERNOS
-// ======================================================
-
-const setContent = (context, container, selector, value) => {
-  const element = container.querySelector(selector);
-  if (element) {
-    element.textContent = value ?? "";
-  }
-  return true;
 };
 // ======================================================
 // RENDERIZADO
@@ -95,10 +85,10 @@ const createUsuarioElement = (context, usuario) => {
     return null;
   usuarioElement.dataset.usuarioId = usuario.id;
   const nombreCompleto = `${usuario.nombres ?? ""} ${usuario.apellidos ?? ""}`.trim();
-  setContent(context, clone, ".usuario-name", nombreCompleto);
-  setContent(context, clone, ".usuario-id", `ID: ${usuario.id}`);
-  setContent(context, clone, ".usuario-email", usuario.correo ?? usuario.correo);
-  setContent(context, clone, ".usuario-status", usuario.activo ? "Activo" : "Inactivo");
+  setTextIn(clone, ".usuario-name", nombreCompleto);
+  setTextIn(clone, ".usuario-id", `ID: ${usuario.id}`);
+  setTextIn(clone, ".usuario-email", usuario.correo ?? usuario.correo);
+  setTextIn(clone, ".usuario-status", usuario.activo ? "Activo" : "Inactivo");
   renderRoles(context, clone, usuario.roles);
   return clone;
 };
@@ -125,7 +115,7 @@ const handleUsuarioContainerClick = async (context, onEdit, onDelete, event) => 
     return true;
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 // ======================================================

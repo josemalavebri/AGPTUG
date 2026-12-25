@@ -2,6 +2,8 @@
 // IMPORTACIONES
 // ======================================================
 
+import { formatLocalizedDate } from "../../../utils/date.js";
+import { setTextIn } from "../../../utils/dom.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
@@ -22,17 +24,12 @@ const validateDom = (dom) => {
 // HELPERS INTERNOS
 // ======================================================
 
-const formatDate = (context, value) => {
-  if (!value)
-    return "—";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime()))
-    return "—";
-  return new Intl.DateTimeFormat("es-EC", {
+const formatDate = (value) => {
+  return formatLocalizedDate(value, {
     day: "2-digit",
     month: "short",
     year: "numeric"
-  }).format(date);
+  }, "—");
 };
 
 const configureBadge = (context, element, value, classes) => {
@@ -45,13 +42,6 @@ const configureBadge = (context, element, value, classes) => {
 // ======================================================
 // RENDERIZADO
 // ======================================================
-
-const setText = (context, container, selector, value) => {
-  const element = container.querySelector(selector);
-  if (element)
-    element.textContent = value ?? "—";
-  return true;
-};
 
 const renderEmptyState = (context) => {
   if (!context.dom.emptyStateContainer)
@@ -95,10 +85,10 @@ const createPilotoElement = (context, piloto) => {
   const clone = context.dom.pilotoTemplate.content.cloneNode(true);
   const row = clone.querySelector(".piloto-item");
   row.dataset.pilotoId = piloto.id;
-  setText(context, clone, ".piloto-title", piloto.titulo);
-  setText(context, clone, ".piloto-version", `Versión de origen #${piloto.versionPropuestaId}`);
-  setText(context, clone, ".piloto-ciclo", piloto.cicloInicio);
-  setText(context, clone, ".piloto-fecha", formatDate(context, piloto.fechaCreacion));
+  setTextIn(clone, ".piloto-title", piloto.titulo, "—");
+  setTextIn(clone, ".piloto-version", `Versión de origen #${piloto.versionPropuestaId}`, "—");
+  setTextIn(clone, ".piloto-ciclo", piloto.cicloInicio, "—");
+  setTextIn(clone, ".piloto-fecha", formatDate(piloto.fechaCreacion), "—");
   configureBadge(context, clone.querySelector(".piloto-vigencia"), piloto.estadoVigencia, {
     Vigente: "text-bg-success",
     "Por vencer": "text-bg-warning",
@@ -120,7 +110,7 @@ const handlePilotoContainerClick = async (context, onDetail, event) => {
     return true;
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 // ======================================================

@@ -1,3 +1,6 @@
+import { formatCalendarDate } from "../../utils/date.js";
+import { setText as writeText } from "../../utils/dom.js";
+
 // ======================================================
 // DEPENDENCIAS Y ESTADO
 // ======================================================
@@ -31,33 +34,16 @@ const initializeState = (context) => {
 
 const validateDom = (dom) => Boolean(dom?.appRoot);
 // ======================================================
-// HELPERS INTERNOS
-// ======================================================
-
-const formatDate = (context, date) => {
-  if (!date)
-    return "--/--/----";
-  const [year, month, day] = date.split("-");
-  if (year && month && day) {
-    return `${day}/${month}/${year}`;
-  }
-  return date;
-};
-// ======================================================
 // RENDERIZADO
 // ======================================================
 
 const setText = (context, selector, value) => {
-  const element = context.dom.bySelector[selector];
-  if (element) {
-    element.textContent = value ?? 0;
-  }
-  return true;
+  return writeText(context.dom.bySelector[selector], value, 0);
 };
 
 const renderCiclo = (context, ciclo) => {
   setText(context, context.state.elementos.cicloNombre, ciclo.nombre);
-  setText(context, context.state.elementos.cicloFechas, `${formatDate(context, ciclo.fechaInicio)} - ${formatDate(context, ciclo.fechaFin)}`);
+  setText(context, context.state.elementos.cicloFechas, `${formatCalendarDate(ciclo.fechaInicio, "--/--/----")} - ${formatCalendarDate(ciclo.fechaFin, "--/--/----")}`);
 };
 
 const renderPilotos = (context, resumen) => {

@@ -81,7 +81,7 @@ const renderEstudiantes = (context, data = context.state.estudiantes) => {
 // ======================================================
 
 const handleModuleError = (context, error, options = {}) => {
-  return context.dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error), options);
+  return context.dependencies.handleError(errors.normalizeClientError(error), options);
 };
 
 const loadEstudiantes = async (context) => {
@@ -175,7 +175,7 @@ const handleCreateEstudianteClick = async (context) => {
     return true;
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -186,7 +186,7 @@ const handleResetFiltersClick = async (context) => {
     return true;
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -206,7 +206,7 @@ const handleFormSubmit = async (context, event) => {
     }
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
   finally {
     context.state.pendingSubmissions.delete("handleFormSubmit");
@@ -289,7 +289,7 @@ const init = async (options = {}) => {
     return { success: true };
   }
   catch (error) {
-    return dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error));
+    return dependencies.handleError(errors.normalizeClientError(error));
   }
 };
 

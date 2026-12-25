@@ -334,3 +334,18 @@ test('revisionesPage: bloquea confirmaciones repetidas y conserva éxito si fall
   assert.equal(fixture.errors.length, 1);
   assert.equal(button.disabled, false);
 });
+
+test('propuestasHistoricasPage cancela la búsqueda pendiente al limpiar filtros', async () => {
+  const timer = fakeTimers();
+  const fixture = await createPageFixture(pageFile('propuestasHistoricasPage'), { runtime: timer.runtime });
+  const search = fixture.document.getElementById('searchInput');
+  search.value = 'Consulta pendiente';
+  await search.emit('input');
+  await fixture.document.getElementById('resetFiltersButton').emit('click');
+  await timer.flush();
+
+  const searches = fixture.calls.filter(call => call.method === 'getAll');
+  assert.equal(searches.length, 2);
+  assert.equal(searches.at(-1).args[0].search, '');
+  assert.equal(fixture.errors.length, 0);
+});

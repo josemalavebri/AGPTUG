@@ -1,6 +1,6 @@
-// ======================================================
-// IMPORTACIONES
-// ======================================================
+import { reviewListStatuses } from "../../../constants/reviewStatus.js";
+import { formatLocalizedDate } from "../../../utils/date.js";
+
 // ======================================================
 // DEPENDENCIAS Y ESTADO
 // ======================================================
@@ -10,32 +10,6 @@ const createContext = (dom, dependencies, onError) => {
 };
 
 const initializeState = (context) => {
-  context.state.estadosRevision = {
-    Pendiente: {
-      nombre: "Pendiente",
-      clase: "bg-secondary-subtle text-secondary"
-    },
-    "En proceso": {
-      nombre: "En proceso",
-      clase: "bg-primary-subtle text-primary"
-    },
-    Cambio: {
-      nombre: "Cambio de revisor",
-      clase: "bg-warning-subtle text-warning-emphasis"
-    },
-    "Pendiente-Estudiante": {
-      nombre: "Pendiente del estudiante",
-      clase: "bg-info-subtle text-info-emphasis"
-    },
-    Aprobado: {
-      nombre: "Aprobado",
-      clase: "bg-success-subtle text-success"
-    },
-    Rechazado: {
-      nombre: "Rechazado",
-      clase: "bg-danger-subtle text-danger"
-    }
-  };
   context.state.estadosAsignacion = {
     Pendiente: {
       nombre: "Pendiente",
@@ -59,20 +33,6 @@ const initializeState = (context) => {
 const validateDom = (dom) => {
   return Boolean(dom && dom.revisionTableBody && dom.revisionCount && dom.revisionItemTemplate) &&
     Boolean(dom.revisionItemTemplate?.content?.firstElementChild);
-};
-// ======================================================
-// HELPERS INTERNOS
-// ======================================================
-
-const formatDate = (context, fecha) => {
-  if (!fecha)
-    return "—";
-  const date = new Date(fecha);
-  if (Number.isNaN(date.getTime()))
-    return "—";
-  return new Intl.DateTimeFormat("es-EC", {
-    dateStyle: "medium"
-  }).format(date);
 };
 // ======================================================
 // RENDERIZADO
@@ -121,13 +81,13 @@ const render = (context, revisiones = []) => {
       estudiantes.innerHTML = renderStudents(context, revision.estudiantes);
     }
     if (fechaAsignacion) {
-      fechaAsignacion.textContent = formatDate(context, revision.fechaAsignacion);
+      fechaAsignacion.textContent = formatLocalizedDate(revision.fechaAsignacion, { dateStyle: "medium" }, "—");
     }
     if (estadoAsignacion) {
       estadoAsignacion.innerHTML = createStatusBadge(context, revision.estadoAsignacion, context.state.estadosAsignacion);
     }
     if (estadoRevision) {
-      estadoRevision.innerHTML = createStatusBadge(context, revision.estadoRevision, context.state.estadosRevision);
+      estadoRevision.innerHTML = createStatusBadge(context, revision.estadoRevision, reviewListStatuses);
     }
     if (detalleLink) {
       detalleLink.href = `/Revision/Detalle/${revision.asignacionId}`;

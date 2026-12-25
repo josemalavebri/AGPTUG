@@ -2,6 +2,8 @@
 // IMPORTACIONES
 // ======================================================
 
+import { renderBusyButton } from "../../../components/ui/busyButton.js";
+import { renderFieldError, clearFormValidation } from "../../../components/ui/formValidation.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
@@ -35,20 +37,20 @@ const validateName = (context) => {
   else if (value.length > 150) {
     message = "El nombre no puede superar los 150 caracteres.";
   }
-  setFieldError(context, context.dom.nombreInput, message);
+  renderFieldError(context.dom.nombreInput, message);
   return !message;
 };
 
 const validateDescription = (context) => {
   const message = context.dom.descripcionInput.value.length > 500 ? "La descripción no puede superar los 500 caracteres." : "";
-  setFieldError(context, context.dom.descripcionInput, message);
+  renderFieldError(context.dom.descripcionInput, message);
   return !message;
 };
 
 const reset = (context) => {
   context.dom.form.reset();
   context.dom.idInput.value = "";
-  clearValidation(context);
+  clearFormValidation(context.dom.form, { clearValid: false });
   return true;
 };
 
@@ -62,25 +64,6 @@ const getFormData = (context) => {
   });
 };
 
-const clearValidation = (context) => {
-  context.dom.form?.querySelectorAll(".is-invalid").forEach((input) => {
-    input.classList.remove("is-invalid");
-  });
-  context.dom.form?.querySelectorAll(".invalid-feedback").forEach((feedback) => {
-    feedback.textContent = "";
-  });
-  return true;
-};
-
-const setFieldError = (context, input, message) => {
-  input.classList.toggle("is-invalid", Boolean(message));
-  const feedback = input.nextElementSibling;
-  if (feedback?.classList.contains("invalid-feedback")) {
-    feedback.textContent = message ?? "";
-  }
-  return true;
-};
-
 const showServerErrors = (context, error) => {
   return context.dependencies.showValidationErrors(context.dom.form, error, {
     nombre: context.dom.nombreInput,
@@ -92,9 +75,7 @@ const showServerErrors = (context, error) => {
 // ======================================================
 
 const setLoading = (context, loading) => {
-  context.dom.saveButton.disabled = loading;
-  context.dom.saveButton.textContent = loading ? "Guardando..." : "Guardar";
-  return true;
+  return renderBusyButton(context.dom.saveButton, loading);
 };
 // ======================================================
 // ACCIONES Y MANEJADORES
@@ -126,7 +107,7 @@ const handleNombreInput = async (context, ...args) => {
     return await validateName(context, ...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -135,7 +116,7 @@ const handleDescripcionInput = async (context, ...args) => {
     return await validateDescription(context, ...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -152,7 +133,7 @@ const handleFormSubmit = async (context, onSubmit, event) => {
     return await onSubmit?.(getFormData(context));
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
   finally {
     context.state.pendingSubmissions.delete("handleFormSubmit");

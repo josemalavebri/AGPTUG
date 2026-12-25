@@ -1,6 +1,5 @@
-// ======================================================
-// IMPORTACIONES
-// ======================================================
+import { formatMediumDateTime } from "../../../../utils/date.js";
+
 // ======================================================
 // DEPENDENCIAS Y ESTADO
 // ======================================================
@@ -14,18 +13,6 @@ const createContext = (dom, dependencies, onError) => {
 
 const validateDom = (dom) => {
   return Boolean(dom && dom.versionesContainer);
-};
-// ======================================================
-// HELPERS INTERNOS
-// ======================================================
-
-const formatDate = (context, date) => {
-  if (!date)
-    return "—";
-  return new Intl.DateTimeFormat("es-EC", {
-    dateStyle: "medium",
-    timeStyle: "short"
-  }).format(new Date(date));
 };
 // ======================================================
 // RENDERIZADO
@@ -99,7 +86,7 @@ const createVersionCard = (context, version) => {
   const header = createElement(context, "div", "d-flex justify-content-between align-items-center p-3 border-bottom");
   const versionInformation = createElement(context, "div");
   const title = createElement(context, "h6", "fw-semibold mb-1", `Versión ${version.numeroVersion}`);
-  const date = createElement(context, "small", "text-muted", formatDate(context, version.fechaCreacion));
+  const date = createElement(context, "small", "text-muted", formatMediumDateTime(version.fechaCreacion));
   versionInformation.append(title, date);
   const status = createElement(context, "span", version.esActual ? "badge bg-success-subtle text-success border border-success-subtle" : "badge bg-light text-secondary border", version.esActual ? "Actual" : "Anterior");
   header.append(versionInformation, status);

@@ -2,6 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
+import { normalizeSearchText } from "../../../utils/text.js";
 import errors from "../../../infrastructure/errors.js";
 
 // ======================================================
@@ -17,8 +18,8 @@ const validateDom = (dom) => {
 // ======================================================
 
 const filterAreas = (context, areas) => {
-  const search = context.dom.searchInput.value.trim().toLocaleLowerCase();
-  return areas.filter((area) => area.nombre.toLocaleLowerCase().includes(search));
+  const search = normalizeSearchText(context.dom.searchInput.value.trim());
+  return areas.filter((area) => normalizeSearchText(area.nombre).includes(search));
 };
 
 // ======================================================

@@ -1,3 +1,5 @@
+import { escapeHtml } from "../../../utils/text.js";
+
 // ======================================================
 // IMPORTACIONES
 // ======================================================
@@ -19,15 +21,6 @@ const validateDom = (dom) => {
 // HELPERS INTERNOS
 // ======================================================
 
-const escapeHtml = (context, value) => {
-  return String(value ?? "").replace(/[&<>"']/g, (character) => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[character]);
-};
 // ======================================================
 // RENDERIZADO
 // ======================================================
@@ -47,12 +40,12 @@ const render = (context, revisores) => {
 <tr>
 <td class="ps-3">
  <div class="fw-semibold">
- ${escapeHtml(context, revisor.nombreCompleto)}
+ ${escapeHtml(revisor.nombreCompleto)}
  </div>
  <div class="small text-secondary">
- ${escapeHtml(context, revisor.cedula)}
+ ${escapeHtml(revisor.cedula)}
  <span class="mx-1">·</span>
- ${escapeHtml(context, revisor.correo)}
+ ${escapeHtml(revisor.correo)}
  </div>
 </td>
 

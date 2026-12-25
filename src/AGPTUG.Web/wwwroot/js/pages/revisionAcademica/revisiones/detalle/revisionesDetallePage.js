@@ -2,6 +2,8 @@
 // IMPORTACIONES
 // ======================================================
 
+import { formatMediumDateTime } from "../../../../utils/date.js";
+import { renderOptions } from "../../../../components/ui/selectOptions.js";
 import revisionAsignacionComponent from "./revisionAsignacionComponent.js";
 import revisionPropuestaComponent from "./revisionPropuestaComponent.js";
 import revisionParticipantesComponent from "./revisionParticipantesComponent.js";
@@ -85,16 +87,9 @@ const getLatestReviewState = (context, historial = []) => {
 
 const populateApprovalForm = async (context, version) => {
   const sublineas = await context.dependencies.sublineasService.getAll();
-  context.dom.approvalFields.sublineaInvestigacion.replaceChildren();
-  const placeholder = context.dependencies.root.createElement("option");
-  placeholder.value = "";
-  placeholder.textContent = "Seleccione una sublínea";
-  context.dom.approvalFields.sublineaInvestigacion.appendChild(placeholder);
-  sublineas.forEach((sublinea) => {
-    const option = context.dependencies.root.createElement("option");
-    option.value = sublinea.id;
-    option.textContent = sublinea.nombre;
-    context.dom.approvalFields.sublineaInvestigacion.appendChild(option);
+  const options = sublineas.map(({ id, nombre }) => ({ value: id, label: nombre }));
+  renderOptions(context.dom.approvalFields.sublineaInvestigacion, options, {
+    placeholder: { label: "Seleccione una sublínea" },
   });
   context.dom.approvalFields.sublineaInvestigacion.value = String(version.sublineaInvestigacionId ?? "");
   context.dom.approvalFields.titulo.value = version.titulo || "";
@@ -151,10 +146,7 @@ const appendLocalHistory = (context, action, observation) => {
   header.append(title, badge);
   const date = context.dependencies.root.createElement("div");
   date.className = "small text-muted mb-2";
-  date.textContent = new Intl.DateTimeFormat("es-EC", {
-    dateStyle: "medium",
-    timeStyle: "short"
-  }).format(new Date());
+  date.textContent = formatMediumDateTime(new Date());
   const observationTitle = context.dependencies.root.createElement("div");
   observationTitle.className = "small fw-semibold mb-1";
   observationTitle.textContent = "Observación";
@@ -286,7 +278,7 @@ const clearModalError = (context) => {
 // ======================================================
 
 const handleModuleError = (context, error, options = {}) => {
-  return context.dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error), options);
+  return context.dependencies.handleError(errors.normalizeClientError(error), options);
 };
 
 const openReviewModal = (context, review) => {
@@ -390,7 +382,7 @@ const handleRevisionFormSubmit = async (context, ...args) => {
     return await handleReviewSubmit(context, ...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
   finally {
     context.state.pendingSubmissions.delete("handleRevisionFormSubmit");
@@ -402,7 +394,7 @@ const handleApprovalContinueClick = async (context, ...args) => {
     return await handleApprovalContinue(context, ...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -411,7 +403,7 @@ const handleApprovalBackClick = async (context, ...args) => {
     return await handleApprovalBack(context, ...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -420,7 +412,7 @@ const handleRevisionModalElementHiddenBsModal = async (context, ...args) => {
     return await resetReviewModal(context, ...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 // ======================================================
@@ -532,7 +524,7 @@ const init = async (options = {}) => {
     return { success: true };
   }
   catch (error) {
-    return dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error));
+    return dependencies.handleError(errors.normalizeClientError(error));
   }
 };
 

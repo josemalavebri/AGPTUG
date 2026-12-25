@@ -35,7 +35,7 @@ const createContext = (dom, dependencies) => {
 };
 
 const handleError = (context, error) => {
-  return context.dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error));
+  return context.dependencies.handleError(errors.normalizeClientError(error));
 };
 // ======================================================
 // CONEXIÓN Y ACCIONES
@@ -169,7 +169,7 @@ const init = async (options = {}) => {
     return await conectar(context);
   }
   catch (error) {
-    return dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error));
+    return dependencies.handleError(errors.normalizeClientError(error));
   }
 };
 

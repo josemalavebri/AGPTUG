@@ -2,6 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
+import { normalizeSearchText } from "../../../utils/text.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
@@ -22,11 +23,11 @@ const validateDom = (dom) => {
 // ======================================================
 
 const filterPilotos = (context, pilotos = []) => {
-  const search = context.dom.searchInput?.value.trim().toLowerCase() ?? "";
+  const search = normalizeSearchText(context.dom.searchInput?.value);
   const vigencia = context.dom.vigenciaFilter?.value ?? "";
   return pilotos.filter((piloto) => {
-    const matchesSearch = piloto.titulo?.toLowerCase().includes(search) ||
-      piloto.cicloInicio?.toLowerCase().includes(search);
+    const matchesSearch = normalizeSearchText(piloto.titulo).includes(search) ||
+      normalizeSearchText(piloto.cicloInicio).includes(search);
     const matchesVigencia = !vigencia || piloto.estadoVigencia === vigencia;
     return matchesSearch && matchesVigencia;
   });
@@ -48,7 +49,7 @@ const handleSearchInput = async (context, onFilter, ...args) => {
     return await onFilter(...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -58,7 +59,7 @@ const handleResetFiltersClick = async (context, onFilter) => {
     return await onFilter?.();
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 // ======================================================

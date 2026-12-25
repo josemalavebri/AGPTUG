@@ -2,6 +2,9 @@
 // IMPORTACIONES
 // ======================================================
 
+import { createOption, renderOptions, getSelectedNumericValues } from "../../../components/ui/selectOptions.js";
+import { renderBusyButtonHtml } from "../../../components/ui/busyButton.js";
+import { validateField, renderFieldValidation, clearFormValidation } from "../../../components/ui/formValidation.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
@@ -48,16 +51,8 @@ const validateDom = (dom) => {
 // HELPERS INTERNOS
 // ======================================================
 
-const validateField = (context, input, validate) => {
-  if (!input)
-    return false;
-  const error = validate(input.value.trim());
-  setFieldValidation(context, input, error);
-  return !error;
-};
-
 const getSelectedAreaIds = (context) => {
-  return Array.from(context.dom.areasConocimientoSelect?.selectedOptions ?? []).map((option) => Number(option.value));
+  return getSelectedNumericValues(context.dom.areasConocimientoSelect);
 };
 
 const validateAreas = (context) => {
@@ -72,14 +67,14 @@ const validateAreas = (context) => {
   else if (new Set(ids).size !== ids.length) {
     error = "No se permiten áreas duplicadas.";
   }
-  setFieldValidation(context, context.dom.areasConocimientoSelect, error);
+  renderFieldValidation(context.dom.areasConocimientoSelect, error);
   return !error;
 };
 
 const validate = (context) => {
   let isValid = true;
   Object.values(context.state.validationRules).forEach((rule) => {
-    if (!validateField(context, rule.input, rule.validate)) {
+    if (!validateField(rule.input, rule.validate)) {
       isValid = false;
     }
   });
@@ -109,26 +104,8 @@ const reset = (context) => {
       option.selected = false;
     });
   }
-  clearValidation(context);
+  clearFormValidation(context.dom.form);
   return true;
-};
-
-const setFieldValidation = (context, input, error) => {
-  if (!input)
-    return;
-  const feedback = input.nextElementSibling;
-  input.classList.remove("is-valid", "is-invalid");
-  if (error) {
-    input.classList.add("is-invalid");
-    if (feedback?.classList.contains("invalid-feedback")) {
-      feedback.textContent = error;
-    }
-    return;
-  }
-  input.classList.add("is-valid");
-  if (feedback?.classList.contains("invalid-feedback")) {
-    feedback.textContent = "";
-  }
 };
 
 const setData = (context, perfil) => {
@@ -152,24 +129,12 @@ const setData = (context, perfil) => {
   })), perfil.areasConocimientoIds ?? []);
   if (context.dom.personaSelect) {
     context.dom.personaSelect.replaceChildren();
-    const option = context.dependencies.root.createElement("option");
-    option.value = Number(perfil.personaId);
-    option.textContent = `${perfil.nombres} ${perfil.apellidos} - ${perfil.cedula}`;
+    const option = createOption(context.dependencies.root, Number(perfil.personaId), `${perfil.nombres} ${perfil.apellidos} - ${perfil.cedula}`);
     option.selected = true;
     context.dom.personaSelect.appendChild(option);
     context.dom.personaSelect.value = perfil.personaId.toString();
   }
-  clearValidation(context);
-};
-
-const clearValidation = (context) => {
-  context.dom.form?.querySelectorAll(".is-valid, .is-invalid").forEach((input) => {
-    input.classList.remove("is-valid", "is-invalid");
-  });
-  context.dom.form?.querySelectorAll(".invalid-feedback").forEach((feedback) => {
-    feedback.textContent = "";
-  });
-  return true;
+  clearFormValidation(context.dom.form);
 };
 
 const showServerErrors = (context, error) => {
@@ -186,60 +151,28 @@ const showServerErrors = (context, error) => {
 // ======================================================
 
 const renderPersonas = (context, personas = []) => {
-  if (!context.dom.personaSelect)
-    return;
   context.state.personasDisponibles = personas;
-  context.dom.personaSelect.replaceChildren();
-  const placeholder = context.dependencies.root.createElement("option");
-  placeholder.value = "";
-  placeholder.textContent = "Seleccione una persona";
-  placeholder.disabled = true;
-  placeholder.selected = true;
-  context.dom.personaSelect.appendChild(placeholder);
-  personas.forEach((persona) => {
-    const option = context.dependencies.root.createElement("option");
-    option.value = Number(persona.id);
-    option.textContent = `${persona.nombres} ${persona.apellidos} - ${persona.cedula}`;
-    context.dom.personaSelect.appendChild(option);
+  const options = personas.map(({ id, nombres, apellidos, cedula }) => ({
+    value: Number(id),
+    label: `${nombres} ${apellidos} - ${cedula}`,
+  }));
+  return renderOptions(context.dom.personaSelect, options, {
+    placeholder: { label: "Seleccione una persona", disabled: true, selected: true },
   });
 };
 
 const renderTiposTrabajo = (context, tipos = []) => {
-  if (!context.dom.tipoTrabajoSelect)
-    return;
-  context.dom.tipoTrabajoSelect.replaceChildren();
-  const placeholder = context.dependencies.root.createElement("option");
-  placeholder.value = "";
-  placeholder.textContent = "Seleccione un tipo de trabajo";
-  placeholder.disabled = true;
-  placeholder.selected = true;
-  context.dom.tipoTrabajoSelect.appendChild(placeholder);
-  tipos.forEach((tipo) => {
-    const option = context.dependencies.root.createElement("option");
-    option.value = Number(tipo.id);
-    option.textContent = tipo.nombre;
-    context.dom.tipoTrabajoSelect.appendChild(option);
-  });
+  const options = tipos.map(({ id, nombre }) => ({ value: id, label: nombre }));
+  return renderOptions(context.dom.tipoTrabajoSelect, options, { placeholder: { label: "Seleccione un tipo de trabajo", disabled: true, selected: true } });
 };
 
 const renderAreasConocimiento = (context, areas = [], selectedIds = []) => {
-  if (!context.dom.areasConocimientoSelect)
-    return;
-  context.dom.areasConocimientoSelect.replaceChildren();
-  areas.forEach((area) => {
-    const option = context.dependencies.root.createElement("option");
-    option.value = Number(area.id);
-    option.textContent = area.nombre;
-    option.selected = selectedIds.includes(Number(area.id));
-    context.dom.areasConocimientoSelect.appendChild(option);
-  });
+  const options = areas.map(({ id, nombre }) => ({ value: Number(id), label: nombre }));
+  return renderOptions(context.dom.areasConocimientoSelect, options, { selectedIds });
 };
 
 const setLoading = (context, loading) => {
-  if (!context.dom.saveButton)
-    return;
-  context.dom.saveButton.disabled = loading;
-  context.dom.saveButton.innerHTML = loading ? "<span class=\"spinner-border spinner-border-sm me-2\"></span>Guardando..." : context.state.defaultButtonHtml;
+  return renderBusyButtonHtml(context.dom.saveButton, loading, context.state.defaultButtonHtml);
 };
 // ======================================================
 // ACCIONES Y MANEJADORES
@@ -261,11 +194,11 @@ const loadCatalogs = async (context, { personas = false } = {}) => {
 
 const handleInput = async (context, rule) => {
   try {
-    validateField(context, rule.input, rule.validate);
+    validateField(rule.input, rule.validate);
     return true;
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -274,7 +207,7 @@ const handleAreasConocimientoSelectChange = async (context, ...args) => {
     return await validateAreas(context, ...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -291,7 +224,7 @@ const handleFormSubmit = async (context, onSubmit, event) => {
     return await onSubmit?.(getData(context));
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
   finally {
     context.state.pendingSubmissions.delete("handleFormSubmit");
@@ -351,4 +284,4 @@ const init = (dom, dependencies, onError) => {
   return context;
 };
 
-export default { init, initEvents, loadCatalogs, getData, setData, renderPersonas, renderTiposTrabajo, renderAreasConocimiento, setLoading, reset, validate, clearValidation, showServerErrors, validateDom };
+export default { init, initEvents, loadCatalogs, getData, setData, renderPersonas, renderTiposTrabajo, renderAreasConocimiento, setLoading, reset, validate, showServerErrors, validateDom };

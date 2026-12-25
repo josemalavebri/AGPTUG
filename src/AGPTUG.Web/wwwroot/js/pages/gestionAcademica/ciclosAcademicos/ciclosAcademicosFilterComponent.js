@@ -2,6 +2,8 @@
 // IMPORTACIONES
 // ======================================================
 
+import { normalizeSearchText } from "../../../utils/text.js";
+import { renderOptions } from "../../../components/ui/selectOptions.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
@@ -22,11 +24,11 @@ const validateDom = (dom) => {
 // ======================================================
 
 const filterCiclos = (context, ciclos = []) => {
-  const search = context.dom.searchInput?.value.trim().toLowerCase() ?? "";
+  const search = normalizeSearchText(context.dom.searchInput?.value);
   const estado = context.dom.estadoFilter?.selectedOptions[0]?.textContent ?? "";
   const estadoId = context.dom.estadoFilter?.value ?? "";
   return ciclos.filter((ciclo) => {
-    const matchesName = ciclo.nombre?.toLowerCase().includes(search);
+    const matchesName = normalizeSearchText(ciclo.nombre).includes(search);
     const matchesEstado = !estadoId || ciclo.estadoCiclo === estado;
     return matchesName && matchesEstado;
   });
@@ -44,19 +46,8 @@ const reset = (context) => {
 // ======================================================
 
 const renderEstados = (context, estados = []) => {
-  if (!context.dom.estadoFilter)
-    return;
-  context.dom.estadoFilter.replaceChildren();
-  const defaultOption = context.dependencies.root.createElement("option");
-  defaultOption.value = "";
-  defaultOption.textContent = "Todos los estados";
-  context.dom.estadoFilter.appendChild(defaultOption);
-  estados.forEach((estado) => {
-    const option = context.dependencies.root.createElement("option");
-    option.value = estado.id;
-    option.textContent = estado.nombre;
-    context.dom.estadoFilter.appendChild(option);
-  });
+  const options = estados.map(({ id, nombre }) => ({ value: id, label: nombre }));
+  return renderOptions(context.dom.estadoFilter, options, { placeholder: { label: "Todos los estados" } });
 };
 // ======================================================
 // ACCIONES Y MANEJADORES
@@ -67,7 +58,7 @@ const handleSearchInput = async (context, onFilter, ...args) => {
     return await onFilter(...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -77,7 +68,7 @@ const handleResetFiltersClick = async (context, onFilter) => {
     return await onFilter?.();
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 // ======================================================

@@ -2,6 +2,8 @@
 // IMPORTACIONES
 // ======================================================
 
+import { normalizeSearchText } from "../../../utils/text.js";
+import { setText as writeText } from "../../../utils/dom.js";
 import propuestaService from "../../../services/gestionAcademica/propuestaService.js";
 import usuarioService from "../../../services/gestionUsuarios/usuarioService.js";
 import perfilDocenteService from "../../../services/gestionUsuarios/perfilDocenteService.js";
@@ -57,12 +59,6 @@ const validateDom = (dom) => {
 // HELPERS INTERNOS
 // ======================================================
 
-const normalize = (context, value) => {
-  return String(value ?? "")
-    .trim()
-    .toLocaleLowerCase();
-};
-
 const normalizeCedula = (context, value) => {
   return String(value ?? "").replace(/\D/g, "");
 };
@@ -99,7 +95,7 @@ const getCareer = (context, usuario) => {
 };
 
 const isReviewer = (context, usuario) => {
-  return usuario.activo && (usuario.roles ?? []).some((role) => normalize(context, role) === "revisor");
+  return usuario.activo && (usuario.roles ?? []).some((role) => normalizeSearchText(role) === "revisor");
 };
 
 const populateFilter = (context, select, values, placeholder) => {
@@ -138,7 +134,7 @@ const populateFilters = (context) => {
 const matchesFilters = (context, revisor) => {
   const persona = revisor.persona;
   const perfil = revisor.perfilDocente;
-  const query = normalize(context, context.dom.elements.search.value);
+  const query = normalizeSearchText(context.dom.elements.search.value);
   const searchableText = [
     persona.nombres,
     persona.apellidos,
@@ -239,10 +235,7 @@ const showReviewerDetails = (context, reviewer) => {
 // ======================================================
 
 const setText = (context, selector, value) => {
-  const element = context.dom.bySelector[selector];
-  if (element)
-    element.textContent = displayValue(context, value);
-  return true;
+  return writeText(context.dom.bySelector[selector], displayValue(context, value));
 };
 
 const renderAssignmentLoading = (context, loading) => {
@@ -322,7 +315,7 @@ const renderRevisores = (context) => {
 // ======================================================
 
 const handleModuleError = (context, error, options = {}) => {
-  return context.dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error), options);
+  return context.dependencies.handleError(errors.normalizeClientError(error), options);
 };
 
 const createTextElement = (context, tagName, text, className = "") => {
@@ -421,7 +414,7 @@ const handleSelectReviewer = async (context, reviewer) => {
     return await showReviewerDetails(context, reviewer);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -430,7 +423,7 @@ const handleSelectClick = async (context, reviewer) => {
     return await selectRevisor(context, reviewer);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -439,7 +432,7 @@ const handleSearchInput = async (context, ...args) => {
     return await renderRevisores(context, ...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -451,7 +444,7 @@ const handleAssignClick = async (context, ...args) => {
     return await handleConfirmAssignment(context, ...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
   finally {
     context.state.assigningReviewer = false;
@@ -572,7 +565,7 @@ const init = async (options = {}) => {
     return { success: true };
   }
   catch (error) {
-    return dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error));
+    return dependencies.handleError(errors.normalizeClientError(error));
   }
 };
 

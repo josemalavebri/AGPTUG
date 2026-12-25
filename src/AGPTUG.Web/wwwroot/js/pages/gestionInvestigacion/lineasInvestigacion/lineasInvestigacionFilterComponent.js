@@ -2,6 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
+import { normalizeSearchText } from "../../../utils/text.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
@@ -22,10 +23,10 @@ const validateDom = (dom) => {
 // ======================================================
 
 const filterLineas = (context, lineas = []) => {
-  const search = context.dom.searchInput?.value.trim().toLocaleLowerCase() ?? "";
+  const search = normalizeSearchText(context.dom.searchInput?.value);
   if (!search)
     return lineas;
-  return lineas.filter((linea) => linea.nombre.toLocaleLowerCase().includes(search));
+  return lineas.filter((linea) => normalizeSearchText(linea.nombre).includes(search));
 };
 
 const reset = (context) => {
@@ -42,7 +43,7 @@ const handleSearchInput = async (context, onFilter, ...args) => {
     return await onFilter(...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -52,7 +53,7 @@ const handleResetFiltersClick = async (context, onFilter) => {
     return await onFilter?.();
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 // ======================================================

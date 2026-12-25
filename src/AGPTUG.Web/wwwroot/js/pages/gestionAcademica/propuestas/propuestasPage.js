@@ -2,6 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
+import { normalizeSearchText } from "../../../utils/text.js";
 import propuestasListComponent from "./propuestasListComponent.js";
 import propuestaFiltersComponent from "./propuestaFiltersComponent.js";
 import propuestaService from "../../../services/gestionAcademica/propuestaService.js";
@@ -71,7 +72,7 @@ const matchesSearch = (context, propuesta, termino) => {
 
 const filterPropuestas = (context, filtros) => {
   return context.state.propuestas.filter((propuesta) => {
-    const matchesText = matchesSearch(context, propuesta, (filtros.buscar ?? "").trim().toLowerCase());
+    const matchesText = matchesSearch(context, propuesta, normalizeSearchText(filtros.buscar));
     const matchesVigencia = !filtros.vigente || String(propuesta.vigente) === filtros.vigente;
     return matchesText && matchesVigencia;
   });
@@ -90,14 +91,13 @@ const renderPropuestas = (context, filtros = { buscar: "", vigente: "" }) => {
 // ======================================================
 
 const handleModuleError = (context, error, options = {}) => {
-  return context.dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error), options);
+  return context.dependencies.handleError(errors.normalizeClientError(error), options);
 };
 
 const loadPropuestas = async (context) => {
   try {
     propuestasListComponent.showMessage(context.components.propuestaList, "Cargando propuestas...");
-    const response = await context.dependencies.propuestaService.getAll();
-    const propuestas = Array.isArray(response) ? response : response?.data;
+    const propuestas = await context.dependencies.propuestaService.getAll();
     if (!Array.isArray(propuestas))
       throw errors.createClientError(new Error("La respuesta del listado no es válida."));
     context.state.propuestas = propuestas;
@@ -146,7 +146,7 @@ const handleRefreshClick = async (context, ...args) => {
     return await loadPropuestas(context, ...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 // ======================================================
@@ -220,7 +220,7 @@ const init = async (options = {}) => {
     return { success: true };
   }
   catch (error) {
-    return dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error));
+    return dependencies.handleError(errors.normalizeClientError(error));
   }
 };
 

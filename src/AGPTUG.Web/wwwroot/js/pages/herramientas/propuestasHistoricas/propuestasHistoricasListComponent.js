@@ -1,3 +1,5 @@
+import { escapeHtml } from "../../../utils/text.js";
+
 // ======================================================
 // IMPORTACIONES
 // ======================================================
@@ -19,15 +21,6 @@ const validateDom = (dom) => {
 // HELPERS INTERNOS
 // ======================================================
 
-const escapeHtml = (context, value) => {
-  return String(value ?? "").replace(/[&<>"']/g, (character) => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[character]);
-};
 // ======================================================
 // RENDERIZADO
 // ======================================================
@@ -40,21 +33,21 @@ const renderPropuestas = (context, propuestas) => {
   context.dom.container.innerHTML = propuestas.map((propuesta) => `
 <tr>
 <td class="ps-3">${propuesta.id}</td>
-<td>${escapeHtml(context, propuesta.carrera)}</td>
-<td>${escapeHtml(context, propuesta.numero)}</td>
-<td class="fw-semibold">${escapeHtml(context, propuesta.titulo)}</td>
-<td>${escapeHtml(context, propuesta.autores)}</td>
-<td>${escapeHtml(context, propuesta.tutor)}</td>
-<td>${escapeHtml(context, propuesta.estudiantes)}</td>
-<td>${escapeHtml(context, propuesta.fechaIngresoBiblioteca)}</td>
-<td>${escapeHtml(context, propuesta.anioPublicacion)}</td>
-<td>${escapeHtml(context, propuesta.ejemplares)}</td>
-<td>${escapeHtml(context, propuesta.codigoInventario)}</td>
-<td>${escapeHtml(context, propuesta.cd)}</td>
-<td>${escapeHtml(context, propuesta.estadoRepositorio)}</td>
-<td>${escapeHtml(context, propuesta.estado)}</td>
+<td>${escapeHtml(propuesta.carrera)}</td>
+<td>${escapeHtml(propuesta.numero)}</td>
+<td class="fw-semibold">${escapeHtml(propuesta.titulo)}</td>
+<td>${escapeHtml(propuesta.autores)}</td>
+<td>${escapeHtml(propuesta.tutor)}</td>
+<td>${escapeHtml(propuesta.estudiantes)}</td>
+<td>${escapeHtml(propuesta.fechaIngresoBiblioteca)}</td>
+<td>${escapeHtml(propuesta.anioPublicacion)}</td>
+<td>${escapeHtml(propuesta.ejemplares)}</td>
+<td>${escapeHtml(propuesta.codigoInventario)}</td>
+<td>${escapeHtml(propuesta.cd)}</td>
+<td>${escapeHtml(propuesta.estadoRepositorio)}</td>
+<td>${escapeHtml(propuesta.estado)}</td>
 <td>
- ${propuesta.url ? `<a href="${escapeHtml(context, propuesta.url)}"
+ ${propuesta.url ? `<a href="${escapeHtml(propuesta.url)}"
  target="_blank"
  rel="noopener noreferrer">
  Consultar

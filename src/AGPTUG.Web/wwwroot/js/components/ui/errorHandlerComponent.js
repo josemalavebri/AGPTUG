@@ -2,6 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
+import errors from "../../infrastructure/errors.js";
 import alertUI from "./alert.js";
 import errorMessages from "../../utils/errorMessages.js";
 
@@ -9,9 +10,6 @@ import errorMessages from "../../utils/errorMessages.js";
 // CLASIFICACIÓN Y PRESENTACIÓN
 // ======================================================
 
-const isValidationError = (error) => {
-  return error?.code === "Validation" && (error.status == null || error.status === 400);
-};
 
 const renderFallback = (context) => {
   if (!context.fallbackAlert) return false;
@@ -33,7 +31,11 @@ const renderError = async (context, error) => {
 };
 
 const handle = async (context, error, options = {}) => {
-  const validation = isValidationError(error);
+  if (error?.sessionExpired) {
+    return { success: false, reason: "sessionExpired", handled: true, displayed: true };
+  }
+
+  const validation = errors.isValidationError(error);
 
   if (validation && options.renderValidation) {
     try {

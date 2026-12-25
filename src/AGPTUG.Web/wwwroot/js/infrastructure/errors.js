@@ -37,7 +37,17 @@ function createClientError(cause) {
   return error;
 }
 
+const isValidationError = (error) => {
+  return error?.code === "Validation" && (error.status == null || error.status === 400);
+};
+
+const normalizeClientError = (error) => {
+  return error?.code || error?.status ? error : createClientError(error);
+};
+
 export default {
+  normalizeClientError,
+  isValidationError,
   createBackendError,
   createTimeoutError,
   createNetworkError,

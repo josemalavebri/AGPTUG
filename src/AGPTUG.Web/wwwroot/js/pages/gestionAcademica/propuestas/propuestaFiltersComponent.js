@@ -52,7 +52,7 @@ const handleSearchInput = async (context, ...args) => {
     return await notifyChanges(context, ...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 
@@ -61,7 +61,7 @@ const handleResetFiltersClick = async (context, ...args) => {
     return await clearFilters(context, ...args);
   }
   catch (error) {
-    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+    return context.onError(errors.normalizeClientError(error));
   }
 };
 // ======================================================

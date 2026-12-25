@@ -1,6 +1,6 @@
-// ======================================================
-// IMPORTACIONES
-// ======================================================
+import { getReviewHistoryClass } from "../../../../constants/reviewStatus.js";
+import { formatMediumDateTime } from "../../../../utils/date.js";
+
 // ======================================================
 // DEPENDENCIAS Y ESTADO
 // ======================================================
@@ -9,35 +9,12 @@ const createContext = (dom, dependencies, onError) => {
   return { dom, dependencies, onError, state: {}, components: {} };
 };
 
-const initializeState = (context) => {
-  context.state.statusClasses = {
-    Pendiente: "bg-secondary",
-    "En proceso": "bg-primary",
-    Cambio: "bg-warning text-dark",
-    "Pendiente-Estudiante": "bg-info text-dark",
-    Aprobado: "bg-success",
-    Rechazado: "bg-danger"
-  };
-  return true;
-};
 // ======================================================
 // VALIDACIÓN DEL DOM
 // ======================================================
 
 const validateDom = (dom) => {
   return Boolean(dom && dom.historialContainer);
-};
-// ======================================================
-// HELPERS INTERNOS
-// ======================================================
-
-const formatDate = (context, date) => {
-  if (!date)
-    return "—";
-  return new Intl.DateTimeFormat("es-EC", {
-    dateStyle: "medium",
-    timeStyle: "short"
-  }).format(new Date(date));
 };
 // ======================================================
 // RENDERIZADO
@@ -93,10 +70,10 @@ const createHistoryRow = (context, revision) => {
   const versionCell = context.dependencies.root.createElement("td");
   versionCell.textContent = `Versión ${revision.numeroVersion}`;
   const dateCell = context.dependencies.root.createElement("td");
-  dateCell.textContent = formatDate(context, revision.fechaRevision);
+  dateCell.textContent = formatMediumDateTime(revision.fechaRevision);
   const statusCell = context.dependencies.root.createElement("td");
   const status = context.dependencies.root.createElement("span");
-  status.className = `badge ${context.state.statusClasses[revision.estadoRevision] ?? "bg-secondary"}`;
+  status.className = `badge ${getReviewHistoryClass(revision.estadoRevision)}`;
   status.textContent = revision.estadoRevision;
   statusCell.appendChild(status);
   const observationsCell = context.dependencies.root.createElement("td");
@@ -114,7 +91,6 @@ const init = (dom, dependencies, onError) => {
   if (typeof onError !== "function")
     return null;
   const context = createContext(dom, dependencies, onError);
-  initializeState(context);
   return context;
 };
 
