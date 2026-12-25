@@ -1,93 +1,126 @@
-export function createEstudianteListComponent() {
-  const tableBody = document.querySelector("#estudianteTableBody");
-  const rowTemplate = document.querySelector("#estudianteRowTemplate");
-  const countElement = document.querySelector("#estudianteCount");
-  const emptyState = document.querySelector("#estudianteEmptyState");
+// ======================================================
+// IMPORTACIONES
+// ======================================================
 
-  if (!tableBody || !rowTemplate || !countElement || !emptyState) {
-    throw new Error(
-      "No se encontraron todos los elementos necesarios para el listado de estudiantes.",
-    );
+import errors from "../../../infrastructure/errors.js";
+// ======================================================
+// DEPENDENCIAS Y ESTADO
+// ======================================================
+
+const createContext = (dom, dependencies, onError) => {
+  return { dom, dependencies, onError, state: {}, components: {} };
+};
+// ======================================================
+// VALIDACIÓN DEL DOM
+// ======================================================
+
+const validateDom = (dom) => {
+  return Boolean(dom && dom.tableBody && dom.rowTemplate && dom.countElement && dom.emptyState) &&
+    Boolean(dom.rowTemplate?.content?.firstElementChild);
+};
+// ======================================================
+// RENDERIZADO
+// ======================================================
+
+const render = (context, estudiantes = []) => {
+  context.dom.tableBody.replaceChildren();
+  setCount(context, estudiantes.length);
+  if (estudiantes.length === 0) {
+    context.dom.emptyState.classList.remove("d-none");
+    context.dom.emptyState.textContent = "No se encontraron estudiantes.";
+    return;
   }
+  context.dom.emptyState.classList.add("d-none");
+  const fragment = context.dependencies.root.createDocumentFragment();
+  estudiantes.forEach((estudiante) => {
+    const row = context.dom.rowTemplate.content.cloneNode(true);
+    const element = row.querySelector("tr");
+    element.dataset.id = estudiante.id;
+    element.querySelector("[data-field=\"nombre\"]").textContent = `${estudiante.nombres} ${estudiante.apellidos}`;
+    element.querySelector("[data-field=\"cedula\"]").textContent = estudiante.cedula ?? "";
+    element.querySelector("[data-field=\"correo\"]").textContent = estudiante.correo ?? "";
+    element.querySelector("[data-field=\"telefono\"]").textContent = estudiante.telefono ?? "";
+    fragment.appendChild(row);
+  });
+  context.dom.tableBody.appendChild(fragment);
+};
 
-  function render(estudiantes = []) {
-    tableBody.replaceChildren();
+const setCount = (context, count) => {
+  context.dom.countElement.textContent = count;
+  return true;
+};
 
-    setCount(estudiantes.length);
+const renderLoading = (context) => {
+  context.dom.tableBody.innerHTML = `
+<tr>
+<td colspan="5" class="text-center text-muted py-4">
+Cargando estudiantes...
+</td>
+</tr>
+`;
+  context.dom.emptyState.classList.add("d-none");
+  setCount(context, 0);
+};
+// ======================================================
+// ACCIONES Y MANEJADORES
+// ======================================================
 
-    if (estudiantes.length === 0) {
-      emptyState.classList.remove("d-none");
-      emptyState.textContent = "No se encontraron estudiantes.";
-      return;
-    }
-
-    emptyState.classList.add("d-none");
-
-    const fragment = document.createDocumentFragment();
-
-    estudiantes.forEach((estudiante) => {
-      const row = rowTemplate.content.cloneNode(true);
-      const element = row.querySelector("tr");
-
-      element.dataset.id = estudiante.id;
-
-      element.querySelector('[data-field="nombre"]').textContent =
-        `${estudiante.nombres} ${estudiante.apellidos}`;
-
-      element.querySelector('[data-field="cedula"]').textContent =
-        estudiante.cedula ?? "";
-
-      element.querySelector('[data-field="correo"]').textContent =
-        estudiante.correo ?? "";
-
-      element.querySelector('[data-field="telefono"]').textContent =
-        estudiante.telefono ?? "";
-
-      fragment.appendChild(row);
-    });
-
-    tableBody.appendChild(fragment);
+const handleTableBodyClick = async (context, onEdit, onDelete, event) => {
+  try {
+    const button = event.target.closest("[data-action]");
+    if (!button)
+      return false;
+    const row = button.closest("tr");
+    const id = Number(row?.dataset.id);
+    if (!id)
+      return false;
+    const action = button.dataset.action;
+    if (action === "edit")
+      await onEdit(id);
+    if (action === "delete")
+      await onDelete(id);
+    return true;
   }
-
-  function setCount(count) {
-    countElement.textContent = count;
+  catch (error) {
+    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
   }
+};
+// ======================================================
+// REGISTRO DE EVENTOS
+// ======================================================
 
-  function bindEvents(onEdit, onDelete) {
-    tableBody.addEventListener("click", (event) => {
-      const button = event.target.closest("[data-action]");
+const initEvent = (context, onEdit, onDelete) => {
+  initTableBodyClickEvent(context, onEdit, onDelete);
+  return true;
+};
 
-      if (!button) return;
+const initTableBodyClickEvent = (context, onEdit, onDelete) => {
+  context.dom.tableBody.addEventListener("click", handleTableBodyClick.bind(null, context, onEdit, onDelete));
+  return true;
+};
+// ======================================================
+// PREPARACIÓN DEL MÓDULO
+// ======================================================
 
-      const row = button.closest("tr");
-      const id = Number(row?.dataset.id);
-
-      if (!id) return;
-
-      const action = button.dataset.action;
-
-      if (action === "edit") onEdit(id);
-      if (action === "delete") onDelete(id);
-    });
+const initializeComponent = (context) => {
+  if (!context.dom.tableBody || !context.dom.rowTemplate || !context.dom.countElement || !context.dom.emptyState) {
+    throw new Error("No se encontraron todos los elementos necesarios para el listado de estudiantes.");
   }
+  return true;
+};
+// ======================================================
+// INICIALIZACIÓN DEL MÓDULO
+// ======================================================
 
-  function renderLoading() {
-    tableBody.innerHTML = `
-      <tr>
-        <td colspan="5" class="text-center text-muted py-4">
-          Cargando estudiantes...
-        </td>
-      </tr>
-    `;
+const init = (dom, dependencies, onError) => {
+  if (!validateDom(dom))
+    return null;
+  if (typeof onError !== "function")
+    return null;
+  const context = createContext(dom, dependencies, onError);
+  if (!initializeComponent(context))
+    return null;
+  return context;
+};
 
-    emptyState.classList.add("d-none");
-    setCount(0);
-  }
-
-  return {
-    render,
-    setCount,
-    bindEvents,
-    renderLoading,
-  };
-}
+export default { init, render, setCount, initEvent, renderLoading, validateDom };

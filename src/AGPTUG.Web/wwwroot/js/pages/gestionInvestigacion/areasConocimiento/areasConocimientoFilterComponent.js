@@ -1,27 +1,89 @@
-const searchInput = document.querySelector("#areaSearchInput");
-const resetFiltersButton = document.querySelector("#resetAreasFiltersButton");
+// ======================================================
+// IMPORTACIONES
+// ======================================================
 
-const filterAreas = (areas = []) => {
-  const search = searchInput?.value.trim().toLocaleLowerCase() ?? "";
+import errors from "../../../infrastructure/errors.js";
 
-  return areas.filter((area) =>
-    area.nombre.toLocaleLowerCase().includes(search),
-  );
+// ======================================================
+// VALIDACIÓN DEL DOM
+// ======================================================
+
+const validateDom = (dom) => {
+  return Boolean(dom.searchInput && dom.resetFiltersButton);
 };
 
-const reset = () => {
-  if (searchInput) searchInput.value = "";
+// ======================================================
+// HELPERS INTERNOS
+// ======================================================
+
+const filterAreas = (context, areas) => {
+  const search = context.dom.searchInput.value.trim().toLocaleLowerCase();
+  return areas.filter((area) => area.nombre.toLocaleLowerCase().includes(search));
 };
 
-const initEvents = (onFilter) => {
-  searchInput?.addEventListener("input", onFilter);
-  resetFiltersButton?.addEventListener("click", () => {
-    reset();
-    onFilter?.();
-  });
+// ======================================================
+// RENDERIZADO
+// ======================================================
+
+const renderResetFilters = (context) => {
+  context.dom.searchInput.value = "";
 };
 
-export default {
-  filterAreas,
-  initEvents,
+// ======================================================
+// EVENTOS
+// ======================================================
+
+const handleFilter = async (context) => {
+  try {
+    await context.onFilter();
+    return true;
+  } catch (error) {
+    return context.onError(errors.createClientError(error));
+  }
 };
+
+const handleResetFilters = async (context) => {
+  try {
+    renderResetFilters(context);
+    await context.onFilter();
+    return true;
+  } catch (error) {
+    return context.onError(errors.createClientError(error));
+  }
+};
+
+const initSearchEvent = (context) => {
+  context.dom.searchInput.addEventListener("input", handleFilter.bind(null, context));
+  return true;
+};
+
+const initResetEvent = (context) => {
+  context.dom.resetFiltersButton.addEventListener("click", handleResetFilters.bind(null, context));
+  return true;
+};
+
+const initEvents = (context) => {
+  const searchReady = initSearchEvent(context);
+  const resetReady = initResetEvent(context);
+  return searchReady && resetReady;
+};
+
+// ======================================================
+// INICIALIZACIÓN DEL COMPONENTE
+// ======================================================
+
+const createContext = (dom, onFilter, onError) => {
+  return { dom, onFilter, onError };
+};
+
+const init = (dom, onFilter, onError) => {
+  if (!validateDom(dom)) return null;
+  if (typeof onError !== "function") return null;
+
+  const context = createContext(dom, onFilter, onError);
+  if (!initEvents(context)) return null;
+
+  return context;
+};
+
+export default { init, filterAreas };

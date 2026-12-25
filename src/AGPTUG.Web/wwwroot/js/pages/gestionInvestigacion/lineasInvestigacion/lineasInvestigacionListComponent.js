@@ -1,101 +1,98 @@
-import emptyStateUI from "../../../components/ui/emptyState.js";
+// ======================================================
+// IMPORTACIONES
+// ======================================================
+
 import sublineasList from "./sublineasInvestigacionListComponent.js";
+import errors from "../../../infrastructure/errors.js";
+// ======================================================
+// DEPENDENCIAS Y ESTADO
+// ======================================================
 
-const tableBody = document.querySelector("#lineasTableBody");
-const rowTemplate = document.querySelector("#lineaRowTemplate");
-const countElement = document.querySelector("#lineasCount");
-const emptyState = document.querySelector("#lineasEmptyState");
+const createContext = (dom, dependencies, onError) => {
+  return { dom, dependencies, onError, state: {}, components: {} };
+};
+// ======================================================
+// VALIDACIÓN DEL DOM
+// ======================================================
 
-const renderEmptyState = () => {
-  emptyState.replaceChildren(
-    emptyStateUI.createEmptyState({
-      icon: "bi-diagram-3",
-      title: "No se encontraron líneas",
-      description:
-        "No hay líneas de investigación que coincidan con la búsqueda.",
-    }),
-  );
-  emptyState.classList.remove("d-none");
+const validateDom = (dom) => {
+  return Boolean(dom && dom.tableBody && dom.rowTemplate && dom.countElement && dom.emptyState) &&
+    sublineasList.validateDom(dom.components.sublineasList) &&
+    Boolean(dom.rowTemplate?.content?.firstElementChild);
+};
+// ======================================================
+// RENDERIZADO
+// ======================================================
+
+const renderEmptyState = (context) => {
+  context.dom.emptyState.replaceChildren(context.dependencies.emptyStateUI.createEmptyState({
+    icon: "bi-diagram-3",
+    title: "No se encontraron líneas",
+    description: "No hay líneas de investigación que coincidan con la búsqueda."
+  }));
+  context.dom.emptyState.classList.remove("d-none");
 };
 
-const renderSublineas = (linea, sublineas) => {
-  const host = tableBody.querySelector(
-    `.sublineas-host[data-linea-id="${Number(linea.id)}"]`,
-  );
-  if (host) sublineasList.renderSublineas(host, linea, sublineas);
-
-  const count = tableBody
-    .querySelector(`.linea-row[data-linea-id="${Number(linea.id)}"]`)
-    ?.querySelector('[data-field="totalSublineas"]');
-  if (count) count.textContent = sublineas.length;
+const renderSublineas = (context, linea, sublineas) => {
+  const host = context.dom.tableBody.querySelector(`.sublineas-host[data-linea-id="${Number(linea.id)}"]`);
+  if (host)
+    sublineasList.renderSublineas(context.components.sublineasList, host, linea, sublineas);
+  const count = context.dom.tableBody.querySelector(`.linea-row[data-linea-id="${Number(linea.id)}"]`)?.querySelector("[data-field=\"totalSublineas\"]");
+  if (count)
+    count.textContent = sublineas.length;
 };
 
-const renderLineas = (lineas = [], sublineasCache = new Map()) => {
-  if (!tableBody || !rowTemplate) return;
-
-  tableBody.replaceChildren();
-  countElement.textContent = `${lineas.length} ${
-    lineas.length === 1 ? "línea" : "líneas"
-  }`;
-
+const renderLineas = (context, lineas = [], sublineasCache = new Map()) => {
+  if (!context.dom.tableBody || !context.dom.rowTemplate)
+    return;
+  context.dom.tableBody.replaceChildren();
+  context.dom.countElement.textContent = `${lineas.length} ${lineas.length === 1 ? "línea" : "líneas"}`;
   if (lineas.length === 0) {
-    renderEmptyState();
+    renderEmptyState(context);
     return;
   }
-
-  emptyState.classList.add("d-none");
+  context.dom.emptyState.classList.add("d-none");
   lineas.forEach((linea) => {
-    const fragment = rowTemplate.content.cloneNode(true);
+    const fragment = context.dom.rowTemplate.content.cloneNode(true);
     const lineaRow = fragment.querySelector(".linea-row");
     const sublineasRow = fragment.querySelector(".sublineas-row");
     const host = sublineasRow.querySelector(".sublineas-host");
-
     lineaRow.dataset.lineaId = linea.id;
     sublineasRow.dataset.lineaId = linea.id;
-    lineaRow.querySelector('[data-field="nombre"]').textContent = linea.nombre;
-    lineaRow.querySelector('[data-field="id"]').textContent = `ID: ${linea.id}`;
+    lineaRow.querySelector("[data-field=\"nombre\"]").textContent = linea.nombre;
+    lineaRow.querySelector("[data-field=\"id\"]").textContent = `ID: ${linea.id}`;
     host.dataset.lineaId = linea.id;
-
     const cachedSublineas = sublineasCache.get(Number(linea.id));
-    const totalSublineas = lineaRow.querySelector(
-      '[data-field="totalSublineas"]',
-    );
-    totalSublineas.textContent =
-      cachedSublineas?.length ?? linea.totalSublineas;
-
+    const totalSublineas = lineaRow.querySelector("[data-field=\"totalSublineas\"]");
+    totalSublineas.textContent = cachedSublineas?.length ?? linea.totalSublineas;
     if (cachedSublineas) {
-      sublineasList.renderSublineas(host, linea, cachedSublineas);
+      sublineasList.renderSublineas(context.components.sublineasList, host, linea, cachedSublineas);
     }
-
-    tableBody.append(fragment);
+    context.dom.tableBody.append(fragment);
   });
 };
+// ======================================================
+// ACCIONES Y MANEJADORES
+// ======================================================
 
-const initEvents = ({
-  onToggleSublineas,
-  onEdit,
-  onDelete,
-  onEditSublinea,
-  onDeleteSublinea,
-}) => {
-  tableBody?.addEventListener("click", async (event) => {
+const handleTableBodyClick = async (context, onToggleSublineas, onEdit, onDelete, onEditSublinea, onDeleteSublinea, event) => {
+  try {
     const button = event.target.closest("[data-action]");
-    if (!button || !tableBody.contains(button)) return;
-
+    if (!button || !context.dom.tableBody.contains(button))
+      return false;
     const lineaRow = button.closest(".linea-row");
     const sublineasRow = button.closest(".sublineas-row");
-    const lineaId = Number(
-      lineaRow?.dataset.lineaId ?? sublineasRow?.dataset.lineaId,
-    );
-    if (!lineaId) return;
-
+    const lineaId = Number(lineaRow?.dataset.lineaId ?? sublineasRow?.dataset.lineaId);
+    if (!lineaId)
+      return false;
     switch (button.dataset.action) {
       case "toggle-sublineas": {
         const detailsRow = lineaRow.nextElementSibling;
         const isExpanded = !detailsRow.classList.contains("d-none");
         detailsRow.classList.toggle("d-none", isExpanded);
         button.setAttribute("aria-expanded", String(!isExpanded));
-        if (!isExpanded) await onToggleSublineas?.(lineaId);
+        if (!isExpanded)
+          await onToggleSublineas?.(lineaId);
         break;
       }
       case "edit":
@@ -105,25 +102,60 @@ const initEvents = ({
         await onDelete?.(lineaId);
         break;
       case "edit-sublinea": {
-        const sublineaId = Number(
-          button.closest(".sublinea-row")?.dataset.sublineaId,
-        );
-        if (sublineaId) await onEditSublinea?.(sublineaId);
+        const sublineaId = Number(button.closest(".sublinea-row")?.dataset.sublineaId);
+        if (sublineaId)
+          await onEditSublinea?.(sublineaId);
         break;
       }
       case "delete-sublinea": {
-        const sublineaId = Number(
-          button.closest(".sublinea-row")?.dataset.sublineaId,
-        );
-        if (sublineaId) await onDeleteSublinea?.(sublineaId);
+        const sublineaId = Number(button.closest(".sublinea-row")?.dataset.sublineaId);
+        if (sublineaId)
+          await onDeleteSublinea?.(sublineaId);
         break;
       }
     }
-  });
+    return true;
+  }
+  catch (error) {
+    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+  }
+};
+// ======================================================
+// REGISTRO DE EVENTOS
+// ======================================================
+
+const initEvent = (context, { onToggleSublineas, onEdit, onDelete, onEditSublinea, onDeleteSublinea, }) => {
+  initTableBodyClickEvent(context, onToggleSublineas, onEdit, onDelete, onEditSublinea, onDeleteSublinea);
+  return true;
 };
 
-export default {
-  renderLineas,
-  renderSublineas,
-  initEvents,
+const initTableBodyClickEvent = (context, onToggleSublineas, onEdit, onDelete, onEditSublinea, onDeleteSublinea) => {
+  context.dom.tableBody?.addEventListener("click", handleTableBodyClick.bind(null, context, onToggleSublineas, onEdit, onDelete, onEditSublinea, onDeleteSublinea));
+  return true;
 };
+// ======================================================
+// INICIALIZACIÓN DE COMPONENTES
+// ======================================================
+
+const initComponents = (context) => {
+  context.components.sublineasList = sublineasList.init(context.dom.components.sublineasList, context.dependencies, context.onError);
+  if (!context.components.sublineasList)
+    return false;
+  return true;
+};
+// ======================================================
+// INICIALIZACIÓN DEL MÓDULO
+// ======================================================
+
+const init = (dom, dependencies, onError) => {
+  if (!validateDom(dom))
+    return null;
+  if (typeof onError !== "function")
+    return null;
+  const context = createContext(dom, dependencies, onError);
+  if (!initComponents(context))
+    return null;
+  return context;
+};
+
+export default { init, renderLineas, renderSublineas, initEvent, validateDom };

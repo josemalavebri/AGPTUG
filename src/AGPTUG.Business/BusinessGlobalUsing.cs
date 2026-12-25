@@ -37,6 +37,7 @@ global using AGPTUG.Business.Services.RevisionAcademica.Interfaces;
 
 // AGPTUG - Data
 global using AGPTUG.Data.PropuestasHistoricas.Interfaces;
+global using AGPTUG.Data.Repositories.Auth.Interfaces;
 global using AGPTUG.Data.Repositories.Dashboard.Interfaces;
 global using AGPTUG.Data.Repositories.GestionAcademica.Interfaces;
 global using AGPTUG.Data.Repositories.GestionInvestigacion.Interfaces;

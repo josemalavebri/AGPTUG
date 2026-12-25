@@ -48,3 +48,5 @@ app.ConfigureRoutes();
 app.MapHub<PropuestasHistoricasHub>("/hubs/propuestas");
 
 app.Run();
+
+public partial class Program { }

@@ -1,31 +1,51 @@
-const render = (revisores) => {
-  const resumen = revisores.reduce(
-    (acc, revisor) => {
-      acc.asignaciones += revisor.totalAsignaciones;
-      acc.pendientes += revisor.revisionesPendientes;
-      acc.enProceso += revisor.revisionesEnProceso;
+// ======================================================
+// IMPORTACIONES
+// ======================================================
+// ======================================================
+// DEPENDENCIAS Y ESTADO
+// ======================================================
 
-      return acc;
-    },
-    {
-      asignaciones: 0,
-      pendientes: 0,
-      enProceso: 0,
-    },
-  );
+const createContext = (dom, dependencies, onError) => {
+  return { dom, dependencies, onError, state: {}, components: {} };
+};
+// ======================================================
+// VALIDACIÓN DEL DOM
+// ======================================================
 
-  document.querySelector("#totalRevisores").textContent = revisores.length;
+const validateDom = (dom) => {
+  return Boolean(dom && dom.totalRevisoresElement && dom.totalAsignacionesElement && dom.totalRevisionesPendientesElement && dom.totalRevisionesEnProcesoElement);
+};
+// ======================================================
+// RENDERIZADO
+// ======================================================
 
-  document.querySelector("#totalAsignaciones").textContent =
-    resumen.asignaciones;
+const render = (context, revisores) => {
+  const resumen = revisores.reduce((acc, revisor) => {
+    acc.asignaciones += revisor.totalAsignaciones;
+    acc.pendientes += revisor.revisionesPendientes;
+    acc.enProceso += revisor.revisionesEnProceso;
+    return acc;
+  }, {
+    asignaciones: 0,
+    pendientes: 0,
+    enProceso: 0
+  });
+  context.dom.totalRevisoresElement.textContent = revisores.length;
+  context.dom.totalAsignacionesElement.textContent = resumen.asignaciones;
+  context.dom.totalRevisionesPendientesElement.textContent = resumen.pendientes;
+  context.dom.totalRevisionesEnProcesoElement.textContent = resumen.enProceso;
+};
+// ======================================================
+// INICIALIZACIÓN DEL MÓDULO
+// ======================================================
 
-  document.querySelector("#totalRevisionesPendientes").textContent =
-    resumen.pendientes;
-
-  document.querySelector("#totalRevisionesEnProceso").textContent =
-    resumen.enProceso;
+const init = (dom, dependencies, onError) => {
+  if (!validateDom(dom))
+    return null;
+  if (typeof onError !== "function")
+    return null;
+  const context = createContext(dom, dependencies, onError);
+  return context;
 };
 
-export default {
-  render,
-};
+export default { init, render, validateDom };

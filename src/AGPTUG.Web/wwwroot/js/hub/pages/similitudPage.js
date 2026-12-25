@@ -1,48 +1,176 @@
-import connection from "../signalr/signalrConnection.js";
+// ======================================================
+// IMPORTACIONES
+// ======================================================
 
-import { registrarEventosSignalR } from "../signalr/eventosHandler.js";
+import errors from "../../infrastructure/errors.js";
+import connectionFactory from "../signalr/signalrConnection.js";
+import hubEvents from "../signalr/eventosHandler.js";
+import elementos from "../ui/elementosComponent.js";
+import resultadosRenderer from "../ui/resultadosRenderer.js";
+import resultadosState from "../estado/resultadosState.js";
+import buscarAction from "../acciones/buscarAction.js";
+import cancelarAction from "../acciones/cancelarAction.js";
+// ======================================================
+// DEPENDENCIAS Y ESTADO
+// ======================================================
 
-import { btnBuscar, btnCancelar, connectionStatus } from "../ui/elementosComponent.js";
+const getDependencies = (options) => {
+  return {
+    root: options.root ?? globalThis.window?.document,
+    signalR: options.signalR ?? globalThis.window?.signalR,
+    connection: options.connection,
+    handleError: options.handleError,
+  };
+};
 
-import { buscar } from "../acciones/buscarAction.js";
+const createContext = (dom, dependencies) => {
+  return {
+    dom,
+    dependencies,
+    connection: dependencies.connection ?? connectionFactory.init(dependencies.signalR),
+    state: { ...resultadosState.init(), buscando: false, cancelando: false },
+    render: resultadosRenderer,
+    renderer: null,
+  };
+};
 
-import { cancelar } from "../acciones/cancelarAction.js";
+const handleError = (context, error) => {
+  return context.dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error));
+};
+// ======================================================
+// CONEXIÓN Y ACCIONES
+// ======================================================
 
-const conectar = async () => {
-  if (connection.state === signalR.HubConnectionState.Connected) {
-    return;
-  }
+const conectar = async (context) => {
+  if (context.connection.state !== "Connected")
+    await context.connection.start();
+  resultadosRenderer.renderConnectionState(context.renderer, "Connected");
+  return { success: true };
+};
 
+const handleBuscar = async (context) => {
   try {
-    await connection.start();
-    console.log("SignalR conectado");
-    connectionStatus.textContent = "Conectado";
-    connectionStatus.className = "badge text-bg-success";
-
-    btnBuscar.disabled = false;
-
-    console.log("SignalR conectado");
-  } catch (error) {
-    connectionStatus.textContent = "Desconectado";
-    connectionStatus.className = "badge text-bg-secondary";
-    btnBuscar.disabled = true;
-    console.error("Error al conectar con SignalR:", error);
+    const result = await buscarAction.buscar(context);
+    if (result.reason === "disconnected")
+      return handleError(context, errors.createNetworkError());
+    return result;
+  }
+  catch (error) {
+    context.state.buscando = false;
+    resultadosRenderer.finalizarBusqueda(context.renderer, context.state.resultados);
+    resultadosRenderer.renderConnectionState(context.renderer, context.connection.state);
+    return handleError(context, error);
   }
 };
 
-const init = async () => {
-  btnBuscar.disabled = true;
-  btnCancelar.disabled = true;
+const handleCancelar = async (context) => {
+  try {
+    return await cancelarAction.cancelar(context);
+  }
+  catch (error) {
+    context.state.cancelando = false;
+    resultadosRenderer.establecerCancelacion(context.renderer, false);
+    context.dom.btnCancelar.disabled = !context.state.buscando;
+    return handleError(context, error);
+  }
+};
+// ======================================================
+// EVENTOS DE SIGNALR
+// ======================================================
 
-  registrarEventosSignalR();
-
-  btnBuscar.addEventListener("click", buscar);
-
-  btnCancelar.addEventListener("click", cancelar);
-
-  await conectar();
+const handleResults = (context, results) => {
+  try {
+    if (!Array.isArray(results))
+      throw errors.createClientError(new Error("Resultados de similitud inválidos."));
+    resultadosState.reemplazarResultados(context.state, results);
+    resultadosRenderer.programarRender(context.renderer, context.state.resultados);
+    return true;
+  }
+  catch (error) {
+    return handleError(context, error);
+  }
 };
 
-export default {
-  init,
+const handleFinished = (context, cancelled = false) => {
+  try {
+    context.state.buscando = false;
+    context.state.cancelando = false;
+    resultadosRenderer.finalizarBusqueda(context.renderer, context.state.resultados);
+    resultadosRenderer.renderConnectionState(context.renderer, context.connection.state);
+    if (cancelled)
+      resultadosRenderer.renderCancelled(context.renderer);
+    return { success: true };
+  }
+  catch (error) {
+    return handleError(context, error);
+  }
 };
+
+const handleSearchError = async (context, message) => {
+  const result = await handleFinished(context);
+  if (!result.success)
+    return result;
+  return handleError(context, errors.createClientError(new Error(String(message ?? "Error de comparación."))));
+};
+
+const handleConnectionState = (context, state) => {
+  try {
+    resultadosRenderer.renderConnectionState(context.renderer, state);
+    if (state === "Disconnected") {
+      context.state.buscando = false;
+      context.state.cancelando = false;
+      resultadosRenderer.finalizarBusqueda(context.renderer, context.state.resultados);
+    }
+    return true;
+  }
+  catch (error) {
+    return handleError(context, error);
+  }
+};
+
+const initEvents = (context) => {
+  context.dom.btnBuscar.addEventListener("click", handleBuscar.bind(null, context));
+  context.dom.btnCancelar.addEventListener("click", handleCancelar.bind(null, context));
+  return hubEvents.initEvents(context.connection, {
+    onResults: handleResults.bind(null, context),
+    onFinished: handleFinished.bind(null, context, false),
+    onCancelled: handleFinished.bind(null, context, true),
+    onError: handleSearchError.bind(null, context),
+    onReconnecting: handleConnectionState.bind(null, context, "Reconnecting"),
+    onReconnected: handleConnectionState.bind(null, context, "Connected"),
+    onDisconnected: handleConnectionState.bind(null, context, "Disconnected"),
+  });
+};
+// ======================================================
+// INICIALIZACIÓN
+// ======================================================
+
+const initComponents = (context) => {
+  context.renderer = resultadosRenderer.init(context.dom, context.dependencies, handleError.bind(null, context));
+  if (!context.renderer)
+    return false;
+  resultadosRenderer.renderConnectionState(context.renderer, "Disconnected");
+  return true;
+};
+
+const init = async (options = {}) => {
+  const dependencies = getDependencies(options);
+  if (typeof dependencies.handleError !== "function")
+    return { success: false, reason: "dependency" };
+  try {
+    const dom = elementos.initDom(dependencies.root);
+    if (!elementos.validateDom(dom))
+      return { success: false, reason: "dom" };
+    if (!dependencies.connection && !dependencies.signalR)
+      return { success: false, reason: "dependency" };
+    const context = createContext(dom, dependencies);
+    if (!initComponents(context) || !initEvents(context))
+      return { success: false, reason: "initialization" };
+    return await conectar(context);
+  }
+  catch (error) {
+    return dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error));
+  }
+};
+
+export default { init };

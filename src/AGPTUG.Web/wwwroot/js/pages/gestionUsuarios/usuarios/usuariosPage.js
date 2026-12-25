@@ -1,70 +1,175 @@
-import usuarioService from "../../../services/gestionUsuarios/usuarioService.js";
-
-import alertUI from "../../../components/ui/alert.js";
+// ======================================================
+// IMPORTACIONES
+// ======================================================
 
 import usuarioFilter from "./usuariosFilterComponent.js";
 import usuarioList from "./usuariosListComponent.js";
-
+import usuarioService from "../../../services/gestionUsuarios/usuarioService.js";
+import alertUI from "../../../components/ui/alert.js";
+import debounce from "../../../utils/debounce.js";
+import emptyStateUI from "../../../components/ui/emptyState.js";
 import { MESSAGES } from "../../../constants/messages.js";
+import pageDom from "./usuariosDom.js";
+import errors from "../../../infrastructure/errors.js";
+// ======================================================
+// DEPENDENCIAS Y ESTADO
+// ======================================================
 
-let usuarios = [];
-
-const renderUsers = () => {
-  const filteredUsers = usuarioFilter.filterUsers(usuarios);
-
-  usuarioList.renderUsers(filteredUsers);
+const getDependencies = (options) => {
+  const browser = options.browser ?? globalThis.window;
+  return {
+    root: options.root ?? browser?.document,
+    browser,
+    bootstrap: options.bootstrap ?? browser?.bootstrap,
+    handleError: options.handleError,
+    usuarioService: options.usuarioService ?? usuarioService,
+    alertUI: options.alertUI ?? alertUI,
+    debounce: options.debounce ?? debounce,
+    emptyStateUI: options.emptyStateUI ?? emptyStateUI,
+    MESSAGES: options.MESSAGES ?? MESSAGES
+  };
 };
 
-const loadUsuarios = async () => {
-  usuarios = await usuarioService.getAll();
-
-  renderUsers();
+const createContext = (dom, dependencies, onError) => {
+  return { dom, dependencies, onError, state: { pendingDeletes: new Set() }, components: {} };
 };
 
-const handleEdit = (id) => {
-  window.location.href = `/Usuario/EditarUsuario/${id}`;
+const initializeState = (context) => {
+  context.state.usuarios = [];
+  return true;
+};
+// ======================================================
+// VALIDACIÓN DEL DOM
+// ======================================================
+
+const validateDom = (dom) => {
+  return Boolean(dom && dom.appRoot) &&
+    usuarioFilter.validateDom(dom.components.usuarioFilter) &&
+    usuarioList.validateDom(dom.components.usuarioList);
+};
+// ======================================================
+// RENDERIZADO
+// ======================================================
+
+const renderUsers = (context) => {
+  const filteredUsers = usuarioFilter.filterUsers(context.components.usuarioFilter, context.state.usuarios);
+  usuarioList.renderUsers(context.components.usuarioList, filteredUsers);
+};
+// ======================================================
+// ACCIONES Y MANEJADORES
+// ======================================================
+
+const handleModuleError = (context, error, options = {}) => {
+  return context.dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error), options);
 };
 
-const handleDelete = async (id) => {
-  const confirmed = await alertUI.confirm({
-    title: "Eliminar usuario",
-    message: "¿Está seguro de eliminar este usuario?",
-    confirmText: "Sí, eliminar",
-    cancelText: "Cancelar",
-  });
-
-  if (!confirmed) return;
-
+const loadUsuarios = async (context) => {
   try {
-    await usuarioService.delete(id);
-
-    await alertUI.success(MESSAGES.SUCCESS.DELETE);
-
-    await loadUsuarios();
-  } catch (error) {
-    await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
+    const usuarios = await context.dependencies.usuarioService.getAll();
+    if (!Array.isArray(usuarios))
+      throw errors.createClientError(new Error("La respuesta del listado no es válida."));
+    context.state.usuarios = usuarios;
+    renderUsers(context);
+    return { success: true };
+  }
+  catch (error) {
+    return context.onError(error);
   }
 };
 
-const initEvents = () => {
-  usuarioFilter.initEvents(renderUsers);
-
-  usuarioList.initEvents({
-    onEdit: handleEdit,
-    onDelete: handleDelete,
-  });
+const handleEdit = (context, id) => {
+  context.dependencies.browser.location.href = `/Usuario/EditarUsuario/${id}`;
+  return true;
 };
 
-const init = async () => {
+const handleDelete = async (context, id) => {
+  if (context.state.pendingDeletes.has(`handleDelete:${id}`))
+    return { success: false, reason: "busy" };
+  context.state.pendingDeletes.add(`handleDelete:${id}`);
   try {
-    initEvents();
+    let reloaded = true;
+    const confirmed = await context.dependencies.alertUI.confirm({
+      title: "Eliminar usuario",
+      message: "¿Está seguro de eliminar este usuario?",
+      confirmText: "Sí, eliminar",
+      cancelText: "Cancelar"
+    });
+    if (!confirmed)
+      return false;
+    try {
+      await context.dependencies.usuarioService.delete(id);
+      await context.dependencies.alertUI.success(context.dependencies.MESSAGES.SUCCESS.DELETE);
+      reloaded = (await loadUsuarios(context))?.success !== false;
+    }
+    catch (error) {
+      return context.onError(error);
+    }
+    return { success: true, reloaded };
+  }
+  finally {
+    context.state.pendingDeletes.delete(`handleDelete:${id}`);
+  }
+};
+// ======================================================
+// REGISTRO DE EVENTOS
+// ======================================================
 
-    await loadUsuarios();
-  } catch (error) {
-    await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
+const initEvents = (context) => {
+  usuarioFilter.initEvents(context.components.usuarioFilter, renderUsers.bind(null, context));
+  usuarioList.initEvent(context.components.usuarioList, {
+    onEdit: handleEdit.bind(null, context),
+    onDelete: handleDelete.bind(null, context)
+  });
+  return true;
+};
+// ======================================================
+// INICIALIZACIÓN DE COMPONENTES
+// ======================================================
+
+const initComponents = (context) => {
+  context.components.usuarioFilter = usuarioFilter.init(context.dom.components.usuarioFilter, context.dependencies, context.onError);
+  if (!context.components.usuarioFilter)
+    return false;
+  context.components.usuarioList = usuarioList.init(context.dom.components.usuarioList, context.dependencies, context.onError);
+  if (!context.components.usuarioList)
+    return false;
+  return true;
+};
+// ======================================================
+// PREPARACIÓN DEL MÓDULO
+// ======================================================
+
+const initializePage = async (context) => {
+  initEvents(context);
+  return await loadUsuarios(context);
+};
+// ======================================================
+// INICIALIZACIÓN DEL MÓDULO
+// ======================================================
+
+const init = async (options = {}) => {
+  const dependencies = getDependencies(options);
+  if (typeof dependencies.handleError !== "function")
+    return { success: false, reason: "dependency" };
+  try {
+    const dom = pageDom.initUsuariosPageDom(dependencies.root);
+    if (!validateDom(dom))
+      return { success: false, reason: "dom" };
+    const context = createContext(dom, dependencies, dependencies.handleError);
+    context.onError = handleModuleError.bind(null, context);
+    initializeState(context);
+    if (!initComponents(context))
+      return { success: false, reason: "dom" };
+    const result = await initializePage(context);
+    if (result === false || result === null)
+      return { success: false, reason: "initialization" };
+    else if (result?.success === false)
+      return result;
+    return { success: true };
+  }
+  catch (error) {
+    return dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error));
   }
 };
 
-export default {
-  init,
-};
+export default { init };

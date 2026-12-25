@@ -28,8 +28,18 @@ function createNetworkError() {
   };
 }
 
+function createClientError(cause) {
+  if (cause?.code === "ClientError") return cause;
+
+  const error = new Error("Error interno de la interfaz.", { cause });
+  error.name = "ClientError";
+  error.code = "ClientError";
+  return error;
+}
+
 export default {
   createBackendError,
   createTimeoutError,
   createNetworkError,
+  createClientError,
 };

@@ -1,337 +1,348 @@
-import { createEstudianteSelectorModalComponent } from "./estudianteSelectorModal.js";
-import { createPilotoSelectorModalComponent } from "./pilotoSelectorModal.js";
-import showValidationErrors from "../../../components/ui/validationErrors.js";
+// ======================================================
+// IMPORTACIONES
+// ======================================================
 
-export function createPropuestaFormComponent() {
-  const form = document.querySelector("#propuestaForm");
+import estudianteSelectorModal from "./estudianteSelectorModal.js";
+import pilotoSelectorModal from "./pilotoSelectorModal.js";
+import errors from "../../../infrastructure/errors.js";
+// ======================================================
+// DEPENDENCIAS Y ESTADO
+// ======================================================
 
-  if (!form) {
-    console.error("No se encontró #propuestaForm.");
+const createContext = (dom, dependencies, onError) => {
+  return { dom, dependencies, onError, state: {}, components: {} };
+};
+
+const initializeState = (context) => {
+  context.state.documento = null;
+  context.state.defaultButtonHtml = context.dom.saveButton.innerHTML;
+  return true;
+};
+// ======================================================
+// VALIDACIÓN DEL DOM
+// ======================================================
+
+const validateDom = (dom) => {
+  return Boolean(dom && dom.estudiante1 && dom.tieneDocenteAuspiciante && dom.esProyectoFci && dom.form && dom.estudiante2 && dom.sublineaInvestigacion && dom.propuestaTitulo && dom.objetivoGeneral && dom.objetivosEspecificos && dom.alcance && dom.docenteAuspicia && dom.nombreFci && dom.esPiloto && dom.pilotoAnterior && dom.saveButton) &&
+    estudianteSelectorModal.validateDom(dom.components.estudianteSelectorModal) &&
+    pilotoSelectorModal.validateDom(dom.components.pilotoSelectorModal);
+};
+// ======================================================
+// HELPERS INTERNOS
+// ======================================================
+
+const getSelectValue = (context, select) => {
+  return select?.value ? Number(select.value) : null;
+};
+
+const populateSelect = (context, select, items, placeholder) => {
+  if (!select)
+    return;
+  select.replaceChildren();
+  const defaultOption = context.dependencies.root.createElement("option");
+  defaultOption.value = "";
+  defaultOption.textContent = placeholder;
+  select.appendChild(defaultOption);
+  items.forEach((item) => {
+    const option = context.dependencies.root.createElement("option");
+    option.value = item.id;
+    option.textContent = item.nombre;
+    select.appendChild(option);
+  });
+};
+
+const validate = (context) => {
+  context.dom.form.classList.add("was-validated");
+  updateConditionalFields(context);
+  const student1Id = context.dom.estudiante1.value;
+  const student2Id = context.dom.estudiante2.value;
+  const validStudents = Boolean(student1Id) && (!student2Id || student1Id !== student2Id);
+  return context.dom.form.checkValidity() && validStudents;
+};
+
+const getFormData = (context) => {
+  const estudiantesIds = [
+    getSelectValue(context, context.dom.estudiante1),
+    getSelectValue(context, context.dom.estudiante2),
+  ].filter((id) => id !== null);
+  return {
+    estudiantesIds,
+    esPiloto: context.dom.esPiloto.checked,
+    pilotoId: getSelectValue(context, context.dom.pilotoAnterior),
+    sublineaInvestigacionId: getSelectValue(context, context.dom.sublineaInvestigacion),
+    tieneDocenteAuspiciante: context.dom.tieneDocenteAuspiciante.checked,
+    docenteAuspicia: context.dom.tieneDocenteAuspiciante.checked ? context.dom.docenteAuspicia.value.trim() : "",
+    esProyectoFci: context.dom.esProyectoFci.checked,
+    nombreFci: context.dom.esProyectoFci.checked ? context.dom.nombreFci.value.trim() : null,
+    titulo: context.dom.propuestaTitulo.value.trim(),
+    objetivoGeneral: context.dom.objetivoGeneral.value.trim(),
+    objetivosEspecificos: context.dom.objetivosEspecificos.value.trim(),
+    alcance: context.dom.alcance.value.trim(),
+    documento: context.state.documento
+  };
+};
+
+const reset = (context) => {
+  context.state.documento = null;
+  context.dom.form.reset();
+  context.dom.form.classList.remove("was-validated");
+  setSubmitting(context, false);
+  estudianteSelectorModal.reset(context.components.estudianteSelector);
+  pilotoSelectorModal.reset(context.components.pilotoSelector);
+  updateConditionalFields(context);
+  updateStudentOptions(context);
+  return true;
+};
+
+const setSublineas = (context, sublineas = []) => {
+  populateSelect(context, context.dom.sublineaInvestigacion, sublineas, "Seleccione una sublínea");
+  return true;
+};
+
+const setStudents = (context, estudiantes = []) => {
+  const options = estudiantes.map((estudiante) => ({
+    id: estudiante.id,
+    nombre: `${estudiante.nombres ?? ""} ${estudiante.apellidos ?? ""} - ${estudiante.cedula ?? ""}`.trim()
+  }));
+  populateSelect(context, context.dom.estudiante1, options, "Seleccione un estudiante");
+  populateSelect(context, context.dom.estudiante2, options, "Seleccione un estudiante");
+  return true;
+};
+
+const setData = (context, propuesta) => {
+  const version = propuesta.versionActual ?? propuesta.versiones?.find((item) => item.esActual) ?? propuesta;
+  const participantes = propuesta.participantes ?? [];
+  [context.dom.estudiante1, context.dom.estudiante2].forEach((select, index) => {
+    const participante = participantes[index];
+    const id = participante?.estudianteId ?? participante?.id ?? propuesta.estudiantesIds?.[index];
+    if (id && !Array.from(select.options).some((option) => Number(option.value) === Number(id))) {
+      const option = context.dependencies.root.createElement("option");
+      option.value = String(id);
+      option.textContent = `${participante?.nombres ?? "Estudiante"} ${participante?.apellidos ?? ""}`.trim();
+      select.appendChild(option);
+    }
+    select.value = id ? String(id) : "";
+  });
+  context.dom.sublineaInvestigacion.value = String(version.sublineaInvestigacionId ?? "");
+  context.dom.propuestaTitulo.value = version.titulo ?? "";
+  context.dom.objetivoGeneral.value = version.objetivoGeneral ?? "";
+  context.dom.objetivosEspecificos.value = version.objetivosEspecificos ?? "";
+  context.dom.alcance.value = version.alcance ?? "";
+  context.dom.tieneDocenteAuspiciante.checked = Boolean(propuesta.tieneDocenteAuspiciante);
+  context.dom.docenteAuspicia.value = propuesta.docenteAuspicia ?? "";
+  context.dom.esProyectoFci.checked = Boolean(propuesta.esProyectoFci);
+  context.dom.nombreFci.value = propuesta.nombreFci ?? "";
+  context.dom.esPiloto.checked = propuesta.esPiloto ?? Boolean(propuesta.pilotoId);
+  context.dom.pilotoAnterior.value = String(propuesta.pilotoId ?? "");
+  context.state.documento = version.documento ?? propuesta.documento ?? null;
+  updateConditionalFields(context);
+  updateStudentOptions(context);
+  return true;
+};
+
+const showServerErrors = (context, error) => {
+  return context.dependencies.showValidationErrors(context.dom.form, error, {
+    estudiantesIds: context.dom.estudiante1,
+    pilotoId: context.dom.pilotoAnterior,
+    sublineaInvestigacionId: context.dom.sublineaInvestigacion,
+    docenteAuspicia: context.dom.docenteAuspicia,
+    nombreFci: context.dom.nombreFci,
+    titulo: context.dom.propuestaTitulo,
+    objetivoGeneral: context.dom.objetivoGeneral,
+    objetivosEspecificos: context.dom.objetivosEspecificos,
+    alcance: context.dom.alcance
+  });
+};
+// ======================================================
+// RENDERIZADO
+// ======================================================
+
+const setSubmitting = (context, isSubmitting) => {
+  if (!context.dom.saveButton)
+    return;
+  context.dom.saveButton.disabled = isSubmitting;
+  context.dom.saveButton.innerHTML = isSubmitting ? `<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Guardando...` : context.state.defaultButtonHtml;
+};
+// ======================================================
+// ACCIONES Y MANEJADORES
+// ======================================================
+
+const updateStudentOptions = (context) => {
+  if (!context.dom.estudiante1 || !context.dom.estudiante2)
+    return false;
+  const selectedStudentId = context.dom.estudiante1.value;
+  Array.from(context.dom.estudiante2.options).forEach((option) => {
+    if (!option.value)
+      return;
+    option.disabled = option.value === selectedStudentId;
+  });
+  if (context.dom.estudiante2.value === selectedStudentId) {
+    context.dom.estudiante2.value = "";
+  }
+  return true;
+};
+
+const updateConditionalFields = (context) => {
+  const hasSponsor = context.dom.tieneDocenteAuspiciante.checked;
+  const isFciProject = context.dom.esProyectoFci.checked;
+  context.dom.docenteAuspicianteGroup?.classList.toggle("d-none", !hasSponsor);
+  context.dom.docenteAuspicia.required = hasSponsor;
+  if (!hasSponsor) {
+    context.dom.docenteAuspicia.value = "";
+  }
+  context.dom.nombreFciGroup?.classList.toggle("d-none", !isFciProject);
+  context.dom.nombreFci.required = isFciProject;
+  if (!isFciProject) {
+    context.dom.nombreFci.value = "";
+  }
+  return true;
+};
+
+const handleStudentSelection = (context, { select, estudiante }) => {
+  const otherSelect = select === context.dom.estudiante1 ? context.dom.estudiante2 : context.dom.estudiante1;
+  if (otherSelect.value && Number(otherSelect.value) === estudiante.id) {
+    return false;
+  }
+  const nombre = `${estudiante.nombres ?? ""} ${estudiante.apellidos ?? ""}`.trim();
+  const option = context.dependencies.root.createElement("option");
+  option.value = estudiante.id;
+  option.textContent = `${nombre} - ${estudiante.cedula ?? ""}`;
+  select.replaceChildren(select.options[0], option);
+  select.value = String(estudiante.id);
+  select.dispatchEvent(new Event("change", { bubbles: true }));
+  updateStudentOptions(context);
+  return true;
+};
+
+const handlePilotoSelection = (context, piloto) => {
+  if (!context.dom.pilotoAnterior)
+    return false;
+  const option = context.dependencies.root.createElement("option");
+  option.value = piloto.id;
+  option.textContent = piloto.titulo;
+  context.dom.pilotoAnterior.replaceChildren(context.dom.pilotoAnterior.options[0], option);
+  context.dom.pilotoAnterior.value = String(piloto.id);
+  context.dom.pilotoAnterior.dispatchEvent(new Event("change", { bubbles: true }));
+  return true;
+};
+
+const handleEstudiante1Change = async (context, ...args) => {
+  try {
+    return await updateStudentOptions(context, ...args);
+  }
+  catch (error) {
+    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+  }
+};
+
+const handleTieneDocenteAuspicianteChange = async (context, ...args) => {
+  try {
+    return await updateConditionalFields(context, ...args);
+  }
+  catch (error) {
+    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+  }
+};
+
+const handleResetFormFields = async (context) => {
+  try {
+    estudianteSelectorModal.reset(context.components.estudianteSelector);
+    pilotoSelectorModal.reset(context.components.pilotoSelector);
+    updateConditionalFields(context);
+    updateStudentOptions(context);
+    context.dom.form.classList.remove("was-validated");
+    return true;
+  }
+  catch (error) {
+    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+  }
+};
+
+const handleFormReset = async (context) => {
+  try {
+    requestAnimationFrame(handleResetFormFields.bind(null, context));
+    return true;
+  }
+  catch (error) {
+    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+  }
+};
+// ======================================================
+// REGISTRO DE EVENTOS
+// ======================================================
+
+const initEvents = (context) => {
+  initEstudiante1ChangeEvent(context);
+  initTieneDocenteAuspicianteChangeEvent(context);
+  initEsProyectoFciChangeEvent(context);
+  initFormResetEvent(context);
+  return true;
+};
+
+const initEstudiante1ChangeEvent = (context) => {
+  context.dom.estudiante1?.addEventListener("change", handleEstudiante1Change.bind(null, context));
+  return true;
+};
+
+const initTieneDocenteAuspicianteChangeEvent = (context) => {
+  context.dom.tieneDocenteAuspiciante?.addEventListener("change", handleTieneDocenteAuspicianteChange.bind(null, context));
+  return true;
+};
+
+const initEsProyectoFciChangeEvent = (context) => {
+  context.dom.esProyectoFci?.addEventListener("change", handleTieneDocenteAuspicianteChange.bind(null, context));
+  return true;
+};
+
+const initFormResetEvent = (context) => {
+  context.dom.form.addEventListener("reset", handleFormReset.bind(null, context));
+  return true;
+};
+// ======================================================
+// INICIALIZACIÓN DE COMPONENTES
+// ======================================================
+
+const initComponents = (context) => {
+  context.components.estudianteSelector = estudianteSelectorModal.init(context.dom.components.estudianteSelectorModal, context.dependencies, context.onError, {
+    onSelect: handleStudentSelection.bind(null, context)
+  });
+  if (!context.components.estudianteSelector)
+    return false;
+  context.components.pilotoSelector = pilotoSelectorModal.init(context.dom.components.pilotoSelectorModal, context.dependencies, context.onError, {
+    onSelect: handlePilotoSelection.bind(null, context)
+  });
+  if (!context.components.pilotoSelector)
+    return false;
+  return true;
+};
+// ======================================================
+// PREPARACIÓN DEL MÓDULO
+// ======================================================
+
+const initializeComponent = (context) => {
+  if (!context.dom.form) {
     return null;
   }
-
-  const estudiante1 = form.querySelector("#estudiante1");
-  const estudiante2 = form.querySelector("#estudiante2");
-
-  const sublineaInvestigacion = form.querySelector("#sublineaInvestigacion");
-
-  const propuestaTitulo = form.querySelector("#propuestaTitulo");
-  const objetivoGeneral = form.querySelector("#objetivoGeneral");
-  const objetivosEspecificos = form.querySelector("#objetivosEspecificos");
-  const alcance = form.querySelector("#alcance");
-
-  const tieneDocenteAuspiciante = form.querySelector(
-    "#tieneDocenteAuspiciante",
-  );
-
-  const docenteAuspicia = form.querySelector("#docenteAuspicia");
-
-  const docenteAuspicianteGroup = form.querySelector(
-    "#docenteAuspicianteGroup",
-  );
-
-  const esProyectoFci = form.querySelector("#esProyectoFci");
-  const nombreFci = form.querySelector("#nombreFci");
-
-  const nombreFciGroup = form.querySelector("#nombreFciGroup");
-
-  const esPiloto = form.querySelector("#esPiloto");
-  const pilotoAnterior = form.querySelector("#pilotoAnterior");
-
-  const saveButton = form.querySelector("#guardarPropuestaButton");
-
-  // --------------------------------------------------
-  // SELECTOR DE ESTUDIANTES
-  // --------------------------------------------------
-
-  const estudianteSelector = createEstudianteSelectorModalComponent({
-    onSelect: handleStudentSelection,
-  });
-
-  function handleStudentSelection({ select, estudiante }) {
-    const otherSelect = select === estudiante1 ? estudiante2 : estudiante1;
-
-    // Evitar estudiantes duplicados.
-    if (otherSelect.value && Number(otherSelect.value) === estudiante.id) {
-      return;
-    }
-
-    const nombre =
-      `${estudiante.nombres ?? ""} ${estudiante.apellidos ?? ""}`.trim();
-
-    const option = document.createElement("option");
-
-    option.value = estudiante.id;
-    option.textContent = `${nombre} - ${estudiante.cedula ?? ""}`;
-
-    // Mantener el placeholder y reemplazar
-    // cualquier selección anterior.
-    select.replaceChildren(select.options[0], option);
-
-    select.value = String(estudiante.id);
-
-    select.dispatchEvent(new Event("change", { bubbles: true }));
-
-    updateStudentOptions();
-  }
-
-  // --------------------------------------------------
-  // SELECTOR DE PILOTOS
-  // --------------------------------------------------
-
-  const pilotoSelector = createPilotoSelectorModalComponent({
-    onSelect: handlePilotoSelection,
-  });
-
-  function handlePilotoSelection(piloto) {
-    if (!pilotoAnterior) return;
-
-    const option = document.createElement("option");
-
-    option.value = piloto.id;
-    option.textContent = piloto.titulo;
-
-    // Mantener el placeholder y reemplazar
-    // cualquier selección anterior.
-    pilotoAnterior.replaceChildren(pilotoAnterior.options[0], option);
-
-    pilotoAnterior.value = String(piloto.id);
-
-    pilotoAnterior.dispatchEvent(new Event("change", { bubbles: true }));
-  }
-
-  // --------------------------------------------------
-  // UTILIDADES
-  // --------------------------------------------------
-
-  const getSelectValue = (select) => {
-    return select?.value ? Number(select.value) : null;
-  };
-
-  function populateSelect(select, items, placeholder) {
-    if (!select) return;
-
-    select.replaceChildren();
-
-    const defaultOption = document.createElement("option");
-
-    defaultOption.value = "";
-    defaultOption.textContent = placeholder;
-
-    select.appendChild(defaultOption);
-
-    items.forEach((item) => {
-      const option = document.createElement("option");
-
-      option.value = item.id;
-      option.textContent = item.nombre;
-
-      select.appendChild(option);
-    });
-  }
-
-  // --------------------------------------------------
-  // SUBLÍNEAS
-  // --------------------------------------------------
-
-  function setSublineas(sublineas = []) {
-    populateSelect(
-      sublineaInvestigacion,
-      sublineas,
-      "Seleccione una sublínea",
-    );
-  }
-
-  // --------------------------------------------------
-  // PARTICIPANTES
-  // --------------------------------------------------
-
-  function updateStudentOptions() {
-    if (!estudiante1 || !estudiante2) return;
-
-    const selectedStudentId = estudiante1.value;
-
-    Array.from(estudiante2.options).forEach((option) => {
-      if (!option.value) return;
-
-      option.disabled = option.value === selectedStudentId;
-    });
-
-    if (estudiante2.value === selectedStudentId) {
-      estudiante2.value = "";
-    }
-  }
-
-  // --------------------------------------------------
-  // CAMPOS CONDICIONALES
-  // --------------------------------------------------
-
-  function updateConditionalFields() {
-    const hasSponsor = tieneDocenteAuspiciante.checked;
-    const isFciProject = esProyectoFci.checked;
-
-    docenteAuspicianteGroup?.classList.toggle("d-none", !hasSponsor);
-
-    docenteAuspicia.required = hasSponsor;
-
-    if (!hasSponsor) {
-      docenteAuspicia.value = "";
-    }
-
-    nombreFciGroup?.classList.toggle("d-none", !isFciProject);
-
-    nombreFci.required = isFciProject;
-
-    if (!isFciProject) {
-      nombreFci.value = "";
-    }
-
-    // EsPiloto y PilotoId son independientes.
-  }
-
-  // --------------------------------------------------
-  // VALIDACIÓN
-  // --------------------------------------------------
-
-  function validate() {
-    form.classList.add("was-validated");
-
-    updateConditionalFields();
-
-    const student1Id = estudiante1.value;
-    const student2Id = estudiante2.value;
-
-    const validStudents =
-      Boolean(student1Id) && (!student2Id || student1Id !== student2Id);
-
-    return form.checkValidity() && validStudents;
-  }
-
-  function showServerErrors(error) {
-    return showValidationErrors(form, error, {
-      estudiantesIds: estudiante1,
-      pilotoId: pilotoAnterior,
-      sublineaInvestigacionId: sublineaInvestigacion,
-      docenteAuspicia,
-      nombreFci,
-      titulo: propuestaTitulo,
-      objetivoGeneral,
-      objetivosEspecificos,
-      alcance,
-    });
-  }
-
-  // --------------------------------------------------
-  // OBTENER DATOS
-  // --------------------------------------------------
-
-  function getFormData() {
-    const estudiantesIds = [
-      getSelectValue(estudiante1),
-      getSelectValue(estudiante2),
-    ].filter((id) => id !== null);
-
-    return {
-      estudiantesIds,
-
-      esPiloto: esPiloto.checked,
-
-      pilotoId: getSelectValue(pilotoAnterior),
-
-      sublineaInvestigacionId: getSelectValue(sublineaInvestigacion),
-
-      tieneDocenteAuspiciante: tieneDocenteAuspiciante.checked,
-
-      docenteAuspicia: tieneDocenteAuspiciante.checked
-        ? docenteAuspicia.value.trim()
-        : "",
-
-      esProyectoFci: esProyectoFci.checked,
-
-      nombreFci: esProyectoFci.checked ? nombreFci.value.trim() : null,
-
-      titulo: propuestaTitulo.value.trim(),
-
-      objetivoGeneral: objetivoGeneral.value.trim(),
-
-      objetivosEspecificos: objetivosEspecificos.value.trim(),
-
-      alcance: alcance.value.trim(),
-
-      documento: null,
-    };
-  }
-
-  // --------------------------------------------------
-  // ESTADO DEL BOTÓN
-  // --------------------------------------------------
-
-  function setSubmitting(isSubmitting) {
-    if (!saveButton) return;
-
-    saveButton.disabled = isSubmitting;
-
-    saveButton.innerHTML = isSubmitting
-      ? `<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Guardando...`
-      : `<i class="bi bi-check-lg me-1"></i>Crear propuesta`;
-  }
-
-  // --------------------------------------------------
-  // REINICIAR FORMULARIO
-  // --------------------------------------------------
-
-  function reset() {
-    form.reset();
-
-    form.classList.remove("was-validated");
-
-    setSubmitting(false);
-
-    estudianteSelector?.reset();
-    pilotoSelector?.reset();
-
-    updateConditionalFields();
-    updateStudentOptions();
-  }
-
-  // --------------------------------------------------
-  // EVENTOS
-  // --------------------------------------------------
-
-  function initEvents() {
-    estudiante1?.addEventListener("change", updateStudentOptions);
-
-    tieneDocenteAuspiciante?.addEventListener(
-      "change",
-      updateConditionalFields,
-    );
-
-    esProyectoFci?.addEventListener("change", updateConditionalFields);
-
-    form.addEventListener("reset", () => {
-      requestAnimationFrame(() => {
-        estudianteSelector?.reset();
-        pilotoSelector?.reset();
-
-        updateConditionalFields();
-        updateStudentOptions();
-
-        form.classList.remove("was-validated");
-      });
-    });
-  }
-
-  initEvents();
-
-  updateConditionalFields();
-
-  return {
-    form,
-    reset,
-    validate,
-    showServerErrors,
-    getFormData,
-    setSublineas,
-    setSubmitting,
-  };
-}
+  initEvents(context);
+  updateConditionalFields(context);
+  return true;
+};
+// ======================================================
+// INICIALIZACIÓN DEL MÓDULO
+// ======================================================
+
+const init = (dom, dependencies, onError) => {
+  if (!validateDom(dom))
+    return null;
+  if (typeof onError !== "function")
+    return null;
+  const context = createContext(dom, dependencies, onError);
+  initializeState(context);
+  if (!initComponents(context))
+    return null;
+  if (!initializeComponent(context))
+    return null;
+  return context;
+};
+
+export default { init, reset, validate, showServerErrors, getFormData, setData, setSublineas, setStudents, setSubmitting, validateDom };

@@ -1,0 +1,59 @@
+// ======================================================
+// OBTENCIÓN DEL DOM
+// ======================================================
+
+const initCrearUsuarioPageDom = (root) => {
+  const dom = {};
+  dom.appRoot = root.querySelector("#app[data-page=\"crearUsuarioPage\"]");
+  dom.components = { usuarioFormulario: initUsuarioFormComponentDom(root) };
+  return dom;
+};
+
+const initEditarUsuarioPageDom = (root) => {
+  const dom = {};
+  dom.app = root.querySelector("#app");
+  dom.appRoot = root.querySelector("#app[data-page=\"editarUsuarioPage\"]");
+  dom.components = { usuarioFormulario: initUsuarioFormComponentDom(root) };
+  return dom;
+};
+
+const initUsuarioFormComponentDom = (root) => {
+  const dom = {};
+  dom.form = root.querySelector("#usuarioForm");
+  dom.usuarioIdInput = root.querySelector("#usuarioId");
+  dom.nombresInput = root.querySelector("#nombresInput");
+  dom.apellidosInput = root.querySelector("#apellidosInput");
+  dom.cedulaInput = root.querySelector("#cedulaInput");
+  dom.correoInput = root.querySelector("#correoInput");
+  dom.telefonoInput = root.querySelector("#telefonoInput");
+  dom.carreraSelect = root.querySelector("#carreraSelect");
+  dom.contrasenaInput = root.querySelector("#contrasenaInput");
+  dom.passwordGroup = root.querySelector("#passwordGroup");
+  dom.rolesSelect = root.querySelector("#rolesSelect");
+  dom.saveButton = root.querySelector("#saveUsuarioButton");
+  return dom;
+};
+
+const initUsuariosFilterComponentDom = (root) => {
+  const dom = {};
+  dom.searchInput = root.querySelector("#searchInput");
+  dom.resetFiltersButton = root.querySelector("#resetFiltersButton");
+  return dom;
+};
+
+const initUsuariosListComponentDom = (root) => {
+  const dom = {};
+  dom.usuarioContainer = root.querySelector("#usuarioContainer");
+  dom.usuarioTemplate = root.querySelector("#usuarioTemplate");
+  dom.emptyStateContainer = root.querySelector("#emptyState");
+  return dom;
+};
+
+const initUsuariosPageDom = (root) => {
+  const dom = {};
+  dom.appRoot = root.querySelector("#app[data-page=\"usuariosPage\"]");
+  dom.components = { usuarioFilter: initUsuariosFilterComponentDom(root), usuarioList: initUsuariosListComponentDom(root) };
+  return dom;
+};
+
+export default { initCrearUsuarioPageDom, initEditarUsuarioPageDom, initUsuarioFormComponentDom, initUsuariosFilterComponentDom, initUsuariosListComponentDom, initUsuariosPageDom };

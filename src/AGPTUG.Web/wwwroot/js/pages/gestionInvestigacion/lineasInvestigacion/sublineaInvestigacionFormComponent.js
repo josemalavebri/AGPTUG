@@ -1,157 +1,265 @@
-import showValidationErrors from "../../../components/ui/validationErrors.js";
+// ======================================================
+// IMPORTACIONES
+// ======================================================
 
-const form = document.querySelector("#sublineaForm");
-const modalElement = document.querySelector("#sublineaFormModal");
-const modalTitle = document.querySelector("#sublineaFormModalTitle");
-const idInput = document.querySelector("#sublineaId");
-const lineaSelect = document.querySelector("#sublineaLineaId");
-const nombreInput = document.querySelector("#sublineaNombre");
-const descripcionInput = document.querySelector("#sublineaDescripcion");
-const saveButton = document.querySelector("#saveSublineaButton");
+import errors from "../../../infrastructure/errors.js";
+// ======================================================
+// DEPENDENCIAS Y ESTADO
+// ======================================================
 
-let modal;
+const createContext = (dom, dependencies, onError) => {
+  return { dom, dependencies, onError, state: { pendingSubmissions: new Set() }, components: {} };
+};
 
-const clearValidation = () => {
-  form?.querySelectorAll(".is-invalid").forEach((input) => {
-    input.classList.remove("is-invalid");
-  });
-  form?.querySelectorAll(".invalid-feedback").forEach((feedback) => {
-    feedback.textContent = "";
+const initializeState = (context) => {
+  context.state.modal = context.dependencies.bootstrap.Modal.getOrCreateInstance(context.dom.modalElement);
+  return true;
+};
+// ======================================================
+// VALIDACIÓN DEL DOM
+// ======================================================
+
+const validateDom = (dom) => {
+  return Boolean(dom && dom.form && dom.modalElement && dom.modalTitle && dom.idInput && dom.lineaSelect && dom.nombreInput && dom.descripcionInput && dom.saveButton);
+};
+// ======================================================
+// HELPERS INTERNOS
+// ======================================================
+
+const validateName = (context) => {
+  const value = context.dom.nombreInput.value.trim();
+  let message = "";
+  if (!value) {
+    message = "El nombre de la sublínea es obligatorio.";
+  }
+  else if (value.length > 150) {
+    message = "El nombre no puede superar los 150 caracteres.";
+  }
+  setFieldError(context, context.dom.nombreInput, message);
+  return !message;
+};
+
+const validateDescription = (context) => {
+  const message = context.dom.descripcionInput.value.length > 500 ? "La descripción no puede superar los 500 caracteres." : "";
+  setFieldError(context, context.dom.descripcionInput, message);
+  return !message;
+};
+
+const validateLinea = (context) => {
+  const lineaId = Number(context.dom.lineaSelect.value);
+  const message = Number.isInteger(lineaId) && lineaId > 0
+    ? ""
+    : "Seleccione una línea de investigación.";
+  setFieldError(context, context.dom.lineaSelect, message);
+  return !message;
+};
+
+const reset = (context) => {
+  context.dom.form.reset();
+  context.dom.idInput.value = "";
+  clearValidation(context);
+  return true;
+};
+
+const getFormData = (context) => {
+  return ({
+    id: Number(context.dom.idInput.value) || null,
+    request: {
+      nombre: context.dom.nombreInput.value.trim(),
+      descripcion: context.dom.descripcionInput.value.trim() || null,
+      lineaInvestigacionId: Number(context.dom.lineaSelect.value)
+    }
   });
 };
 
-const setFieldError = (input, message) => {
+const clearValidation = (context) => {
+  context.dom.form?.querySelectorAll(".is-invalid").forEach((input) => {
+    input.classList.remove("is-invalid");
+  });
+  context.dom.form?.querySelectorAll(".invalid-feedback").forEach((feedback) => {
+    feedback.textContent = "";
+  });
+  return true;
+};
+
+const setFieldError = (context, input, message) => {
   input.classList.toggle("is-invalid", Boolean(message));
   const feedback = input.nextElementSibling;
   if (feedback?.classList.contains("invalid-feedback")) {
     feedback.textContent = message ?? "";
   }
+  return true;
 };
 
-const validateName = () => {
-  const value = nombreInput.value.trim();
-  let message = "";
-
-  if (!value) {
-    message = "El nombre de la sublínea es obligatorio.";
-  } else if (value.length > 150) {
-    message = "El nombre no puede superar los 150 caracteres.";
-  }
-
-  setFieldError(nombreInput, message);
-  return !message;
-};
-
-const validateDescription = () => {
-  const message =
-    descripcionInput.value.length > 500
-      ? "La descripción no puede superar los 500 caracteres."
-      : "";
-  setFieldError(descripcionInput, message);
-  return !message;
-};
-
-const validateLinea = () => {
-  const lineaId = Number(lineaSelect.value);
-  const message =
-    Number.isInteger(lineaId) && lineaId > 0
-      ? ""
-      : "Seleccione una línea de investigación.";
-  setFieldError(lineaSelect, message);
-  return !message;
-};
-
-const showServerErrors = (error) =>
-  showValidationErrors(form, error, {
-    nombre: nombreInput,
-    descripcion: descripcionInput,
-    lineaInvestigacionId: lineaSelect,
+const showServerErrors = (context, error) => {
+  return context.dependencies.showValidationErrors(context.dom.form, error, {
+    nombre: context.dom.nombreInput,
+    descripcion: context.dom.descripcionInput,
+    lineaInvestigacionId: context.dom.lineaSelect
   });
-
-const reset = () => {
-  form.reset();
-  idInput.value = "";
-  clearValidation();
 };
+// ======================================================
+// RENDERIZADO
+// ======================================================
 
-const renderLineas = (lineas, selectedId = "") => {
-  lineaSelect.replaceChildren();
-  const placeholder = document.createElement("option");
+const renderLineas = (context, lineas, selectedId = "") => {
+  context.dom.lineaSelect.replaceChildren();
+  const placeholder = context.dependencies.root.createElement("option");
   placeholder.value = "";
   placeholder.textContent = "Seleccione una línea";
-  lineaSelect.appendChild(placeholder);
-
+  context.dom.lineaSelect.appendChild(placeholder);
   lineas.forEach((linea) => {
-    const option = document.createElement("option");
+    const option = context.dependencies.root.createElement("option");
     option.value = linea.id;
     option.textContent = linea.nombre;
     option.selected = Number(selectedId) === Number(linea.id);
-    lineaSelect.appendChild(option);
+    context.dom.lineaSelect.appendChild(option);
   });
 };
 
-const openCreate = (lineas, lineaId = null) => {
-  reset();
-  renderLineas(lineas, lineaId ?? "");
-  modalTitle.textContent = "Nueva sublínea";
-  modal.show();
+const setLoading = (context, loading) => {
+  context.dom.saveButton.disabled = loading;
+  context.dom.saveButton.textContent = loading ? "Guardando..." : "Guardar";
+  return true;
+};
+// ======================================================
+// ACCIONES Y MANEJADORES
+// ======================================================
+
+const openCreate = (context, lineas, lineaId = null) => {
+  reset(context);
+  renderLineas(context, lineas, lineaId ?? "");
+  context.dom.modalTitle.textContent = "Nueva sublínea";
+  context.state.modal.show();
+  return true;
 };
 
-const openEdit = (sublinea, lineas) => {
-  reset();
-  idInput.value = sublinea.id;
-  nombreInput.value = sublinea.nombre ?? "";
-  descripcionInput.value = sublinea.descripcion ?? "";
-  renderLineas(lineas, sublinea.lineaInvestigacionId);
-  modalTitle.textContent = "Editar sublínea";
-  modal.show();
+const openEdit = (context, sublinea, lineas) => {
+  reset(context);
+  context.dom.idInput.value = sublinea.id;
+  context.dom.nombreInput.value = sublinea.nombre ?? "";
+  context.dom.descripcionInput.value = sublinea.descripcion ?? "";
+  renderLineas(context, lineas, sublinea.lineaInvestigacionId);
+  context.dom.modalTitle.textContent = "Editar sublínea";
+  context.state.modal.show();
+  return true;
 };
 
-const getFormData = () => ({
-  id: Number(idInput.value) || null,
-  request: {
-    nombre: nombreInput.value.trim(),
-    descripcion: descripcionInput.value.trim() || null,
-    lineaInvestigacionId: Number(lineaSelect.value),
-  },
-});
-
-const close = () => modal.hide();
-
-const setLoading = (loading) => {
-  saveButton.disabled = loading;
-  saveButton.textContent = loading ? "Guardando..." : "Guardar";
+const close = (context) => {
+  return context.state.modal.hide();
 };
 
-const init = (onSubmit) => {
-  if (!form) return;
-
-  if (!window.bootstrap?.Modal) {
-    throw new Error("Bootstrap Modal no está disponible.");
+const handleNombreInput = async (context, ...args) => {
+  try {
+    return await validateName(context, ...args);
   }
+  catch (error) {
+    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+  }
+};
 
-  modal = window.bootstrap.Modal.getOrCreateInstance(modalElement);
-  nombreInput.addEventListener("input", validateName);
-  nombreInput.addEventListener("change", validateName);
-  descripcionInput.addEventListener("input", validateDescription);
-  descripcionInput.addEventListener("change", validateDescription);
-  lineaSelect.addEventListener("input", validateLinea);
-  lineaSelect.addEventListener("change", validateLinea);
-  form.addEventListener("submit", async (event) => {
+const handleDescripcionInput = async (context, ...args) => {
+  try {
+    return await validateDescription(context, ...args);
+  }
+  catch (error) {
+    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+  }
+};
+
+const handleLineaSelectInput = async (context, ...args) => {
+  try {
+    return await validateLinea(context, ...args);
+  }
+  catch (error) {
+    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+  }
+};
+
+const handleFormSubmit = async (context, onSubmit, event) => {
+  if (context.state.pendingSubmissions.has("handleFormSubmit")) {
     event.preventDefault();
-    const isValid = validateName() && validateDescription();
-    const hasValidLinea = validateLinea();
-    if (!isValid || !hasValidLinea) return;
+    return { success: false, reason: "busy" };
+  }
+  context.state.pendingSubmissions.add("handleFormSubmit");
+  try {
+    event.preventDefault();
+    const isValid = validateName(context) && validateDescription(context);
+    const hasValidLinea = validateLinea(context);
+    if (!isValid || !hasValidLinea)
+      return false;
+    return await onSubmit?.(getFormData(context));
+  }
+  catch (error) {
+    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+  }
+  finally {
+    context.state.pendingSubmissions.delete("handleFormSubmit");
+  }
+};
+// ======================================================
+// REGISTRO DE EVENTOS
+// ======================================================
 
-    await onSubmit?.(getFormData());
-  });
+const initEvents = (context, onSubmit) => {
+  if (!context.dom.form)
+    return false;
+  initNombreInputEvent(context);
+  initNombreInputChangeEvent(context);
+  initDescripcionInputEvent(context);
+  initDescripcionInputChangeEvent(context);
+  initLineaSelectInputEvent(context);
+  initLineaSelectChangeEvent(context);
+  initFormSubmitEvent(context, onSubmit);
+  return true;
 };
 
-export default {
-  init,
-  openCreate,
-  openEdit,
-  close,
-  setLoading,
-  showServerErrors,
+const initNombreInputEvent = (context) => {
+  context.dom.nombreInput.addEventListener("input", handleNombreInput.bind(null, context));
+  return true;
 };
+
+const initNombreInputChangeEvent = (context) => {
+  context.dom.nombreInput.addEventListener("change", handleNombreInput.bind(null, context));
+  return true;
+};
+
+const initDescripcionInputEvent = (context) => {
+  context.dom.descripcionInput.addEventListener("input", handleDescripcionInput.bind(null, context));
+  return true;
+};
+
+const initDescripcionInputChangeEvent = (context) => {
+  context.dom.descripcionInput.addEventListener("change", handleDescripcionInput.bind(null, context));
+  return true;
+};
+
+const initLineaSelectInputEvent = (context) => {
+  context.dom.lineaSelect.addEventListener("input", handleLineaSelectInput.bind(null, context));
+  return true;
+};
+
+const initLineaSelectChangeEvent = (context) => {
+  context.dom.lineaSelect.addEventListener("change", handleLineaSelectInput.bind(null, context));
+  return true;
+};
+
+const initFormSubmitEvent = (context, onSubmit) => {
+  context.dom.form.addEventListener("submit", handleFormSubmit.bind(null, context, onSubmit));
+  return true;
+};
+// ======================================================
+// INICIALIZACIÓN DEL MÓDULO
+// ======================================================
+
+const init = (dom, dependencies, onError) => {
+  if (!validateDom(dom))
+    return null;
+  if (typeof onError !== "function")
+    return null;
+  const context = createContext(dom, dependencies, onError);
+  initializeState(context);
+  return context;
+};
+
+export default { init, initEvents, openCreate, openEdit, close, setLoading, showServerErrors, validateDom };

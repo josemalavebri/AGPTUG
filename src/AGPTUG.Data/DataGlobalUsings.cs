@@ -21,6 +21,8 @@ global using AGPTUG.Data.Persistence.Entities.GestionInvestigacion;
 global using AGPTUG.Data.Persistence.Entities.GestionUsuarios;
 global using AGPTUG.Data.Persistence.Entities.RevisionAcademica;
 global using AGPTUG.Data.Persistence.Extensions;
+global using AGPTUG.Data.Repositories.Auth.Implementations;
+global using AGPTUG.Data.Repositories.Auth.Interfaces;
 global using AGPTUG.Data.Repositories.Dashboard.Implementations;
 global using AGPTUG.Data.Repositories.Dashboard.Interfaces;
 global using AGPTUG.Data.Repositories.GestionAcademica.Implementations;

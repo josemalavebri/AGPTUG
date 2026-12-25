@@ -1,389 +1,377 @@
-import showValidationErrors from "../../../components/ui/validationErrors.js";
-
-const form = document.querySelector("#usuarioForm");
-
-const usuarioIdInput = document.querySelector("#usuarioId");
-
-const nombresInput = document.querySelector("#nombresInput");
-const apellidosInput = document.querySelector("#apellidosInput");
-const cedulaInput = document.querySelector("#cedulaInput");
-const correoInput = document.querySelector("#correoInput");
-const telefonoInput = document.querySelector("#telefonoInput");
-
-const carreraSelect = document.querySelector("#carreraSelect");
-
-const contrasenaInput = document.querySelector("#contrasenaInput");
-const passwordGroup = document.querySelector("#passwordGroup");
-
-const rolesSelect = document.querySelector("#rolesSelect");
-const saveButton = document.querySelector("#saveUsuarioButton");
-
-const defaultButtonHtml = saveButton?.innerHTML;
-
-let requirePassword = false;
-
 // ======================================================
-// ROLES
+// IMPORTACIONES
 // ======================================================
 
-const renderRoles = (roles = [], selectedIds = []) => {
-  if (!rolesSelect) return;
+import errors from "../../../infrastructure/errors.js";
+// ======================================================
+// DEPENDENCIAS Y ESTADO
+// ======================================================
 
-  rolesSelect.replaceChildren();
+const createContext = (dom, dependencies, onError) => {
+  return { dom, dependencies, onError, state: { pendingSubmissions: new Set() }, components: {} };
+};
 
-  roles.forEach((role) => {
-    const option = document.createElement("option");
+const initializeState = (context) => {
+  context.state.defaultButtonHtml = context.dom.saveButton?.innerHTML;
+  context.state.requirePassword = false;
+  context.state.validationRules = {
+    nombres: {
+      input: context.dom.nombresInput,
+      validate: (value) => {
+        if (!value)
+          return "Los nombres son obligatorios.";
+        return null;
+      }
+    },
+    apellidos: {
+      input: context.dom.apellidosInput,
+      validate: (value) => {
+        if (!value)
+          return "Los apellidos son obligatorios.";
+        return null;
+      }
+    },
+    cedula: {
+      input: context.dom.cedulaInput,
+      validate: (value) => {
+        if (!value)
+          return "La cédula es obligatoria.";
+        return null;
+      }
+    },
+    correo: {
+      input: context.dom.correoInput,
+      validate: (value) => {
+        if (!value)
+          return "El correo electrónico es obligatorio.";
+        return null;
+      }
+    },
+    telefono: {
+      input: context.dom.telefonoInput,
+      validate: (value) => {
+        if (!value)
+          return "El teléfono es obligatorio.";
+        return null;
+      }
+    },
+    carrera: {
+      input: context.dom.carreraSelect,
+      validate: (value) => (value ? null : "Debe seleccionar una carrera.")
+    },
+    contrasena: {
+      input: context.dom.contrasenaInput,
+      validate: (value) => {
+        if (!value)
+          return "La contraseña es obligatoria.";
+        return null;
+      }
+    }
+  };
+  return true;
+};
+// ======================================================
+// VALIDACIÓN DEL DOM
+// ======================================================
 
-    option.value = Number(role.id);
-    option.textContent = role.nombre;
-    option.selected = selectedIds.includes(Number(role.id));
+const validateDom = (dom) => {
+  return Boolean(dom && dom.rolesSelect && dom.cedulaInput && dom.nombresInput && dom.apellidosInput && dom.correoInput && dom.telefonoInput && dom.carreraSelect && dom.usuarioIdInput && dom.saveButton && dom.form);
+};
+// ======================================================
+// HELPERS INTERNOS
+// ======================================================
 
-    rolesSelect.appendChild(option);
+const getSelectedRoleIds = (context) => {
+  return Array.from(context.dom.rolesSelect.selectedOptions).map((option) => Number(option.value));
+};
+
+const validateField = (context, rule) => {
+  if (!rule.input)
+    return false;
+  const value = rule.input.value.trim();
+  const error = rule.validate(value);
+  setFieldValidation(context, rule.input, error);
+  return !error;
+};
+
+const validateRoles = (context) => {
+  const ids = getSelectedRoleIds(context);
+  let error = null;
+  if (ids.length === 0) {
+    error = "Debe asignar al menos un rol.";
+  }
+  else if (ids.some((id) => !Number.isInteger(id) || id <= 0)) {
+    error = "Los identificadores de roles no son válidos.";
+  }
+  else if (new Set(ids).size !== ids.length) {
+    error = "No se permiten roles duplicados.";
+  }
+  setFieldValidation(context, context.dom.rolesSelect, error);
+  return !error;
+};
+
+const validate = (context) => {
+  let isValid = true;
+  Object.entries(context.state.validationRules).forEach(([key, rule]) => {
+    if (key === "contrasena" && !context.state.requirePassword)
+      return;
+    if (!validateField(context, rule)) {
+      isValid = false;
+    }
   });
+  if (!validateRoles(context)) {
+    isValid = false;
+  }
+  return isValid;
 };
 
-const getSelectedRoleIds = () =>
-  Array.from(rolesSelect.selectedOptions).map((option) => Number(option.value));
-
-// ======================================================
-// VALIDACIONES
-// ======================================================
-
-const validationRules = {
-  nombres: {
-    input: nombresInput,
-    validate: (value) => {
-      if (!value) return "Los nombres son obligatorios.";
-      return null;
-    },
-  },
-
-  apellidos: {
-    input: apellidosInput,
-    validate: (value) => {
-      if (!value) return "Los apellidos son obligatorios.";
-      return null;
-    },
-  },
-
-  cedula: {
-    input: cedulaInput,
-    validate: (value) => {
-      if (!value) return "La cédula es obligatoria.";
-      return null;
-    },
-  },
-
-  correo: {
-    input: correoInput,
-    validate: (value) => {
-      if (!value) return "El correo electrónico es obligatorio.";
-      return null;
-    },
-  },
-
-  telefono: {
-    input: telefonoInput,
-    validate: (value) => {
-      if (!value) return "El teléfono es obligatorio.";
-      return null;
-    },
-  },
-
-  carrera: {
-    input: carreraSelect,
-    validate: (value) => (value ? null : "Debe seleccionar una carrera."),
-  },
-
-  contrasena: {
-    input: contrasenaInput,
-    validate: (value) => {
-      if (!value) return "La contraseña es obligatoria.";
-      return null;
-    },
-  },
+const getData = (context) => {
+  const request = {
+    cedula: context.dom.cedulaInput.value.trim(),
+    nombres: context.dom.nombresInput.value.trim(),
+    apellidos: context.dom.apellidosInput.value.trim(),
+    correo: context.dom.correoInput.value.trim(),
+    telefono: context.dom.telefonoInput.value.trim(),
+    carreraId: Number(context.dom.carreraSelect.value),
+    rolesIds: getSelectedRoleIds(context)
+  };
+  if (context.state.requirePassword) {
+    request.password = context.dom.contrasenaInput.value;
+  }
+  return request;
 };
 
-// ======================================================
-// ESTADOS VISUALES
-// ======================================================
+const reset = (context) => {
+  context.dom.form?.reset();
+  if (context.dom.usuarioIdInput) {
+    context.dom.usuarioIdInput.value = "";
+  }
+  if (context.dom.rolesSelect) {
+    Array.from(context.dom.rolesSelect.options).forEach((option) => {
+      option.selected = false;
+    });
+  }
+  if (context.dom.contrasenaInput) {
+    context.dom.contrasenaInput.value = "";
+  }
+  clearValidation(context);
+  return true;
+};
 
-const setFieldValidation = (input, error) => {
-  if (!input) return;
-
+const setFieldValidation = (context, input, error) => {
+  if (!input)
+    return;
   const feedback = input.nextElementSibling;
-
   input.classList.remove("is-valid", "is-invalid");
-
   if (error) {
     input.classList.add("is-invalid");
-
     if (feedback?.classList.contains("invalid-feedback")) {
       feedback.textContent = error;
     }
-
     return;
   }
-
   input.classList.add("is-valid");
-
   if (feedback?.classList.contains("invalid-feedback")) {
     feedback.textContent = "";
   }
 };
 
-const validateField = (rule) => {
-  if (!rule.input) return false;
-
-  const value = rule.input.value.trim();
-  const error = rule.validate(value);
-
-  setFieldValidation(rule.input, error);
-
-  return !error;
-};
-
-const validateRoles = () => {
-  const ids = getSelectedRoleIds();
-
-  let error = null;
-
-  if (ids.length === 0) {
-    error = "Debe asignar al menos un rol.";
-  } else if (ids.some((id) => !Number.isInteger(id) || id <= 0)) {
-    error = "Los identificadores de roles no son válidos.";
-  } else if (new Set(ids).size !== ids.length) {
-    error = "No se permiten roles duplicados.";
+const setData = (context, usuario) => {
+  if (!usuario)
+    return;
+  if (context.dom.usuarioIdInput) {
+    context.dom.usuarioIdInput.value = usuario.id ?? "";
   }
-
-  setFieldValidation(rolesSelect, error);
-
-  return !error;
-};
-
-const validate = () => {
-  let isValid = true;
-
-  Object.entries(validationRules).forEach(([key, rule]) => {
-    if (key === "contrasena" && !requirePassword) return;
-
-    if (!validateField(rule)) {
-      isValid = false;
-    }
-  });
-
-  if (!validateRoles()) {
-    isValid = false;
+  if (context.dom.nombresInput) {
+    context.dom.nombresInput.value = usuario.nombres ?? "";
   }
-
-  return isValid;
-};
-
-// ======================================================
-// VALIDACIÓN EN TIEMPO REAL
-// ======================================================
-
-const initializeLiveValidation = () => {
-  Object.entries(validationRules).forEach(([key, rule]) => {
-    if (key === "contrasena" && !requirePassword) return;
-
-    rule.input?.addEventListener("input", () => {
-      validateField(rule);
-    });
-
-    rule.input?.addEventListener("change", () => {
-      validateField(rule);
-    });
-  });
-
-  rolesSelect?.addEventListener("change", validateRoles);
-};
-
-// ======================================================
-// CONFIGURACIÓN
-// ======================================================
-
-const configurePassword = (required) => {
-  requirePassword = required;
-
-  if (passwordGroup) {
-    passwordGroup.classList.toggle("d-none", !required);
+  if (context.dom.apellidosInput) {
+    context.dom.apellidosInput.value = usuario.apellidos ?? "";
   }
-
-  if (contrasenaInput) {
-    contrasenaInput.required = required;
-    contrasenaInput.disabled = !required;
+  if (context.dom.cedulaInput) {
+    context.dom.cedulaInput.value = usuario.cedula ?? "";
   }
-};
-
-// ======================================================
-// OBTENER DATOS
-// ======================================================
-
-const getData = () => {
-  const request = {
-    cedula: cedulaInput.value.trim(),
-    nombres: nombresInput.value.trim(),
-    apellidos: apellidosInput.value.trim(),
-    correo: correoInput.value.trim(),
-    telefono: telefonoInput.value.trim(),
-    carreraId: Number(carreraSelect.value),
-    rolesIds: getSelectedRoleIds(),
-  };
-
-  if (requirePassword) {
-    request.password = contrasenaInput.value;
+  if (context.dom.correoInput) {
+    context.dom.correoInput.value = usuario.correo ?? "";
   }
-
-  return request;
-};
-
-// ======================================================
-// ESTABLECER DATOS
-// ======================================================
-
-const setData = (usuario) => {
-  if (!usuario) return;
-
-  if (usuarioIdInput) {
-    usuarioIdInput.value = usuario.id ?? "";
+  if (context.dom.telefonoInput) {
+    context.dom.telefonoInput.value = usuario.telefono ?? "";
   }
-
-  if (nombresInput) {
-    nombresInput.value = usuario.nombres ?? "";
+  if (context.dom.carreraSelect) {
+    context.dom.carreraSelect.value = usuario.carreraId?.toString() ?? "";
   }
-
-  if (apellidosInput) {
-    apellidosInput.value = usuario.apellidos ?? "";
+  if (context.dom.contrasenaInput) {
+    context.dom.contrasenaInput.value = "";
   }
-
-  if (cedulaInput) {
-    cedulaInput.value = usuario.cedula ?? "";
-  }
-
-  if (correoInput) {
-    correoInput.value = usuario.correo ?? "";
-  }
-
-  if (telefonoInput) {
-    telefonoInput.value = usuario.telefono ?? "";
-  }
-
-  if (carreraSelect) {
-    carreraSelect.value = usuario.carreraId?.toString() ?? "";
-  }
-
-  if (contrasenaInput) {
-    contrasenaInput.value = "";
-  }
-
-  const selectedIds =
-    usuario.rolesIds ??
+  const selectedIds = usuario.rolesIds ??
     usuario.roles
       ?.filter((role) => typeof role === "object")
       .map((role) => Number(role.id)) ??
     [];
-
-  if (rolesSelect) {
-    const roles = Array.from(rolesSelect.options).map((option) => ({
+  if (context.dom.rolesSelect) {
+    const roles = Array.from(context.dom.rolesSelect.options).map((option) => ({
       id: Number(option.value),
-      nombre: option.textContent,
+      nombre: option.textContent
     }));
-
-    renderRoles(roles, selectedIds.map(Number));
+    renderRoles(context, roles, selectedIds.map(Number));
   }
-
-  clearValidation();
+  clearValidation(context);
 };
 
-// ======================================================
-// LIMPIAR FORMULARIO
-// ======================================================
-
-const clearValidation = () => {
-  form?.querySelectorAll(".is-valid, .is-invalid").forEach((input) => {
+const clearValidation = (context) => {
+  context.dom.form?.querySelectorAll(".is-valid, .is-invalid").forEach((input) => {
     input.classList.remove("is-valid", "is-invalid");
   });
-
-  form?.querySelectorAll(".invalid-feedback").forEach((feedback) => {
+  context.dom.form?.querySelectorAll(".invalid-feedback").forEach((feedback) => {
     feedback.textContent = "";
   });
+  return true;
 };
 
-const showServerErrors = (error) =>
-  showValidationErrors(form, error, {
-    cedula: cedulaInput,
-    nombres: nombresInput,
-    apellidos: apellidosInput,
-    correo: correoInput,
-    telefono: telefonoInput,
-    carreraId: carreraSelect,
-    password: contrasenaInput,
-    rolesIds: rolesSelect,
+const showServerErrors = (context, error) => {
+  return context.dependencies.showValidationErrors(context.dom.form, error, {
+    cedula: context.dom.cedulaInput,
+    nombres: context.dom.nombresInput,
+    apellidos: context.dom.apellidosInput,
+    correo: context.dom.correoInput,
+    telefono: context.dom.telefonoInput,
+    carreraId: context.dom.carreraSelect,
+    password: context.dom.contrasenaInput,
+    rolesIds: context.dom.rolesSelect
   });
-
-const reset = () => {
-  form?.reset();
-
-  if (usuarioIdInput) {
-    usuarioIdInput.value = "";
-  }
-
-  if (rolesSelect) {
-    Array.from(rolesSelect.options).forEach((option) => {
-      option.selected = false;
-    });
-  }
-
-  if (contrasenaInput) {
-    contrasenaInput.value = "";
-  }
-
-  clearValidation();
 };
 
+const configurePassword = (context, required) => {
+  context.state.requirePassword = required;
+  if (context.dom.passwordGroup) {
+    context.dom.passwordGroup.classList.toggle("d-none", !required);
+  }
+  if (context.dom.contrasenaInput) {
+    context.dom.contrasenaInput.required = required;
+    context.dom.contrasenaInput.disabled = !required;
+  }
+  return true;
+};
 // ======================================================
-// ESTADO DE CARGA
+// RENDERIZADO
 // ======================================================
 
-const setLoading = (loading) => {
-  if (!saveButton) return;
-
-  saveButton.disabled = loading;
-
-  saveButton.innerHTML = loading
-    ? '<span class="spinner-border spinner-border-sm me-2"></span>Guardando...'
-    : defaultButtonHtml;
+const renderRoles = (context, roles = [], selectedIds = []) => {
+  if (!context.dom.rolesSelect)
+    return;
+  context.dom.rolesSelect.replaceChildren();
+  roles.forEach((role) => {
+    const option = context.dependencies.root.createElement("option");
+    option.value = Number(role.id);
+    option.textContent = role.nombre;
+    option.selected = selectedIds.includes(Number(role.id));
+    context.dom.rolesSelect.appendChild(option);
+  });
 };
 
+const setLoading = (context, loading) => {
+  if (!context.dom.saveButton)
+    return;
+  context.dom.saveButton.disabled = loading;
+  context.dom.saveButton.innerHTML = loading ? "<span class=\"spinner-border spinner-border-sm me-2\"></span>Guardando..." : context.state.defaultButtonHtml;
+};
 // ======================================================
-// INICIALIZACIÓN
+// ACCIONES Y MANEJADORES
 // ======================================================
 
-const init = (onSubmit, options = {}) => {
-  if (!form) return;
+const handleInput = async (context, rule) => {
+  try {
+    validateField(context, rule);
+    return true;
+  }
+  catch (error) {
+    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+  }
+};
 
-  configurePassword(options.requirePassword ?? false);
+const handleRolesSelectChange = async (context, ...args) => {
+  try {
+    return await validateRoles(context, ...args);
+  }
+  catch (error) {
+    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+  }
+};
 
-  initializeLiveValidation();
-
-  form.addEventListener("submit", async (event) => {
+const handleFormSubmit = async (context, onSubmit, event) => {
+  if (context.state.pendingSubmissions.has("handleFormSubmit")) {
     event.preventDefault();
+    return { success: false, reason: "busy" };
+  }
+  context.state.pendingSubmissions.add("handleFormSubmit");
+  try {
+    event.preventDefault();
+    if (!validate(context))
+      return false;
+    return await onSubmit?.(getData(context));
+  }
+  catch (error) {
+    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+  }
+  finally {
+    context.state.pendingSubmissions.delete("handleFormSubmit");
+  }
+};
+// ======================================================
+// REGISTRO DE EVENTOS
+// ======================================================
 
-    if (!validate()) return;
-
-    await onSubmit?.(getData());
+const initLiveValidationEvents = (context) => {
+  Object.entries(context.state.validationRules).forEach(([key, rule]) => {
+    if (key === "contrasena" && !context.state.requirePassword)
+      return;
+    initInputEvent(context, rule);
+    initInputChangeEvent(context, rule);
   });
+  initRolesSelectChangeEvent(context);
+  return true;
 };
 
-export default {
-  init,
-  getData,
-  setData,
-  renderRoles,
-  setLoading,
-  reset,
-  validate,
-  clearValidation,
-  showServerErrors,
+const initEvents = (context, onSubmit, options = {}) => {
+  if (!context.dom.form)
+    return false;
+  configurePassword(context, options.requirePassword ?? false);
+  initLiveValidationEvents(context);
+  initFormSubmitEvent(context, onSubmit);
+  return true;
 };
+
+const initInputEvent = (context, rule) => {
+  rule.input?.addEventListener("input", handleInput.bind(null, context, rule));
+  return true;
+};
+
+const initInputChangeEvent = (context, rule) => {
+  rule.input?.addEventListener("change", handleInput.bind(null, context, rule));
+  return true;
+};
+
+const initRolesSelectChangeEvent = (context) => {
+  context.dom.rolesSelect?.addEventListener("change", handleRolesSelectChange.bind(null, context));
+  return true;
+};
+
+const initFormSubmitEvent = (context, onSubmit) => {
+  context.dom.form.addEventListener("submit", handleFormSubmit.bind(null, context, onSubmit));
+  return true;
+};
+// ======================================================
+// INICIALIZACIÓN DEL MÓDULO
+// ======================================================
+
+const init = (dom, dependencies, onError) => {
+  if (!validateDom(dom))
+    return null;
+  if (typeof onError !== "function")
+    return null;
+  const context = createContext(dom, dependencies, onError);
+  initializeState(context);
+  return context;
+};
+
+export default { init, initEvents, getData, setData, renderRoles, setLoading, reset, validate, clearValidation, showServerErrors, validateDom };

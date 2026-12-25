@@ -1,21 +1,16 @@
-import connection from "../signalr/signalrConnection.js";
+// ======================================================
+// CANCELACIÓN DE LA COMPARACIÓN
+// ======================================================
 
-import { btnCancelar } from "../ui/elementosComponent.js";
-
-import { establecerCancelacion } from "../ui/resultadosRenderer.js";
-
-export const cancelar = async () => {
-  try {
-    btnCancelar.disabled = true;
-
-    establecerCancelacion(true);
-
-    await connection.invoke("CancelarBusqueda");
-  } catch (error) {
-    console.error("Error al cancelar la búsqueda:", error);
-
-    establecerCancelacion(false);
-
-    btnCancelar.disabled = false;
+const cancelar = async (context) => {
+  if (!context.state.buscando || context.state.cancelando) {
+    return { success: false, reason: "busy" };
   }
+  context.state.cancelando = true;
+  context.dom.btnCancelar.disabled = true;
+  context.render.establecerCancelacion(context.renderer, true);
+  await context.connection.invoke("CancelarBusqueda");
+  return { success: true };
 };
+
+export default { cancelar };

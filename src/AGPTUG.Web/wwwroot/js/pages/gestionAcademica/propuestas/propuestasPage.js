@@ -1,140 +1,227 @@
+// ======================================================
+// IMPORTACIONES
+// ======================================================
+
+import propuestasListComponent from "./propuestasListComponent.js";
+import propuestaFiltersComponent from "./propuestaFiltersComponent.js";
 import propuestaService from "../../../services/gestionAcademica/propuestaService.js";
-
-import { createPropuestaListComponent } from "./propuestasListComponent.js";
-import { createPropuestaFiltersComponent } from "./propuestaFiltersComponent.js";
-
+import emptyStateUI from "../../../components/ui/emptyState.js";
 import alertUI from "../../../components/ui/alert.js";
 import { MESSAGES } from "../../../constants/messages.js";
+import pageDom from "./propuestasDom.js";
+import errors from "../../../infrastructure/errors.js";
+// ======================================================
+// DEPENDENCIAS Y ESTADO
+// ======================================================
 
-const propuestaList = createPropuestaListComponent();
+const getDependencies = (options) => {
+  const browser = options.browser ?? globalThis.window;
+  return {
+    root: options.root ?? browser?.document,
+    browser,
+    bootstrap: options.bootstrap ?? browser?.bootstrap,
+    handleError: options.handleError,
+    propuestaService: options.propuestaService ?? propuestaService,
+    emptyStateUI: options.emptyStateUI ?? emptyStateUI,
+    alertUI: options.alertUI ?? alertUI,
+    MESSAGES: options.MESSAGES ?? MESSAGES
+  };
+};
 
-let propuestas = [];
+const createContext = (dom, dependencies, onError) => {
+  return { dom, dependencies, onError, state: { pendingDeletes: new Set() }, components: {} };
+};
 
-function matchesSearch(propuesta, termino) {
-  if (!termino) return true;
+const initializeState = (context) => {
+  context.state.propuestas = [];
+  return true;
+};
+// ======================================================
+// VALIDACIÓN DEL DOM
+// ======================================================
 
+const validateDom = (dom) => {
+  return Boolean(dom && dom.appRoot) &&
+    propuestasListComponent.validateDom(dom.components.propuestasListComponent) &&
+    propuestaFiltersComponent.validateDom(dom.components.propuestaFiltersComponent);
+};
+// ======================================================
+// HELPERS INTERNOS
+// ======================================================
+
+const matchesSearch = (context, propuesta, termino) => {
+  if (!termino)
+    return true;
   const participantes = (propuesta.participantes ?? [])
-    .map((participante) =>
-      [
-        participante.nombres,
-        participante.apellidos,
-        participante.cedula,
-        participante.correo,
-      ]
-        .filter(Boolean)
-        .join(" "),
-    )
+    .map((participante) => [
+    participante.nombres,
+    participante.apellidos,
+    participante.cedula,
+    participante.correo,
+  ]
+    .filter(Boolean)
+    .join(" "))
     .join(" ");
-
   const contenido = [propuesta.titulo, propuesta.cicloAcademico, participantes]
     .filter(Boolean)
     .join(" ")
     .toLowerCase();
-
   return contenido.includes(termino);
-}
+};
 
-function filterPropuestas(filtros) {
-  return propuestas.filter((propuesta) => {
-    const matchesText = matchesSearch(
-      propuesta,
-      (filtros.buscar ?? "").trim().toLowerCase(),
-    );
-
-    const matchesVigencia =
-      !filtros.vigente || String(propuesta.vigente) === filtros.vigente;
-
+const filterPropuestas = (context, filtros) => {
+  return context.state.propuestas.filter((propuesta) => {
+    const matchesText = matchesSearch(context, propuesta, (filtros.buscar ?? "").trim().toLowerCase());
+    const matchesVigencia = !filtros.vigente || String(propuesta.vigente) === filtros.vigente;
     return matchesText && matchesVigencia;
   });
-}
+};
+// ======================================================
+// RENDERIZADO
+// ======================================================
 
-function renderPropuestas(filtros = { buscar: "", vigente: "" }) {
-  const resultados = filterPropuestas(filtros);
+const renderPropuestas = (context, filtros = { buscar: "", vigente: "" }) => {
+  const resultados = filterPropuestas(context, filtros);
+  const emptyMessage = context.state.propuestas.length === 0 ? "No hay propuestas registradas." : "No hay propuestas que coincidan con los filtros.";
+  propuestasListComponent.render(context.components.propuestaList, resultados, emptyMessage);
+};
+// ======================================================
+// ACCIONES Y MANEJADORES
+// ======================================================
 
-  const emptyMessage =
-    propuestas.length === 0
-      ? "No hay propuestas registradas."
-      : "No hay propuestas que coincidan con los filtros.";
+const handleModuleError = (context, error, options = {}) => {
+  return context.dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error), options);
+};
 
-  propuestaList.render(resultados, emptyMessage);
-}
-
-const propuestaFilters = createPropuestaFiltersComponent({
-  onChange: renderPropuestas,
-});
-
-async function loadPropuestas() {
+const loadPropuestas = async (context) => {
   try {
-    propuestaList.showMessage("Cargando propuestas...");
-
-    const response = await propuestaService.getAll();
-
-    propuestas = Array.isArray(response) ? response : (response?.data ?? []);
-
-    renderPropuestas(propuestaFilters.getFilters());
-  } catch (error) {
-    console.error("Error al cargar propuestas:", error);
-
-    propuestas = [];
-
-    propuestaList.showMessage("No fue posible cargar las propuestas.");
-
-    await alertUI.error(error.userMessage ?? MESSAGES.ERROR.LOAD);
+    propuestasListComponent.showMessage(context.components.propuestaList, "Cargando propuestas...");
+    const response = await context.dependencies.propuestaService.getAll();
+    const propuestas = Array.isArray(response) ? response : response?.data;
+    if (!Array.isArray(propuestas))
+      throw errors.createClientError(new Error("La respuesta del listado no es válida."));
+    context.state.propuestas = propuestas;
+    renderPropuestas(context, propuestaFiltersComponent.getFilters(context.components.propuestaFilters));
   }
-}
+  catch (error) {
+    return context.onError(error);
+  }
+  return { success: true };
+};
 
-async function handleDelete(id) {
-  const propuesta = propuestas.find((item) => item.id === id);
-
-  if (!propuesta) return;
-
-  const confirmed = await alertUI.confirm({
-    title: "¿Eliminar propuesta?",
-    message: `¿Estás seguro de que deseas eliminar la propuesta "${propuesta.titulo}"?`,
-    confirmText: "Sí, eliminar",
-    cancelText: "Cancelar",
-  });
-
-  if (!confirmed) return;
-
+const handleDelete = async (context, id) => {
+  if (context.state.pendingDeletes.has(`handleDelete:${id}`))
+    return { success: false, reason: "busy" };
+  context.state.pendingDeletes.add(`handleDelete:${id}`);
   try {
-    await propuestaService.delete(id);
-
-    propuestas = propuestas.filter((item) => item.id !== id);
-
-    renderPropuestas(propuestaFilters.getFilters());
-
-    await alertUI.success("Propuesta eliminada correctamente.");
-  } catch (error) {
-    console.error("Error al eliminar propuesta:", error);
-
-    await alertUI.error(error.userMessage ?? "No fue posible eliminar la propuesta.");
+    const propuesta = context.state.propuestas.find((item) => item.id === id);
+    if (!propuesta)
+      return false;
+    const confirmed = await context.dependencies.alertUI.confirm({
+      title: "¿Eliminar propuesta?",
+      message: `¿Estás seguro de que deseas eliminar la propuesta "${propuesta.titulo}"?`,
+      confirmText: "Sí, eliminar",
+      cancelText: "Cancelar"
+    });
+    if (!confirmed)
+      return false;
+    try {
+      await context.dependencies.propuestaService.delete(id);
+      context.state.propuestas = context.state.propuestas.filter((item) => item.id !== id);
+      renderPropuestas(context, propuestaFiltersComponent.getFilters(context.components.propuestaFilters));
+      await context.dependencies.alertUI.success("Propuesta eliminada correctamente.");
+    }
+    catch (error) {
+      return context.onError(error);
+    }
+    return { success: true };
   }
-}
+  finally {
+    context.state.pendingDeletes.delete(`handleDelete:${id}`);
+  }
+};
 
-function initEvents() {
-  const refreshButton = document.querySelector("#refreshPropuestasButton");
+const handleRefreshClick = async (context, ...args) => {
+  try {
+    return await loadPropuestas(context, ...args);
+  }
+  catch (error) {
+    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+  }
+};
+// ======================================================
+// REGISTRO DE EVENTOS
+// ======================================================
 
-  refreshButton?.addEventListener("click", loadPropuestas);
-
-  propuestaList.initEvents({
+const initEvents = (context) => {
+  const refreshButton = context.dom.refreshPropuestasButtonElement;
+  initRefreshButtonClickEvent(context, refreshButton);
+  propuestasListComponent.initEvent(context.components.propuestaList, {
     onEdit: (id) => {
-      window.location.href = `/Propuesta/EditarPropuesta/${id}`;
+      context.dependencies.browser.location.href = `/Propuesta/EditarPropuesta/${id}`;
     },
-
-    onDelete: handleDelete,
+    onDelete: handleDelete.bind(null, context)
   });
-}
+  return true;
+};
 
-async function init() {
-  if (!propuestaList || !propuestaFilters) {
-    console.error("No se pudieron inicializar los componentes de propuestas.");
-    return;
+const initRefreshButtonClickEvent = (context, refreshButton) => {
+  refreshButton?.addEventListener("click", handleRefreshClick.bind(null, context));
+  return true;
+};
+// ======================================================
+// INICIALIZACIÓN DE COMPONENTES
+// ======================================================
+
+const initComponents = (context) => {
+  context.components.propuestaList = propuestasListComponent.init(context.dom.components.propuestasListComponent, context.dependencies, context.onError);
+  if (!context.components.propuestaList)
+    return false;
+  context.components.propuestaFilters = propuestaFiltersComponent.init(context.dom.components.propuestaFiltersComponent, context.dependencies, context.onError, {
+    onChange: renderPropuestas.bind(null, context)
+  });
+  if (!context.components.propuestaFilters)
+    return false;
+  return true;
+};
+// ======================================================
+// PREPARACIÓN DEL MÓDULO
+// ======================================================
+
+const initializePage = async (context) => {
+  if (!context.components.propuestaList || !context.components.propuestaFilters) {
+    return false;
   }
+  initEvents(context);
+  return await loadPropuestas(context);
+};
+// ======================================================
+// INICIALIZACIÓN DEL MÓDULO
+// ======================================================
 
-  initEvents();
-
-  await loadPropuestas();
-}
+const init = async (options = {}) => {
+  const dependencies = getDependencies(options);
+  if (typeof dependencies.handleError !== "function")
+    return { success: false, reason: "dependency" };
+  try {
+    const dom = pageDom.initPropuestasPageDom(dependencies.root);
+    if (!validateDom(dom))
+      return { success: false, reason: "dom" };
+    const context = createContext(dom, dependencies, dependencies.handleError);
+    context.onError = handleModuleError.bind(null, context);
+    initializeState(context);
+    if (!initComponents(context))
+      return { success: false, reason: "dom" };
+    const result = await initializePage(context);
+    if (result === false || result === null)
+      return { success: false, reason: "initialization" };
+    else if (result?.success === false)
+      return result;
+    return { success: true };
+  }
+  catch (error) {
+    return dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error));
+  }
+};
 
 export default { init };

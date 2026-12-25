@@ -1,91 +1,175 @@
-import perfilDocenteService from "../../../services/gestionUsuarios/perfilDocenteService.js";
-
-import alertUI from "../../../components/ui/alert.js";
+// ======================================================
+// IMPORTACIONES
+// ======================================================
 
 import perfilDocenteFilter from "./perfilesDocentesFilterComponent.js";
 import perfilDocenteList from "./perfilesDocentesListComponent.js";
-
+import perfilDocenteService from "../../../services/gestionUsuarios/perfilDocenteService.js";
+import alertUI from "../../../components/ui/alert.js";
+import debounce from "../../../utils/debounce.js";
+import emptyStateUI from "../../../components/ui/emptyState.js";
 import { MESSAGES } from "../../../constants/messages.js";
+import pageDom from "./perfilesDocentesDom.js";
+import errors from "../../../infrastructure/errors.js";
+// ======================================================
+// DEPENDENCIAS Y ESTADO
+// ======================================================
 
-let perfilesDocentes = [];
+const getDependencies = (options) => {
+  const browser = options.browser ?? globalThis.window;
+  return {
+    root: options.root ?? browser?.document,
+    browser,
+    bootstrap: options.bootstrap ?? browser?.bootstrap,
+    handleError: options.handleError,
+    perfilDocenteService: options.perfilDocenteService ?? perfilDocenteService,
+    alertUI: options.alertUI ?? alertUI,
+    debounce: options.debounce ?? debounce,
+    emptyStateUI: options.emptyStateUI ?? emptyStateUI,
+    MESSAGES: options.MESSAGES ?? MESSAGES
+  };
+};
 
+const createContext = (dom, dependencies, onError) => {
+  return { dom, dependencies, onError, state: { pendingDeletes: new Set() }, components: {} };
+};
+
+const initializeState = (context) => {
+  context.state.perfilesDocentes = [];
+  return true;
+};
+// ======================================================
+// VALIDACIÓN DEL DOM
+// ======================================================
+
+const validateDom = (dom) => {
+  return Boolean(dom && dom.appRoot) &&
+    perfilDocenteFilter.validateDom(dom.components.perfilDocenteFilter) &&
+    perfilDocenteList.validateDom(dom.components.perfilDocenteList);
+};
 // ======================================================
 // RENDERIZADO
 // ======================================================
 
-const renderPerfilesDocentes = () => {
-  const filteredPerfiles =
-    perfilDocenteFilter.filterPerfilesDocentes(perfilesDocentes);
+const renderPerfilesDocentes = (context) => {
+  const filteredPerfiles = perfilDocenteFilter.filterPerfilesDocentes(context.components.perfilDocenteFilter, context.state.perfilesDocentes);
+  perfilDocenteList.renderPerfilesDocentes(context.components.perfilDocenteList, filteredPerfiles);
+};
+// ======================================================
+// ACCIONES Y MANEJADORES
+// ======================================================
 
-  perfilDocenteList.renderPerfilesDocentes(filteredPerfiles);
+const handleModuleError = (context, error, options = {}) => {
+  return context.dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error), options);
 };
 
-// ======================================================
-// CARGAR PERFILES
-// ======================================================
-
-const loadPerfilesDocentes = async () => {
-  perfilesDocentes = await perfilDocenteService.getAll();
-
-  renderPerfilesDocentes();
-};
-
-// ======================================================
-// ACCIONES
-// ======================================================
-
-const handleEdit = (id) => {
-  window.location.href = `/PerfilDocente/Editar/${id}`;
-};
-
-const handleDelete = async (id) => {
-  const confirmed = await alertUI.confirm({
-    title: "Eliminar perfil docente",
-    message: "¿Está seguro de eliminar este perfil docente?",
-    confirmText: "Sí, eliminar",
-    cancelText: "Cancelar",
-  });
-
-  if (!confirmed) return;
-
+const loadPerfilesDocentes = async (context) => {
   try {
-    await perfilDocenteService.delete(id);
-
-    await alertUI.success(MESSAGES.SUCCESS.DELETE);
-
-    await loadPerfilesDocentes();
-  } catch (error) {
-    await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
+    const perfilesDocentes = await context.dependencies.perfilDocenteService.getAll();
+    if (!Array.isArray(perfilesDocentes))
+      throw errors.createClientError(new Error("La respuesta del listado no es válida."));
+    context.state.perfilesDocentes = perfilesDocentes;
+    renderPerfilesDocentes(context);
+    return { success: true };
+  }
+  catch (error) {
+    return context.onError(error);
   }
 };
 
-// ======================================================
-// EVENTOS
-// ======================================================
-
-const initEvents = () => {
-  perfilDocenteFilter.initEvents(renderPerfilesDocentes);
-
-  perfilDocenteList.initEvents({
-    onEdit: handleEdit,
-    onDelete: handleDelete,
-  });
+const handleEdit = (context, id) => {
+  context.dependencies.browser.location.href = `/PerfilDocente/Editar/${id}`;
+  return true;
 };
 
-// ======================================================
-// INICIALIZACIÓN
-// ======================================================
-
-const init = async () => {
+const handleDelete = async (context, id) => {
+  if (context.state.pendingDeletes.has(`handleDelete:${id}`))
+    return { success: false, reason: "busy" };
+  context.state.pendingDeletes.add(`handleDelete:${id}`);
   try {
-    initEvents();
+    let reloaded = true;
+    const confirmed = await context.dependencies.alertUI.confirm({
+      title: "Eliminar perfil docente",
+      message: "¿Está seguro de eliminar este perfil docente?",
+      confirmText: "Sí, eliminar",
+      cancelText: "Cancelar"
+    });
+    if (!confirmed)
+      return false;
+    try {
+      await context.dependencies.perfilDocenteService.delete(id);
+      await context.dependencies.alertUI.success(context.dependencies.MESSAGES.SUCCESS.DELETE);
+      reloaded = (await loadPerfilesDocentes(context))?.success !== false;
+    }
+    catch (error) {
+      return context.onError(error);
+    }
+    return { success: true, reloaded };
+  }
+  finally {
+    context.state.pendingDeletes.delete(`handleDelete:${id}`);
+  }
+};
+// ======================================================
+// REGISTRO DE EVENTOS
+// ======================================================
 
-    await loadPerfilesDocentes();
-  } catch (error) {
-    await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
+const initEvents = (context) => {
+  perfilDocenteFilter.initEvents(context.components.perfilDocenteFilter, renderPerfilesDocentes.bind(null, context));
+  perfilDocenteList.initEvent(context.components.perfilDocenteList, {
+    onEdit: handleEdit.bind(null, context),
+    onDelete: handleDelete.bind(null, context)
+  });
+  return true;
+};
+// ======================================================
+// INICIALIZACIÓN DE COMPONENTES
+// ======================================================
+
+const initComponents = (context) => {
+  context.components.perfilDocenteFilter = perfilDocenteFilter.init(context.dom.components.perfilDocenteFilter, context.dependencies, context.onError);
+  if (!context.components.perfilDocenteFilter)
+    return false;
+  context.components.perfilDocenteList = perfilDocenteList.init(context.dom.components.perfilDocenteList, context.dependencies, context.onError);
+  if (!context.components.perfilDocenteList)
+    return false;
+  return true;
+};
+// ======================================================
+// PREPARACIÓN DEL MÓDULO
+// ======================================================
+
+const initializePage = async (context) => {
+  initEvents(context);
+  return await loadPerfilesDocentes(context);
+};
+// ======================================================
+// INICIALIZACIÓN DEL MÓDULO
+// ======================================================
+
+const init = async (options = {}) => {
+  const dependencies = getDependencies(options);
+  if (typeof dependencies.handleError !== "function")
+    return { success: false, reason: "dependency" };
+  try {
+    const dom = pageDom.initPerfilesDocentesPageDom(dependencies.root);
+    if (!validateDom(dom))
+      return { success: false, reason: "dom" };
+    const context = createContext(dom, dependencies, dependencies.handleError);
+    context.onError = handleModuleError.bind(null, context);
+    initializeState(context);
+    if (!initComponents(context))
+      return { success: false, reason: "dom" };
+    const result = await initializePage(context);
+    if (result === false || result === null)
+      return { success: false, reason: "initialization" };
+    else if (result?.success === false)
+      return result;
+    return { success: true };
+  }
+  catch (error) {
+    return dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error));
   }
 };
 
-export default {
-  init,
-};
+export default { init };

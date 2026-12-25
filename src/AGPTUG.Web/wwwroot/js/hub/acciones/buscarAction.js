@@ -1,41 +1,26 @@
-import { iniciarBusqueda, finalizarBusqueda } from "../ui/resultadosRenderer.js";
+// ======================================================
+// INICIO DE LA COMPARACIÓN
+// ======================================================
 
-import connection from "../signalr/signalrConnection.js";
-
-import { input, contenedor, btnBuscar, btnCancelar } from "../ui/elementosComponent.js";
-
-import { limpiarResultados } from "../estado/resultadosState.js";
-
-export const buscar = async () => {
-  const nombre = input.value.trim();
-
+const buscar = async (context) => {
+  const nombre = context.dom.input.value.trim();
   if (!nombre) {
-    input.focus();
-    return;
+    context.dom.input.focus();
+    return { success: false, reason: "invalid" };
   }
-
-  if (connection.state !== "Connected") {
-    contenedor.textContent = "No existe conexión con el servidor.";
-    return;
+  if (context.connection.state !== "Connected") {
+    return { success: false, reason: "disconnected" };
   }
-
-  limpiarResultados();
-
-  btnBuscar.disabled = true;
-  btnCancelar.disabled = false;
-
-  iniciarBusqueda();
-
-  try {
-    await connection.send("CompararPropuestasNombre", nombre);
-  } catch (error) {
-    console.error("Error al iniciar la comparación:", error);
-
-    finalizarBusqueda();
-
-    contenedor.textContent = "Ocurrió un error al iniciar la comparación.";
-
-    btnBuscar.disabled = false;
-    btnCancelar.disabled = true;
-  }
+  if (context.state.buscando)
+    return { success: false, reason: "busy" };
+  context.state.buscando = true;
+  context.state.cancelando = false;
+  context.state.resultados = [];
+  context.dom.btnBuscar.disabled = true;
+  context.dom.btnCancelar.disabled = false;
+  context.render.iniciarBusqueda(context.renderer);
+  await context.connection.send("CompararPropuestasNombre", nombre);
+  return { success: true };
 };
+
+export default { buscar };

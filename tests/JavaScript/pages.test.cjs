@@ -1,0 +1,336 @@
+const test = require('node:test');
+
+const assert = require('node:assert/strict');
+
+const fs = require('node:fs');
+
+const path = require('node:path');
+
+const { loadJavaScript } = require('./helpers/moduleLoader.cjs');
+
+const { ViewDocument, readView } = require('./helpers/viewDom.cjs');
+
+const { pageFiles, createPageFixture, root, sample } = require('./helpers/pageFixture.cjs');
+for (const file of pageFiles) {
+  const name = path.basename(file, '.js');
+  test(name + ': carga inicial sobre los parciales Razor reales', async () => { const fixture = await createPageFixture(file); assert.equal(fixture.result.success, true, JSON.stringify(fixture.errors)); assert.equal(fixture.errors.length, 0); });
+  test(name + ': DOM ausente se rechaza antes de peticiones y eventos', async () => { const fixture = await createPageFixture(file, { rootDocument: new ViewDocument('') }); assert.equal(fixture.result.success, false); assert.equal(fixture.calls.length, 0); assert.equal(fixture.errors.length, 0); });
+  if (name !== 'authPage') {
+    test(name + ': un fallo de servicio se presenta una sola vez', async () => { const fixture = await createPageFixture(file, { failure: { code: 'Network', status: null, message: 'Detalle técnico' } }); assert.equal(fixture.result.success, false); assert.equal(fixture.result.handled, true); assert.equal(fixture.errors.length, 1); assert.equal(fixture.errors[0].message, 'Error de conexión con el servidor'); });
+    test(name + ': renderiza registros de prueba', async () => { const fixture = await createPageFixture(file, { records: true }); assert.equal(fixture.result.success, true, JSON.stringify(fixture.errors)); assert.equal(fixture.errors.length, 0); });
+  }
+}
+
+test('todos los módulos de pages pueden importarse sin documento ni bootstrap global', async () => {
+  const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(x => x.isDirectory() ? walk(path.join(dir, x.name)) : x.name.endsWith('.js') ? [path.join(dir, x.name)] : []);
+  for (const file of walk(path.join(root, 'pages')))
+    await loadJavaScript(path.relative(root, file));
+});
+
+const formCases = [
+  ['crearUsuarioPage', 'usuarioForm', 'usuarioService.js', 'create'],
+  ['editarUsuarioPage', 'usuarioForm', 'usuarioService.js', 'update'],
+  ['crearPerfilDocentePage', 'perfilDocenteForm', 'perfilDocenteService.js', 'create'],
+  ['editarPerfilDocentePage', 'perfilDocenteForm', 'perfilDocenteService.js', 'update'],
+  ['ciclosAcademicosPage', 'cicloForm', 'cicloAcademicoService.js', 'create'],
+  ['estudiantesPage', 'estudianteForm', 'estudianteService.js', 'create'],
+  ['crearPropuestaPage', 'propuestaForm', 'propuestaService.js', 'create'],
+  ['editarPropuestaPage', 'propuestaForm', 'propuestaService.js', 'update'],
+  ['authPage', 'loginForm', 'authService.js', 'login'],
+  ['perfilUsuarioPage', 'formPerfilUsuario', 'perfilUsuarioService.js', 'updateProfile'],
+  ['perfilUsuarioPage', 'formCambiarContrasena', 'perfilUsuarioService.js', 'updatePassword'],
+  ['lineasInvestigacionPage', 'lineaForm', 'lineasInvestigacionService.js', 'create'],
+  ['lineasInvestigacionPage', 'sublineaForm', 'sublineasInvestigacionService.js', 'create'],
+];
+function fillForm(form, document) {
+  for (const input of form.elements) {
+    if (input.tagName === 'BUTTON')
+      continue;
+    const type = input.getAttribute('type');
+    if (type === 'hidden')
+      continue;
+    if (input.tagName === 'SELECT') {
+      let option = input.options.find(x => x.value === '1');
+      if (!option) {
+        option = document.createElement('option');
+        option.value = '1';
+        option.textContent = 'Prueba';
+        input.appendChild(option);
+      }
+      input.value = input.id === 'estudiante2' ? '' : '1';
+      continue;
+    }
+    if (type === 'checkbox')
+      continue;
+    const key = (input.id ?? '').toLowerCase();
+    input.value = type === 'date' ? (key.includes('fin') ? '2026-12-31' : '2026-01-01') : key.includes('correo') ? 'prueba@example.test' : key.includes('cedula') ? '0102030405' : key.includes('telefono') ? '0999999999' : key.includes('contrasena') ? 'Prueba2026!' : 'Prueba';
+  }
+}
+for (const [name, formId, serviceName, method] of formCases) {
+  test(name + ': validación del servidor queda en el formulario y permite reintentar', async () => {
+    const file = pageFiles.find(x => path.basename(x, '.js') === name);
+    const service = fs.readdirSync(path.join(root, 'services'), { recursive: true }).find(x => String(x).replaceAll('\\', '/').endsWith('/' + serviceName));
+    const key = 'services/' + String(service).replaceAll('\\', '/') + ':' + method;
+    const failure = { code: 'Validation', status: 400, validationErrors: { nombre: ['Revisa los datos enviados.'] } };
+    const responses = { [key]: () => { throw failure; } };
+    const fixture = await createPageFixture(file, { responses });
+    assert.equal(fixture.result.success, true, JSON.stringify(fixture.errors));
+    const form = fixture.document.getElementById(formId);
+    assert.ok(form, 'Formulario ausente: ' + formId);
+    fillForm(form, fixture.document);
+    await form.emit('submit');
+    const writes = fixture.calls.filter(call => call.method === method);
+    assert.equal(writes.length, 1, JSON.stringify({ calls: fixture.calls.map(x => x.method), text: form.textContent.slice(-300) }));
+    assert.equal(fixture.errors.length, 0, JSON.stringify(fixture.errors));
+    assert.ok(form.querySelector('[data-validation-summary]') || form.querySelector('.is-invalid'), 'Falta validación en el formulario');
+    responses[key] = async () => undefined;
+    await form.emit('submit');
+    assert.equal(fixture.calls.filter(call => call.method === method).length, 2);
+  });
+}
+for (const [name, formId, serviceName, method] of formCases) {
+  test(name + ': bloquea envíos simultáneos y libera el formulario al terminar', async () => {
+    const file = pageFiles.find(x => path.basename(x, '.js') === name);
+    const service = fs.readdirSync(path.join(root, 'services'), { recursive: true }).find(x => String(x).replaceAll('\\', '/').endsWith('/' + serviceName));
+    const key = 'services/' + String(service).replaceAll('\\', '/') + ':' + method;
+    let finish;
+    const responses = { [key]: () => new Promise(resolve => { finish = resolve; }) };
+    const fixture = await createPageFixture(file, { responses });
+    const form = fixture.document.getElementById(formId);
+    fillForm(form, fixture.document);
+    const pending = form.emit('submit');
+    assert.equal(typeof finish, 'function');
+    const blocked = (await form.emit('submit'))[0];
+    assert.equal(blocked.reason, 'busy');
+    assert.equal(fixture.calls.filter(call => call.method === method).length, 1);
+    finish();
+    await pending;
+    assert.equal(fixture.errors.length, 0);
+  });
+}
+for (const [name, formId, serviceName] of [['ciclosAcademicosPage', 'cicloForm', 'cicloAcademicoService.js'], ['estudiantesPage', 'estudianteForm', 'estudianteService.js']]) {
+  test(name + ': un guardado correcto conserva éxito si falla la recarga', async () => {
+    const file = pageFiles.find(x => path.basename(x, '.js') === name);
+    const service = fs.readdirSync(path.join(root, 'services'), { recursive: true }).find(x => String(x).replaceAll('\\', '/').endsWith('/' + serviceName));
+    const responses = {};
+    const fixture = await createPageFixture(file, { responses });
+    const form = fixture.document.getElementById(formId);
+    fillForm(form, fixture.document);
+    responses['services/' + String(service).replaceAll('\\', '/') + ':getAll'] = () => { throw { code: 'Network', status: null }; };
+    const result = (await form.emit('submit'))[0];
+    assert.equal(result.success, true);
+    assert.equal(result.reloaded, false);
+    assert.equal(fixture.calls.filter(call => call.method === 'create').length, 1);
+    assert.equal(fixture.errors.length, 1);
+  });
+}
+
+const pageFile = name => pageFiles.find(file => path.basename(file, '.js') === name);
+function fakeTimers() {
+  const tasks = new Map();
+  let id = 0;
+  return { runtime: { setTimeout(callback) { tasks.set(++id, callback); return id; }, clearTimeout(id) { tasks.delete(id); } }, async flush() { const callbacks = [...tasks.values()]; tasks.clear(); return Promise.all(callbacks.map(callback => callback())); } };
+}
+for (const [name, id] of [['estudiantesPage', 'saveEstudianteButton'], ['crearPropuestaPage', 'buscarEstudiante'], ['lineasInvestigacionPage', 'sublineaRowTemplate']]) {
+  test(name + ': rechaza DOM incompleto de componentes hijos antes de registrar eventos', async () => {
+    const document = readView(name);
+    document.getElementById(id).remove();
+    const fixture = await createPageFixture(pageFile(name), { rootDocument: document });
+    assert.equal(fixture.result.success, false);
+    assert.equal(fixture.result.reason, 'dom');
+    assert.equal(fixture.calls.length, 0);
+    assert.equal(fixture.errors.length, 0);
+    assert.equal(document.querySelectorAll('*').reduce((count, element) => count + [...element.listeners.values()].flat().length, 0), 0);
+  });
+}
+
+test('estudiantesPage: un fallo de inicialización muestra solo el mensaje genérico', async () => {
+  const fixture = await createPageFixture(pageFile('estudiantesPage'), { dependencies: { bootstrap: {} } });
+  assert.equal(fixture.result.success, false);
+  assert.equal(fixture.result.handled, true);
+  assert.equal(fixture.calls.length, 0);
+  assert.equal(fixture.errors.length, 1);
+  assert.equal(fixture.errors[0].message, 'Ha ocurrido un error inesperado');
+});
+for (const obsoleteFails of [false, true]) {
+  test('propuestasHistoricasPage: descarta ' + (obsoleteFails ? 'el error' : 'la respuesta') + ' de una petición anterior', async () => {
+    const responses = {}, fixture = await createPageFixture(pageFile('propuestasHistoricasPage'), { responses });
+    const pending = [];
+    responses['services/herramientas/propuestasHistoricasService.js:getAll'] = () => new Promise((resolve, reject) => pending.push({ resolve, reject }));
+    const select = fixture.document.getElementById('pageSizeSelect');
+    select.value = '20';
+    const first = select.emit('change');
+    select.value = '50';
+    const second = select.emit('change');
+    assert.equal(pending.length, 2);
+    pending[1].resolve({ items: [{ ...sample, titulo: 'Resultado vigente' }], page: 1, pageSize: 50, totalRecords: 1, totalPages: 1 });
+    await second;
+    if (obsoleteFails)
+      pending[0].reject({ code: 'Network' });
+    else
+      pending[0].resolve({ items: [{ ...sample, titulo: 'Resultado obsoleto' }], page: 1, pageSize: 20, totalRecords: 1, totalPages: 1 });
+    await first;
+    const text = fixture.document.getElementById('propuestasHistoricasContainer').textContent;
+    assert.ok(text.includes('Resultado vigente'));
+    assert.ok(!text.includes('Resultado obsoleto'));
+    assert.equal(fixture.errors.length, 0);
+  });
+}
+for (const [kind, buttonId, inputId, resultsId, selectId, service] of [
+  ['estudiante', '[data-estudiante-target="estudiante1"]', 'buscarEstudiante', 'estudianteSearchResults', 'estudiante1', 'estudianteService.js'],
+  ['piloto', '#buscarPilotoButton', 'buscarPiloto', 'pilotoSearchResults', 'pilotoAnterior', 'pilotoService.js']
+]) {
+  test('selector de ' + kind + ': busca y entrega el registro elegido al formulario', async () => {
+    const timer = fakeTimers(), responses = {}, fixture = await createPageFixture(pageFile('crearPropuestaPage'), { responses, runtime: timer.runtime });
+    const key = 'services/gestionAcademica/' + service + ':getAll';
+    responses[key] = [{ ...sample, id: 4, titulo: 'Piloto elegido', nombres: 'Estudiante', apellidos: 'Elegido' }];
+    await fixture.document.querySelector(buttonId).emit('click');
+    const input = fixture.document.getElementById(inputId);
+    input.value = 'Elegido';
+    await input.emit('input');
+    await timer.flush();
+    const button = fixture.document.getElementById(resultsId).querySelector('button');
+    assert.ok(button, 'Falta resultado de búsqueda');
+    await button.emit('click');
+    assert.equal(fixture.document.getElementById(selectId).value, '4');
+    assert.equal(fixture.errors.length, 0);
+  });
+  test('selector de ' + kind + ': descarta errores anteriores al cierre del modal', async () => {
+    const timer = fakeTimers(), responses = {}, fixture = await createPageFixture(pageFile('crearPropuestaPage'), { responses, runtime: timer.runtime });
+    let rejectRequest;
+    responses['services/gestionAcademica/' + service + ':getAll'] = () => new Promise((_resolve, reject) => { rejectRequest = reject; });
+    await fixture.document.querySelector(buttonId).emit('click');
+    const input = fixture.document.getElementById(inputId);
+    input.value = 'Prueba';
+    await input.emit('input');
+    const pending = timer.flush();
+    await fixture.document.getElementById(kind === 'estudiante' ? 'estudianteSelectorModal' : 'pilotoSelectorModal').emit('hidden.bs.modal');
+    rejectRequest({ code: 'Network' });
+    await pending;
+    assert.equal(fixture.errors.length, 0);
+  });
+}
+
+test('líneas: la consulta de sublíneas se reutiliza y un fallo permite reintentar', async () => {
+  const responses = {}, fixture = await createPageFixture(pageFile('lineasInvestigacionPage'), { responses, records: true });
+  const table = fixture.document.getElementById('lineasTableBody');
+  const button = table.querySelector('[data-action="toggle-sublineas"]');
+  const key = 'services/gestionInvestigacion/sublineasInvestigacionService.js:getByLineaId';
+  responses[key] = () => { throw { code: 'Network' }; };
+  await table.emit('click', { target: button });
+  assert.equal(fixture.errors.length, 1);
+  await table.emit('click', { target: button });
+  responses[key] = [];
+  await table.emit('click', { target: button });
+  await table.emit('click', { target: button });
+  await table.emit('click', { target: button });
+  assert.equal(fixture.calls.filter(call => call.method === 'getByLineaId').length, 2);
+  assert.equal(fixture.errors.length, 1);
+});
+
+test('propuestas: elimina una fila y libera el bloqueo de eliminación', async () => {
+  const fixture = await createPageFixture(pageFile('propuestasPage'), { records: true });
+  const container = fixture.document.getElementById('propuestasContainer');
+  const button = container.querySelector('[data-action="delete"]');
+  assert.ok(button);
+  await container.emit('click', { target: button });
+  assert.equal(fixture.calls.filter(call => call.method === 'delete').length, 1);
+  assert.equal(fixture.errors.length, 0);
+  assert.equal(container.querySelector('[data-action="delete"]'), null);
+});
+
+test('editarUsuarioPage: funciona sin el campo de contraseña que Razor omite en edición', async () => {
+  const document = readView('editarUsuarioPage');
+  document.getElementById('passwordGroup').remove();
+  const fixture = await createPageFixture(pageFile('editarUsuarioPage'), { rootDocument: document });
+  assert.equal(fixture.result.success, true);
+  const form = document.getElementById('usuarioForm');
+  fillForm(form, document);
+  await form.emit('submit');
+  const write = fixture.calls.find(call => call.method === 'update');
+  assert.ok(write);
+  assert.equal(Object.hasOwn(write.args[1], 'password'), false);
+  assert.equal(fixture.errors.length, 0);
+});
+
+test('perfilUsuarioPage: una contraseña distinta se valida localmente y permite corregirla', async () => {
+  const fixture = await createPageFixture(pageFile('perfilUsuarioPage'));
+  const form = fixture.document.getElementById('formCambiarContrasena');
+  fillForm(form, fixture.document);
+  const confirmation = fixture.document.getElementById('confirmarContrasena');
+  confirmation.value = 'Distinta';
+  await form.emit('submit');
+  assert.ok(confirmation.validationMessage);
+  assert.equal(fixture.calls.filter(call => call.method === 'updatePassword').length, 0);
+  assert.equal(fixture.errors.length, 0);
+  confirmation.value = fixture.document.getElementById('nuevaContrasena').value;
+  await form.emit('submit');
+  assert.equal(fixture.calls.filter(call => call.method === 'updatePassword').length, 1);
+  assert.equal(fixture.errors.length, 0);
+});
+
+test('estudiantesPage: una respuesta de listado inválida se atiende como error interno', async () => {
+  const fixture = await createPageFixture(pageFile('estudiantesPage'), { responses: { 'services/gestionAcademica/estudianteService.js:getAll': { detalle: 'Respuesta incorrecta' } } });
+  assert.equal(fixture.result.success, false);
+  assert.equal(fixture.result.handled, true);
+  assert.equal(fixture.errors.length, 1);
+  assert.equal(fixture.errors[0].message, 'Ha ocurrido un error inesperado');
+});
+for (const [kind, inputId, loadingId, errorId, service] of [
+  ['estudiante', 'buscarEstudiante', 'estudianteSearchLoading', 'estudianteSearchError', 'estudianteService.js'],
+  ['piloto', 'buscarPiloto', 'pilotoSearchLoading', 'pilotoSearchError', 'pilotoService.js']
+]) {
+  test('selector de ' + kind + ': un fallo retira la carga y permite volver a buscar', async () => {
+    const timer = fakeTimers(), responses = {}, fixture = await createPageFixture(pageFile('crearPropuestaPage'), { responses, runtime: timer.runtime });
+    const key = 'services/gestionAcademica/' + service + ':getAll';
+    responses[key] = () => { throw new Error('Detalle privado'); };
+    const input = fixture.document.getElementById(inputId);
+    input.value = 'Prueba';
+    await input.emit('input');
+    await timer.flush();
+    assert.equal(fixture.errors.length, 1);
+    assert.equal(fixture.errors[0].message, 'Ha ocurrido un error inesperado');
+    assert.equal(fixture.document.getElementById(loadingId).classList.contains('d-none'), true);
+    assert.equal(fixture.document.getElementById(errorId).classList.contains('d-none'), false);
+    responses[key] = [];
+    await input.emit('input');
+    await timer.flush();
+    assert.equal(fixture.errors.length, 1);
+    assert.equal(fixture.document.getElementById(errorId).classList.contains('d-none'), true);
+  });
+}
+
+test('editarPropuestaPage: un identificador inválido conserva el error atendido del arranque', async () => {
+  const document = readView('editarPropuestaPage');
+  document.getElementById('app').dataset.propuestaId = 'inválido';
+  const fixture = await createPageFixture(pageFile('editarPropuestaPage'), { rootDocument: document });
+  assert.equal(fixture.result.success, false);
+  assert.equal(fixture.result.handled, true);
+  assert.equal(fixture.errors.length, 1);
+  assert.equal(fixture.calls.length, 0);
+});
+
+test('revisionesPage: bloquea confirmaciones repetidas y conserva éxito si falla la recarga', async () => {
+  const responses = { 'services/revisionAcademica/revisionService.js:getAll': [{ ...sample, asignacionId: 5, versionPropuestaId: 6 }] };
+  const fixture = await createPageFixture(pageFile('revisionesPage'), { responses });
+  assert.equal(fixture.result.success, true);
+  const table = fixture.document.getElementById('revisionTableBody');
+  const action = table.querySelector('[data-action="update-state"][data-state-id="1"]');
+  assert.ok(action);
+  await table.emit('click', { target: action });
+  fixture.document.getElementById('revisionObservation').value = 'Observación de prueba';
+  let finish;
+  responses['services/revisionAcademica/revisionService.js:create'] = () => new Promise(resolve => { finish = resolve; });
+  responses['services/revisionAcademica/revisionService.js:getAll'] = () => { throw { code: 'Network' }; };
+  const button = fixture.document.getElementById('confirmRevisionState');
+  const pending = button.emit('click');
+  assert.equal(typeof finish, 'function');
+  assert.equal((await button.emit('click'))[0].reason, 'busy');
+  finish();
+  const result = (await pending)[0];
+  assert.equal(result.success, true);
+  assert.equal(result.reloaded, false);
+  assert.equal(fixture.calls.filter(call => call.method === 'create').length, 1);
+  assert.equal(fixture.errors.length, 1);
+  assert.equal(button.disabled, false);
+});

@@ -1,0 +1,72 @@
+using System.Net;
+using System.Net.Http.Json;
+using System.Text;
+using System.Text.Json;
+using AGPTUG.Tests.Integration.Api.Infrastructure;
+
+namespace AGPTUG.Tests.Integration.Api;
+
+public sealed class ValidationContractTests
+{
+    [Theory]
+    [InlineData("{\"nombre\":\"\"}", "nombre")]
+    [InlineData("{}", "nombre")]
+    [InlineData("{\"nombre\":123}", "nombre")]
+    [InlineData("{", "$")]
+    [InlineData("", "")]
+    [InlineData("null", "")]
+    public async Task Post_DatosInvalidos_DevuelveContrato400SinEscribir(string json, string field)
+    {
+        await using var factory = new ApiFactory();
+        using var client = factory.CrearCliente();
+        using var login = await client.PostAsync("/api/test-contract/session/Dev", null);
+        Assert.Equal(HttpStatusCode.NoContent, login.StatusCode);
+        using var response = await client.PostAsync("/api/AreasConocimiento", new StringContent(json, Encoding.UTF8, "application/json"));
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal("application/json", response.Content.Headers.ContentType?.MediaType);
+        using var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        var error = body.RootElement.GetProperty("error");
+        Assert.Equal("Validation", error.GetProperty("code").GetString());
+        Assert.False(string.IsNullOrWhiteSpace(error.GetProperty("message").GetString()));
+        var fields = error.GetProperty("validationErrors");
+        Assert.NotEmpty(fields.EnumerateObject());
+        if (field.Length > 0) Assert.True(fields.TryGetProperty(field, out _));
+        Assert.All(fields.EnumerateObject(), entry =>
+        {
+            Assert.Equal(JsonValueKind.Array, entry.Value.ValueKind);
+            Assert.NotEmpty(entry.Value.EnumerateArray());
+            Assert.All(entry.Value.EnumerateArray(), message => Assert.False(string.IsNullOrWhiteSpace(message.GetString())));
+        });
+        Assert.Equal(0, factory.Areas.Writes);
+    }
+
+    [Fact]
+    public async Task Post_SolicitudValida_LlegaAlServicioYDevuelve201()
+    {
+        await using var factory = new ApiFactory();
+        using var client = factory.CrearCliente();
+        using var login = await client.PostAsync("/api/test-contract/session/Dev", null);
+        using var response = await client.PostAsJsonAsync("/api/AreasConocimiento", new { nombre = "Área de prueba" });
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        using var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        Assert.Equal("Área de prueba", body.RootElement.GetProperty("data").GetProperty("nombre").GetString());
+        Assert.Equal(1, factory.Areas.Writes);
+    }
+
+    [Fact]
+    public async Task Post_ListaInvalida_UsaNombreJsonEIndiceYNoDuplicaErroresDeAnotaciones()
+    {
+        await using var factory = new ApiFactory();
+        using var client = factory.CrearCliente();
+        using var response = await client.PostAsJsonAsync("/api/test-contract/usuario", new
+        {
+            cedula = "0912345678", nombres = "María", apellidos = "Pérez", correo = "persona@example.test",
+            telefono = "0912345678", carreraId = 1, password = "Clave123", rolesIds = new[] { 0 }
+        });
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        using var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        var fields = body.RootElement.GetProperty("error").GetProperty("validationErrors");
+        Assert.Single(fields.EnumerateObject());
+        Assert.NotEmpty(fields.GetProperty("rolesIds[0]").EnumerateArray());
+    }
+}

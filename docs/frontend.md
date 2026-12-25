@@ -17,14 +17,48 @@ Desde `wwwroot/js/`, usa nombres camelCase, importaciones relativas con extensi�
 | Archivo | Responsabilidad |
 | --- | --- |
 | `pages/<dominio>/<modulo>/*Page.js` | Coordinar estado, eventos, llamadas al servicio y actualización de la vista. |
-| `*Component.js` del módulo | Encapsular selectores, renderizado y eventos. Recibir callbacks para comunicar acciones a la página. |
+| `*Dom.js` del módulo | Obtener las referencias del documento para la página y sus componentes. |
+| `*Component.js` del módulo | Gestionar su estado, renderizado y eventos con las referencias recibidas. Comunicar acciones y errores mediante callbacks. |
 | `components/ui/` | Compartir alertas, indicadores de carga, estados vacíos y controles reutilizables. |
 | `services/<dominio>/*Service.js` | Construir la petición con `API_ROUTES` y `infrastructure/apiClient.js`. Devolver a la página los datos que consume. |
+
+### Patrón de inicialización de páginas
+
+Las páginas de `pages` y la página de similitud de `hub` usan inicialización explícita. Áreas de Conocimiento sigue siendo la referencia para un catálogo pequeño:
+
+- Exporta `default { init }`. `app/main.js` llama a `init`; importar el módulo no debe consultar el DOM, crear modales ni registrar eventos.
+- Obtén las referencias en el archivo `*Dom.js` desde la página. Sus métodos `init<Modulo>Dom(root)` devuelven el DOM preparado, incluidos los componentes hijos. Comprueba las referencias con `validateDom(dom)` antes de inicializar componentes o registrar eventos. La validación devuelve un booleano, sin errores ni alertas por elementos ausentes; delega también en los validadores de los componentes y comprueba las plantillas necesarias. Los parciales de modales y plantillas pueden estar fuera de `#app`.
+- Escribe cada componente como un módulo con métodos a nivel del archivo, secciones comentadas y `export default { init, ...metodosPublicos }`. Su `init` recibe directamente el DOM preparado por la página, valida las referencias que necesita, crea su contexto y registra sus propios eventos. No añadas un `initDom` que solo copie referencias recibidas. Devuelve el contexto o `null` si no puede inicializarse. Los métodos públicos reciben ese contexto explícitamente.
+- La página coordina los componentes desde `initComponents`. Recibe desde `init` el documento, los servicios, los mensajes y las integraciones; pasa a cada componente sus referencias, dependencias y callbacks. Los componentes funcionan sin importar la página ni acceder a su estado.
+- Usa un contexto explícito con `dom`, `dependencies`, `state`, los contextos de componentes hijos y `onError`. Los componentes reciben `init(dom, dependencies, onError, ...opciones)`; sus métodos públicos reciben el contexto devuelto. Conserva los callbacks de selección y filtrado en las opciones del componente. Evita fábricas que encierren todos los métodos y copias de referencias DOM dentro del estado.
+- `app/main.js` inicializa cada página una sola vez por documento. La navegación MVC carga un documento completo; las recargas de datos llaman al método de carga y no vuelven a ejecutar `init` ni a registrar eventos.
+- Escribe `init` e `initEvents` como una secuencia vertical de llamadas, comprobaciones y retornos. Extrae callbacks largos a manejadores con nombres que describan la acción. Usa `initEvent` cuando solo registres un evento.
+- Separa con comentarios las secciones de dependencias, DOM, helpers internos, renderizado, acciones, eventos e inicialización según las responsabilidades de cada archivo.
+- Mantén JavaScript sin anotaciones de tipos ni comprobación de TypeScript. Los validadores devuelven booleanos; las acciones devuelven resultados que distinguen cancelación, validación, bloqueo y fallo de petición. El renderizado puede no devolver un valor.
+- La página coordina servicios y callbacks; los componentes gestionan su interfaz. La recarga de datos reutiliza los manejadores ya registrados.
+- Separa el fallo de una escritura del fallo de la consulta posterior. Un guardado confirmado debe cerrar el formulario; un guardado fallido debe conservar los valores y restaurar el botón.
+- Los bloqueos de envíos y eliminaciones viven en el contexto y se liberan en `finally`; no son registros de inicialización ni cachés entre documentos. Los identificadores de petición permiten descartar respuestas y errores de búsquedas anteriores. Conserva las cachés de datos que requiere el módulo, como las sublíneas ya consultadas durante la visita.
+- En similitud, crea la conexión SignalR desde `init`, pásala a las acciones y registra sus eventos explícitamente. El estado de resultados pertenece a esa página. Importar sus módulos no debe abrir conexiones ni acceder al DOM.
+
+### Tratamiento compartido de errores
+
+- `main.js` prepara `errorHandlerComponent` y pasa `handleError` a `page.init`. Atiende fallos de importación, arranque y resultados fallidos sin `handled`. Una clave `data-page` desconocida se considera fallo de inicialización; las vistas públicas de error registradas en `publicPages` pueden no tener módulo.
+- Cada página delega los fallos en `handleError(error, opciones)` mediante su callback `onError` y devuelve el resultado atendido. El gestor indica `handled` para evitar una segunda alerta desde `main`. La página conserva las decisiones del flujo y las confirmaciones y mensajes de éxito; los componentes reciben `onError` desde su página.
+- Para guardar un formulario, pasa `renderValidation` al gestor. Solo los errores `Validation` con estado 400 o sin estado HTTP se representan como validación. `validationErrors.js` muestra los campos reconocidos y un resumen dentro del formulario para los demás; una validación atendida no genera alerta. Un estado incompatible, como 401 o 403, conserva su categoría HTTP.
+- `errorMessages.js` selecciona exclusivamente mensajes de `MESSAGES` según código o estado HTTP. No muestra directamente `message` ni `userMessage`. Los detalles de errores internos, persistencia e infraestructura se sustituyen por mensajes de su categoría; un error desconocido usa `MESSAGES.ERROR.GENERIC`.
+- `apiClient` conserva el error original en `cause` y añade un `userMessage` seguro para los consumidores existentes. También normaliza errores nulos, primitivos u objetos no modificables.
+- Concentra los `try/catch` en llamadas al servicio, entradas de eventos e inicialización de la página. Los helpers, renders e inicializadores de componentes dejan propagar los errores; no captures únicamente para volver a lanzar. Usa retornos tempranos para validación, cancelación, acciones bloqueadas y resultados fallidos.
+- En el límite que atiende un fallo interno, usa `errors.createClientError(cause)` de `infrastructure/errors.js`. Crea un `Error` con código `ClientError`, conserva la causa original y permite que el gestor muestre `MESSAGES.ERROR.GENERIC`. Los `finally` restauran el estado de envío o eliminación.
+- Los eventos posteriores a `init` tienen otra pila de ejecución: sus manejadores capturan el fallo y lo comunican a la página mediante `onError`, pasando el mismo `ClientError`. Solo la página recibe `handleError` desde `main`. Cancelaciones y acciones bloqueadas devuelven resultados normales, sin alertas.
+- Si falla la alerta compartida, el gestor puede usar la alerta nativa recibida desde `main` para mostrar el mensaje más genérico. El resultado distingue `handled` (error procesado) de `displayed` (mensaje presentado); si ambas alertas fallan, devuelve `displayed: false` sin volver a lanzar ni provocar otro intento desde `main`.
+- Las cargas de listados comprueban el formato antes de reemplazar el estado y atienden también los fallos de renderizado. Un fallo de consulta o renderizado posterior a guardar conserva el resultado de escritura correcto y devuelve `reloaded: false`.
 
 - Las lecturas simples suelen devolver `response.data`. Conserva los metadatos si hay paginación. Una respuesta 204 carece de cuerpo. Revisa el contrato antes de leer datos en altas y actualizaciones.
 - `apiClient` centraliza la URL base, el indicador global y `error.userMessage`. Reutiliza `alertUI` y `MESSAGES` para comunicar resultados. Mantén el manejo de transporte en `infrastructure/httpClient.js`.
 - Para filas dinámicas, clona el `<template>` del parcial, usa `textContent` para datos externos y limpia el contenedor antes de renderizar. Evita duplicar manejadores tras recargar la lista.
 - Confirma eliminaciones. Bloquea envíos repetidos y restaura el botón en `finally`. Ante un fallo de guardado conserva los valores del formulario. Distingue un error al guardar de un error al recargar.
+
+Las pruebas de flujo, errores, transporte y SignalR se ejecutan desde la raíz con `node --experimental-vm-modules --test "tests/JavaScript/*.test.cjs"` (Node 24). `pages.test.cjs` usa un DOM simulado construido con las vistas y parciales Razor del repositorio; comprueba carga, eventos, validación, concurrencia y fallos. `similitud.test.cjs` usa una conexión SignalR simulada. Estas pruebas no ejecutan Razor en el servidor ni sustituyen la revisión visual en navegador o la integración con la API real.
 
 ## Estilos y comprobación
 

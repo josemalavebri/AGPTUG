@@ -7,14 +7,22 @@ const buildUrl = (endpoint) => {
   return `${API_BASE_URL}${endpoint}`;
 };
 
+const normalizeError = (error) => {
+  const details = error && typeof error === "object" ? error : {};
+  return {
+    ...details,
+    cause: error,
+    userMessage: errorMessage.getErrorMessage(error),
+  };
+};
+
 const executeRequest = async (request) => {
   loader.show();
 
   try {
     return await request();
   } catch (error) {
-    error.userMessage = errorMessage.getErrorMessage(error);
-    throw error;
+    throw normalizeError(error);
   } finally {
     loader.hide();
   }

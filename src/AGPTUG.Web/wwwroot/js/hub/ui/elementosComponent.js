@@ -1,9 +1,18 @@
-export const contenedor = document.getElementById("resultadosPropuestas");
+// ======================================================
+// OBTENCIÓN Y VALIDACIÓN DEL DOM
+// ======================================================
 
-export const input = document.getElementById("txtPropuestas");
+const initDom = (root) => {
+  return {
+    app: root.querySelector('#app[data-page="similitudPage"]'),
+    contenedor: root.getElementById("resultadosPropuestas"),
+    input: root.getElementById("txtPropuestas"),
+    btnBuscar: root.getElementById("btnBuscar"),
+    btnCancelar: root.getElementById("btnCancelar"),
+    connectionStatus: root.getElementById("connectionStatus"),
+  };
+};
 
-export const btnBuscar = document.getElementById("btnBuscar");
+const validateDom = (dom) => Object.values(dom).every(Boolean);
 
-export const btnCancelar = document.getElementById("btnCancelar");
-
-export const connectionStatus = document.getElementById("connectionStatus");
+export default { initDom, validateDom };

@@ -46,14 +46,16 @@ public class RevisionesRepository : IRevisionesRepository
                     r.EstadoRevisionId == query.EstadoRevisionId.Value);
             }
 
-            var ultimasRevisiones = revisiones
+            var ultimasRevisionesIds = revisiones
                 .GroupBy(r => r.VersionPropuestaId)
                 .Select(g => g
                     .OrderByDescending(r => r.FechaRevision)
                     .ThenByDescending(r => r.Id)
+                    .Select(r => r.Id)
                     .First());
 
-            return await ultimasRevisiones
+            return await revisiones
+                .Where(r => ultimasRevisionesIds.Contains(r.Id))
                 .OrderByDescending(r => r.FechaRevision)
                 .Select(r => new RevisionResponseDto
                 {

@@ -1,13 +1,19 @@
-export let resultados = [];
+// ======================================================
+// ESTADO DE LOS RESULTADOS
+// ======================================================
 
-export const reemplazarResultados = (top100) => {
-  resultados.length = 0;
+const init = () => ({ resultados: [] });
 
-  resultados.push(...top100);
+const reemplazarResultados = (state, resultados) => {
+  state.resultados = [...resultados];
+  return true;
 };
 
-export const limpiarResultados = () => {
-  resultados.length = 0;
+const limpiarResultados = (state) => {
+  state.resultados = [];
+  return true;
 };
 
-export const obtenerResultados = () => resultados;
+const obtenerResultados = (state) => state.resultados;
+
+export default { init, reemplazarResultados, limpiarResultados, obtenerResultados };

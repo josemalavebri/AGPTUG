@@ -1,58 +1,88 @@
-import emptyStateUI from "../../../components/ui/emptyState.js";
+// ======================================================
+// IMPORTACIONES
+// ======================================================
 
-const tableBody = document.querySelector("#areasTableBody");
-const rowTemplate = document.querySelector("#areaRowTemplate");
-const countElement = document.querySelector("#areasCount");
-const emptyState = document.querySelector("#areasEmptyState");
+import { getAreaAction, initAreaRowDom } from "./areasConocimientoDom.js";
+import errors from "../../../infrastructure/errors.js";
 
-const renderAreas = (areas = []) => {
-  if (!tableBody || !rowTemplate) return;
+// ======================================================
+// VALIDACIÓN DEL DOM
+// ======================================================
 
-  tableBody.replaceChildren();
-  countElement.textContent = `${areas.length} ${
-    areas.length === 1 ? "área" : "áreas"
-  }`;
+const validateDom = (dom) => {
+  const row = dom.rowTemplate?.content.firstElementChild;
+  return Boolean(
+    dom.tableBody && dom.countElement && dom.emptyState &&
+    row?.matches("tr.area-row") &&
+    row.querySelector('[data-field="nombre"]') &&
+    row.querySelector('[data-field="id"]'),
+  );
+};
 
-  if (areas.length === 0) {
-    emptyState.replaceChildren(
-      emptyStateUI.createEmptyState({
-        icon: "bi-lightbulb",
-        title: "No se encontraron áreas",
-        description:
-          "No hay áreas de conocimiento que coincidan con la búsqueda.",
-      }),
-    );
-    emptyState.classList.remove("d-none");
-    return;
+// ======================================================
+// RENDERIZADO
+// ======================================================
+
+const createAreaRow = (context, area) => {
+  const rowDom = initAreaRowDom(context.dom.rowTemplate);
+  rowDom.row.dataset.areaId = String(area.id);
+  rowDom.nombreElement.textContent = area.nombre;
+  rowDom.idElement.textContent = `ID: ${area.id}`;
+  return rowDom.row;
+};
+
+const renderEmptyState = (context) => {
+  context.dom.emptyState.replaceChildren(context.emptyStateUI.createEmptyState({
+    icon: "bi-lightbulb",
+    title: "No se encontraron áreas",
+    description: "No hay áreas de conocimiento que coincidan con la búsqueda.",
+  }));
+};
+
+const renderAreas = (context, areas) => {
+  context.dom.tableBody.replaceChildren(...areas.map(createAreaRow.bind(null, context)));
+  context.dom.countElement.textContent = `${areas.length} ${areas.length === 1 ? "área" : "áreas"}`;
+  context.dom.emptyState.classList.toggle("d-none", areas.length > 0);
+  if (areas.length === 0) renderEmptyState(context);
+};
+
+// ======================================================
+// EVENTOS
+// ======================================================
+
+const handleAreaAction = async (context, event) => {
+  try {
+    const selected = getAreaAction(context.dom.tableBody, event);
+    if (!selected) return { success: false, reason: "invalid" };
+    if (selected.action === "edit") return await context.actions.onEdit(selected.id);
+    if (selected.action === "delete") return await context.actions.onDelete(selected.id);
+    return { success: false, reason: "invalid" };
+  } catch (error) {
+    return context.onError(errors.createClientError(error));
   }
-
-  emptyState.classList.add("d-none");
-  areas.forEach((area) => {
-    const row = rowTemplate.content.firstElementChild.cloneNode(true);
-    row.dataset.areaId = area.id;
-    row.querySelector('[data-field="nombre"]').textContent = area.nombre;
-    row.querySelector('[data-field="id"]').textContent = `ID: ${area.id}`;
-    tableBody.appendChild(row);
-  });
 };
 
-const initEvents = ({ onEdit, onDelete }) => {
-  tableBody?.addEventListener("click", async (event) => {
-    const button = event.target.closest("[data-action]");
-    if (!button || !tableBody.contains(button)) return;
-
-    const id = Number(button.closest(".area-row")?.dataset.areaId);
-    if (!id) return;
-
-    if (button.dataset.action === "edit") {
-      await onEdit?.(id);
-    } else if (button.dataset.action === "delete") {
-      await onDelete?.(id);
-    }
-  });
+const initEvent = (context) => {
+  context.dom.tableBody.addEventListener("click", handleAreaAction.bind(null, context));
+  return true;
 };
 
-export default {
-  renderAreas,
-  initEvents,
+// ======================================================
+// INICIALIZACIÓN DEL COMPONENTE
+// ======================================================
+
+const createContext = (dom, emptyStateUI, actions, onError) => {
+  return { dom, emptyStateUI, actions, onError };
 };
+
+const init = (dom, emptyStateUI, actions, onError) => {
+  if (!validateDom(dom)) return null;
+  if (typeof onError !== "function") return null;
+
+  const context = createContext(dom, emptyStateUI, actions, onError);
+  if (!initEvent(context)) return null;
+
+  return context;
+};
+
+export default { init, renderAreas };

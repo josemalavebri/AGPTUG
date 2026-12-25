@@ -1,56 +1,148 @@
-import pilotoService from "../../../services/gestionAcademica/pilotoService.js";
-import alertUI from "../../../components/ui/alert.js";
+// ======================================================
+// IMPORTACIONES
+// ======================================================
 
 import pilotoFilter from "./pilotosFilterComponent.js";
 import pilotoList from "./pilotosListComponent.js";
 import pilotoDetail from "./pilotoDetailComponent.js";
-
+import pilotoService from "../../../services/gestionAcademica/pilotoService.js";
+import alertUI from "../../../components/ui/alert.js";
 import { MESSAGES } from "../../../constants/messages.js";
+import pageDom from "./pilotosDom.js";
+import errors from "../../../infrastructure/errors.js";
+// ======================================================
+// DEPENDENCIAS Y ESTADO
+// ======================================================
 
-let pilotos = [];
-
-const renderPilotos = () => {
-  const filteredPilotos = pilotoFilter.filterPilotos(pilotos);
-
-  pilotoList.renderPilotos(filteredPilotos);
+const getDependencies = (options) => {
+  const browser = options.browser ?? globalThis.window;
+  return {
+    root: options.root ?? browser?.document,
+    browser,
+    bootstrap: options.bootstrap ?? browser?.bootstrap,
+    handleError: options.handleError,
+    pilotoService: options.pilotoService ?? pilotoService,
+    alertUI: options.alertUI ?? alertUI,
+    MESSAGES: options.MESSAGES ?? MESSAGES
+  };
 };
 
-const loadPilotos = async () => {
-  pilotos = await pilotoService.getAll();
-
-  renderPilotos();
+const createContext = (dom, dependencies, onError) => {
+  return { dom, dependencies, onError, state: {}, components: {} };
 };
 
-const handleDetail = async (id) => {
+const initializeState = (context) => {
+  context.state.pilotos = [];
+  return true;
+};
+// ======================================================
+// VALIDACIÓN DEL DOM
+// ======================================================
+
+const validateDom = (dom) => {
+  return Boolean(dom && dom.appRoot) &&
+    pilotoFilter.validateDom(dom.components.pilotoFilter) &&
+    pilotoList.validateDom(dom.components.pilotoList) &&
+    pilotoDetail.validateDom(dom.components.pilotoDetail);
+};
+// ======================================================
+// RENDERIZADO
+// ======================================================
+
+const renderPilotos = (context) => {
+  const filteredPilotos = pilotoFilter.filterPilotos(context.components.pilotoFilter, context.state.pilotos);
+  pilotoList.renderPilotos(context.components.pilotoList, filteredPilotos);
+};
+// ======================================================
+// ACCIONES Y MANEJADORES
+// ======================================================
+
+const handleModuleError = (context, error, options = {}) => {
+  return context.dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error), options);
+};
+
+const loadPilotos = async (context) => {
+  const pilotos = await context.dependencies.pilotoService.getAll();
+  if (!Array.isArray(pilotos))
+    throw errors.createClientError(new Error("La respuesta del listado no es válida."));
+  context.state.pilotos = pilotos;
+  renderPilotos(context);
+  return { success: true };
+};
+
+const handleDetail = async (context, id) => {
   try {
-    const piloto = await pilotoService.getDetail(id);
-    pilotoDetail.open(piloto);
-  } catch (error) {
-    console.error(error);
-    await alertUI.error("No fue posible cargar el detalle del piloto.");
+    const piloto = await context.dependencies.pilotoService.getDetail(id);
+    pilotoDetail.open(context.components.pilotoDetail, piloto);
   }
+  catch (error) {
+    return context.onError(error);
+  }
+  return { success: true };
 };
+// ======================================================
+// REGISTRO DE EVENTOS
+// ======================================================
 
-const initEvents = () => {
-  pilotoFilter.initEvents(renderPilotos);
-
-  pilotoList.initEvents({
-    onDetail: handleDetail,
+const initEvents = (context) => {
+  pilotoFilter.initEvents(context.components.pilotoFilter, renderPilotos.bind(null, context));
+  pilotoList.initEvent(context.components.pilotoList, {
+    onDetail: handleDetail.bind(null, context)
   });
-
-  pilotoDetail.initializeModal();
+  pilotoDetail.initializeModal(context.components.pilotoDetail);
+  return true;
 };
+// ======================================================
+// INICIALIZACIÓN DE COMPONENTES
+// ======================================================
 
-const init = async () => {
+const initComponents = (context) => {
+  context.components.pilotoFilter = pilotoFilter.init(context.dom.components.pilotoFilter, context.dependencies, context.onError);
+  if (!context.components.pilotoFilter)
+    return false;
+  context.components.pilotoList = pilotoList.init(context.dom.components.pilotoList, context.dependencies, context.onError);
+  if (!context.components.pilotoList)
+    return false;
+  context.components.pilotoDetail = pilotoDetail.init(context.dom.components.pilotoDetail, context.dependencies, context.onError);
+  if (!context.components.pilotoDetail)
+    return false;
+  return true;
+};
+// ======================================================
+// PREPARACIÓN DEL MÓDULO
+// ======================================================
+
+const initializePage = async (context) => {
+  initEvents(context);
+  return await loadPilotos(context);
+};
+// ======================================================
+// INICIALIZACIÓN DEL MÓDULO
+// ======================================================
+
+const init = async (options = {}) => {
+  const dependencies = getDependencies(options);
+  if (typeof dependencies.handleError !== "function")
+    return { success: false, reason: "dependency" };
   try {
-    initEvents();
-    await loadPilotos();
-  } catch (error) {
-    console.error(error);
-    await alertUI.error("No fue posible cargar los pilotos.");
+    const dom = pageDom.initPilotosPageDom(dependencies.root);
+    if (!validateDom(dom))
+      return { success: false, reason: "dom" };
+    const context = createContext(dom, dependencies, dependencies.handleError);
+    context.onError = handleModuleError.bind(null, context);
+    initializeState(context);
+    if (!initComponents(context))
+      return { success: false, reason: "dom" };
+    const result = await initializePage(context);
+    if (result === false || result === null)
+      return { success: false, reason: "initialization" };
+    else if (result?.success === false)
+      return result;
+    return { success: true };
+  }
+  catch (error) {
+    return dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error));
   }
 };
 
-export default {
-  init,
-};
+export default { init };

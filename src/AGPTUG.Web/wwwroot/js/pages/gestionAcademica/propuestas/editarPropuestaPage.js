@@ -1,152 +1,201 @@
+// ======================================================
+// IMPORTACIONES
+// ======================================================
+
+import propuestaFormComponent from "./propuestaFormComponent.js";
 import estudianteService from "../../../services/gestionAcademica/estudianteService.js";
 import propuestaService from "../../../services/gestionAcademica/propuestaService.js";
 import sublineasService from "../../../services/gestionInvestigacion/sublineasInvestigacionService.js";
-
-import { createPropuestaFormComponent } from "./propuestaFormComponent.js";
-
+import pilotoService from "../../../services/gestionAcademica/pilotoService.js";
+import showValidationErrors from "../../../components/ui/validationErrors.js";
 import alertUI from "../../../components/ui/alert.js";
 import { MESSAGES } from "../../../constants/messages.js";
+import pageDom from "./propuestasDom.js";
+import errors from "../../../infrastructure/errors.js";
+// ======================================================
+// DEPENDENCIAS Y ESTADO
+// ======================================================
 
-const propuestaForm = createPropuestaFormComponent({ mode: "edit" });
+const getDependencies = (options) => {
+  const browser = options.browser ?? globalThis.window;
+  return {
+    root: options.root ?? browser?.document,
+    browser,
+    bootstrap: options.bootstrap ?? browser?.bootstrap,
+    handleError: options.handleError,
+    estudianteService: options.estudianteService ?? estudianteService,
+    propuestaService: options.propuestaService ?? propuestaService,
+    sublineasService: options.sublineasService ?? sublineasService,
+    pilotoService: options.pilotoService ?? pilotoService,
+    showValidationErrors: options.showValidationErrors ?? showValidationErrors,
+    alertUI: options.alertUI ?? alertUI,
+    MESSAGES: options.MESSAGES ?? MESSAGES
+  };
+};
 
-const app = document.querySelector("#app");
+const createContext = (dom, dependencies, onError) => {
+  return { dom, dependencies, onError, state: { pendingSubmissions: new Set() }, components: {} };
+};
 
-const propuestaId = Number(app?.dataset.propuestaId);
+const initializeState = (context) => {
+  context.state.propuestaId = Number(context.dom.app?.dataset.propuestaId);
+  context.state.propuestaActual = null;
+  return true;
+};
+// ======================================================
+// VALIDACIÓN DEL DOM
+// ======================================================
 
-let propuestaActual = null;
+const validateDom = (dom) => {
+  return Boolean(dom && dom.app && dom.appRoot) &&
+    propuestaFormComponent.validateDom(dom.components.propuestaFormComponent);
+};
+// ======================================================
+// HELPERS INTERNOS
+// ======================================================
 
-function getData(response) {
+const getData = (context, response) => {
   return response?.data ?? response;
-}
+};
 
-async function loadEstudiantes() {
-  const response = await estudianteService.getAll();
+const populateForm = (context, propuesta) => {
+  propuestaFormComponent.setData(context.components.propuestaForm, propuesta);
+  return true;
+};
+// ======================================================
+// ACCIONES Y MANEJADORES
+// ======================================================
 
+const handleModuleError = (context, error, options = {}) => {
+  return context.dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error), options);
+};
+
+const loadEstudiantes = async (context) => {
+  const response = await context.dependencies.estudianteService.getAll();
   const estudiantes = Array.isArray(response)
     ? response
     : (response?.data ?? []);
+  propuestaFormComponent.setStudents(context.components.propuestaForm, estudiantes.filter((estudiante) => estudiante.activo === true));
+  return { success: true };
+};
 
-  propuestaForm.setStudents(
-    estudiantes.filter((estudiante) => estudiante.activo === true),
-  );
-}
+const loadSublineas = async (context) => {
+  const sublineas = await context.dependencies.sublineasService.getAll();
+  propuestaFormComponent.setSublineas(context.components.propuestaForm, sublineas);
+  return { success: true };
+};
 
-async function loadSublineas() {
-  const sublineas = await sublineasService.getAll();
-  propuestaForm.setSublineas(sublineas);
-}
-
-function populateForm(propuesta) {
-  // Esta asignación presupone que el GET devuelve estos campos
-  // en el nivel principal de la propuesta.
-  const form = propuestaForm.form;
-
-  const setValue = (selector, value) => {
-    const element = form.querySelector(selector);
-    if (element) element.value = value ?? "";
-  };
-
-  const setChecked = (selector, value) => {
-    const element = form.querySelector(selector);
-    if (element) element.checked = Boolean(value);
-  };
-
-  const participantes = propuesta.participantes ?? [];
-
-  setValue(
-    "#estudiante1",
-    participantes[0]?.estudianteId ?? participantes[0]?.id,
-  );
-  setValue(
-    "#estudiante2",
-    participantes[1]?.estudianteId ?? participantes[1]?.id,
-  );
-
-  setValue("#sublineaInvestigacion", propuesta.sublineaInvestigacionId);
-
-  setValue("#propuestaTitulo", propuesta.titulo);
-  setValue("#objetivoGeneral", propuesta.objetivoGeneral);
-  setValue("#objetivosEspecificos", propuesta.objetivosEspecificos);
-  setValue("#alcance", propuesta.alcance);
-
-  setChecked("#tieneDocenteAuspiciante", propuesta.tieneDocenteAuspiciante);
-
-  setValue("#docenteAuspicia", propuesta.docenteAuspicia);
-
-  setChecked("#esProyectoFci", propuesta.esProyectoFci);
-  setValue("#nombreFci", propuesta.nombreFci);
-
-  setChecked("#esPiloto", propuesta.esPiloto);
-  setValue("#pilotoAnterior", propuesta.pilotoId);
-
-  form.dispatchEvent(new Event("change", { bubbles: true }));
-}
-
-async function loadPropuesta() {
-  const response = await propuestaService.getById(propuestaId);
-
-  propuestaActual = getData(response);
-
-  if (!propuestaActual) {
+const loadPropuesta = async (context) => {
+  const response = await context.dependencies.propuestaService.getById(context.state.propuestaId);
+  context.state.propuestaActual = getData(context, response);
+  if (!context.state.propuestaActual) {
     throw new Error("No se encontró la propuesta solicitada.");
   }
+  populateForm(context, context.state.propuestaActual);
+  return { success: true };
+};
 
-  populateForm(propuestaActual);
-}
-
-async function handleSubmit() {
-  if (!propuestaForm.validate()) return;
-
-  const request = propuestaForm.getFormData();
-
-  propuestaForm.setSubmitting(true);
-
+const handleSubmit = async (context) => {
+  if (!propuestaFormComponent.validate(context.components.propuestaForm))
+    return false;
+  const request = propuestaFormComponent.getFormData(context.components.propuestaForm);
+  propuestaFormComponent.setSubmitting(context.components.propuestaForm, true);
   try {
-    await propuestaService.update(propuestaId, request);
-
-    alertUI.success("Propuesta actualizada correctamente.");
-
-    window.location.href = "/Propuesta";
-  } catch (error) {
-    console.error("Error al actualizar la propuesta:", error);
-
-    if (!propuestaForm.showServerErrors(error)) {
-      await alertUI.error(error.userMessage ?? MESSAGES.ERROR.UPDATE);
-    }
-  } finally {
-    propuestaForm.setSubmitting(false);
+    await context.dependencies.propuestaService.update(context.state.propuestaId, request);
+    context.dependencies.alertUI.success("Propuesta actualizada correctamente.");
+    context.dependencies.browser.location.href = "/Propuesta";
   }
-}
+  catch (error) {
+    return context.onError(error, { renderValidation: () => propuestaFormComponent.showServerErrors(context.components.propuestaForm, error) });
+  }
+  finally {
+    propuestaFormComponent.setSubmitting(context.components.propuestaForm, false);
+  }
+  return { success: true };
+};
 
-function initEvents() {
-  propuestaForm.form.addEventListener("submit", async (event) => {
+const handleFormSubmit = async (context, event) => {
+  if (context.state.pendingSubmissions.has("handleFormSubmit")) {
     event.preventDefault();
-
-    await handleSubmit();
-  });
-}
-
-async function init() {
-  if (!propuestaForm) return;
-
-  if (!Number.isInteger(propuestaId) || propuestaId <= 0) {
-    await alertUI.error("El identificador de la propuesta no es válido.");
-    return;
+    return { success: false, reason: "busy" };
   }
-
+  context.state.pendingSubmissions.add("handleFormSubmit");
   try {
-    initEvents();
-
-    await loadSublineas();
-
-    await loadEstudiantes();
-
-    await loadPropuesta();
-  } catch (error) {
-    console.error("Error al inicializar la edición:", error);
-
-    await alertUI.error(error.userMessage ?? MESSAGES.ERROR.LOAD);
+    event.preventDefault();
+    return await handleSubmit(context);
   }
-}
+  catch (error) {
+    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+  }
+  finally {
+    context.state.pendingSubmissions.delete("handleFormSubmit");
+  }
+};
+// ======================================================
+// REGISTRO DE EVENTOS
+// ======================================================
+
+const initEvent = (context) => {
+  initFormSubmitEvent(context);
+  return true;
+};
+
+const initFormSubmitEvent = (context) => {
+  context.components.propuestaForm.dom.form.addEventListener("submit", handleFormSubmit.bind(null, context));
+  return true;
+};
+// ======================================================
+// INICIALIZACIÓN DE COMPONENTES
+// ======================================================
+
+const initComponents = (context) => {
+  context.components.propuestaForm = propuestaFormComponent.init(context.dom.components.propuestaFormComponent, context.dependencies, context.onError);
+  if (!context.components.propuestaForm)
+    return false;
+  return true;
+};
+// ======================================================
+// PREPARACIÓN DEL MÓDULO
+// ======================================================
+
+const initializePage = async (context) => {
+  if (!context.components.propuestaForm)
+    return false;
+  if (!Number.isInteger(context.state.propuestaId) || context.state.propuestaId <= 0) {
+    return context.onError(errors.createClientError(new Error("No se pudo completar la operación.")));
+  }
+  initEvent(context);
+  await loadSublineas(context);
+  await loadEstudiantes(context);
+  return await loadPropuesta(context);
+};
+// ======================================================
+// INICIALIZACIÓN DEL MÓDULO
+// ======================================================
+
+const init = async (options = {}) => {
+  const dependencies = getDependencies(options);
+  if (typeof dependencies.handleError !== "function")
+    return { success: false, reason: "dependency" };
+  try {
+    const dom = pageDom.initEditarPropuestaPageDom(dependencies.root);
+    if (!validateDom(dom))
+      return { success: false, reason: "dom" };
+    const context = createContext(dom, dependencies, dependencies.handleError);
+    context.onError = handleModuleError.bind(null, context);
+    initializeState(context);
+    if (!initComponents(context))
+      return { success: false, reason: "dom" };
+    const result = await initializePage(context);
+    if (result === false || result === null)
+      return { success: false, reason: "initialization" };
+    else if (result?.success === false)
+      return result;
+    return { success: true };
+  }
+  catch (error) {
+    return dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error));
+  }
+};
 
 export default { init };

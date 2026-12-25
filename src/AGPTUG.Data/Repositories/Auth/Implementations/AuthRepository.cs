@@ -1,4 +1,4 @@
-namespace AGPTUG.Data.Repositories.GestionUsuarios.Implementations;
+namespace AGPTUG.Data.Repositories.Auth.Implementations;
 
 public class AuthRepository : IAuthRepository
 {
@@ -22,9 +22,9 @@ public class AuthRepository : IAuthRepository
     {
         return await _persistenceService.ExecuteAsync(async () =>
         {
+            // Persona solo interviene en el filtro; sus datos académicos no son necesarios para autenticar.
             var usuario = await _context.Usuarios
                 .AsNoTracking()
-                .Include(u => u.Persona)
                 .FirstOrDefaultAsync(u =>
                     u.Activo &&
                     u.Persona.Activo &&

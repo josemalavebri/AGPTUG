@@ -10,4 +10,8 @@
     <Project Path="src/AGPTUG.Shared/AGPTUG.Shared.csproj" />
     <Project Path="src/AGPTUG.Web/AGPTUG.Web.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AGPTUG.Tests/AGPTUG.Tests.csproj" />
+    <Project Path="tests/AGPTUG.Tests.Integration/AGPTUG.Tests.Integration.csproj" />
+  </Folder>
 </Solution> 

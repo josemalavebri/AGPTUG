@@ -1,0 +1,64 @@
+using AGPTUG.Models.GestionInvestigacion.AreasConocimiento.Request;
+using AGPTUG.Web.Infrastructure.Validations.GestionInvestigacion.AreasConocimiento;
+
+namespace AGPTUG.Tests.Unit.Web.Validations.GestionInvestigacion.AreasConocimiento;
+
+public sealed class AreaConocimientoCreateRequestValidatorTests
+{
+    private static AreaConocimientoCreateRequestDto CrearSolicitudValida() => new()
+    {
+        Nombre = "Texto válido",
+    };
+
+    [Fact]
+    public void Validate_SolicitudValida_SinErrores()
+    {
+        var result = new AreaConocimientoCreateRequestValidator().Validate(CrearSolicitudValida());
+        Assert.True(result.IsValid, string.Join("; ", result.Errors));
+    }
+
+    [Fact]
+    public void Validate_NombreNulo_ErrorDeCampo()
+    {
+        var request = CrearSolicitudValida();
+        request.Nombre = null!;
+        var result = new AreaConocimientoCreateRequestValidator().Validate(request);
+        Assert.Contains(result.Errors, error => error.PropertyName == "Nombre" || error.PropertyName.StartsWith("Nombre[", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Validate_NombreVacio_ErrorDeCampo()
+    {
+        var request = CrearSolicitudValida();
+        request.Nombre = "";
+        var result = new AreaConocimientoCreateRequestValidator().Validate(request);
+        Assert.Contains(result.Errors, error => error.PropertyName == "Nombre" || error.PropertyName.StartsWith("Nombre[", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Validate_NombreEspacios_ErrorDeCampo()
+    {
+        var request = CrearSolicitudValida();
+        request.Nombre = "   ";
+        var result = new AreaConocimientoCreateRequestValidator().Validate(request);
+        Assert.Contains(result.Errors, error => error.PropertyName == "Nombre" || error.PropertyName.StartsWith("Nombre[", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Validate_NombreLimite_SinErrores()
+    {
+        var request = CrearSolicitudValida();
+        request.Nombre = new string('a', 150);
+        var result = new AreaConocimientoCreateRequestValidator().Validate(request);
+        Assert.True(result.IsValid, string.Join("; ", result.Errors));
+    }
+
+    [Fact]
+    public void Validate_NombreExcedeLimite_ErrorDeCampo()
+    {
+        var request = CrearSolicitudValida();
+        request.Nombre = new string('a', 151);
+        var result = new AreaConocimientoCreateRequestValidator().Validate(request);
+        Assert.Contains(result.Errors, error => error.PropertyName == "Nombre" || error.PropertyName.StartsWith("Nombre[", StringComparison.Ordinal));
+    }
+}

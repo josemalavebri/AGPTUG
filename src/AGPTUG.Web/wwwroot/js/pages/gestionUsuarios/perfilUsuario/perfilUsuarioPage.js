@@ -1,221 +1,266 @@
-import perfilUsuarioService from "../../../services/gestionUsuarios/perfilUsuarioService.js";
+// ======================================================
+// IMPORTACIONES
+// ======================================================
 
+import perfilUsuarioService from "../../../services/gestionUsuarios/perfilUsuarioService.js";
 import alertUI from "../../../components/ui/alert.js";
 import showValidationErrors from "../../../components/ui/validationErrors.js";
 import { MESSAGES } from "../../../constants/messages.js";
+import pageDom from "./perfilUsuarioDom.js";
+import errors from "../../../infrastructure/errors.js";
+// ======================================================
+// DEPENDENCIAS Y ESTADO
+// ======================================================
 
-let perfilUsuario = null;
-
-const elements = {
-  formPerfil: document.getElementById("formPerfilUsuario"),
-  formContrasena: document.getElementById("formCambiarContrasena"),
-
-  cedula: document.getElementById("cedula"),
-  nombres: document.getElementById("nombres"),
-  apellidos: document.getElementById("apellidos"),
-  correo: document.getElementById("correo"),
-  telefono: document.getElementById("telefono"),
-
-  tituloTercerNivel: document.getElementById("tituloTercerNivel"),
-  tituloCuartoNivel: document.getElementById("tituloCuartoNivel"),
-  tipoTrabajoTitulacionId: document.getElementById("tipoTrabajoTitulacionId"),
-  areasConocimientoIds: document.getElementById("areasConocimientoIds"),
-
-  contrasenaActual: document.getElementById("contrasenaActual"),
-  nuevaContrasena: document.getElementById("nuevaContrasena"),
-  confirmarContrasena: document.getElementById("confirmarContrasena"),
+const getDependencies = (options) => {
+  const browser = options.browser ?? globalThis.window;
+  return {
+    root: options.root ?? browser?.document,
+    browser,
+    bootstrap: options.bootstrap ?? browser?.bootstrap,
+    handleError: options.handleError,
+    perfilUsuarioService: options.perfilUsuarioService ?? perfilUsuarioService,
+    alertUI: options.alertUI ?? alertUI,
+    showValidationErrors: options.showValidationErrors ?? showValidationErrors,
+    MESSAGES: options.MESSAGES ?? MESSAGES
+  };
 };
 
-const getResponseData = (response) => {
+const createContext = (dom, dependencies, onError) => {
+  return { dom, dependencies, onError, state: { pendingSubmissions: new Set() }, components: {} };
+};
+
+const initializeState = (context) => {
+  context.state.perfilUsuario = null;
+  return true;
+};
+// ======================================================
+// VALIDACIÓN DEL DOM
+// ======================================================
+
+const validateDom = (dom) => {
+  return Boolean(dom && (dom.elements && Object.values(dom.elements).every(Boolean)) && dom.appRoot);
+};
+// ======================================================
+// HELPERS INTERNOS
+// ======================================================
+
+const getResponseData = (context, response) => {
   return response?.data ?? response;
 };
 
-// ==========================================
-// CARGA DE INFORMACIÓN
-// ==========================================
-
-const loadProfile = async () => {
-  const response = await perfilUsuarioService.getProfile();
-
-  perfilUsuario = getResponseData(response);
-
-  if (!perfilUsuario) {
-    throw new Error("No se pudo obtener la información del perfil.");
-  }
-
-  renderProfile();
+const getProfileRequest = (context) => {
+  return {
+    cedula: context.dom.elements.cedula.value.trim(),
+    nombres: context.dom.elements.nombres.value.trim(),
+    apellidos: context.dom.elements.apellidos.value.trim(),
+    correo: context.dom.elements.correo.value.trim(),
+    telefono: context.dom.elements.telefono.value.trim(),
+    tituloTercerNivel: context.dom.elements.tituloTercerNivel.value.trim(),
+    tituloCuartoNivel: context.dom.elements.tituloCuartoNivel.value.trim() || null,
+    tipoTrabajoTitulacionId: Number(context.dom.elements.tipoTrabajoTitulacionId.value),
+    areasConocimientoIds: Array.from(context.dom.elements.areasConocimientoIds.selectedOptions).map((option) => Number(option.value))
+  };
 };
 
-// ==========================================
+const getPasswordRequest = (context) => {
+  return {
+    contrasenaActual: context.dom.elements.contrasenaActual.value,
+    nuevaContrasena: context.dom.elements.nuevaContrasena.value,
+    confirmarContrasena: context.dom.elements.confirmarContrasena.value
+  };
+};
+// ======================================================
 // RENDERIZADO
-// ==========================================
+// ======================================================
 
-const renderProfile = () => {
-  elements.cedula.value = perfilUsuario.cedula ?? "";
-  elements.nombres.value = perfilUsuario.nombres ?? "";
-  elements.apellidos.value = perfilUsuario.apellidos ?? "";
-  elements.correo.value = perfilUsuario.correo ?? "";
-  elements.telefono.value = perfilUsuario.telefono ?? "";
-
-  elements.tituloTercerNivel.value = perfilUsuario.tituloTercerNivel ?? "";
-
-  elements.tituloCuartoNivel.value = perfilUsuario.tituloCuartoNivel ?? "";
-
-  renderTiposTrabajo();
-  renderAreasConocimiento();
+const renderProfile = (context) => {
+  context.dom.elements.cedula.value = context.state.perfilUsuario.cedula ?? "";
+  context.dom.elements.nombres.value = context.state.perfilUsuario.nombres ?? "";
+  context.dom.elements.apellidos.value = context.state.perfilUsuario.apellidos ?? "";
+  context.dom.elements.correo.value = context.state.perfilUsuario.correo ?? "";
+  context.dom.elements.telefono.value = context.state.perfilUsuario.telefono ?? "";
+  context.dom.elements.tituloTercerNivel.value = context.state.perfilUsuario.tituloTercerNivel ?? "";
+  context.dom.elements.tituloCuartoNivel.value = context.state.perfilUsuario.tituloCuartoNivel ?? "";
+  renderTiposTrabajo(context);
+  renderAreasConocimiento(context);
 };
 
-const renderTiposTrabajo = () => {
-  const tipos = perfilUsuario.tiposTrabajosTitulacion ?? [];
-
-  elements.tipoTrabajoTitulacionId.innerHTML =
-    '<option value="">Seleccione un tipo</option>';
-
+const renderTiposTrabajo = (context) => {
+  const tipos = context.state.perfilUsuario.tiposTrabajosTitulacion ?? [];
+  context.dom.elements.tipoTrabajoTitulacionId.innerHTML = "<option value=\"\">Seleccione un tipo</option>";
   tipos.forEach((tipo) => {
-    const option = document.createElement("option");
-
+    const option = context.dependencies.root.createElement("option");
     option.value = tipo.id;
     option.textContent = tipo.nombre;
-
-    elements.tipoTrabajoTitulacionId.appendChild(option);
+    context.dom.elements.tipoTrabajoTitulacionId.appendChild(option);
   });
-
-  elements.tipoTrabajoTitulacionId.value =
-    perfilUsuario.tipoTrabajoTitulacionId ?? "";
+  context.dom.elements.tipoTrabajoTitulacionId.value = context.state.perfilUsuario.tipoTrabajoTitulacionId ?? "";
 };
 
-const renderAreasConocimiento = () => {
-  const areas = perfilUsuario.areasConocimientoDisponibles ?? [];
-  const areasSeleccionadas = perfilUsuario.areasConocimientoIds ?? [];
-
-  elements.areasConocimientoIds.innerHTML = "";
-
+const renderAreasConocimiento = (context) => {
+  const areas = context.state.perfilUsuario.areasConocimientoDisponibles ?? [];
+  const areasSeleccionadas = context.state.perfilUsuario.areasConocimientoIds ?? [];
+  context.dom.elements.areasConocimientoIds.innerHTML = "";
   areas.forEach((area) => {
-    const option = document.createElement("option");
-
+    const option = context.dependencies.root.createElement("option");
     option.value = area.id;
     option.textContent = area.nombre;
     option.selected = areasSeleccionadas.includes(area.id);
-
-    elements.areasConocimientoIds.appendChild(option);
+    context.dom.elements.areasConocimientoIds.appendChild(option);
   });
 };
+// ======================================================
+// ACCIONES Y MANEJADORES
+// ======================================================
 
-// ==========================================
-// OBTENER INFORMACIÓN DE FORMULARIOS
-// ==========================================
-
-const getProfileRequest = () => {
-  return {
-    cedula: elements.cedula.value.trim(),
-    nombres: elements.nombres.value.trim(),
-    apellidos: elements.apellidos.value.trim(),
-    correo: elements.correo.value.trim(),
-    telefono: elements.telefono.value.trim(),
-
-    tituloTercerNivel: elements.tituloTercerNivel.value.trim(),
-    tituloCuartoNivel: elements.tituloCuartoNivel.value.trim() || null,
-
-    tipoTrabajoTitulacionId: Number(elements.tipoTrabajoTitulacionId.value),
-
-    areasConocimientoIds: Array.from(
-      elements.areasConocimientoIds.selectedOptions,
-    ).map((option) => Number(option.value)),
-  };
+const handleModuleError = (context, error, options = {}) => {
+  return context.dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error), options);
 };
 
-const getPasswordRequest = () => {
-  return {
-    contrasenaActual: elements.contrasenaActual.value,
-    nuevaContrasena: elements.nuevaContrasena.value,
-    confirmarContrasena: elements.confirmarContrasena.value,
-  };
-};
-
-// ==========================================
-// GUARDAR PERFIL
-// ==========================================
-
-const handleUpdateProfile = async (event) => {
-  event.preventDefault();
-
-  if (!elements.formPerfil.checkValidity()) {
-    elements.formPerfil.reportValidity();
-    return;
-  }
-
+const loadProfile = async (context) => {
   try {
-    const request = getProfileRequest();
-
-    await perfilUsuarioService.updateProfile(request);
-
-    await alertUI.success("Perfil actualizado correctamente.");
-
-    await loadProfile();
-  } catch (error) {
-    if (!showValidationErrors(elements.formPerfil, error, elements)) {
-      await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
+    const response = await context.dependencies.perfilUsuarioService.getProfile();
+    context.state.perfilUsuario = getResponseData(context, response);
+    if (!context.state.perfilUsuario) {
+      throw new Error("No se pudo obtener la información del perfil.");
     }
+    renderProfile(context);
+    return { success: true };
+  }
+  catch (error) {
+    return context.onError(error);
   }
 };
 
-// ==========================================
-// CAMBIAR CONTRASEÑA
-// ==========================================
-
-const handleUpdatePassword = async (event) => {
+const handleUpdateProfile = async (context, event) => {
+  let reloaded = true;
   event.preventDefault();
-
-  if (!elements.formContrasena.checkValidity()) {
-    elements.formContrasena.reportValidity();
-    return;
+  if (!context.dom.elements.formPerfil.checkValidity()) {
+    context.dom.elements.formPerfil.reportValidity();
+    return false;
   }
+  try {
+    const request = getProfileRequest(context);
+    await context.dependencies.perfilUsuarioService.updateProfile(request);
+    await context.dependencies.alertUI.success("Perfil actualizado correctamente.");
+    reloaded = (await loadProfile(context))?.success !== false;
+  }
+  catch (error) {
+    return context.onError(error, { renderValidation: () => context.dependencies.showValidationErrors(context.dom.elements.formPerfil, error, context.dom.elements) });
+  }
+  return { success: true, reloaded };
+};
 
-  const request = getPasswordRequest();
-
+const handleUpdatePassword = async (context, event) => {
+  event.preventDefault();
+  context.dom.elements.confirmarContrasena.setCustomValidity("");
+  if (!context.dom.elements.formContrasena.checkValidity()) {
+    context.dom.elements.formContrasena.reportValidity();
+    return false;
+  }
+  const request = getPasswordRequest(context);
   if (request.nuevaContrasena !== request.confirmarContrasena) {
-    await alertUI.error("La nueva contraseña y su confirmación no coinciden.");
-
-    return;
+    context.dom.elements.confirmarContrasena.setCustomValidity("Las contraseñas no coinciden.");
+    context.dom.elements.confirmarContrasena.reportValidity();
+    return { success: false, reason: "invalid" };
   }
-
   try {
-    await perfilUsuarioService.updatePassword(request);
-
-    await alertUI.success("Contraseña actualizada correctamente.");
-
-    elements.formContrasena.reset();
-  } catch (error) {
-    if (!showValidationErrors(elements.formContrasena, error, elements)) {
-      await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
-    }
+    await context.dependencies.perfilUsuarioService.updatePassword(request);
+    await context.dependencies.alertUI.success("Contraseña actualizada correctamente.");
+    context.dom.elements.formContrasena.reset();
   }
+  catch (error) {
+    return context.onError(error, { renderValidation: () => context.dependencies.showValidationErrors(context.dom.elements.formContrasena, error, context.dom.elements) });
+  }
+  return { success: true };
 };
 
-// ==========================================
-// EVENTOS
-// ==========================================
-
-const initEvents = () => {
-  elements.formPerfil.addEventListener("submit", handleUpdateProfile);
-
-  elements.formContrasena.addEventListener("submit", handleUpdatePassword);
-};
-
-// ==========================================
-// INICIALIZACIÓN
-// ==========================================
-
-const init = async () => {
+const handleFormPerfilSubmit = async (context, ...args) => {
+  if (context.state.pendingSubmissions.has("handleFormPerfilSubmit")) {
+    args[0].preventDefault();
+    return { success: false, reason: "busy" };
+  }
+  context.state.pendingSubmissions.add("handleFormPerfilSubmit");
   try {
-    initEvents();
-
-    await loadProfile();
-  } catch (error) {
-    await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
+    return await handleUpdateProfile(context, ...args);
+  }
+  catch (error) {
+    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+  }
+  finally {
+    context.state.pendingSubmissions.delete("handleFormPerfilSubmit");
   }
 };
 
-export default {
-  init,
+const handleFormContrasenaSubmit = async (context, ...args) => {
+  if (context.state.pendingSubmissions.has("handleFormContrasenaSubmit")) {
+    args[0].preventDefault();
+    return { success: false, reason: "busy" };
+  }
+  context.state.pendingSubmissions.add("handleFormContrasenaSubmit");
+  try {
+    return await handleUpdatePassword(context, ...args);
+  }
+  catch (error) {
+    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+  }
+  finally {
+    context.state.pendingSubmissions.delete("handleFormContrasenaSubmit");
+  }
 };
+// ======================================================
+// REGISTRO DE EVENTOS
+// ======================================================
+
+const initEvents = (context) => {
+  initFormPerfilSubmitEvent(context);
+  initFormContrasenaSubmitEvent(context);
+  return true;
+};
+
+const initFormPerfilSubmitEvent = (context) => {
+  context.dom.elements.formPerfil.addEventListener("submit", handleFormPerfilSubmit.bind(null, context));
+  return true;
+};
+
+const initFormContrasenaSubmitEvent = (context) => {
+  context.dom.elements.formContrasena.addEventListener("submit", handleFormContrasenaSubmit.bind(null, context));
+  return true;
+};
+// ======================================================
+// PREPARACIÓN DEL MÓDULO
+// ======================================================
+
+const initializePage = async (context) => {
+  initEvents(context);
+  return await loadProfile(context);
+};
+// ======================================================
+// INICIALIZACIÓN DEL MÓDULO
+// ======================================================
+
+const init = async (options = {}) => {
+  const dependencies = getDependencies(options);
+  if (typeof dependencies.handleError !== "function")
+    return { success: false, reason: "dependency" };
+  try {
+    const dom = pageDom.initPerfilUsuarioPageDom(dependencies.root);
+    if (!validateDom(dom))
+      return { success: false, reason: "dom" };
+    const context = createContext(dom, dependencies, dependencies.handleError);
+    context.onError = handleModuleError.bind(null, context);
+    initializeState(context);
+    const result = await initializePage(context);
+    if (result === false || result === null)
+      return { success: false, reason: "initialization" };
+    else if (result?.success === false)
+      return result;
+    return { success: true };
+  }
+  catch (error) {
+    return dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error));
+  }
+};
+
+export default { init };

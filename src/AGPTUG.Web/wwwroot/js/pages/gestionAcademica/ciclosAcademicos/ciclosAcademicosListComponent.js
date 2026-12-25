@@ -1,127 +1,157 @@
-import emptyStateUI from "../../../components/ui/emptyState.js";
+// ======================================================
+// IMPORTACIONES
+// ======================================================
 
-const cicloContainer = document.querySelector("#cicloContainer");
-const cicloTemplate = document.querySelector("#cicloTemplate");
-const emptyStateContainer = document.querySelector("#emptyState");
+import errors from "../../../infrastructure/errors.js";
+// ======================================================
+// DEPENDENCIAS Y ESTADO
+// ======================================================
 
-const setContent = (container, selector, value) => {
-  const element = container.querySelector(selector);
-
-  if (element) {
-    element.textContent = value ?? "";
-  }
+const createContext = (dom, dependencies, onError) => {
+  return { dom, dependencies, onError, state: {}, components: {} };
 };
+// ======================================================
+// VALIDACIÓN DEL DOM
+// ======================================================
 
-const formatDate = (value) => {
-  if (!value) return "—";
+const validateDom = (dom) => {
+  return Boolean(dom && dom.cicloContainer && dom.cicloTemplate) &&
+    Boolean(dom.cicloTemplate?.content?.firstElementChild);
+};
+// ======================================================
+// HELPERS INTERNOS
+// ======================================================
 
+const formatDate = (context, value) => {
+  if (!value)
+    return "—";
   const [year, month, day] = value.split("-");
-
-  if (!year || !month || !day) return value;
-
+  if (!year || !month || !day)
+    return value;
   return `${day}/${month}/${year}`;
 };
 
-const getEstadoClass = (estado) => {
+const getEstadoClass = (context, estado) => {
   const normalized = estado?.trim().toLowerCase();
-
   const classes = {
     vigente: "text-bg-success",
     cerrado: "text-bg-secondary",
-    planificado: "text-bg-info",
+    planificado: "text-bg-info"
   };
-
   return classes[normalized] ?? "text-bg-light";
 };
 
-const createCicloElement = (ciclo) => {
-  if (!cicloTemplate) return null;
-
-  const clone = cicloTemplate.content.cloneNode(true);
-  const cicloElement = clone.querySelector(".ciclo-item");
-
-  if (cicloElement) {
-    cicloElement.dataset.cicloId = ciclo.id;
+const setContent = (context, container, selector, value) => {
+  const element = container.querySelector(selector);
+  if (element) {
+    element.textContent = value ?? "";
   }
+  return true;
+};
+// ======================================================
+// RENDERIZADO
+// ======================================================
 
-  setContent(clone, ".ciclo-name", ciclo.nombre);
-  setContent(clone, ".ciclo-id", `ID: ${ciclo.id}`);
-  setContent(clone, ".ciclo-fecha-inicio", formatDate(ciclo.fechaInicio));
-  setContent(clone, ".ciclo-fecha-fin", formatDate(ciclo.fechaFin));
-
-  const estadoElement = clone.querySelector(".ciclo-estado");
-
-  if (estadoElement) {
-    estadoElement.textContent = ciclo.estadoCiclo ?? "Sin estado";
-    estadoElement.classList.add(getEstadoClass(ciclo.estadoCiclo));
-  }
-
-  return clone;
+const renderEmptyState = (context) => {
+  if (!context.dom.emptyStateContainer)
+    return;
+  context.dom.emptyStateContainer.replaceChildren(context.dependencies.emptyStateUI.createEmptyState({
+    icon: "bi-calendar-range",
+    title: "No se encontraron ciclos",
+    description: "No hay ciclos académicos que coincidan con la búsqueda."
+  }));
+  context.dom.emptyStateContainer.classList.remove("d-none");
 };
 
-const renderEmptyState = () => {
-  if (!emptyStateContainer) return;
-
-  emptyStateContainer.replaceChildren(
-    emptyStateUI.createEmptyState({
-      icon: "bi-calendar-range",
-      title: "No se encontraron ciclos",
-      description: "No hay ciclos académicos que coincidan con la búsqueda.",
-    }),
-  );
-
-  emptyStateContainer.classList.remove("d-none");
-};
-
-const renderCiclos = (ciclos = []) => {
-  if (!cicloContainer || !Array.isArray(ciclos)) return;
-
-  cicloContainer.replaceChildren();
-
+const renderCiclos = (context, ciclos = []) => {
+  if (!context.dom.cicloContainer || !Array.isArray(ciclos))
+    return;
+  context.dom.cicloContainer.replaceChildren();
   if (ciclos.length === 0) {
-    renderEmptyState();
+    renderEmptyState(context);
     return;
   }
-
-  emptyStateContainer?.classList.add("d-none");
-
-  const fragment = document.createDocumentFragment();
-
+  context.dom.emptyStateContainer?.classList.add("d-none");
+  const fragment = context.dependencies.root.createDocumentFragment();
   ciclos.forEach((ciclo) => {
-    const element = createCicloElement(ciclo);
-
+    const element = createCicloElement(context, ciclo);
     if (element) {
       fragment.appendChild(element);
     }
   });
+  context.dom.cicloContainer.appendChild(fragment);
+};
+// ======================================================
+// ACCIONES Y MANEJADORES
+// ======================================================
 
-  cicloContainer.appendChild(fragment);
+const createCicloElement = (context, ciclo) => {
+  if (!context.dom.cicloTemplate)
+    return null;
+  const clone = context.dom.cicloTemplate.content.cloneNode(true);
+  const cicloElement = clone.querySelector(".ciclo-item");
+  if (cicloElement) {
+    cicloElement.dataset.cicloId = ciclo.id;
+  }
+  setContent(context, clone, ".ciclo-name", ciclo.nombre);
+  setContent(context, clone, ".ciclo-id", `ID: ${ciclo.id}`);
+  setContent(context, clone, ".ciclo-fecha-inicio", formatDate(context, ciclo.fechaInicio));
+  setContent(context, clone, ".ciclo-fecha-fin", formatDate(context, ciclo.fechaFin));
+  const estadoElement = clone.querySelector(".ciclo-estado");
+  if (estadoElement) {
+    estadoElement.textContent = ciclo.estadoCiclo ?? "Sin estado";
+    estadoElement.classList.add(getEstadoClass(context, ciclo.estadoCiclo));
+  }
+  return clone;
 };
 
-const initEvents = ({ onEdit, onDelete }) => {
-  cicloContainer?.addEventListener("click", (event) => {
+const handleCicloContainerClick = async (context, onEdit, onDelete, event) => {
+  try {
     const button = event.target.closest("[data-action]");
-
-    if (!button || !cicloContainer.contains(button)) return;
-
+    if (!button || !context.dom.cicloContainer.contains(button))
+      return false;
     const cicloElement = button.closest(".ciclo-item");
     const cicloId = Number(cicloElement?.dataset.cicloId);
-
-    if (!cicloId) return;
-
+    if (!cicloId)
+      return false;
     switch (button.dataset.action) {
       case "edit":
-        onEdit?.(cicloId);
+        await onEdit?.(cicloId);
         break;
-
       case "delete":
-        onDelete?.(cicloId);
+        await onDelete?.(cicloId);
         break;
     }
-  });
+    return true;
+  }
+  catch (error) {
+    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+  }
+};
+// ======================================================
+// REGISTRO DE EVENTOS
+// ======================================================
+
+const initEvent = (context, { onEdit, onDelete }) => {
+  initCicloContainerClickEvent(context, onEdit, onDelete);
+  return true;
 };
 
-export default {
-  renderCiclos,
-  initEvents,
+const initCicloContainerClickEvent = (context, onEdit, onDelete) => {
+  context.dom.cicloContainer?.addEventListener("click", handleCicloContainerClick.bind(null, context, onEdit, onDelete));
+  return true;
 };
+// ======================================================
+// INICIALIZACIÓN DEL MÓDULO
+// ======================================================
+
+const init = (dom, dependencies, onError) => {
+  if (!validateDom(dom))
+    return null;
+  if (typeof onError !== "function")
+    return null;
+  const context = createContext(dom, dependencies, onError);
+  return context;
+};
+
+export default { init, renderCiclos, initEvent, validateDom };

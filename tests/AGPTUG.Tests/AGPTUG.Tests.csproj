@@ -5,7 +5,15 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
+    <RootNamespace>AGPTUG.Tests.Unit</RootNamespace>
   </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/AGPTUG.Business/AGPTUG.Business.csproj" />
+    <ProjectReference Include="../../src/AGPTUG.Models/AGPTUG.Models.csproj" />
+    <ProjectReference Include="../../src/AGPTUG.Shared/AGPTUG.Shared.csproj" />
+    <ProjectReference Include="../../src/AGPTUG.Web/AGPTUG.Web.csproj" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="coverlet.collector" Version="6.0.4" />

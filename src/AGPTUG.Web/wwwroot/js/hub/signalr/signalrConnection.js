@@ -1,6 +1,12 @@
-const connection = new signalR.HubConnectionBuilder()
-  .withUrl("/hubs/propuestas")
-  .withAutomaticReconnect()
-  .build();
+// ======================================================
+// CREACIÓN DE LA CONEXIÓN
+// ======================================================
 
-export default connection;
+const init = (signalR) => {
+  return new signalR.HubConnectionBuilder()
+    .withUrl("/hubs/propuestas")
+    .withAutomaticReconnect()
+    .build();
+};
+
+export default { init };

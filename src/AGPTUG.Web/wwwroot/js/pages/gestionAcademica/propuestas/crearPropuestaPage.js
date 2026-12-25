@@ -1,86 +1,158 @@
+// ======================================================
+// IMPORTACIONES
+// ======================================================
+
+import propuestaFormComponent from "./propuestaFormComponent.js";
 import propuestaService from "../../../services/gestionAcademica/propuestaService.js";
 import sublineasService from "../../../services/gestionInvestigacion/sublineasInvestigacionService.js";
-
-import { createPropuestaFormComponent } from "./propuestaFormComponent.js";
-
+import estudianteService from "../../../services/gestionAcademica/estudianteService.js";
+import pilotoService from "../../../services/gestionAcademica/pilotoService.js";
+import showValidationErrors from "../../../components/ui/validationErrors.js";
 import alertUI from "../../../components/ui/alert.js";
 import { MESSAGES } from "../../../constants/messages.js";
+import pageDom from "./propuestasDom.js";
+import errors from "../../../infrastructure/errors.js";
+// ======================================================
+// DEPENDENCIAS Y ESTADO
+// ======================================================
 
-let propuestaForm = null;
+const getDependencies = (options) => {
+  const browser = options.browser ?? globalThis.window;
+  return {
+    root: options.root ?? browser?.document,
+    browser,
+    bootstrap: options.bootstrap ?? browser?.bootstrap,
+    handleError: options.handleError,
+    propuestaService: options.propuestaService ?? propuestaService,
+    sublineasService: options.sublineasService ?? sublineasService,
+    estudianteService: options.estudianteService ?? estudianteService,
+    pilotoService: options.pilotoService ?? pilotoService,
+    showValidationErrors: options.showValidationErrors ?? showValidationErrors,
+    alertUI: options.alertUI ?? alertUI,
+    MESSAGES: options.MESSAGES ?? MESSAGES
+  };
+};
 
-// --------------------------------------------------
-// CARGAR SUBLÍNEAS
-// --------------------------------------------------
+const createContext = (dom, dependencies, onError) => {
+  return { dom, dependencies, onError, state: { pendingSubmissions: new Set() }, components: {} };
+};
 
-async function loadSublineas() {
-  const sublineas = await sublineasService.getAll();
-  propuestaForm.setSublineas(sublineas);
-}
+const initializeState = (context) => {
+  context.components.propuestaForm = null;
+  return true;
+};
+// ======================================================
+// VALIDACIÓN DEL DOM
+// ======================================================
 
-// --------------------------------------------------
-// REGISTRAR PROPUESTA
-// --------------------------------------------------
+const validateDom = (dom) => {
+  return Boolean(dom && dom.appRoot) &&
+    propuestaFormComponent.validateDom(dom.components.propuestaFormComponent);
+};
+// ======================================================
+// ACCIONES Y MANEJADORES
+// ======================================================
 
-async function handleSubmit() {
-  if (!propuestaForm.validate()) {
-    return;
+const handleModuleError = (context, error, options = {}) => {
+  return context.dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error), options);
+};
+
+const loadSublineas = async (context) => {
+  const sublineas = await context.dependencies.sublineasService.getAll();
+  propuestaFormComponent.setSublineas(context.components.propuestaForm, sublineas);
+  return { success: true };
+};
+
+const handleSubmit = async (context) => {
+  if (!propuestaFormComponent.validate(context.components.propuestaForm)) {
+    return false;
   }
-
-  const request = propuestaForm.getFormData();
-
-  propuestaForm.setSubmitting(true);
-
+  const request = propuestaFormComponent.getFormData(context.components.propuestaForm);
+  propuestaFormComponent.setSubmitting(context.components.propuestaForm, true);
   try {
-    await propuestaService.create(request);
-
-    await alertUI.success("Propuesta registrada correctamente.");
-
-    window.location.href = "/Propuesta";
-  } catch (error) {
-    console.error("Error al registrar propuesta:", error);
-
-    if (!propuestaForm.showServerErrors(error)) {
-      await alertUI.error(error.userMessage ?? MESSAGES.ERROR.CREATE);
-    }
-  } finally {
-    propuestaForm.setSubmitting(false);
+    await context.dependencies.propuestaService.create(request);
+    await context.dependencies.alertUI.success("Propuesta registrada correctamente.");
+    context.dependencies.browser.location.href = "/Propuesta";
   }
-}
+  catch (error) {
+    return context.onError(error, { renderValidation: () => propuestaFormComponent.showServerErrors(context.components.propuestaForm, error) });
+  }
+  finally {
+    propuestaFormComponent.setSubmitting(context.components.propuestaForm, false);
+  }
+  return { success: true };
+};
 
-// --------------------------------------------------
-// EVENTOS
-// --------------------------------------------------
-
-function initEvents() {
-  propuestaForm.form.addEventListener("submit", async (event) => {
+const handleFormSubmit = async (context, event) => {
+  if (context.state.pendingSubmissions.has("handleFormSubmit")) {
     event.preventDefault();
-
-    await handleSubmit();
-  });
-}
-
-// --------------------------------------------------
-// INICIALIZACIÓN
-// --------------------------------------------------
-
-async function init() {
-  console.log("[CrearPropuesta] Inicializando página...");
-
-  propuestaForm = createPropuestaFormComponent();
-
-  if (!propuestaForm) {
-    console.error("No se encontró el formulario de propuestas.");
-    return;
+    return { success: false, reason: "busy" };
   }
-
+  context.state.pendingSubmissions.add("handleFormSubmit");
   try {
-    initEvents();
-
-    await loadSublineas();
-  } catch (error) {
-    console.error("Error al inicializar el formulario:", error);
-    await alertUI.error(error.userMessage ?? MESSAGES.ERROR.LOAD);
+    event.preventDefault();
+    return await handleSubmit(context);
   }
-}
+  catch (error) {
+    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+  }
+  finally {
+    context.state.pendingSubmissions.delete("handleFormSubmit");
+  }
+};
+// ======================================================
+// REGISTRO DE EVENTOS
+// ======================================================
+
+const initEvent = (context) => {
+  initFormSubmitEvent(context);
+  return true;
+};
+
+const initFormSubmitEvent = (context) => {
+  context.components.propuestaForm.dom.form.addEventListener("submit", handleFormSubmit.bind(null, context));
+  return true;
+};
+// ======================================================
+// PREPARACIÓN DEL MÓDULO
+// ======================================================
+
+const initComponents = (context) => {
+  context.components.propuestaForm = propuestaFormComponent.init(context.dom.components.propuestaFormComponent, context.dependencies, context.onError);
+  return Boolean(context.components.propuestaForm);
+};
+
+const initializePage = async (context) => {
+  initEvent(context);
+  return await loadSublineas(context);
+};
+// ======================================================
+// INICIALIZACIÓN DEL MÓDULO
+// ======================================================
+
+const init = async (options = {}) => {
+  const dependencies = getDependencies(options);
+  if (typeof dependencies.handleError !== "function")
+    return { success: false, reason: "dependency" };
+  try {
+    const dom = pageDom.initCrearPropuestaPageDom(dependencies.root);
+    if (!validateDom(dom))
+      return { success: false, reason: "dom" };
+    const context = createContext(dom, dependencies, dependencies.handleError);
+    context.onError = handleModuleError.bind(null, context);
+    initializeState(context);
+    if (!initComponents(context))
+      return { success: false, reason: "dom" };
+    const result = await initializePage(context);
+    if (result === false || result === null)
+      return { success: false, reason: "initialization" };
+    else if (result?.success === false)
+      return result;
+    return { success: true };
+  }
+  catch (error) {
+    return dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error));
+  }
+};
 
 export default { init };

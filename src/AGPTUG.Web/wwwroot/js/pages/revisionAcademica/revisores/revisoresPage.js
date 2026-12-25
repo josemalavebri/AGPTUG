@@ -1,141 +1,251 @@
-import revisorService from "../../../services/revisionAcademica/revisorService.js";
+// ======================================================
+// IMPORTACIONES
+// ======================================================
 
 import revisorTable from "./revisoresTableComponent.js";
 import revisorSummary from "./revisorSummaryComponent.js";
 import revisorDetail from "./revisorDetailComponent.js";
+import revisorService from "../../../services/revisionAcademica/revisorService.js";
+import pageDom from "./revisoresDom.js";
+import errors from "../../../infrastructure/errors.js";
+// ======================================================
+// DEPENDENCIAS Y ESTADO
+// ======================================================
 
-let revisores = [];
-
-const elements = {
-  search: null,
-  cargaFilter: null,
-  tableBody: null,
-  retryButton: null,
-  detailModal: null,
+const getDependencies = (options) => {
+  const browser = options.browser ?? globalThis.window;
+  return {
+    root: options.root ?? browser?.document,
+    browser,
+    bootstrap: options.bootstrap ?? browser?.bootstrap,
+    handleError: options.handleError,
+    revisorService: options.revisorService ?? revisorService
+  };
 };
 
-const normalizeText = (value) => {
+const createContext = (dom, dependencies, onError) => {
+  return { dom, dependencies, onError, state: {}, components: {} };
+};
+
+const initializeState = (context) => {
+  context.state.revisores = [];
+  context.state.detailModal = null;
+  return true;
+};
+// ======================================================
+// VALIDACIÓN DEL DOM
+// ======================================================
+
+const validateDom = (dom) => {
+  return Boolean(dom && dom.appRoot && dom.revisorSearchElement && dom.revisorCargaFilterElement && dom.revisoresTableBodyElement && dom.retryRevisoresElement && dom.revisorDetailModalElement) &&
+    revisorTable.validateDom(dom.components.revisorTable) &&
+    revisorSummary.validateDom(dom.components.revisorSummary) &&
+    revisorDetail.validateDom(dom.components.revisorDetail);
+};
+// ======================================================
+// HELPERS INTERNOS
+// ======================================================
+
+const normalizeText = (context, value) => {
   return String(value ?? "")
     .trim()
     .toLowerCase();
 };
 
-const filterRevisores = () => {
-  const search = normalizeText(elements.search.value);
-  const carga = elements.cargaFilter.value;
-
-  return revisores.filter((revisor) => {
+const filterRevisores = (context) => {
+  const search = normalizeText(context, context.dom.revisorSearchElement.value);
+  const carga = context.dom.revisorCargaFilterElement.value;
+  return context.state.revisores.filter((revisor) => {
     const matchesSearch = [
       revisor.nombreCompleto,
       revisor.cedula,
       revisor.correo,
-    ].some((value) => normalizeText(value).includes(search));
-
+    ].some((value) => normalizeText(context, value).includes(search));
     const matchesCarga = (() => {
       switch (carga) {
-        case "pendientes":
-          return revisor.revisionesPendientes > 0;
-
-        case "proceso":
-          return revisor.revisionesEnProceso > 0;
-
-        case "finalizadas":
-          return revisor.revisionesFinalizadas > 0;
-
-        default:
-          return true;
+        case "pendientes": return revisor.revisionesPendientes > 0;
+        case "proceso": return revisor.revisionesEnProceso > 0;
+        case "finalizadas": return revisor.revisionesFinalizadas > 0;
+        default: return true;
       }
     })();
-
     return matchesSearch && matchesCarga;
   });
 };
 
-const renderRevisores = () => {
-  const filteredRevisores = filterRevisores();
-
-  revisorTable.render(filteredRevisores);
-  revisorTable.renderCount(filteredRevisores.length);
-};
-
-const loadRevisores = async () => {
-  revisorTable.renderLoading();
-
+const showRevisorDetail = async (context, id) => {
+  revisorDetail.renderLoading(context.components.revisorDetail);
+  context.state.detailModal.show();
   try {
-    const response = await revisorService.getAll();
-
-    revisores = Array.isArray(response) ? response : [];
-
-    revisorSummary.render(revisores);
-    renderRevisores();
-  } catch (error) {
-    console.error("Error al cargar revisores:", error);
-
-    revisorTable.renderError(
-      "No fue posible obtener la información de los revisores.",
-    );
-  }
-};
-
-const showRevisorDetail = async (id) => {
-  revisorDetail.renderLoading();
-  elements.detailModal.show();
-
-  try {
-    const revisor = await revisorService.getById(id);
-
+    const revisor = await context.dependencies.revisorService.getById(id);
     if (!revisor) {
       throw new Error("No se encontró el revisor solicitado.");
     }
-
-    revisorDetail.render(revisor);
-  } catch (error) {
-    console.error("Error al consultar el detalle del revisor:", error);
-
-    revisorDetail.renderError("No fue posible cargar el detalle del revisor.");
+    revisorDetail.render(context.components.revisorDetail, revisor);
+    return { success: true };
+  }
+  catch (error) {
+    return context.onError(error);
   }
 };
 
-const handleTableClick = (event) => {
+const initializeModal = (context) => {
+  context.state.detailModal = context.dependencies.bootstrap.Modal.getOrCreateInstance(context.dom.revisorDetailModalElement);
+  return true;
+};
+// ======================================================
+// RENDERIZADO
+// ======================================================
+
+const renderRevisores = (context) => {
+  const filteredRevisores = filterRevisores(context);
+  revisorTable.render(context.components.revisorTable, filteredRevisores);
+  revisorTable.renderCount(context.components.revisorTable, filteredRevisores.length);
+};
+// ======================================================
+// ACCIONES Y MANEJADORES
+// ======================================================
+
+const handleModuleError = (context, error, options = {}) => {
+  return context.dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error), options);
+};
+
+const loadRevisores = async (context) => {
+  revisorTable.renderLoading(context.components.revisorTable);
+  try {
+    const revisores = await context.dependencies.revisorService.getAll();
+    if (!Array.isArray(revisores))
+      throw errors.createClientError(new Error("La respuesta del listado no es válida."));
+    context.state.revisores = revisores;
+    revisorSummary.render(context.components.revisorSummary, context.state.revisores);
+    renderRevisores(context);
+  }
+  catch (error) {
+    return context.onError(error);
+  }
+  return { success: true };
+};
+
+const handleTableClick = (context, event) => {
   const button = event.target.closest('[data-action="view-detail"]');
-
-  if (!button) return;
-
+  if (!button)
+    return false;
   const id = Number(button.dataset.revisorId);
-
-  if (!Number.isInteger(id) || id <= 0) return;
-
-  showRevisorDetail(id);
+  if (!Number.isInteger(id) || id <= 0)
+    return false;
+  showRevisorDetail(context, id);
+  return true;
 };
 
-const bindEvents = () => {
-  elements.search.addEventListener("input", renderRevisores);
-
-  elements.cargaFilter.addEventListener("change", renderRevisores);
-
-  elements.tableBody.addEventListener("click", handleTableClick);
-
-  elements.retryButton.addEventListener("click", loadRevisores);
+const handleSearchInput = async (context, ...args) => {
+  try {
+    return await renderRevisores(context, ...args);
+  }
+  catch (error) {
+    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+  }
 };
 
-const initElements = () => {
-  elements.search = document.querySelector("#revisorSearch");
-  elements.cargaFilter = document.querySelector("#revisorCargaFilter");
-  elements.tableBody = document.querySelector("#revisoresTableBody");
-  elements.retryButton = document.querySelector("#retryRevisores");
-
-  const modalElement = document.querySelector("#revisorDetailModal");
-
-  elements.detailModal = bootstrap.Modal.getOrCreateInstance(modalElement);
+const handleTableBodyClick = async (context, ...args) => {
+  try {
+    return await handleTableClick(context, ...args);
+  }
+  catch (error) {
+    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+  }
 };
 
-const init = async () => {
-  initElements();
-  bindEvents();
+const handleRetryClick = async (context, ...args) => {
+  try {
+    return await loadRevisores(context, ...args);
+  }
+  catch (error) {
+    return context.onError(error?.code || error?.status ? error : errors.createClientError(error));
+  }
+};
+// ======================================================
+// REGISTRO DE EVENTOS
+// ======================================================
 
-  await loadRevisores();
+const initEvents = (context) => {
+  initSearchInputEvent(context);
+  initCargaFilterChangeEvent(context);
+  initTableBodyClickEvent(context);
+  initRetryButtonClickEvent(context);
+  return true;
 };
 
-export default {
-  init,
+const initSearchInputEvent = (context) => {
+  context.dom.revisorSearchElement.addEventListener("input", handleSearchInput.bind(null, context));
+  return true;
 };
+
+const initCargaFilterChangeEvent = (context) => {
+  context.dom.revisorCargaFilterElement.addEventListener("change", handleSearchInput.bind(null, context));
+  return true;
+};
+
+const initTableBodyClickEvent = (context) => {
+  context.dom.revisoresTableBodyElement.addEventListener("click", handleTableBodyClick.bind(null, context));
+  return true;
+};
+
+const initRetryButtonClickEvent = (context) => {
+  context.dom.retryRevisoresElement.addEventListener("click", handleRetryClick.bind(null, context));
+  return true;
+};
+// ======================================================
+// INICIALIZACIÓN DE COMPONENTES
+// ======================================================
+
+const initComponents = (context) => {
+  context.components.revisorTable = revisorTable.init(context.dom.components.revisorTable, context.dependencies, context.onError);
+  if (!context.components.revisorTable)
+    return false;
+  context.components.revisorSummary = revisorSummary.init(context.dom.components.revisorSummary, context.dependencies, context.onError);
+  if (!context.components.revisorSummary)
+    return false;
+  context.components.revisorDetail = revisorDetail.init(context.dom.components.revisorDetail, context.dependencies, context.onError);
+  if (!context.components.revisorDetail)
+    return false;
+  return true;
+};
+// ======================================================
+// PREPARACIÓN DEL MÓDULO
+// ======================================================
+
+const initializePage = async (context) => {
+  initializeModal(context);
+  initEvents(context);
+  return await loadRevisores(context);
+};
+// ======================================================
+// INICIALIZACIÓN DEL MÓDULO
+// ======================================================
+
+const init = async (options = {}) => {
+  const dependencies = getDependencies(options);
+  if (typeof dependencies.handleError !== "function")
+    return { success: false, reason: "dependency" };
+  try {
+    const dom = pageDom.initRevisoresPageDom(dependencies.root);
+    if (!validateDom(dom))
+      return { success: false, reason: "dom" };
+    const context = createContext(dom, dependencies, dependencies.handleError);
+    context.onError = handleModuleError.bind(null, context);
+    initializeState(context);
+    if (!initComponents(context))
+      return { success: false, reason: "dom" };
+    const result = await initializePage(context);
+    if (result === false || result === null)
+      return { success: false, reason: "initialization" };
+    else if (result?.success === false)
+      return result;
+    return { success: true };
+  }
+  catch (error) {
+    return dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error));
+  }
+};
+
+export default { init };

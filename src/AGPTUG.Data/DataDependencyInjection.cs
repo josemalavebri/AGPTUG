@@ -20,13 +20,13 @@ public static class DependencyInjection
             options.UseSqlServer(connectionString));
 
         services.AddScoped<IPersistenceService, PersistenceService>();
-        services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
 
 
         // ==========================================
         // AUTENTICACIÓN
         // ==========================================
 
+        services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
         services.AddScoped<IAuthRepository, AuthRepository>();
 
         // ==========================================
@@ -35,13 +35,19 @@ public static class DependencyInjection
         services.AddScoped<IDashboardAcademicoRepository, DashboardAcademicoRepository>();
 
         // ==========================================
-        // GESTIÓN ACADÉMICA
+        // GESTIÓN DE USUARIOS
         // ==========================================
 
         services.AddScoped<IPerfilDocenteRepository, PerfilDocenteRepository>();
+        services.AddScoped<IPerfilUsuarioRepository, PerfilUsuarioRepository>();
         services.AddScoped<IUsuariosRepository, UsuariosRepository>();
-        services.AddScoped<IEstudiantesRepository, EstudiantesRepository>();
         services.AddScoped<IRolesRepository, RolesRepository>();
+
+        // ==========================================
+        // GESTIÓN ACADÉMICA
+        // ==========================================
+
+        services.AddScoped<IEstudiantesRepository, EstudiantesRepository>();
         services.AddScoped<IPropuestasRepository, PropuestasRepository>();
         services.AddScoped<IVersionesPropuestasRepository, VersionesPropuestasRepository>();
         services.AddScoped<IAreasConocimientoRepository, AreasConocimientoRepository>();
@@ -49,7 +55,6 @@ public static class DependencyInjection
         services.AddScoped<ICiclosAcademicosRepository, CiclosAcademicosRepository>();
         services.AddScoped<IPilotosRepository, PilotosRepository>();
         services.AddScoped<ITiposTrabajosTitulacionRepository, TiposTrabajosTitulacionRepository>();
-        services.AddScoped<IPerfilUsuarioRepository, PerfilUsuarioRepository>();
         // ==========================================
         // REVISIÓN ACADÉMICA
         // ==========================================

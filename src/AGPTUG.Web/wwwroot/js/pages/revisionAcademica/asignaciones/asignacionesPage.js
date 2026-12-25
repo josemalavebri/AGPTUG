@@ -1,35 +1,114 @@
+// ======================================================
+// IMPORTACIONES
+// ======================================================
+
+import asignacionesListComponent from "./asignacionesListComponent.js";
 import propuestaService from "../../../services/gestionAcademica/propuestaService.js";
 import asignacionService from "../../../services/revisionAcademica/asignacionService.js";
-
-import { createAsignacionListComponent } from "./asignacionesListComponent.js";
-
 import alertUI from "../../../components/ui/alert.js";
+import pageDom from "./asignacionesDom.js";
+import errors from "../../../infrastructure/errors.js";
+// ======================================================
+// DEPENDENCIAS Y ESTADO
+// ======================================================
 
-export default {
-  async init() {
-    const asignacionList = createAsignacionListComponent({
-      onAssign: (propuesta) => {
-        window.location.href = `/Asignacion/Asignar?propuestaId=${propuesta.id}`;
-      },
-    });
-
-    async function loadData() {
-      try {
-        const [propuestas, asignaciones] = await Promise.all([
-          propuestaService.getAll(),
-          asignacionService.getAll(),
-        ]);
-
-        asignacionList.setData(propuestas ?? [], asignaciones ?? []);
-      } catch (error) {
-        console.error("Error al cargar las propuestas:", error);
-
-        await alertUI.error(
-          "No fue posible cargar la información de las propuestas.",
-        );
-      }
-    }
-
-    await loadData();
-  },
+const getDependencies = (options) => {
+  const browser = options.browser ?? globalThis.window;
+  return {
+    root: options.root ?? browser?.document,
+    browser,
+    bootstrap: options.bootstrap ?? browser?.bootstrap,
+    handleError: options.handleError,
+    propuestaService: options.propuestaService ?? propuestaService,
+    asignacionService: options.asignacionService ?? asignacionService,
+    alertUI: options.alertUI ?? alertUI
+  };
 };
+
+const createContext = (dom, dependencies, onError) => {
+  return { dom, dependencies, onError, state: {}, components: {} };
+};
+
+const initializeState = (context) => {
+  return true;
+};
+// ======================================================
+// VALIDACIÓN DEL DOM
+// ======================================================
+
+const validateDom = (dom) => {
+  return Boolean(dom && dom.appRoot) &&
+    asignacionesListComponent.validateDom(dom.components.asignacionesListComponent);
+};
+// ======================================================
+// ACCIONES Y MANEJADORES
+// ======================================================
+
+const handleModuleError = (context, error, options = {}) => {
+  return context.dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error), options);
+};
+
+const loadData = async (context) => {
+  try {
+    const [propuestas, asignaciones] = await Promise.all([
+      context.dependencies.propuestaService.getAll(),
+      context.dependencies.asignacionService.getAll(),
+    ]);
+    asignacionesListComponent.setData(context.components.asignacionList, propuestas ?? [], asignaciones ?? []);
+  }
+  catch (error) {
+    return context.onError(error);
+  }
+  return { success: true };
+};
+// ======================================================
+// INICIALIZACIÓN DE COMPONENTES
+// ======================================================
+
+const initComponents = (context) => {
+  context.components.asignacionList = asignacionesListComponent.init(context.dom.components.asignacionesListComponent, context.dependencies, context.onError, {
+    onAssign: (propuesta) => {
+      context.dependencies.browser.location.href = `/Asignacion/Asignar?propuestaId=${propuesta.id}`;
+    }
+  });
+  if (!context.components.asignacionList)
+    return false;
+  return true;
+};
+// ======================================================
+// PREPARACIÓN DEL MÓDULO
+// ======================================================
+
+const initializePage = async (context) => {
+  return await loadData(context);
+};
+// ======================================================
+// INICIALIZACIÓN DEL MÓDULO
+// ======================================================
+
+const init = async (options = {}) => {
+  const dependencies = getDependencies(options);
+  if (typeof dependencies.handleError !== "function")
+    return { success: false, reason: "dependency" };
+  try {
+    const dom = pageDom.initAsignacionesPageDom(dependencies.root);
+    if (!validateDom(dom))
+      return { success: false, reason: "dom" };
+    const context = createContext(dom, dependencies, dependencies.handleError);
+    context.onError = handleModuleError.bind(null, context);
+    initializeState(context);
+    if (!initComponents(context))
+      return { success: false, reason: "dom" };
+    const result = await initializePage(context);
+    if (result === false || result === null)
+      return { success: false, reason: "initialization" };
+    else if (result?.success === false)
+      return result;
+    return { success: true };
+  }
+  catch (error) {
+    return dependencies.handleError(error?.code || error?.status ? error : errors.createClientError(error));
+  }
+};
+
+export default { init };
