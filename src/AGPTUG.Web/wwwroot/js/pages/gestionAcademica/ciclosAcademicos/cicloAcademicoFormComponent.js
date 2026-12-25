@@ -93,10 +93,6 @@ const validationRules = {
     validate: (value) => {
       if (!value) return "La fecha de finalización es obligatoria.";
 
-      if (fechaInicioInput.value && value <= fechaInicioInput.value) {
-        return "La fecha de finalización debe ser posterior a la fecha de inicio.";
-      }
-
       return null;
     },
   },

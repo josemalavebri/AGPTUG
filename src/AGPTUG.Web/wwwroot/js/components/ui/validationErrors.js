@@ -17,13 +17,18 @@ const findFeedback = (input) => {
   const group = input.closest(".input-group");
   const anchor = group ?? input;
 
-  if (anchor.nextElementSibling?.classList.contains("invalid-feedback")) {
-    return anchor.nextElementSibling;
+  const sibling = anchor.nextElementSibling;
+  if (sibling?.classList.contains("invalid-feedback")) {
+    return sibling;
   }
 
   const feedback = document.createElement("div");
   feedback.className = "invalid-feedback";
-  anchor.insertAdjacentElement("afterend", feedback);
+  if (sibling?.classList.contains("form-text")) {
+    sibling.insertAdjacentElement("afterend", feedback);
+  } else {
+    anchor.insertAdjacentElement("afterend", feedback);
+  }
   return feedback;
 };
 

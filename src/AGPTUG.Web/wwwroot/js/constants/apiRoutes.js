@@ -106,6 +106,9 @@ export const API_ROUTES = {
     update: (id) => `/LineasInvestigacion/sublineas/${id}`,
     delete: (id) => `/LineasInvestigacion/sublineas/${id}`,
   },
+  versionPropuesta: {
+    create: (propuestaId) => `/VersionesPropuesta/propuesta/${propuestaId}`,
+  },
 
   // Pilotos
   piloto: {

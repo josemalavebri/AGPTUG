@@ -33,9 +33,19 @@ const requestReviewerChange = async (asignacionId, request) => {
   return response.data;
 };
 
+const createVersion = async (propuestaId, request) => {
+  const response = await apiClient.post(
+    API_ROUTES.versionPropuesta.create(propuestaId),
+    request,
+  );
+
+  return response.data;
+};
+
 export default {
   getAll: getAllUsuarios,
   getDetailByAsignacion,
   create,
   requestReviewerChange,
+  createVersion,
 };

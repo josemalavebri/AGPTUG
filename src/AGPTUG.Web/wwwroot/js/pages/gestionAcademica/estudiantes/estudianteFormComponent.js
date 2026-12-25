@@ -86,7 +86,12 @@ export function createEstudianteFormComponent() {
   function validate() {
     form.classList.add("was-validated");
 
-    return form.checkValidity();
+    const isValid = form.checkValidity();
+    [fields.cedula, fields.correo, fields.telefono].forEach((field) => {
+      field.setCustomValidity("");
+    });
+
+    return isValid;
   }
 
   function showServerErrors(error) {

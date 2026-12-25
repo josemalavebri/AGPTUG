@@ -1,5 +1,6 @@
 import revisionService from "../../../services/revisionAcademica/revisionService.js";
 import alertUI from "../../../components/ui/alert.js";
+import showValidationErrors from "../../../components/ui/validationErrors.js";
 
 import revisionFilter from "./revisionesFilterComponent.js";
 import revisionList from "./revisionesListComponent.js";
@@ -196,7 +197,11 @@ const registerRevision = async () => {
   } catch (error) {
     console.error("Error al registrar la revisión:", error);
 
-    await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
+    if (!showValidationErrors(revisionModalElement, error, {
+      revisionObservation: observationInput,
+    })) {
+      await alertUI.error(error.userMessage ?? MESSAGES.ERROR.GENERIC);
+    }
   } finally {
     confirmButton.disabled = false;
     confirmButton.textContent = "Confirmar";

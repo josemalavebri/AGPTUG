@@ -12,7 +12,7 @@ public class EstudianteDetailResponseDto
 
     public string Correo { get; set; } = string.Empty;
 
-    public string? Telefono { get; set; }
+    public string Telefono { get; set; } = string.Empty;
 
     public int CarreraId { get; set; }
 

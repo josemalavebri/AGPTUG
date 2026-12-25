@@ -49,7 +49,7 @@ public class EstudiantesRepository : IEstudiantesRepository
                     Cedula = e.Cedula,
                     Nombres = e.Nombres,
                     Apellidos = e.Apellidos,
-                    Telefono = e.Telefono ?? string.Empty,
+                    Telefono = e.Telefono,
                     Correo = e.Correo,
                     CarreraId = e.CarreraId,
                     Carrera = e.Carrera.Nombre,

@@ -226,8 +226,8 @@ const getData = () => {
     nombres: nombresInput.value.trim(),
     apellidos: apellidosInput.value.trim(),
     correo: correoInput.value.trim(),
-    telefono: telefonoInput.value.trim() || null,
-    carreraId: carreraSelect?.value ? Number(carreraSelect.value) : null,
+    telefono: telefonoInput.value.trim(),
+    carreraId: Number(carreraSelect.value),
     rolesIds: getSelectedRoleIds(),
   };
 

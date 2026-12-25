@@ -41,9 +41,12 @@ internal static class RequestValidationRules
     }
 
     public static IRuleBuilderOptions<T, string> RequiredPersonName<T>(
-        this IRuleBuilder<T, string> rule, string field)
+        this IRuleBuilderInitial<T, string> rule, string field)
     {
-        return rule.RequiredText(field, 100)
+        return rule.Cascade(CascadeMode.Stop)
+            .NotEmpty().WithMessage($"El valor de «{field}» es obligatorio.")
+            .MaximumLength(100)
+            .WithMessage($"El valor de «{field}» no puede superar los 100 caracteres.")
             .Matches(@"^[\p{L}\p{M}]+(?:[ '-][\p{L}\p{M}]+)*$")
             .WithMessage($"El valor de «{field}» contiene caracteres no válidos.");
     }

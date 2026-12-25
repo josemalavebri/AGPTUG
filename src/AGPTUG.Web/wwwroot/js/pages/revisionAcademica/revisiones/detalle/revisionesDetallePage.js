@@ -1,4 +1,6 @@
 import revisionService from "../../../../services/revisionAcademica/revisionService.js";
+import sublineasService from "../../../../services/gestionInvestigacion/sublineasInvestigacionService.js";
+import showValidationErrors from "../../../../components/ui/validationErrors.js";
 
 import revisionAsignacionComponent from "./revisionAsignacionComponent.js";
 import revisionPropuestaComponent from "./revisionPropuestaComponent.js";
@@ -39,13 +41,11 @@ const approvalSummary = document.querySelector("#approvalSummary");
 const approvalSummaryTitle = document.querySelector("#approvalSummaryTitle");
 
 const approvalFields = {
-  lineaInvestigacion: document.querySelector("#approvalLinea"),
   sublineaInvestigacion: document.querySelector("#approvalSublinea"),
   titulo: document.querySelector("#approvalTitulo"),
   objetivoGeneral: document.querySelector("#approvalObjetivoGeneral"),
   objetivosEspecificos: document.querySelector("#approvalObjetivosEspecificos"),
   alcance: document.querySelector("#approvalAlcance"),
-  documento: document.querySelector("#approvalNuevoDocumento"),
 };
 
 const approvalDocumentName = document.querySelector("#approvalDocumentoActual");
@@ -198,11 +198,25 @@ const showObservationOnly = () => {
   revisionModalDescription.textContent = `Registra la observación correspondiente a la versión ${selectedReview.numeroVersion}.`;
 };
 
-const populateApprovalForm = (version) => {
-  approvalFields.lineaInvestigacion.value = "";
+const populateApprovalForm = async (version) => {
+  const sublineas = await sublineasService.getAll();
+  approvalFields.sublineaInvestigacion.replaceChildren();
 
-  approvalFields.sublineaInvestigacion.value =
-    version.sublineaInvestigacion || "";
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = "Seleccione una sublínea";
+  approvalFields.sublineaInvestigacion.appendChild(placeholder);
+
+  sublineas.forEach((sublinea) => {
+    const option = document.createElement("option");
+    option.value = sublinea.id;
+    option.textContent = sublinea.nombre;
+    approvalFields.sublineaInvestigacion.appendChild(option);
+  });
+
+  approvalFields.sublineaInvestigacion.value = String(
+    version.sublineaInvestigacionId ?? "",
+  );
 
   approvalFields.titulo.value = version.titulo || "";
 
@@ -213,8 +227,6 @@ const populateApprovalForm = (version) => {
 
   approvalFields.alcance.value = version.alcance || "";
 
-  approvalFields.documento.value = "";
-
   const hasDocument = Boolean(version.documento);
 
   approvalDocumentName.textContent =
@@ -224,13 +236,14 @@ const populateApprovalForm = (version) => {
 };
 
 const getApprovalFormData = () => ({
-  lineaInvestigacion: approvalFields.lineaInvestigacion.value,
-  sublineaInvestigacion: approvalFields.sublineaInvestigacion.value,
+  sublineaInvestigacionId: Number(
+    approvalFields.sublineaInvestigacion.value,
+  ),
   titulo: approvalFields.titulo.value.trim(),
   objetivoGeneral: approvalFields.objetivoGeneral.value.trim(),
   objetivosEspecificos: approvalFields.objetivosEspecificos.value.trim(),
   alcance: approvalFields.alcance.value.trim(),
-  documento: approvalFields.documento.files[0] || null,
+  documento: selectedReview.version.documento || null,
 });
 
 const validateApprovalForm = () => {
@@ -286,9 +299,17 @@ const openReviewModal = (review) => {
   revisionObservationInput.value = "";
 
   if (review.action === "Aprobado") {
-    populateApprovalForm(review.version);
-
     showApprovalVersionStep();
+    approvalContinueButton.disabled = true;
+    populateApprovalForm(review.version)
+      .catch((loadError) => {
+        showModalError(
+          loadError.userMessage ?? "No se pudo cargar la lista de sublíneas.",
+        );
+      })
+      .finally(() => {
+        approvalContinueButton.disabled = false;
+      });
   } else {
     showObservationOnly();
   }
@@ -349,7 +370,7 @@ const appendLocalHistory = (action, observation) => {
   historyContainer.prepend(card);
 };
 
-const handleReviewSubmit = (event) => {
+const handleReviewSubmit = async (event) => {
   event.preventDefault();
 
   const observation = revisionObservationInput.value.trim();
@@ -373,12 +394,57 @@ const handleReviewSubmit = (event) => {
     return;
   }
 
+  if (action === "Aprobado") {
+    await handleApprovalSubmit(observation);
+    return;
+  }
+
   appendLocalHistory(action, observation);
 
   revisionVersionesComponent.completeReview(action);
 
   revisionModal.hide();
 };
+
+const handleApprovalSubmit = async (observation) => {
+  revisionSubmitButton.disabled = true;
+
+  try {
+    if (!selectedReview.versionPropuestaId) {
+      const version = await revisionService.createVersion(
+        selectedReview.propuestaId,
+        selectedReview.versionData,
+      );
+      selectedReview.versionPropuestaId = version.id;
+    }
+
+    await revisionService.create(selectedReview.asignacionId, {
+      versionPropuestaId: selectedReview.versionPropuestaId,
+      estadoRevisionId: selectedReview.estadoRevisionId,
+      observacion,
+    });
+
+    appendLocalHistory("Aprobado", observation);
+    revisionVersionesComponent.completeReview("Aprobado");
+    revisionModal.hide();
+  } catch (error) {
+    if (!showServerErrors(error)) {
+      showModalError(error.userMessage ?? "No se pudo registrar la aprobación.");
+    }
+  } finally {
+    revisionSubmitButton.disabled = false;
+  }
+};
+
+const showServerErrors = (validationErrors) =>
+  showValidationErrors(revisionForm, validationErrors, {
+    sublineaInvestigacionId: approvalFields.sublineaInvestigacion,
+    titulo: approvalFields.titulo,
+    objetivoGeneral: approvalFields.objetivoGeneral,
+    objetivosEspecificos: approvalFields.objetivosEspecificos,
+    alcance: approvalFields.alcance,
+    observacion: revisionObservationInput,
+  });
 
 const resetReviewModal = () => {
   revisionForm.reset();
