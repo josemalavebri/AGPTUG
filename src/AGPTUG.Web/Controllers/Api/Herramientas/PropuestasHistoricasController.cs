@@ -1,5 +1,6 @@
 namespace AGPTUG.Web.Controllers.Api.Herramientas;
 
+[PermisoModulo(Modulo.Herramientas)]
 [Authorize]
 public class PropuestasHistoricasController : BaseApiController
 {

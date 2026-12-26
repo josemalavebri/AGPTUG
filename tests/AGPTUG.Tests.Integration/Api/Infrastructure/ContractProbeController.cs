@@ -1,6 +1,8 @@
 using System.Security.Claims;
 using AGPTUG.Models.GestionUsuarios.Usuarios.Request;
+using AGPTUG.Business.Security;
 using AGPTUG.Web.Controllers.Base;
+using AGPTUG.Web.Infrastructure.Authorization;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
@@ -32,4 +34,16 @@ public sealed class ContractProbeController : BaseApiController
     [AllowAnonymous]
     [HttpPost("usuario")]
     public IActionResult Usuario(UsuarioCreateRequestDto request) => NoContent();
+}
+
+[Authorize]
+[PermisoModulo(Modulo.Propuestas)]
+[Route("api/test-permissions")]
+public sealed class PermissionsProbeController : ControllerBase
+{
+    [HttpGet]
+    public IActionResult Get() => NoContent();
+
+    [HttpPost]
+    public IActionResult Post() => NoContent();
 }

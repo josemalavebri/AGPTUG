@@ -1,5 +1,6 @@
 namespace AGPTUG.Web.Controllers.Api.GestionInvestigacion;
 
+[PermisoModulo(Modulo.AreasConocimiento)]
 [Authorize(Policy = AppPolicies.SoloAdministrador)]
 public class AreasConocimientoController : BaseApiController
 {

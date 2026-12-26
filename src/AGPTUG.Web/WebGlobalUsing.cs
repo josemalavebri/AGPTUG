@@ -21,6 +21,7 @@ global using Microsoft.AspNetCore.SignalR;
 
 // AGPTUG - Business
 global using AGPTUG.Business;
+global using AGPTUG.Business.Security;
 global using AGPTUG.Business.Services.Dashboard.Interfaces;
 global using AGPTUG.Business.Services.GestionAcademica.Interfaces;
 global using AGPTUG.Business.Services.GestionInvestigacion.Interfaces;
@@ -52,6 +53,7 @@ global using AGPTUG.Models.GestionUsuarios.PerfilUsuario.Request;
 // AGPTUG - Shared
 global using AGPTUG.Shared.Constants;
 global using AGPTUG.Shared.Enums;
+global using AGPTUG.Shared.Security;
 global using AGPTUG.Shared.Exceptions;
 
 // AGPTUG - Web
@@ -59,6 +61,7 @@ global using AGPTUG.Web;
 global using AGPTUG.Web.Common.Exceptions;
 global using AGPTUG.Web.Controllers.Base;
 global using AGPTUG.Web.Infrastructure.Filters;
+global using AGPTUG.Web.Infrastructure.Authorization;
 global using AGPTUG.Web.Infrastructure.Middleware;
 global using AGPTUG.Web.Infrastructure.Routes;
 global using AGPTUG.Web.Common.Mapping;

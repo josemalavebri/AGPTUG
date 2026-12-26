@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace AGPTUG.Web.Controllers.Api.GestionUsuarios;
 
+[PermisoModulo(Modulo.PerfilesDocentes)]
 [Authorize(Policy = AppPolicies.AdministradorCoordinador)]
 public class PerfilDocenteController : BaseApiController
 {

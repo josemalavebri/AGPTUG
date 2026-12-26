@@ -131,4 +131,16 @@ public class VersionesPropuestasRepository : IVersionesPropuestasRepository
                     v.EsActual);
         });
     }
+
+    public async Task<bool> BelongsToPropuestaAsync(
+        int versionId,
+        int propuestaId)
+    {
+        return await _persistenceService.ExecuteAsync(() =>
+            _context.VersionesPropuestas
+                .AsNoTracking()
+                .AnyAsync(version =>
+                    version.Id == versionId &&
+                    version.PropuestaId == propuestaId));
+    }
 }

@@ -1,5 +1,6 @@
 namespace AGPTUG.Web.Controllers.Api.GestionAcademica;
 
+[PermisoModulo(Modulo.Estudiantes)]
 [Authorize(Policy = AppPolicies.SoloAdministrador)]
 public class EstudiantesController : BaseApiController
 {

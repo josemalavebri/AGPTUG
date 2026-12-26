@@ -1,5 +1,6 @@
 namespace AGPTUG.Web.Controllers.Api.GestionUsuarios;
 
+[PermisoModulo(Modulo.Usuarios)]
 [Authorize(Policy = AppPolicies.SoloAdministrador)]
 public class RolesController : BaseApiController
 {

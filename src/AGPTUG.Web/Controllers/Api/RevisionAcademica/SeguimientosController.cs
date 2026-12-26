@@ -1,5 +1,6 @@
 namespace AGPTUG.Web.Controllers.Api.RevisionAcademica;
 
+[PermisoModulo(Modulo.Seguimiento)]
 [Authorize(Policy = AppPolicies.SoloCoordinador)]
 public class SeguimientosController : BaseApiController
 {

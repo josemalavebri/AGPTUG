@@ -4,9 +4,7 @@ public interface IAuthenticatedUser
 {
     bool IsAuthenticated { get; }
 
-    int IdUsuario { get; }
-
-    Role RolUsuario { get; }
+    UsuarioActor Usuario { get; }
 
     string Nombre { get; }
 }

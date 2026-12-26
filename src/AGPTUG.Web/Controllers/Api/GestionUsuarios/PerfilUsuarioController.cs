@@ -1,5 +1,6 @@
 namespace AGPTUG.Web.Controllers.Api.GestionUsuarios;
 
+[PermisoModulo(Modulo.PerfilPropio)]
 [Authorize]
 public class PerfilusuarioController : BaseApiController
 {
@@ -21,10 +22,8 @@ public class PerfilusuarioController : BaseApiController
     [HttpGet]
     public async Task<IActionResult> GetProfile()
     {
-        var usuarioId = _authenticatedUser.IdUsuario;
-
         var perfil = await _perfilUsuarioService
-            .GetByUsuarioIdAsync(usuarioId);
+            .GetByUsuarioIdAsync(_authenticatedUser.Usuario);
 
         return Success(perfil);
     }
@@ -35,7 +34,7 @@ public class PerfilusuarioController : BaseApiController
     public async Task<IActionResult> GetDetail(int usuarioId)
     {
         var perfil = await _perfilUsuarioService
-            .GetDetailByUsuarioIdAsync(usuarioId);
+            .GetDetailByUsuarioIdAsync(_authenticatedUser.Usuario, usuarioId);
 
         if (perfil is null)
             return NotFound();
@@ -52,10 +51,8 @@ public class PerfilusuarioController : BaseApiController
     public async Task<IActionResult> UpdateProfile(
         PerfilUsuarioUpdateRequestDto request)
     {
-        var usuarioId = _authenticatedUser.IdUsuario;
-
         await _perfilUsuarioService.UpdateAsync(
-            usuarioId,
+            _authenticatedUser.Usuario,
             request);
 
         return SuccessNoContent();
@@ -66,13 +63,12 @@ public class PerfilusuarioController : BaseApiController
     // ==========================================
 
     [HttpPut("password")]
+    [PermisoAccion(Accion.CambiarContrasena)]
     public async Task<IActionResult> UpdatePassword(
         PerfilUsuarioPasswordUpdateRequestDto request)
     {
-        var usuarioId = _authenticatedUser.IdUsuario;
-
         await _perfilUsuarioService.UpdatePasswordAsync(
-            usuarioId,
+            _authenticatedUser.Usuario,
             request);
 
         return SuccessNoContent();

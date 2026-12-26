@@ -21,13 +21,15 @@ public sealed class LayoutPageViewModelFactory
     {
         var esCoordinador = false;
         var esRevisor = false;
+        UsuarioActor? usuario = null;
 
         if (_authenticatedUser.IsAuthenticated)
         {
+            usuario = _authenticatedUser.Usuario;
             esRevisor =
                 await _userAuthorization.IsAuthorizedAsync(
                     AppPolicies.UsuarioAutenticado)
-                && _authenticatedUser.RolUsuario == Role.Revisor;
+                && usuario.Roles.Contains(Role.Revisor);
 
             esCoordinador =
                 await _userAuthorization.IsAuthorizedAsync(
@@ -39,8 +41,8 @@ public sealed class LayoutPageViewModelFactory
             CurrentController = _currentRouteService.GetController(),
             CurrentAction = _currentRouteService.GetAction(),
             UserName = _authenticatedUser.Nombre,
-            UserRole = _authenticatedUser.IsAuthenticated
-                ? _authenticatedUser.RolUsuario.ToString()
+            UserRole = usuario is not null
+                ? string.Join(", ", usuario.Roles.OrderBy(rol => rol))
                 : "Usuario",
             EsCoordinador = esCoordinador,
             EsRevisor = esRevisor

@@ -1,6 +1,7 @@
 
 namespace AGPTUG.Web.Controllers.Api.RevisionAcademica;
 
+[PermisoModulo(Modulo.Revisiones)]
 [Authorize(Policy = AppPolicies.SoloRevisor)]
 public class RevisionesController : BaseApiController
 {
@@ -19,7 +20,8 @@ public class RevisionesController : BaseApiController
     public async Task<IActionResult> GetAll(
         [FromQuery] RevisionQueryDto query)
     {
-        var revisiones = await _revisionService.GetAllAsync(query);
+        var revisiones = await _revisionService.GetAllAsync(
+            _authenticatedUser.Usuario, query);
 
         return Success(revisiones);
     }
@@ -27,10 +29,8 @@ public class RevisionesController : BaseApiController
     [HttpGet("usuarios")]
     public async Task<IActionResult> GetAllUsuariosRevisiones()
     {
-        var usuarioId = _authenticatedUser.IdUsuario;
-
         var revisiones = await _revisionService
-            .GetAllByUsuarioAsync(usuarioId);
+            .GetAllByUsuarioAsync(_authenticatedUser.Usuario);
 
         return Success(revisiones);
     }
@@ -39,7 +39,7 @@ public class RevisionesController : BaseApiController
     public async Task<IActionResult> GetDetailByAsignacion(int asignacionId)
     {
         var detalle = await _revisionService
-            .GetDetailByAsignacionAsync(asignacionId);
+            .GetDetailByAsignacionAsync(_authenticatedUser.Usuario, asignacionId);
 
         if (detalle is null)
             return NotFound();
@@ -50,7 +50,8 @@ public class RevisionesController : BaseApiController
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id)
     {
-        var revision = await _revisionService.GetByIdAsync(id);
+        var revision = await _revisionService.GetByIdAsync(
+            _authenticatedUser.Usuario, id);
 
         return Success(revision);
     }
@@ -61,6 +62,7 @@ public class RevisionesController : BaseApiController
         [FromBody] RevisionCreateRequestDto request)
     {
         var revision = await _revisionService.CreateAsync(
+            _authenticatedUser.Usuario,
             asignacionId,
             request);
 
@@ -68,11 +70,13 @@ public class RevisionesController : BaseApiController
     }
 
     [HttpPost("asignaciones/{asignacionId:int}/solicitar-cambio-revisor")]
+    [PermisoAccion(Accion.SolicitarCambioRevisor)]
     public async Task<IActionResult> RequestReviewerChange(
         int asignacionId,
         [FromBody] RevisionCreateRequestDto request)
     {
         var revision = await _revisionService.RequestReviewerChangeAsync(
+            _authenticatedUser.Usuario,
             asignacionId,
             request);
 
@@ -83,17 +87,20 @@ public class RevisionesController : BaseApiController
     public async Task<IActionResult> GetObservaciones(int revisionId)
     {
         var observaciones =
-            await _revisionService.GetObservacionesAsync(revisionId);
+            await _revisionService.GetObservacionesAsync(
+                _authenticatedUser.Usuario, revisionId);
 
         return Success(observaciones);
     }
 
     [HttpPost("observaciones")]
+    [PermisoAccion(Accion.AgregarObservacion)]
     public async Task<IActionResult> CreateObservacion(
         [FromBody] ObservacionCreateRequestDto request)
     {
         var observacion =
-            await _revisionService.CreateObservacionAsync(request);
+            await _revisionService.CreateObservacionAsync(
+                _authenticatedUser.Usuario, request);
 
         return SuccessCreate(observacion);
     }

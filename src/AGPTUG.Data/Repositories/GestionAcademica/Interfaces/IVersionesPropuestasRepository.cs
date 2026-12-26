@@ -10,5 +10,7 @@ public interface IVersionesPropuestasRepository
 
     Task<bool> ExistsAsync(int id);
 
+    Task<bool> BelongsToPropuestaAsync(int versionId, int propuestaId);
+
     Task<bool> HasCurrentVersionAsync(int propuestaId);
 }

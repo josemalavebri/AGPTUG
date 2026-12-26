@@ -2,39 +2,43 @@ namespace AGPTUG.Web.Services.Security;
 
 public sealed class AuthenticatedUser : IAuthenticatedUser
 {
-    private readonly IHttpContextUserProvider httpContextUserProvider;
+    private readonly IHttpContextUserProvider _httpContextUserProvider;
 
     public AuthenticatedUser(IHttpContextUserProvider currentUserContext)
     {
-        httpContextUserProvider = currentUserContext;
+        _httpContextUserProvider = currentUserContext;
     }
 
-    public bool IsAuthenticated => httpContextUserProvider.IsAuthenticated;
+    public bool IsAuthenticated => _httpContextUserProvider.IsAuthenticated;
 
-    public int IdUsuario
+    public UsuarioActor Usuario
     {
         get
         {
-            var value = httpContextUserProvider.GetClaim(
-                ClaimTypes.NameIdentifier);
+            if (!IsAuthenticated)
+                throw new UnauthorizedWebException("El usuario no está autenticado.");
 
-            if (!int.TryParse(value, out var idUsuario))
-            {
-                throw new UnauthorizedWebException(
-                    "No se pudo identificar al usuario autenticado.");
-            }
-
-            return idUsuario;
+            return new UsuarioActor(ObtenerId(), ObtenerRoles());
         }
     }
 
-    public Role RolUsuario
+    private int ObtenerId()
     {
-        get
-        {
-            var value = httpContextUserProvider.GetClaim(
-                ClaimTypes.Role);
+        var value = _httpContextUserProvider.GetClaim(ClaimTypes.NameIdentifier);
 
+        if (int.TryParse(value, out var id) && id > 0)
+            return id;
+
+        throw new UnauthorizedWebException(
+            "No se pudo identificar al usuario autenticado.");
+    }
+
+    private IReadOnlySet<Role> ObtenerRoles()
+    {
+        var roles = new HashSet<Role>();
+
+        foreach (var value in _httpContextUserProvider.GetClaims(ClaimTypes.Role))
+        {
             if (!Enum.TryParse<Role>(value, true, out var rol) ||
                 !Enum.IsDefined(rol))
             {
@@ -42,11 +46,17 @@ public sealed class AuthenticatedUser : IAuthenticatedUser
                     "No se pudo identificar el rol del usuario autenticado.");
             }
 
-            return rol;
+            roles.Add(rol);
         }
+
+        if (roles.Count == 0)
+            throw new UnauthorizedWebException(
+                "No se pudo identificar el rol del usuario autenticado.");
+
+        return roles;
     }
 
     public string Nombre =>
-        httpContextUserProvider.Name ?? "Usuario";
+        _httpContextUserProvider.Name ?? "Usuario";
 }
 

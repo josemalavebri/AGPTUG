@@ -7,11 +7,14 @@ using AGPTUG.Models.GestionInvestigacion.AreasConocimiento.Request;
 using AGPTUG.Models.GestionInvestigacion.AreasConocimiento.Response;
 using AGPTUG.Models.RevisionAcademica.Revisiones.Request;
 using AGPTUG.Models.RevisionAcademica.Revisiones.Response;
+using AGPTUG.Shared.Security;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Logging;
 
 namespace AGPTUG.Tests.Integration.Api.Infrastructure;
 
@@ -24,6 +27,8 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Testing");
+        builder.UseContentRoot(GetWebContentRoot());
+        builder.ConfigureLogging(logging => logging.ClearProviders());
         builder.ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection(
             new Dictionary<string, string?>
             {
@@ -32,6 +37,10 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
             }));
         builder.ConfigureServices(services =>
         {
+            var keysPath = Path.Combine(Path.GetTempPath(), "AGPTUG.Tests.Keys");
+            Directory.CreateDirectory(keysPath);
+            services.AddDataProtection()
+                .PersistKeysToFileSystem(new DirectoryInfo(keysPath));
             services.RemoveAll<IAreasConocimientoService>();
             services.AddSingleton<IAreasConocimientoService>(Areas);
             services.RemoveAll<IRevisionesService>();
@@ -40,6 +49,20 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
             services.AddSingleton<IPerfilUsuarioService>(Perfiles);
             services.AddControllers().AddApplicationPart(typeof(ContractProbeController).Assembly);
         });
+    }
+
+    private static string GetWebContentRoot()
+    {
+        var directory = new DirectoryInfo(AppContext.BaseDirectory);
+        while (directory is not null)
+        {
+            if (File.Exists(Path.Combine(directory.FullName, "AGPTUG.slnx")))
+                return Path.Combine(directory.FullName, "src", "AGPTUG.Web");
+
+            directory = directory.Parent;
+        }
+
+        throw new DirectoryNotFoundException("No se encontró la raíz de AGPTUG.");
     }
 
     public HttpClient CrearCliente() => CreateClient(new WebApplicationFactoryClientOptions
@@ -52,34 +75,34 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
 public sealed class RevisionesServiceDouble : IRevisionesService
 {
     public int? LastUsuarioId { get; private set; }
-    public Task<List<RevisionListResponseDto>> GetAllByUsuarioAsync(int usuarioId)
+    public Task<List<RevisionListResponseDto>> GetAllByUsuarioAsync(UsuarioActor usuario)
     {
-        LastUsuarioId = usuarioId;
+        LastUsuarioId = usuario.Id;
         return Task.FromResult(new List<RevisionListResponseDto>());
     }
-    public Task<List<RevisionResponseDto>> GetAllAsync(RevisionQueryDto query) => throw new NotImplementedException();
-    public Task<RevisionDetailResponseDto?> GetDetailByAsignacionAsync(int asignacionId) => throw new NotImplementedException();
-    public Task<RevisionResponseDto?> GetByIdAsync(int id) => throw new NotImplementedException();
-    public Task<RevisionResponseDto?> CreateAsync(int asignacionId, RevisionCreateRequestDto request) => throw new NotImplementedException();
-    public Task<RevisionResponseDto?> RequestReviewerChangeAsync(int asignacionId, RevisionCreateRequestDto request) => throw new NotImplementedException();
-    public Task<bool> UpdateAsync(int id, RevisionUpdateRequestDto request) => throw new NotImplementedException();
+    public Task<List<RevisionResponseDto>> GetAllAsync(UsuarioActor actor, RevisionQueryDto query) => throw new NotImplementedException();
+    public Task<RevisionDetailResponseDto?> GetDetailByAsignacionAsync(UsuarioActor actor, int asignacionId) => throw new NotImplementedException();
+    public Task<RevisionResponseDto?> GetByIdAsync(UsuarioActor actor, int id) => throw new NotImplementedException();
+    public Task<RevisionResponseDto?> CreateAsync(UsuarioActor actor, int asignacionId, RevisionCreateRequestDto request) => throw new NotImplementedException();
+    public Task<RevisionResponseDto?> RequestReviewerChangeAsync(UsuarioActor actor, int asignacionId, RevisionCreateRequestDto request) => throw new NotImplementedException();
+    public Task<bool> UpdateAsync(UsuarioActor actor, int id, RevisionUpdateRequestDto request) => throw new NotImplementedException();
     public Task<bool> ExistsAsync(int id) => throw new NotImplementedException();
     public Task<bool> ExistsByVersionAsync(int versionPropuestaId) => throw new NotImplementedException();
-    public Task<List<ObservacionResponseDto>> GetObservacionesAsync(int revisionId) => throw new NotImplementedException();
-    public Task<ObservacionResponseDto?> CreateObservacionAsync(ObservacionCreateRequestDto request) => throw new NotImplementedException();
+    public Task<List<ObservacionResponseDto>> GetObservacionesAsync(UsuarioActor actor, int revisionId) => throw new NotImplementedException();
+    public Task<ObservacionResponseDto?> CreateObservacionAsync(UsuarioActor actor, ObservacionCreateRequestDto request) => throw new NotImplementedException();
 }
 
 public sealed class PerfilUsuarioServiceDouble : IPerfilUsuarioService
 {
     public int? LastDetailUsuarioId { get; private set; }
-    public Task<PerfilUsuarioEditResponseDto?> GetByUsuarioIdAsync(int usuarioId) => throw new NotImplementedException();
-    public Task<PerfilUsuarioDetailResponseDto?> GetDetailByUsuarioIdAsync(int usuarioId)
+    public Task<PerfilUsuarioEditResponseDto?> GetByUsuarioIdAsync(UsuarioActor usuario) => throw new NotImplementedException();
+    public Task<PerfilUsuarioDetailResponseDto?> GetDetailByUsuarioIdAsync(UsuarioActor actor, int usuarioId)
     {
         LastDetailUsuarioId = usuarioId;
         return Task.FromResult<PerfilUsuarioDetailResponseDto?>(new PerfilUsuarioDetailResponseDto());
     }
-    public Task<bool> UpdateAsync(int usuarioId, PerfilUsuarioUpdateRequestDto request) => throw new NotImplementedException();
-    public Task<bool> UpdatePasswordAsync(int usuarioId, PerfilUsuarioPasswordUpdateRequestDto request) => throw new NotImplementedException();
+    public Task<bool> UpdateAsync(UsuarioActor usuario, PerfilUsuarioUpdateRequestDto request) => throw new NotImplementedException();
+    public Task<bool> UpdatePasswordAsync(UsuarioActor usuario, PerfilUsuarioPasswordUpdateRequestDto request) => throw new NotImplementedException();
 }
 
 public sealed class AreasServiceDouble : IAreasConocimientoService

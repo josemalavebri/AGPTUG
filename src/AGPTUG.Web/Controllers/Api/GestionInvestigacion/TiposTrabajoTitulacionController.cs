@@ -1,5 +1,6 @@
 namespace AGPTUG.Web.Controllers.Api.GestionInvestigacion;
 
+[PermisoModulo(Modulo.TiposTrabajosTitulacion)]
 [Authorize(Policy = AppPolicies.SoloAdministrador)]
 public class TiposTrabajoTitulacionController : BaseApiController
 {

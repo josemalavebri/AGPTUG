@@ -1,5 +1,6 @@
 namespace AGPTUG.Web.Controllers.Api.Dashboard;
 
+[PermisoModulo(Modulo.Dashboard)]
 [Authorize(Policy = AppPolicies.SoloCoordinador)]
 public class DashboardAcademicoController : BaseApiController
 {

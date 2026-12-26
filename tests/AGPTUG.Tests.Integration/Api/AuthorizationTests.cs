@@ -128,4 +128,22 @@ public sealed class AuthorizationTests
         Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
         Assert.Equal(0, factory.Areas.Writes);
     }
+
+    [Theory]
+    [InlineData("Coordinador", "GET", HttpStatusCode.NoContent)]
+    [InlineData("Coordinador", "POST", HttpStatusCode.Forbidden)]
+    [InlineData("Administrador", "POST", HttpStatusCode.NoContent)]
+    public async Task PermisoModulo_DistingueConsultaDeCreacion(
+        string role, string method, HttpStatusCode expected)
+    {
+        await using var factory = new ApiFactory();
+        using var client = factory.CrearCliente();
+        using var login = await client.PostAsync($"/api/test-contract/session/{role}", null);
+        Assert.Equal(HttpStatusCode.NoContent, login.StatusCode);
+
+        using var request = new HttpRequestMessage(
+            new HttpMethod(method), "/api/test-permissions");
+        using var response = await client.SendAsync(request);
+        Assert.Equal(expected, response.StatusCode);
+    }
 }

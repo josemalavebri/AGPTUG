@@ -14,6 +14,9 @@ public sealed class HttpContextUserProvider : IHttpContextUserProvider
 
     public string? GetClaim(string claimType) => User.FindFirstValue(claimType);
 
+    public IReadOnlyList<string> GetClaims(string claimType) =>
+        User.FindAll(claimType).Select(claim => claim.Value).ToArray();
+
     public bool IsAuthenticated => User.Identity?.IsAuthenticated == true;
 
     public string? Name => User.Identity?.Name;

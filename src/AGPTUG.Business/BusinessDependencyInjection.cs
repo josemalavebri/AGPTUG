@@ -7,6 +7,7 @@ public static class BusinessDependencyInjection
     public static IServiceCollection AddBusiness(
         this IServiceCollection services)
     {
+        services.AddSingleton<IAutorizadorOperaciones, AutorizadorOperaciones>();
 
         // ==========================================
         // AUTH
