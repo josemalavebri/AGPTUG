@@ -1,6 +1,6 @@
 import { getReviewProgressClass } from "../../../constants/reviewStatus.js";
-import { formatLocalizedDate } from "../../../utils/date.js";
-import { setText } from "../../../utils/dom.js";
+import { formatLocalizedDate } from "../../../utils/presentation/date.js";
+import { setText } from "../../../utils/interaction/dom.js";
 
 // ======================================================
 // DEPENDENCIAS Y ESTADO

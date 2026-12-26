@@ -1,4 +1,4 @@
-import { escapeHtml } from "../../../utils/text.js";
+import { escapeHtml } from "../../../utils/presentation/text.js";
 
 // ======================================================
 // IMPORTACIONES

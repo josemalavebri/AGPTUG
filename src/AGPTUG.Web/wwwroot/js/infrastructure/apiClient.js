@@ -1,7 +1,7 @@
 import httpClient from "./httpClient.js";
 import loader from "../components/ui/feedback/loader.js";
 import { API_BASE_URL } from "../constants/config.js";
-import errorMessage from "../utils/errorMessages.js";
+import errorMessage from "../utils/presentation/errorMessages.js";
 import sessionExpired from "../components/ui/session/sessionExpired.js";
 import { API_ROUTES } from "../constants/apiRoutes.js";
 

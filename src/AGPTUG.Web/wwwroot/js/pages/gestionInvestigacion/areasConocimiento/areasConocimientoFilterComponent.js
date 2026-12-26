@@ -2,7 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
-import { normalizeSearchText } from "../../../utils/text.js";
+import { normalizeSearchText } from "../../../utils/presentation/text.js";
 import errors from "../../../infrastructure/errors.js";
 
 // ======================================================

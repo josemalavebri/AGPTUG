@@ -2,7 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
-import { setTextIn } from "../../../utils/dom.js";
+import { setTextIn } from "../../../utils/interaction/dom.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO

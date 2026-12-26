@@ -1,4 +1,4 @@
-import { getUserName, getUserInitials } from "../../../utils/user.js";
+import { getUserName, getUserInitials } from "../../../utils/presentation/user.js";
 import authStorage from "../../../auth/authStorage.js";
 
 

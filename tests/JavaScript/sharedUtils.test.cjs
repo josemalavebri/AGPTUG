@@ -4,7 +4,7 @@ const { loadJavaScript } = require('./helpers/moduleLoader.cjs');
 const { ViewDocument } = require('./helpers/viewDom.cjs');
 
 test('las fechas de calendario conservan el día y las marcas de tiempo usan la zona indicada', async () => {
-  const { formatCalendarDate, formatLocalizedDate } = await loadJavaScript('utils/date.js');
+  const { formatCalendarDate, formatLocalizedDate } = await loadJavaScript('utils/presentation/date.js');
   assert.equal(formatCalendarDate('2026-01-01'), '01/01/2026');
   const options = { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' };
   assert.equal(formatLocalizedDate('2025-12-31T23:30:00-05:00', options), '01/01/2026');

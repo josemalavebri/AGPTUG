@@ -1,5 +1,5 @@
 import { getReviewHistoryClass } from "../../../../constants/reviewStatus.js";
-import { formatMediumDateTime } from "../../../../utils/date.js";
+import { formatMediumDateTime } from "../../../../utils/presentation/date.js";
 
 // ======================================================
 // DEPENDENCIAS Y ESTADO

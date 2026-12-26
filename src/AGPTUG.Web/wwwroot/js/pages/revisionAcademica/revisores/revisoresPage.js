@@ -2,7 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
-import { normalizeSearchText } from "../../../utils/text.js";
+import { normalizeSearchText } from "../../../utils/presentation/text.js";
 import revisorTable from "./revisoresTableComponent.js";
 import revisorSummary from "./revisorSummaryComponent.js";
 import revisorDetail from "./revisorDetailComponent.js";

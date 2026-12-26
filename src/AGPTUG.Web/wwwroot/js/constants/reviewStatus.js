@@ -1,4 +1,4 @@
-import { normalizeSearchText } from "../utils/text.js";
+import { normalizeSearchText } from "../utils/presentation/text.js";
 
 // Etiquetas y presentación de estados de revisión.
 const REVIEW_STATUS = {

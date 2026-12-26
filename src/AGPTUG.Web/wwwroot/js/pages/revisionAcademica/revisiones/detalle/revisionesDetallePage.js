@@ -2,7 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
-import { formatMediumDateTime } from "../../../../utils/date.js";
+import { formatMediumDateTime } from "../../../../utils/presentation/date.js";
 import { renderOptions } from "../../../../components/ui/forms/formControls.js";
 import revisionAsignacionComponent from "./revisionAsignacionComponent.js";
 import revisionPropuestaComponent from "./revisionPropuestaComponent.js";

@@ -2,8 +2,8 @@
 // IMPORTACIONES
 // ======================================================
 
-import { normalizeSearchText } from "../../../utils/text.js";
-import { setText as writeText } from "../../../utils/dom.js";
+import { normalizeSearchText } from "../../../utils/presentation/text.js";
+import { setText as writeText } from "../../../utils/interaction/dom.js";
 import propuestaService from "../../../services/gestionAcademica/propuestaService.js";
 import usuarioService from "../../../services/gestionUsuarios/usuarioService.js";
 import perfilDocenteService from "../../../services/gestionUsuarios/perfilDocenteService.js";

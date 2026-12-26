@@ -3,8 +3,8 @@
 // ======================================================
 
 import { getReviewProgressClass } from "../../../constants/reviewStatus.js";
-import { normalizeSearchText } from "../../../utils/text.js";
-import { formatLocalizedDate } from "../../../utils/date.js";
+import { normalizeSearchText } from "../../../utils/presentation/text.js";
+import { formatLocalizedDate } from "../../../utils/presentation/date.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO

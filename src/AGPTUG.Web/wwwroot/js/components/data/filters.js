@@ -1,5 +1,5 @@
 import { renderOptions } from "../ui/forms/formControls.js";
-import debounce from "../../utils/debounce.js";
+import debounce from "../../utils/interaction/debounce.js";
 
 const searchInput = document.querySelector("#searchInput");
 const statusFilter = document.querySelector("#statusFilter");

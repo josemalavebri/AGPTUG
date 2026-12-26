@@ -2,7 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
-import debounce from "../../../utils/debounce.js";
+import debounce from "../../../utils/interaction/debounce.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO

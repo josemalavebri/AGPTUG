@@ -1,6 +1,6 @@
 import { getReviewerBadgeClass } from "../../../constants/reviewStatus.js";
-import { formatLocalizedDate } from "../../../utils/date.js";
-import { escapeHtml } from "../../../utils/text.js";
+import { formatLocalizedDate } from "../../../utils/presentation/date.js";
+import { escapeHtml } from "../../../utils/presentation/text.js";
 
 // ======================================================
 // DEPENDENCIAS Y ESTADO

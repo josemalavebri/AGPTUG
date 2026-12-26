@@ -2,7 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
-import { normalizeSearchText } from "../../../utils/text.js";
+import { normalizeSearchText } from "../../../utils/presentation/text.js";
 import propuestasListComponent from "./propuestasListComponent.js";
 import propuestaFiltersComponent from "./propuestaFiltersComponent.js";
 import propuestaService from "../../../services/gestionAcademica/propuestaService.js";

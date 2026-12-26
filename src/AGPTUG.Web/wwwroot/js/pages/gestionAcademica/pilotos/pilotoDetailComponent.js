@@ -1,6 +1,6 @@
 import { getPilotReviewClass } from "../../../constants/reviewStatus.js";
-import { formatLocalizedDate } from "../../../utils/date.js";
-import { setText as writeText } from "../../../utils/dom.js";
+import { formatLocalizedDate } from "../../../utils/presentation/date.js";
+import { setText as writeText } from "../../../utils/interaction/dom.js";
 
 // ======================================================
 // DEPENDENCIAS Y ESTADO

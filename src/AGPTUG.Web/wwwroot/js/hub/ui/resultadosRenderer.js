@@ -1,4 +1,4 @@
-import { escapeHtml } from "../../utils/text.js";
+import { escapeHtml } from "../../utils/presentation/text.js";
 import errors from "../../infrastructure/errors.js";
 // HELPERS Y RENDERIZADO
 
