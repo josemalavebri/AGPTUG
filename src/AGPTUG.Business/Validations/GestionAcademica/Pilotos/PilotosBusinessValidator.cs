@@ -1,6 +1,6 @@
 namespace AGPTUG.Business.Validations.GestionAcademica.Pilotos;
 
-public class PilotosBusinessValidator
+public class PilotosBusinessValidator : IPilotosBusinessValidator
 {
     public void ValidateExists(PilotoDetailResponseDto? piloto)
     {

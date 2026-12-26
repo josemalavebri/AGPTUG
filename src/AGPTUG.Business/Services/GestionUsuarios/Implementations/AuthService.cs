@@ -3,11 +3,11 @@ namespace AGPTUG.Business.Services.GestionUsuarios.Implementations;
 public class AuthService : IAuthService
 {
     private readonly IAuthRepository _authRepository;
-    private readonly AuthBusinessValidator _validator;
+    private readonly IAuthBusinessValidator _validator;
 
     public AuthService(
         IAuthRepository authRepository,
-        AuthBusinessValidator validator)
+        IAuthBusinessValidator validator)
     {
         _authRepository = authRepository;
         _validator = validator;

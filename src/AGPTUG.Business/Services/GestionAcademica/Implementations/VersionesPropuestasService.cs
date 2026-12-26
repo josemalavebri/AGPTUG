@@ -4,12 +4,12 @@ public class VersionesPropuestasService : IVersionesPropuestasService
 {
     private readonly IVersionesPropuestasRepository _versionRepository;
     private readonly IPropuestasRepository _propuestaRepository;
-    private readonly VersionesPropuestasBusinessValidator _validator;
+    private readonly IVersionesPropuestasBusinessValidator _validator;
 
     public VersionesPropuestasService(
         IVersionesPropuestasRepository versionRepository,
         IPropuestasRepository propuestaRepository,
-        VersionesPropuestasBusinessValidator validator)
+        IVersionesPropuestasBusinessValidator validator)
     {
         _versionRepository = versionRepository;
         _propuestaRepository = propuestaRepository;

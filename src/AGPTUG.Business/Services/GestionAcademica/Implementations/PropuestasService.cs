@@ -4,12 +4,12 @@ public class PropuestasService : IPropuestasService
 {
     private readonly IPropuestasRepository _propuestaRepository;
     private readonly ICiclosAcademicosRepository _cicloRepository;
-    private readonly PropuestaBusinessValidator _validator;
+    private readonly IPropuestaBusinessValidator _validator;
 
     public PropuestasService(
         IPropuestasRepository propuestaRepository,
         ICiclosAcademicosRepository cicloRepository,
-        PropuestaBusinessValidator validator)
+        IPropuestaBusinessValidator validator)
     {
         _propuestaRepository = propuestaRepository;
         _cicloRepository = cicloRepository;
@@ -36,7 +36,7 @@ public class PropuestasService : IPropuestasService
     {
         _validator.ValidateCreate(request);
 
-        var cicloVigente = (await _cicloRepository.GetVigenteAsync()).FirstOrDefault();
+        var cicloVigente = await _cicloRepository.GetVigenteAsync();
 
         // El validator verificará que exista un ciclo vigente.
         var propuesta = await _propuestaRepository.CreateAsync(

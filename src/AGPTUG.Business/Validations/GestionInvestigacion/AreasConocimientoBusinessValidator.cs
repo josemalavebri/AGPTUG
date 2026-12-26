@@ -1,6 +1,6 @@
 namespace AGPTUG.Business.Validations.GestionInvestigacion;
 
-public class AreasConocimientoBusinessValidator
+public class AreasConocimientoBusinessValidator : IAreasConocimientoBusinessValidator
 {
     public void ValidateExists(AreaConocimientoResponseDto? area)
     {

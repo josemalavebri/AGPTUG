@@ -3,11 +3,11 @@ namespace AGPTUG.Business.Services.GestionInvestigacion.Implementations;
 public class TiposTrabajosTitulacionService : ITiposTrabajosTitulacionService
 {
     private readonly ITiposTrabajosTitulacionRepository _tipoTrabajoRepository;
-    private readonly TiposTrabajosTitulacionBusinessValidator _validator;
+    private readonly ITiposTrabajosTitulacionBusinessValidator _validator;
 
     public TiposTrabajosTitulacionService(
         ITiposTrabajosTitulacionRepository tipoTrabajoRepository,
-        TiposTrabajosTitulacionBusinessValidator validator)
+        ITiposTrabajosTitulacionBusinessValidator validator)
     {
         _tipoTrabajoRepository = tipoTrabajoRepository;
         _validator = validator;

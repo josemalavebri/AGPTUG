@@ -3,11 +3,11 @@ namespace AGPTUG.Business.Services.GestionInvestigacion.Implementations;
 public class AreasConocimientoService : IAreasConocimientoService
 {
     private readonly IAreasConocimientoRepository _repository;
-    private readonly AreasConocimientoBusinessValidator _validator;
+    private readonly IAreasConocimientoBusinessValidator _validator;
 
     public AreasConocimientoService(
         IAreasConocimientoRepository repository,
-        AreasConocimientoBusinessValidator validator)
+        IAreasConocimientoBusinessValidator validator)
     {
         _repository = repository;
         _validator = validator;

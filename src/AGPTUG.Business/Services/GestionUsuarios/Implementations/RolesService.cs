@@ -3,11 +3,11 @@ namespace AGPTUG.Business.Services.GestionUsuarios.Implementations;
 public class RolesService : IRolesService
 {
     private readonly IRolesRepository _rolRepository;
-    private readonly RolesBusinessValidator _validator;
+    private readonly IRolesBusinessValidator _validator;
 
     public RolesService(
         IRolesRepository rolRepository,
-        RolesBusinessValidator validator)
+        IRolesBusinessValidator validator)
     {
         _rolRepository = rolRepository;
         _validator = validator;

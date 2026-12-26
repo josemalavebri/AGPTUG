@@ -1,6 +1,6 @@
 namespace AGPTUG.Business.Validations.GestionAcademica.Propuestas;
 
-public class PropuestaBusinessValidator
+public class PropuestaBusinessValidator : IPropuestaBusinessValidator
 {
     public void ValidateExists(PropuestaDetailResponseDto? propuesta)
     {

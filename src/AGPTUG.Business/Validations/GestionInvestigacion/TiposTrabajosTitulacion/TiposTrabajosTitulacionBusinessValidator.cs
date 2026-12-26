@@ -1,6 +1,6 @@
 namespace AGPTUG.Business.Validations.GestionInvestigacion.TiposTrabajosTitulacion;
 
-public class TiposTrabajosTitulacionBusinessValidator
+public class TiposTrabajosTitulacionBusinessValidator : ITiposTrabajosTitulacionBusinessValidator
 {
     public void ValidateExists(TipoTrabajoTitulacionDetailResponseDto? tipoTrabajo)
     {

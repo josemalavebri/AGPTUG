@@ -3,11 +3,11 @@ namespace AGPTUG.Business.Services.GestionAcademica.Implementations;
 public class EstudiantesService : IEstudiantesService
 {
     private readonly IEstudiantesRepository _estudianteRepository;
-    private readonly EstudiantesBusinessValidator _validator;
+    private readonly IEstudiantesBusinessValidator _validator;
 
     public EstudiantesService(
         IEstudiantesRepository estudianteRepository,
-        EstudiantesBusinessValidator validator)
+        IEstudiantesBusinessValidator validator)
     {
         _estudianteRepository = estudianteRepository;
         _validator = validator;

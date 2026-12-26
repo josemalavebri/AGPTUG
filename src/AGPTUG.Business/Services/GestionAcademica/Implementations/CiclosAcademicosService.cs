@@ -3,11 +3,11 @@ namespace AGPTUG.Business.Services.GestionAcademica.Implementations;
 public class CiclosAcademicosService : ICiclosAcademicosService
 {
     private readonly ICiclosAcademicosRepository _cicloRepository;
-    private readonly CiclosAcademicosBusinessValidator _validator;
+    private readonly ICiclosAcademicosBusinessValidator _validator;
 
     public CiclosAcademicosService(
         ICiclosAcademicosRepository cicloRepository,
-        CiclosAcademicosBusinessValidator validator)
+        ICiclosAcademicosBusinessValidator validator)
     {
         _cicloRepository = cicloRepository;
         _validator = validator;
@@ -21,19 +21,15 @@ public class CiclosAcademicosService : ICiclosAcademicosService
 
     public async Task<CicloAcademicoDetailResponseDto?> GetByIdAsync(int id)
     {
-        var ciclo = (await _cicloRepository.GetByIdAsync(id)).FirstOrDefault();
-
+        var ciclo = await _cicloRepository.GetByIdAsync(id);
         _validator.ValidateExists(ciclo);
-
         return ciclo;
     }
 
     public async Task<CicloAcademicoDetailResponseDto?> GetVigenteAsync()
     {
-        var ciclo = (await _cicloRepository.GetVigenteAsync()).FirstOrDefault();
-
+        var ciclo = await _cicloRepository.GetVigenteAsync();
         _validator.ValidateVigente(ciclo);
-
         return ciclo;
     }
 
@@ -53,7 +49,7 @@ public class CiclosAcademicosService : ICiclosAcademicosService
         int id,
         CicloAcademicoUpdateRequestDto request)
     {
-        var ciclo = (await _cicloRepository.GetByIdAsync(id)).FirstOrDefault();
+        var ciclo = await _cicloRepository.GetByIdAsync(id);
 
         _validator.ValidateExists(ciclo);
         _validator.ValidateUpdate(request);

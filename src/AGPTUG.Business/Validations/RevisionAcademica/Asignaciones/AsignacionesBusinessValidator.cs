@@ -1,7 +1,7 @@
 
 namespace AGPTUG.Business.Validations.RevisionAcademica.Asignaciones;
 
-public class AsignacionesBusinessValidator
+public class AsignacionesBusinessValidator : IAsignacionesBusinessValidator
 {
     public void ValidateExists(AsignacionDetailResponseDto? asignacion)
     {

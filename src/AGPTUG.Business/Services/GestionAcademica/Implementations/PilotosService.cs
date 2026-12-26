@@ -4,12 +4,12 @@ public class PilotosService : IPilotosService
 {
     private readonly IPilotosRepository _pilotoRepository;
     private readonly ICiclosAcademicosRepository _cicloRepository;
-    private readonly PilotosBusinessValidator _validator;
+    private readonly IPilotosBusinessValidator _validator;
 
     public PilotosService(
         IPilotosRepository pilotoRepository,
         ICiclosAcademicosRepository cicloRepository,
-        PilotosBusinessValidator validator)
+        IPilotosBusinessValidator validator)
     {
         _pilotoRepository = pilotoRepository;
         _cicloRepository = cicloRepository;
@@ -35,7 +35,7 @@ public class PilotosService : IPilotosService
     {
         _validator.ValidateCreate(request);
 
-        var cicloVigente = (await _cicloRepository.GetVigenteAsync()).FirstOrDefault();
+        var cicloVigente = await _cicloRepository.GetVigenteAsync();
 
         var piloto = await _pilotoRepository.CreateAsync(
             cicloVigente!.Id,

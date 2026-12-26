@@ -63,7 +63,7 @@ public class CiclosAcademicosRepository : ICiclosAcademicosRepository
         });
     }
 
-    public async Task<List<CicloAcademicoDetailResponseDto>> GetByIdAsync(
+    public async Task<CicloAcademicoDetailResponseDto?> GetByIdAsync(
         int id)
     {
         return await _persistenceService.ExecuteAsync(async () =>
@@ -82,10 +82,10 @@ public class CiclosAcademicosRepository : ICiclosAcademicosRepository
                         Nombre = c.EstadoCiclo.Nombre
                     }
                 })
-                .ToListAsync());
+                .FirstOrDefaultAsync());
     }
 
-    public async Task<List<CicloAcademicoDetailResponseDto>> GetVigenteAsync()
+    public async Task<CicloAcademicoDetailResponseDto?> GetVigenteAsync()
     {
         return await _persistenceService.ExecuteAsync(async () =>
             await _context.CiclosAcademicos
@@ -103,7 +103,7 @@ public class CiclosAcademicosRepository : ICiclosAcademicosRepository
                         Nombre = c.EstadoCiclo.Nombre
                     }
                 })
-                .ToListAsync());
+                .FirstOrDefaultAsync());
     }
 
     public async Task<List<EstadoCicloResponseDto>> GetEstadosAsync()

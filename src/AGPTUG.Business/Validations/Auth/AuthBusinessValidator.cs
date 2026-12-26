@@ -1,6 +1,6 @@
 namespace AGPTUG.Business.Validations.Auth;
 
-public class AuthBusinessValidator
+public class AuthBusinessValidator : IAuthBusinessValidator
 {
     public void ValidateCredentials(
         string identificador,
