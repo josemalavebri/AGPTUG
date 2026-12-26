@@ -2,9 +2,9 @@
 // IMPORTACIONES
 // ======================================================
 
-import loader from "../components/ui/loader.js";
-import { initSidebar } from "../components/ui/sidebar.js";
-import errorHandler from "../components/ui/errorHandlerComponent.js";
+import loader from "../components/ui/feedback/loader.js";
+import { initSidebar } from "../components/ui/navigation/sidebar.js";
+import errorHandler from "../components/ui/feedback/errorHandlerComponent.js";
 import sessionWatcher from "../auth/sessionWatcher.js";
 import { pages, publicPages } from "./routes.js";
 

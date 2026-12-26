@@ -5,7 +5,7 @@
 import asignacionesListComponent from "./asignacionesListComponent.js";
 import propuestaService from "../../../services/gestionAcademica/propuestaService.js";
 import asignacionService from "../../../services/revisionAcademica/asignacionService.js";
-import alertUI from "../../../components/ui/alert.js";
+import alertUI from "../../../components/ui/feedback/alert.js";
 import pageDom from "./asignacionesDom.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================

@@ -2,9 +2,9 @@
 // IMPORTACIONES
 // ======================================================
 
-import alertUI from "../../../components/ui/alert.js";
-import emptyStateUI from "../../../components/ui/emptyState.js";
-import showValidationErrors from "../../../components/ui/validationErrors.js";
+import alertUI from "../../../components/ui/feedback/alert.js";
+import emptyStateUI from "../../../components/ui/feedback/emptyState.js";
+import showValidationErrors from "../../../components/ui/forms/validationErrors.js";
 import { MESSAGES } from "../../../constants/messages.js";
 import errors from "../../../infrastructure/errors.js";
 import areasService from "../../../services/gestionInvestigacion/areasConocimientoService.js";

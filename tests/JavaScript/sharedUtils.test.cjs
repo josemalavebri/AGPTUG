@@ -12,7 +12,7 @@ test('las fechas de calendario conservan el día y las marcas de tiempo usan la 
 });
 
 test('los selects mantienen la opción inicial y las selecciones múltiples', async () => {
-  const { renderOptions, getSelectedNumericValues } = await loadJavaScript('components/ui/selectOptions.js');
+  const { renderOptions, getSelectedNumericValues } = await loadJavaScript('components/ui/forms/formControls.js');
   const document = new ViewDocument('<select id="single"></select><select id="multiple" multiple></select>');
   const items = [{ value: 1, label: 'Primera' }, { value: 2, label: 'Segunda' }];
   const single = document.getElementById('single');

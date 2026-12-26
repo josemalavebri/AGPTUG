@@ -1,5 +1,5 @@
-import { getUserName, getUserInitials } from "../../utils/user.js";
-import authStorage from "../../auth/authStorage.js";
+import { getUserName, getUserInitials } from "../../../utils/user.js";
+import authStorage from "../../../auth/authStorage.js";
 
 
 const render = () => {

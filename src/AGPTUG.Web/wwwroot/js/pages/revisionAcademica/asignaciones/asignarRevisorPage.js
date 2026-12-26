@@ -8,7 +8,7 @@ import propuestaService from "../../../services/gestionAcademica/propuestaServic
 import usuarioService from "../../../services/gestionUsuarios/usuarioService.js";
 import perfilDocenteService from "../../../services/gestionUsuarios/perfilDocenteService.js";
 import asignacionService from "../../../services/revisionAcademica/asignacionService.js";
-import alertUI from "../../../components/ui/alert.js";
+import alertUI from "../../../components/ui/feedback/alert.js";
 import pageDom from "./asignacionesDom.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================

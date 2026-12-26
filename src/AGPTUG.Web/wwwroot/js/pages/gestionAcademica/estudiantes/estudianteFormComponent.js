@@ -2,8 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
-import { renderOptions } from "../../../components/ui/selectOptions.js";
-import { renderBusyButtonHtml } from "../../../components/ui/busyButton.js";
+import { renderOptions, renderBusyButtonHtml } from "../../../components/ui/forms/formControls.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO

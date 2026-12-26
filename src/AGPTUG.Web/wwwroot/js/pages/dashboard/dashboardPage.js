@@ -4,7 +4,7 @@
 
 import viewComponent from "./dashboardViewComponent.js";
 import dashboardAcademicoService from "../../services/dashboard/dashboardAcademicoService.js";
-import alertUI from "../../components/ui/alert.js";
+import alertUI from "../../components/ui/feedback/alert.js";
 import { MESSAGES } from "../../constants/messages.js";
 import pageDom from "./dashboardDom.js";
 import errors from "../../infrastructure/errors.js";

@@ -6,12 +6,12 @@ import lineasFilter from "./lineasInvestigacionFilterComponent.js";
 import lineasList from "./lineasInvestigacionListComponent.js";
 import lineaForm from "./lineaInvestigacionFormComponent.js";
 import sublineaForm from "./sublineaInvestigacionFormComponent.js";
-import alertUI from "../../../components/ui/alert.js";
+import alertUI from "../../../components/ui/feedback/alert.js";
 import { MESSAGES } from "../../../constants/messages.js";
 import lineasService from "../../../services/gestionInvestigacion/lineasInvestigacionService.js";
 import sublineasService from "../../../services/gestionInvestigacion/sublineasInvestigacionService.js";
-import emptyStateUI from "../../../components/ui/emptyState.js";
-import showValidationErrors from "../../../components/ui/validationErrors.js";
+import emptyStateUI from "../../../components/ui/feedback/emptyState.js";
+import showValidationErrors from "../../../components/ui/forms/validationErrors.js";
 import pageDom from "./lineasInvestigacionDom.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================

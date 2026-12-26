@@ -2,9 +2,9 @@
 // IMPORTACIONES
 // ======================================================
 
-import errors from "../../infrastructure/errors.js";
+import errors from "../../../infrastructure/errors.js";
 import alertUI from "./alert.js";
-import errorMessages from "../../utils/errorMessages.js";
+import errorMessages from "../../../utils/errorMessages.js";
 
 // ======================================================
 // CLASIFICACIÓN Y PRESENTACIÓN

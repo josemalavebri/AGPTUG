@@ -7,7 +7,7 @@ test('el modal se abre una vez, limpia el usuario y redirige al confirmar', asyn
   const options = [];
   const browser = { location: { href: '/Usuarios' } };
   let removed = 0;
-  const { default: sessionExpired } = await loadJavaScript('components/ui/sessionExpired.js', {
+  const { default: sessionExpired } = await loadJavaScript('components/ui/session/sessionExpired.js', {
     stubs: { 'auth/authStorage.js': { default: {} } },
   });
 
@@ -35,7 +35,7 @@ test('el modal se abre una vez, limpia el usuario y redirige al confirmar', asyn
 test('si falla el modal, muestra el aviso nativo y permite volver al acceso', async () => {
   const shown = [];
   const browser = { location: { href: '/Usuarios' }, alert: message => shown.push(message) };
-  const { default: sessionExpired } = await loadJavaScript('components/ui/sessionExpired.js', {
+  const { default: sessionExpired } = await loadJavaScript('components/ui/session/sessionExpired.js', {
     stubs: { 'auth/authStorage.js': { default: {} } },
   });
 

@@ -50,10 +50,10 @@ async function createPageFixture(file, { failure = null, records = false, rootDo
         } }) };
   }
   const alerts = { error: async (message) => errors.push({ message }), success: async (message) => successes.push(message), confirm: async () => true, toast: async () => { } };
-  stubs['components/ui/alert.js'] = { default: alerts };
+  stubs['components/ui/feedback/alert.js'] = { default: alerts };
   const globals = { document, window: browser, bootstrap: browser.bootstrap, URLSearchParams, URL, Event, setTimeout, clearTimeout, requestAnimationFrame: callback => callback(), Option: function (text, value) { const option = document.createElement('option'); option.textContent = text; option.value = value; return option; }, ...runtime };
   const { default: page } = await loadJavaScript(path.relative(root, file), { globals, stubs });
-  const { default: handler } = await loadJavaScript('components/ui/errorHandlerComponent.js', { stubs: { 'components/ui/alert.js': { default: alerts } } });
+  const { default: handler } = await loadJavaScript('components/ui/feedback/errorHandlerComponent.js', { stubs: { 'components/ui/feedback/alert.js': { default: alerts } } });
   const options = { root: document, browser, bootstrap: browser.bootstrap, handleError: handler.init({ alerts }), ...dependencies };
   const result = await page.init(options);
   return { page, document, browser, options, result, calls, errors, successes };

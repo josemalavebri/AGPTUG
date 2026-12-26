@@ -6,7 +6,7 @@ import pilotoFilter from "./pilotosFilterComponent.js";
 import pilotoList from "./pilotosListComponent.js";
 import pilotoDetail from "./pilotoDetailComponent.js";
 import pilotoService from "../../../services/gestionAcademica/pilotoService.js";
-import alertUI from "../../../components/ui/alert.js";
+import alertUI from "../../../components/ui/feedback/alert.js";
 import { MESSAGES } from "../../../constants/messages.js";
 import pageDom from "./pilotosDom.js";
 import errors from "../../../infrastructure/errors.js";

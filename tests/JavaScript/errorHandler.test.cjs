@@ -4,8 +4,8 @@ const { loadJavaScript } = require('./helpers/moduleLoader.cjs');
 
 async function createHandler() {
   const shown = [];
-  const { default: component } = await loadJavaScript('components/ui/errorHandlerComponent.js', {
-    stubs: { 'components/ui/alert.js': { default: {} } },
+  const { default: component } = await loadJavaScript('components/ui/feedback/errorHandlerComponent.js', {
+    stubs: { 'components/ui/feedback/alert.js': { default: {} } },
   });
   return { shown, handleError: component.init({ alerts: { error: async message => shown.push(message) } }) };
 }
@@ -62,7 +62,7 @@ test('apiClient normaliza errores nulos, primitivos y objetos congelados y resta
     let shown = 0, hidden = 0;
     const { default: api } = await loadJavaScript('infrastructure/apiClient.js', { stubs: {
       'infrastructure/httpClient.js': { default: { get: async () => { throw thrown; } } },
-      'components/ui/loader.js': { default: { show() { shown++; }, hide() { hidden++; } } },
+      'components/ui/feedback/loader.js': { default: { show() { shown++; }, hide() { hidden++; } } },
     } });
     await assert.rejects(api.get('/prueba'), error => {
       assert.equal(error.cause, thrown);
@@ -83,9 +83,9 @@ async function runMain({ init, importError, globalError, pageName = 'examplePage
       addEventListener: (type, listener) => listeners.set(type, listener),
     } },
     stubs: {
-      'components/ui/alert.js': { default: { error: async message => errors.push(message) } },
-      'components/ui/loader.js': { default: { init() { if (globalError) throw globalError; } } },
-      'components/ui/sidebar.js': { initSidebar() {} },
+      'components/ui/feedback/alert.js': { default: { error: async message => errors.push(message) } },
+      'components/ui/feedback/loader.js': { default: { init() { if (globalError) throw globalError; } } },
+      'components/ui/navigation/sidebar.js': { initSidebar() {} },
       'auth/sessionWatcher.js': { default: { init() {} } },
       'app/routes.js': { publicPages: ['errorPage', 'notFoundPage', 'accessDeniedPage'], pages: { examplePage: async () => {
         if (importError) throw importError;
@@ -135,8 +135,8 @@ test('el gestor inyectado sigue disponible en acciones posteriores a init', asyn
 
 test('si falla la alerta compartida, usa la alerta nativa con un mensaje genérico', async () => {
   const shown = [];
-  const { default: component } = await loadJavaScript('components/ui/errorHandlerComponent.js', {
-    stubs: { 'components/ui/alert.js': { default: {} } },
+  const { default: component } = await loadJavaScript('components/ui/feedback/errorHandlerComponent.js', {
+    stubs: { 'components/ui/feedback/alert.js': { default: {} } },
   });
   const handleError = component.init({
     alerts: { error: async () => { throw new Error('SweetAlert no disponible'); } },
@@ -184,8 +184,8 @@ test('una sesión expirada atendida por el modal no muestra otra alerta', async 
 });
 
 test('si fallan ambas alertas, el error queda atendido sin rechazo ni reintento de main', async () => {
-  const { default: component } = await loadJavaScript('components/ui/errorHandlerComponent.js', {
-    stubs: { 'components/ui/alert.js': { default: {} } },
+  const { default: component } = await loadJavaScript('components/ui/feedback/errorHandlerComponent.js', {
+    stubs: { 'components/ui/feedback/alert.js': { default: {} } },
   });
   const handleError = component.init({
     alerts: { error: async () => { throw new Error('Alerta rota'); } },

@@ -6,9 +6,9 @@ import cicloFilter from "./ciclosAcademicosFilterComponent.js";
 import cicloList from "./ciclosAcademicosListComponent.js";
 import cicloForm from "./cicloAcademicoFormComponent.js";
 import cicloAcademicoService from "../../../services/gestionAcademica/cicloAcademicoService.js";
-import alertUI from "../../../components/ui/alert.js";
-import emptyStateUI from "../../../components/ui/emptyState.js";
-import showValidationErrors from "../../../components/ui/validationErrors.js";
+import alertUI from "../../../components/ui/feedback/alert.js";
+import emptyStateUI from "../../../components/ui/feedback/emptyState.js";
+import showValidationErrors from "../../../components/ui/forms/validationErrors.js";
 import { MESSAGES } from "../../../constants/messages.js";
 import pageDom from "./ciclosAcademicosDom.js";
 import errors from "../../../infrastructure/errors.js";
@@ -58,6 +58,8 @@ const renderCiclos = (context) => {
   const filteredCiclos = cicloFilter.filterCiclos(context.components.cicloFilter, context.state.ciclos);
   cicloList.renderCiclos(context.components.cicloList, filteredCiclos);
 };
+
+
 // ======================================================
 // ACCIONES Y MANEJADORES
 // ======================================================

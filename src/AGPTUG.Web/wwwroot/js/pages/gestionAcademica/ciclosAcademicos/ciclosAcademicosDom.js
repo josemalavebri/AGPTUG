@@ -35,9 +35,18 @@ const initCiclosAcademicosListComponentDom = (root) => {
 const initCiclosAcademicosPageDom = (root) => {
   const dom = {};
   dom.createCicloButton = root.querySelector("#createCicloButton");
-  dom.appRoot = root.querySelector("#app[data-page=\"ciclosAcademicosPage\"]");
-  dom.components = { cicloFilter: initCiclosAcademicosFilterComponentDom(root), cicloList: initCiclosAcademicosListComponentDom(root), cicloForm: initCicloAcademicoFormComponentDom(root) };
+  dom.appRoot = root.querySelector('#app[data-page="ciclosAcademicosPage"]');
+  dom.components = {
+    cicloFilter: initCiclosAcademicosFilterComponentDom(root),
+    cicloList: initCiclosAcademicosListComponentDom(root),
+    cicloForm: initCicloAcademicoFormComponentDom(root),
+  };
   return dom;
 };
 
-export default { initCicloAcademicoFormComponentDom, initCiclosAcademicosFilterComponentDom, initCiclosAcademicosListComponentDom, initCiclosAcademicosPageDom };
+export default {
+  initCicloAcademicoFormComponentDom,
+  initCiclosAcademicosFilterComponentDom,
+  initCiclosAcademicosListComponentDom,
+  initCiclosAcademicosPageDom,
+};

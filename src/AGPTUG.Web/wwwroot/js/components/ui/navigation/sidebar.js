@@ -1,5 +1,5 @@
-import authService from "../../services/auth/authService.js";
-import alertUI from "./alert.js";
+import authService from "../../../services/auth/authService.js";
+import alertUI from "../feedback/alert.js";
 
 /**
  * Configuración

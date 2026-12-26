@@ -1,7 +1,7 @@
 import httpClient from "../infrastructure/httpClient.js";
 import { API_BASE_URL } from "../constants/config.js";
 import { API_ROUTES } from "../constants/apiRoutes.js";
-import sessionExpired from "../components/ui/sessionExpired.js";
+import sessionExpired from "../components/ui/session/sessionExpired.js";
 
 const RETRY_DELAY = 15000;
 const EXPIRATION_MARGIN = 1000;

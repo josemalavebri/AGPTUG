@@ -5,8 +5,8 @@
 import revisionesFilterComponent from "./revisionesFilterComponent.js";
 import revisionesListComponent from "./revisionesListComponent.js";
 import revisionService from "../../../services/revisionAcademica/revisionService.js";
-import alertUI from "../../../components/ui/alert.js";
-import showValidationErrors from "../../../components/ui/validationErrors.js";
+import alertUI from "../../../components/ui/feedback/alert.js";
+import showValidationErrors from "../../../components/ui/forms/validationErrors.js";
 import { MESSAGES } from "../../../constants/messages.js";
 import pageDom from "./revisionesDom.js";
 import errors from "../../../infrastructure/errors.js";

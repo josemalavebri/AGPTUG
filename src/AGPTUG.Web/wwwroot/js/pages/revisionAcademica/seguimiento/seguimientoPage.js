@@ -4,7 +4,7 @@
 
 import viewComponent from "./seguimientoViewComponent.js";
 import seguimientoService from "../../../services/revisionAcademica/seguimientoService.js";
-import alertUI from "../../../components/ui/alert.js";
+import alertUI from "../../../components/ui/feedback/alert.js";
 import { MESSAGES } from "../../../constants/messages.js";
 import pageDom from "./seguimientoDom.js";
 import errors from "../../../infrastructure/errors.js";

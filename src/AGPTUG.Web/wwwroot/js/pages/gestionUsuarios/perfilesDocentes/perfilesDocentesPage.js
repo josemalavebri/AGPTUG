@@ -5,9 +5,9 @@
 import perfilDocenteFilter from "./perfilesDocentesFilterComponent.js";
 import perfilDocenteList from "./perfilesDocentesListComponent.js";
 import perfilDocenteService from "../../../services/gestionUsuarios/perfilDocenteService.js";
-import alertUI from "../../../components/ui/alert.js";
+import alertUI from "../../../components/ui/feedback/alert.js";
 import debounce from "../../../utils/debounce.js";
-import emptyStateUI from "../../../components/ui/emptyState.js";
+import emptyStateUI from "../../../components/ui/feedback/emptyState.js";
 import { MESSAGES } from "../../../constants/messages.js";
 import pageDom from "./perfilesDocentesDom.js";
 import errors from "../../../infrastructure/errors.js";

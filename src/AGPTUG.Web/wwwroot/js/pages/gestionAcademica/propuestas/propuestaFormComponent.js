@@ -2,8 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
-import { createOption, renderOptions } from "../../../components/ui/selectOptions.js";
-import { renderBusyButtonHtml } from "../../../components/ui/busyButton.js";
+import { createOption, renderOptions, renderBusyButtonHtml } from "../../../components/ui/forms/formControls.js";
 import estudianteSelectorModal from "./estudianteSelectorModal.js";
 import pilotoSelectorModal from "./pilotoSelectorModal.js";
 import errors from "../../../infrastructure/errors.js";

@@ -2,10 +2,10 @@
 // IMPORTACIONES
 // ======================================================
 
-import { renderOptions, getSelectedNumericValues } from "../../../components/ui/selectOptions.js";
+import { renderOptions, getSelectedNumericValues } from "../../../components/ui/forms/formControls.js";
 import perfilUsuarioService from "../../../services/gestionUsuarios/perfilUsuarioService.js";
-import alertUI from "../../../components/ui/alert.js";
-import showValidationErrors from "../../../components/ui/validationErrors.js";
+import alertUI from "../../../components/ui/feedback/alert.js";
+import showValidationErrors from "../../../components/ui/forms/validationErrors.js";
 import { MESSAGES } from "../../../constants/messages.js";
 import pageDom from "./perfilUsuarioDom.js";
 import errors from "../../../infrastructure/errors.js";

@@ -5,9 +5,9 @@
 import usuarioFilter from "./usuariosFilterComponent.js";
 import usuarioList from "./usuariosListComponent.js";
 import usuarioService from "../../../services/gestionUsuarios/usuarioService.js";
-import alertUI from "../../../components/ui/alert.js";
+import alertUI from "../../../components/ui/feedback/alert.js";
 import debounce from "../../../utils/debounce.js";
-import emptyStateUI from "../../../components/ui/emptyState.js";
+import emptyStateUI from "../../../components/ui/feedback/emptyState.js";
 import { MESSAGES } from "../../../constants/messages.js";
 import pageDom from "./usuariosDom.js";
 import errors from "../../../infrastructure/errors.js";

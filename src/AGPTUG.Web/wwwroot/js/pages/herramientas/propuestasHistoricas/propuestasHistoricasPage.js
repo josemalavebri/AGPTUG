@@ -6,7 +6,7 @@ import filterComponent from "./propuestasHistoricasFilterComponent.js";
 import listComponent from "./propuestasHistoricasListComponent.js";
 import paginationComponent from "./propuestasHistoricasPaginationComponent.js";
 import propuestasHistoricasService from "../../../services/herramientas/propuestasHistoricasService.js";
-import alertUI from "../../../components/ui/alert.js";
+import alertUI from "../../../components/ui/feedback/alert.js";
 import { MESSAGES } from "../../../constants/messages.js";
 import pageDom from "./propuestasHistoricasDom.js";
 import errors from "../../../infrastructure/errors.js";

@@ -2,9 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
-import { renderOptions } from "../../../components/ui/selectOptions.js";
-import { renderBusyButton } from "../../../components/ui/busyButton.js";
-import { validateField } from "../../../components/ui/formValidation.js";
+import { renderOptions, renderBusyButton, validateField } from "../../../components/ui/forms/formControls.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO

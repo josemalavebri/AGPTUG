@@ -63,8 +63,8 @@ class AreaRow extends Element {
 
 async function loadModule(relativeFile = 'pages/gestionInvestigacion/areasConocimiento/areasConocimientoPage.js') {
   const module = await loadJavaScript(relativeFile, { stubs: {
-    'components/ui/alert.js': { default: {} },
-    'components/ui/emptyState.js': { default: {} },
+    'components/ui/feedback/alert.js': { default: {} },
+    'components/ui/feedback/emptyState.js': { default: {} },
     'services/gestionInvestigacion/areasConocimientoService.js': { default: {} },
   } });
   return module.default;
@@ -112,10 +112,10 @@ async function createFixture() {
     },
     modalFactory: { getOrCreateInstance: () => ({ show() { calls.shown++; }, hide() { calls.hidden++; } }) },
     emptyState: { createEmptyState: () => new Element() },
-    validationErrors: await loadModule('components/ui/validationErrors.js'),
+    validationErrors: await loadModule('components/ui/forms/validationErrors.js'),
     messages: { ERROR: { GENERIC: 'Error genérico' }, SUCCESS: { SAVE: 'Guardado', UPDATE: 'Actualizado', DELETE: 'Eliminado' } },
   };
-  const errorHandler = await loadModule('components/ui/errorHandlerComponent.js');
+  const errorHandler = await loadModule('components/ui/feedback/errorHandlerComponent.js');
   dependencies.handleError = errorHandler.init({ alerts: dependencies.alerts });
   nodes.get('form#areaForm').elements = [nodes.get('input#areaId'), nodes.get('input#areaNombre')];
   nodes.get('input#areaNombre').nextElementSibling = nodes.get('#areaForm .invalid-feedback');

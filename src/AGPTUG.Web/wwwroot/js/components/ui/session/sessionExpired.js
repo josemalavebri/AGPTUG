@@ -1,4 +1,4 @@
-import authStorage from "../../auth/authStorage.js";
+import authStorage from "../../../auth/authStorage.js";
 
 let showing = false;
 

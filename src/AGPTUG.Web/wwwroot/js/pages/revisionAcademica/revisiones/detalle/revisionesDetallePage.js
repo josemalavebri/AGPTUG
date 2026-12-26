@@ -3,7 +3,7 @@
 // ======================================================
 
 import { formatMediumDateTime } from "../../../../utils/date.js";
-import { renderOptions } from "../../../../components/ui/selectOptions.js";
+import { renderOptions } from "../../../../components/ui/forms/formControls.js";
 import revisionAsignacionComponent from "./revisionAsignacionComponent.js";
 import revisionPropuestaComponent from "./revisionPropuestaComponent.js";
 import revisionParticipantesComponent from "./revisionParticipantesComponent.js";
@@ -11,7 +11,7 @@ import revisionVersionesComponent from "./revisionVersionesComponent.js";
 import revisionHistorialComponent from "./revisionHistorialComponent.js";
 import revisionService from "../../../../services/revisionAcademica/revisionService.js";
 import sublineasService from "../../../../services/gestionInvestigacion/sublineasInvestigacionService.js";
-import showValidationErrors from "../../../../components/ui/validationErrors.js";
+import showValidationErrors from "../../../../components/ui/forms/validationErrors.js";
 import pageDom from "./detalleDom.js";
 import errors from "../../../../infrastructure/errors.js";
 // ======================================================

@@ -8,7 +8,7 @@ async function loadApi(fetch) {
     globals: { fetch, AbortController, setTimeout, clearTimeout, TypeError, FormData, URLSearchParams },
     stubs: {
       'constants/config.js': { TIMEOUT: 5, API_BASE_URL: '/api' },
-      'components/ui/loader.js': { default: { show() { shown++; }, hide() { hidden++; } } },
+      'components/ui/feedback/loader.js': { default: { show() { shown++; }, hide() { hidden++; } } },
     },
   });
   return { api, loader: () => ({ shown, hidden }) };
@@ -71,8 +71,8 @@ test('un 401 en una página autenticada abre el aviso de sesión y conserva el e
     globals: { document: { getElementById: id => id === 'appShell' ? {} : null } },
     stubs: {
       'infrastructure/httpClient.js': { default: { get: async () => { throw { status: 401, code: 'HTTP_ERROR' }; } } },
-      'components/ui/loader.js': { default: { show() {}, hide() {} } },
-      'components/ui/sessionExpired.js': { default: { show() { opened++; } } },
+      'components/ui/feedback/loader.js': { default: { show() {}, hide() {} } },
+      'components/ui/session/sessionExpired.js': { default: { show() { opened++; } } },
     },
   });
 
@@ -89,8 +89,8 @@ test('el acceso y los errores de permisos no abren el aviso de sesión', async (
         post: async () => { throw { status: 401, code: 'InvalidCredentials' }; },
         get: async () => { throw { status: 403, code: 'Forbidden' }; },
       } },
-      'components/ui/loader.js': { default: { show() {}, hide() {} } },
-      'components/ui/sessionExpired.js': { default: { show() { opened++; } } },
+      'components/ui/feedback/loader.js': { default: { show() {}, hide() {} } },
+      'components/ui/session/sessionExpired.js': { default: { show() { opened++; } } },
     },
   });
 

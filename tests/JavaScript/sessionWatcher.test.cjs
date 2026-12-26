@@ -22,7 +22,7 @@ test('comprueba la sesión al abrir la página y al vencimiento indicado por el 
         throw { status: 401 };
       } } },
       'constants/config.js': { API_BASE_URL: '/api' },
-      'components/ui/sessionExpired.js': { default: { show() { opened++; } } },
+      'components/ui/session/sessionExpired.js': { default: { show() { opened++; } } },
     },
   });
 
@@ -49,7 +49,7 @@ test('no consulta la sesión en la página pública y reintenta fallos de red', 
     },
     stubs: {
       'infrastructure/httpClient.js': { default: { get: async () => { requests++; throw { status: null }; } } },
-      'components/ui/sessionExpired.js': { default: { show() { throw new Error('No debe abrirse'); } } },
+      'components/ui/session/sessionExpired.js': { default: { show() { throw new Error('No debe abrirse'); } } },
     },
   });
 
@@ -64,7 +64,7 @@ test('no consulta la sesión en la página pública y reintenta fallos de red', 
     },
     stubs: {
       'infrastructure/httpClient.js': { default: { get: async () => { requests++; throw { status: null }; } } },
-      'components/ui/sessionExpired.js': { default: { show() { throw new Error('No debe abrirse'); } } },
+      'components/ui/session/sessionExpired.js': { default: { show() { throw new Error('No debe abrirse'); } } },
     },
   });
   activeWatcher.init();

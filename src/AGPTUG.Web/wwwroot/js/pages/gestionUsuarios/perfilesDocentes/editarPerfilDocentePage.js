@@ -4,8 +4,8 @@
 
 import perfilDocenteForm from "./perfilDocenteFormComponent.js";
 import perfilDocenteService from "../../../services/gestionUsuarios/perfilDocenteService.js";
-import showValidationErrors from "../../../components/ui/validationErrors.js";
-import alertUI from "../../../components/ui/alert.js";
+import showValidationErrors from "../../../components/ui/forms/validationErrors.js";
+import alertUI from "../../../components/ui/feedback/alert.js";
 import { MESSAGES } from "../../../constants/messages.js";
 import pageDom from "./perfilesDocentesDom.js";
 import errors from "../../../infrastructure/errors.js";

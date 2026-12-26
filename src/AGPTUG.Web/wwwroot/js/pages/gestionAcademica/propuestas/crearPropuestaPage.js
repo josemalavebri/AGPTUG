@@ -7,8 +7,8 @@ import propuestaService from "../../../services/gestionAcademica/propuestaServic
 import sublineasService from "../../../services/gestionInvestigacion/sublineasInvestigacionService.js";
 import estudianteService from "../../../services/gestionAcademica/estudianteService.js";
 import pilotoService from "../../../services/gestionAcademica/pilotoService.js";
-import showValidationErrors from "../../../components/ui/validationErrors.js";
-import alertUI from "../../../components/ui/alert.js";
+import showValidationErrors from "../../../components/ui/forms/validationErrors.js";
+import alertUI from "../../../components/ui/feedback/alert.js";
 import { MESSAGES } from "../../../constants/messages.js";
 import pageDom from "./propuestasDom.js";
 import errors from "../../../infrastructure/errors.js";

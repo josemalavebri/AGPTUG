@@ -1,6 +1,6 @@
-import errors from "../../infrastructure/errors.js";
-import { clearFormValidation, renderFieldError as writeFieldError } from "./formValidation.js";
-import { MESSAGES } from "../../constants/messages.js";
+import errors from "../../../infrastructure/errors.js";
+import { clearFormValidation, renderFieldError as writeFieldError } from "./formControls.js";
+import { MESSAGES } from "../../../constants/messages.js";
 
 // ======================================================
 // BÚSQUEDA DE ELEMENTOS DEL FORMULARIO

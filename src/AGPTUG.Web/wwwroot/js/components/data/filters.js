@@ -1,4 +1,4 @@
-import { renderOptions } from "../ui/selectOptions.js";
+import { renderOptions } from "../ui/forms/formControls.js";
 import debounce from "../../utils/debounce.js";
 
 const searchInput = document.querySelector("#searchInput");
