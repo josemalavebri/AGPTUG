@@ -36,7 +36,7 @@ public class PropuestasService : IPropuestasService
     {
         _validator.ValidateCreate(request);
 
-        var cicloVigente = await _cicloRepository.GetVigenteAsync();
+        var cicloVigente = (await _cicloRepository.GetVigenteAsync()).FirstOrDefault();
 
         // El validator verificará que exista un ciclo vigente.
         var propuesta = await _propuestaRepository.CreateAsync(

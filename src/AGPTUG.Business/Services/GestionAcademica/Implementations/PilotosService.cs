@@ -35,7 +35,7 @@ public class PilotosService : IPilotosService
     {
         _validator.ValidateCreate(request);
 
-        var cicloVigente = await _cicloRepository.GetVigenteAsync();
+        var cicloVigente = (await _cicloRepository.GetVigenteAsync()).FirstOrDefault();
 
         var piloto = await _pilotoRepository.CreateAsync(
             cicloVigente!.Id,

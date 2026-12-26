@@ -5,9 +5,9 @@ public interface ICiclosAcademicosRepository
     Task<List<CicloAcademicoListResponseDto>> GetAllAsync(
         CicloAcademicoQueryDto query);
 
-    Task<CicloAcademicoDetailResponseDto?> GetByIdAsync(int id);
+    Task<List<CicloAcademicoDetailResponseDto>> GetByIdAsync(int id);
 
-    Task<CicloAcademicoDetailResponseDto?> GetVigenteAsync();
+    Task<List<CicloAcademicoDetailResponseDto>> GetVigenteAsync();
 
     Task<List<EstadoCicloResponseDto>> GetEstadosAsync();
 

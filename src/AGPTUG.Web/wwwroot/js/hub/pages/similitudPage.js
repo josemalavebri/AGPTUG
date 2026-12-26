@@ -153,20 +153,32 @@ const initComponents = (context) => {
   return true;
 };
 
+const initializePage = async (dependencies) => {
+  const dom = elementos.initDom(dependencies.root);
+  if (!elementos.validateDom(dom))
+    return { success: false, reason: "dom" };
+  if (!dependencies.connection && !dependencies.signalR)
+    return { success: false, reason: "dependency" };
+
+  const context = createContext(dom, dependencies);
+  const componentsInitialized = initComponents(context);
+  if (!componentsInitialized)
+    return { success: false, reason: "initialization" };
+  const eventsInitialized = initEvents(context);
+  if (!eventsInitialized)
+    return { success: false, reason: "initialization" };
+
+  const connectionResult = await conectar(context);
+  return connectionResult;
+};
+
 const init = async (options = {}) => {
   const dependencies = getDependencies(options);
   if (typeof dependencies.handleError !== "function")
     return { success: false, reason: "dependency" };
   try {
-    const dom = elementos.initDom(dependencies.root);
-    if (!elementos.validateDom(dom))
-      return { success: false, reason: "dom" };
-    if (!dependencies.connection && !dependencies.signalR)
-      return { success: false, reason: "dependency" };
-    const context = createContext(dom, dependencies);
-    if (!initComponents(context) || !initEvents(context))
-      return { success: false, reason: "initialization" };
-    return await conectar(context);
+    const result = await initializePage(dependencies);
+    return result;
   }
   catch (error) {
     return dependencies.handleError(errors.normalizeClientError(error));

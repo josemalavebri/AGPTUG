@@ -268,25 +268,30 @@ const initializePage = async (context) => {
 // INICIALIZACIÓN DEL MÓDULO
 // ======================================================
 
+const initializePageFlow = async (dependencies) => {
+  const dom = pageDom.initEstudiantesPageDom(dependencies.root);
+  if (!validateDom(dom))
+    return { success: false, reason: "dom" };
+  const context = createContext(dom, dependencies, dependencies.handleError);
+  context.onError = handleModuleError.bind(null, context);
+  initializeState(context);
+  if (!initComponents(context))
+    return { success: false, reason: "dom" };
+  const result = await initializePage(context);
+  if (result === false || result === null)
+    return { success: false, reason: "initialization" };
+  else if (result?.success === false)
+    return result;
+  return { success: true };
+};
+
 const init = async (options = {}) => {
   const dependencies = getDependencies(options);
   if (typeof dependencies.handleError !== "function")
     return { success: false, reason: "dependency" };
   try {
-    const dom = pageDom.initEstudiantesPageDom(dependencies.root);
-    if (!validateDom(dom))
-      return { success: false, reason: "dom" };
-    const context = createContext(dom, dependencies, dependencies.handleError);
-    context.onError = handleModuleError.bind(null, context);
-    initializeState(context);
-    if (!initComponents(context))
-      return { success: false, reason: "dom" };
-    const result = await initializePage(context);
-    if (result === false || result === null)
-      return { success: false, reason: "initialization" };
-    else if (result?.success === false)
-      return result;
-    return { success: true };
+    const result = await initializePageFlow(dependencies);
+    return result;
   }
   catch (error) {
     return dependencies.handleError(errors.normalizeClientError(error));

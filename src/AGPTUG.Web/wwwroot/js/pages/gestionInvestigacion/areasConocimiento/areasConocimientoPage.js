@@ -191,6 +191,18 @@ const initComponents = (context) => {
 // INICIALIZACIÓN DE LA PÁGINA
 // ======================================================
 
+const initializePageFlow = async (dependencies) => {
+  const dom = initDom(dependencies.root);
+  if (!validateDom(dom)) return { success: false, reason: "dom" };
+  if (!dependencies.modalFactory) return { success: false, reason: "dependency" };
+
+  const context = createPageContext(dom, dependencies);
+  if (!initComponents(context)) return { success: false, reason: "invalid" };
+  if (!initEvent(context)) return { success: false, reason: "invalid" };
+
+  return await loadAreas(context);
+};
+
 const init = async (options = {}) => {
   const dependencies = getDependencies(options);
   if (typeof dependencies.handleError !== "function") {
@@ -198,15 +210,8 @@ const init = async (options = {}) => {
   }
 
   try {
-    const dom = initDom(dependencies.root);
-    if (!validateDom(dom)) return { success: false, reason: "dom" };
-    if (!dependencies.modalFactory) return { success: false, reason: "dependency" };
-
-    const context = createPageContext(dom, dependencies);
-    if (!initComponents(context)) return { success: false, reason: "invalid" };
-    if (!initEvent(context)) return { success: false, reason: "invalid" };
-
-    return await loadAreas(context);
+    const result = await initializePageFlow(dependencies);
+    return result;
   } catch (error) {
     return dependencies.handleError(errors.createClientError(error));
   }

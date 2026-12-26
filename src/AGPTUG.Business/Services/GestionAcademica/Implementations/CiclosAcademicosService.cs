@@ -21,7 +21,7 @@ public class CiclosAcademicosService : ICiclosAcademicosService
 
     public async Task<CicloAcademicoDetailResponseDto?> GetByIdAsync(int id)
     {
-        var ciclo = await _cicloRepository.GetByIdAsync(id);
+        var ciclo = (await _cicloRepository.GetByIdAsync(id)).FirstOrDefault();
 
         _validator.ValidateExists(ciclo);
 
@@ -30,7 +30,7 @@ public class CiclosAcademicosService : ICiclosAcademicosService
 
     public async Task<CicloAcademicoDetailResponseDto?> GetVigenteAsync()
     {
-        var ciclo = await _cicloRepository.GetVigenteAsync();
+        var ciclo = (await _cicloRepository.GetVigenteAsync()).FirstOrDefault();
 
         _validator.ValidateVigente(ciclo);
 
@@ -53,7 +53,7 @@ public class CiclosAcademicosService : ICiclosAcademicosService
         int id,
         CicloAcademicoUpdateRequestDto request)
     {
-        var ciclo = await _cicloRepository.GetByIdAsync(id);
+        var ciclo = (await _cicloRepository.GetByIdAsync(id)).FirstOrDefault();
 
         _validator.ValidateExists(ciclo);
         _validator.ValidateUpdate(request);

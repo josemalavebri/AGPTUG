@@ -1,14 +1,58 @@
 
 SET XACT_ABORT ON;
 
+DECLARE @PersonasIdentityInsert BIT = 0;
+DECLARE @UsuariosIdentityInsert BIT = 0;
+
 BEGIN TRY
     BEGIN TRANSACTION;
+
+    -- Los ID de catálogos son los definidos por las migraciones de EF.
+    IF NOT EXISTS (SELECT 1 FROM Carreras WHERE Id = 1)
+        THROW 50003, 'No existe la carrera requerida para las personas.', 1;
+
+    IF NOT EXISTS (SELECT 1 FROM TiposTrabajosTitulacion WHERE Id = 1)
+        THROW 50004, 'No existe el tipo de trabajo requerido para los perfiles.', 1;
+
+    IF EXISTS (
+        SELECT 1
+        FROM (VALUES
+            (1, 'Revisor'), (2, 'Coordinador'),
+            (3, 'Administrador'), (4, 'Dev')
+        ) AS V(Id, Nombre)
+        LEFT JOIN Roles R ON R.Id = V.Id AND R.Nombre = V.Nombre AND R.Activo = 1
+        WHERE R.Id IS NULL
+    )
+        THROW 50006, 'Faltan roles activos o sus ID no coinciden con el script.', 1;
+
+    -- No reutilizar ID ni datos únicos pertenecientes a otra persona o usuario.
+    IF EXISTS (
+        SELECT 1
+        FROM (VALUES
+            (1, 1, '0000000000', 'dev@correo.com'),
+            (2, 2, '0900000001', 'administrador@correo.com'),
+            (13, 3, '0900000003', 'coordinador@correo.com'),
+            (14, 4, '0900000004', 'revisor@correo.com'),
+            (15, 5, '0900000005', 'prueba@correo.com'),
+            (16, 6, '0920000003', 'prueba2@correo.com'),
+            (17, 7, '0999999997', 'revisor2@correo.com'),
+            (22, 8, '0997999001', 'revisor3@correo.com')
+        ) AS V(PersonaId, UsuarioId, Cedula, Correo)
+        LEFT JOIN Personas P ON P.Id = V.PersonaId
+        LEFT JOIN Usuarios U ON U.Id = V.UsuarioId
+        WHERE (P.Id IS NOT NULL AND (P.Cedula <> V.Cedula OR P.CorreoPersonal <> V.Correo))
+           OR (U.Id IS NOT NULL AND U.PersonaId <> V.PersonaId)
+           OR EXISTS (SELECT 1 FROM Personas P2 WHERE (P2.Cedula = V.Cedula OR P2.CorreoPersonal = V.Correo) AND P2.Id <> V.PersonaId)
+           OR EXISTS (SELECT 1 FROM Usuarios U2 WHERE U2.PersonaId = V.PersonaId AND U2.Id <> V.UsuarioId)
+    )
+        THROW 50005, 'Los ID o datos únicos existentes no coinciden con el script.', 1;
 
     -- =====================================================
     -- 1. PERSONAS
     -- =====================================================
 
     SET IDENTITY_INSERT Personas ON;
+    SET @PersonasIdentityInsert = 1;
 
     INSERT INTO Personas
     (
@@ -16,7 +60,7 @@ BEGIN TRY
         Telefono, Activo, CarreraId
     )
     SELECT V.Id, V.Cedula, V.Nombres, V.Apellidos,
-           V.Correo, V.Telefono, V.Activo, NULL
+           V.Correo, V.Telefono, V.Activo, 1
     FROM (VALUES
         (1, '0000000000', 'Dev Jose', 'Malavé',
          'dev@correo.com', '0990000009', 1),
@@ -40,6 +84,7 @@ BEGIN TRY
     );
 
     SET IDENTITY_INSERT Personas OFF;
+    SET @PersonasIdentityInsert = 0;
 
 
     -- =====================================================
@@ -47,6 +92,7 @@ BEGIN TRY
     -- =====================================================
 
     SET IDENTITY_INSERT Usuarios ON;
+    SET @UsuariosIdentityInsert = 1;
 
     INSERT INTO Usuarios
     (
@@ -87,6 +133,7 @@ BEGIN TRY
     );
 
     SET IDENTITY_INSERT Usuarios OFF;
+    SET @UsuariosIdentityInsert = 0;
 
 
     -- =====================================================
@@ -127,14 +174,14 @@ BEGIN TRY
     (
         PersonaId,
         TipoTrabajoTitulacionId,
-        TituloAcademico,
-        Especialidad
+        TituloTercerNivel,
+        TituloCuartoNivel
     )
     SELECT
         P.Id,
         1,
         'Pendiente de completar',
-        'Pendiente de completar'
+        NULL
     FROM Personas P
     INNER JOIN Usuarios U ON U.PersonaId = P.Id
     WHERE P.Id IN (1, 2, 13, 14, 15, 16, 17, 22)
@@ -166,6 +213,18 @@ BEGIN TRY
 
     IF @RolDevId IS NULL
         THROW 50002, 'No existe el rol Dev.', 1;
+
+    -- Un usuario Dev existente puede estar desactivado por una carga anterior.
+    UPDATE Personas SET Activo = 1 WHERE Id = 1 AND Activo = 0;
+    UPDATE Usuarios SET Activo = 1 WHERE Id = @UsuarioDevId AND Activo = 0;
+
+    IF EXISTS (
+        SELECT 1 FROM UsuariosRoles
+        WHERE UsuarioId = @UsuarioDevId AND RolId = @RolDevId AND Activo = 0
+    )
+        UPDATE UsuariosRoles
+        SET Activo = 1, FechaAsignacion = SYSUTCDATETIME(), FechaDesactivacion = NULL
+        WHERE UsuarioId = @UsuarioDevId AND RolId = @RolDevId;
 
     IF NOT EXISTS (
         SELECT 1
@@ -199,8 +258,8 @@ BEGIN TRY
         U.Activo AS UsuarioActivo,
         PD.Id AS PerfilDocenteId,
         PD.TipoTrabajoTitulacionId,
-        PD.TituloAcademico,
-        PD.Especialidad
+        PD.TituloTercerNivel,
+        PD.TituloCuartoNivel
     FROM Personas P
     INNER JOIN Usuarios U
         ON U.PersonaId = P.Id
@@ -214,11 +273,13 @@ BEGIN TRY
 END TRY
 BEGIN CATCH
 
-    SET IDENTITY_INSERT Personas OFF;
-    SET IDENTITY_INSERT Usuarios OFF;
-
     IF @@TRANCOUNT > 0
         ROLLBACK TRANSACTION;
+
+    IF @PersonasIdentityInsert = 1
+        SET IDENTITY_INSERT Personas OFF;
+    IF @UsuariosIdentityInsert = 1
+        SET IDENTITY_INSERT Usuarios OFF;
 
     THROW;
 

@@ -24,11 +24,18 @@ const getCurrentPage = () => {
   return document.getElementById("app")?.dataset.page;
 };
 
+const logApplicationStart = (pageName) => {
+  const authenticatedLayout = Boolean(document.getElementById("appShell"));
+  console.log("[AGPTUG sesión] Aplicación iniciada", {
+    pagina: pageName ?? null,
+    layoutAutenticado: authenticatedLayout,
+  });
+};
+
 const initializeGlobalComponents = () => {
   loader.init();
   initSidebar();
   sessionWatcher.init();
-  return true;
 };
 
 // ======================================================
@@ -51,7 +58,9 @@ const loadPage = async (pageName, dependencies) => {
 
   const result = await module.default.init(dependencies);
   if (result?.success === false && !result.handled) {
-    return dependencies.handleError(null, { reason: result.reason ?? "initialization" });
+    return dependencies.handleError(null, {
+      reason: result.reason ?? "initialization",
+    });
   }
 
   return result;
@@ -61,18 +70,20 @@ const loadPage = async (pageName, dependencies) => {
 // INICIALIZACIÓN DE LA APLICACIÓN
 // ======================================================
 
+const handleInitializationError = (error, dependencies) => {
+  return dependencies.handleError(error, { reason: "initialization" });
+};
+
 const initializeApplication = async () => {
   const dependencies = createDependencies();
   try {
     const pageName = getCurrentPage();
-    console.log("[AGPTUG sesión] Aplicación iniciada", {
-      pagina: pageName ?? null,
-      layoutAutenticado: Boolean(document.getElementById("appShell")),
-    });
+    logApplicationStart(pageName);
     initializeGlobalComponents();
-    return await loadPage(pageName, dependencies);
+    const pageResult = await loadPage(pageName, dependencies);
+    return pageResult;
   } catch (error) {
-    return dependencies.handleError(error, { reason: "initialization" });
+    return handleInitializationError(error, dependencies);
   }
 };
 
