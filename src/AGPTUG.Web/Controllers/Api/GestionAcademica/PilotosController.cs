@@ -1,6 +1,6 @@
 namespace AGPTUG.Web.Controllers.Api.GestionAcademica;
 
-[Authorize]
+[Authorize(Policy = AppPolicies.AdministradorCoordinador)]
 public class PilotosController : BaseApiController
 {
     private readonly IPilotosService _pilotoService;
@@ -25,6 +25,7 @@ public class PilotosController : BaseApiController
     }
 
     [HttpPost]
+    [Authorize(Policy = AppPolicies.SoloCoordinador)]
     public async Task<IActionResult> Create(
         PilotoCreateRequestDto request)
     {
@@ -33,6 +34,7 @@ public class PilotosController : BaseApiController
     }
 
     [HttpPut("{id:int}")]
+    [Authorize(Policy = AppPolicies.SoloCoordinador)]
     public async Task<IActionResult> Update(
         int id,
         PilotoUpdateRequestDto request)

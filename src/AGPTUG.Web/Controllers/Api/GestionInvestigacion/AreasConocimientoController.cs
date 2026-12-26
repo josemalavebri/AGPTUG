@@ -1,6 +1,6 @@
 namespace AGPTUG.Web.Controllers.Api.GestionInvestigacion;
 
-[Authorize]
+[Authorize(Policy = AppPolicies.SoloAdministrador)]
 public class AreasConocimientoController : BaseApiController
 {
     private readonly IAreasConocimientoService _service;
@@ -25,6 +25,7 @@ public class AreasConocimientoController : BaseApiController
     }
 
     [HttpPost]
+    [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> Create(
         AreaConocimientoCreateRequestDto request)
     {
@@ -33,6 +34,7 @@ public class AreasConocimientoController : BaseApiController
     }
 
     [HttpPut("{id:int}")]
+    [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> Update(
         int id,
         AreaConocimientoUpdateRequestDto request)
@@ -42,6 +44,7 @@ public class AreasConocimientoController : BaseApiController
     }
 
     [HttpDelete("{id:int}")]
+    [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> Delete(int id)
     {
         await _service.DeleteAsync(id);

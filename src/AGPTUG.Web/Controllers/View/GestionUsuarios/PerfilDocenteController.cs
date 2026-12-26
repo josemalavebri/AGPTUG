@@ -1,6 +1,6 @@
 namespace AGPTUG.Web.Controllers.View.GestionUsuarios;
 
-[Authorize]
+[Authorize(Policy = AppPolicies.SoloAdministrador)]
 public class PerfilDocenteController : Controller
 {
     public IActionResult Index()

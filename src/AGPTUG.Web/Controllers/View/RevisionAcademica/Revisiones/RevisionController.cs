@@ -1,6 +1,7 @@
 namespace AGPTUG.Web.Controllers.View.RevisionAcademica.Revisiones;
 
 [Route("[controller]")]
+[Authorize(Policy = AppPolicies.SoloRevisor)]
 public class RevisionController : BaseViewController
 {
     public IActionResult Index()

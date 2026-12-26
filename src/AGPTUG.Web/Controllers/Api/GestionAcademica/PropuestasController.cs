@@ -1,6 +1,6 @@
 namespace AGPTUG.Web.Controllers.Api.GestionAcademica;
 
-[Authorize]
+[Authorize(Policy = AppPolicies.AdministradorCoordinador)]
 public class PropuestasController : BaseApiController
 {
     private readonly IPropuestasService _propuestaService;
@@ -28,6 +28,7 @@ public class PropuestasController : BaseApiController
     }
 
     [HttpPost]
+    [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> Create(
         PropuestaCreateRequestDto request)
     {
@@ -37,6 +38,7 @@ public class PropuestasController : BaseApiController
     }
 
     [HttpPut("{id:int}")]
+    [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> Update(
         int id,
         PropuestaUpdateRequestDto request)
@@ -47,6 +49,7 @@ public class PropuestasController : BaseApiController
     }
 
     [HttpDelete("{id:int}")]
+    [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> Delete(int id)
     {
         await _propuestaService.DeleteAsync(id);

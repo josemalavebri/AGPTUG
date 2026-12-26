@@ -1,6 +1,6 @@
 namespace AGPTUG.Web.Controllers.Api.GestionInvestigacion;
 
-[Authorize]
+[Authorize(Policy = AppPolicies.AdministradorRevisor)]
 public class LineasInvestigacionController : BaseApiController
 {
     private readonly ILineaInvestigacionService _lineaService;
@@ -46,6 +46,7 @@ public class LineasInvestigacionController : BaseApiController
     }
 
     [HttpPost]
+    [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> Create(
         LineaInvestigacionCreateRequestDto request)
     {
@@ -55,6 +56,7 @@ public class LineasInvestigacionController : BaseApiController
     }
 
     [HttpPut("{id:int}")]
+    [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> Update(
         int id,
         LineaInvestigacionUpdateRequestDto request)
@@ -65,6 +67,7 @@ public class LineasInvestigacionController : BaseApiController
     }
 
     [HttpDelete("{id:int}")]
+    [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> Delete(int id)
     {
         await _lineaService.DeleteAsync(id);
@@ -73,6 +76,7 @@ public class LineasInvestigacionController : BaseApiController
     }
 
     [HttpPost("sublineas")]
+    [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> CreateSublinea(
         SublineaInvestigacionCreateRequestDto request)
     {
@@ -82,6 +86,7 @@ public class LineasInvestigacionController : BaseApiController
     }
 
     [HttpPut("sublineas/{id:int}")]
+    [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> UpdateSublinea(
         int id,
         SublineaInvestigacionUpdateRequestDto request)
@@ -92,6 +97,7 @@ public class LineasInvestigacionController : BaseApiController
     }
 
     [HttpDelete("sublineas/{id:int}")]
+    [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> DeleteSublinea(int id)
     {
         await _lineaService.DeleteSublineaAsync(id);

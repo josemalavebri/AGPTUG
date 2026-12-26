@@ -1,6 +1,6 @@
 namespace AGPTUG.Web.Controllers.Api.Dashboard;
 
-[Authorize]
+[Authorize(Policy = AppPolicies.SoloCoordinador)]
 public class DashboardAcademicoController : BaseApiController
 {
     private readonly IDashboardAcademicoService _dashboardAcademicoService;

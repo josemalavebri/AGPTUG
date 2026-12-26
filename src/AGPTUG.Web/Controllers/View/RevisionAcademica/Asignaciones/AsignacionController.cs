@@ -1,5 +1,6 @@
 namespace AGPTUG.Web.Controllers.View.RevisionAcademica.Asignaciones;
 
+[Authorize(Policy = AppPolicies.SoloCoordinador)]
 public class AsignacionController : BaseViewController
 {
     public IActionResult Index()

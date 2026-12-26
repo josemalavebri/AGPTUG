@@ -1,14 +1,18 @@
 
 namespace AGPTUG.Web.Controllers.Api.RevisionAcademica;
 
-[Authorize]
+[Authorize(Policy = AppPolicies.SoloRevisor)]
 public class RevisionesController : BaseApiController
 {
     private readonly IRevisionesService _revisionService;
+    private readonly IAuthenticatedUser _authenticatedUser;
 
-    public RevisionesController(IRevisionesService revisionService)
+    public RevisionesController(
+        IRevisionesService revisionService,
+        IAuthenticatedUser authenticatedUser)
     {
         _revisionService = revisionService;
+        _authenticatedUser = authenticatedUser;
     }
 
     [HttpGet]
@@ -23,7 +27,7 @@ public class RevisionesController : BaseApiController
     [HttpGet("usuarios")]
     public async Task<IActionResult> GetAllUsuariosRevisiones()
     {
-        var usuarioId = 7;
+        var usuarioId = _authenticatedUser.IdUsuario;
 
         var revisiones = await _revisionService
             .GetAllByUsuarioAsync(usuarioId);

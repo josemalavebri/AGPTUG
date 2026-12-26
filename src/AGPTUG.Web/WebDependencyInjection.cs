@@ -84,6 +84,11 @@ public static class WebDependencyInjection
                 policy.RequireRole("Revisor", "Dev");
             });
 
+            options.AddPolicy(AppPolicies.AdministradorRevisor, policy =>
+            {
+                policy.RequireRole("Administrador", "Revisor", "Dev");
+            });
+
             options.AddPolicy(AppPolicies.SoloDesarrollador, policy =>
             {
                 policy.RequireRole("Dev");

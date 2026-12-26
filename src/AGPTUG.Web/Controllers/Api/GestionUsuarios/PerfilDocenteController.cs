@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace AGPTUG.Web.Controllers.Api.GestionUsuarios;
 
-[Authorize]
+[Authorize(Policy = AppPolicies.AdministradorCoordinador)]
 public class PerfilDocenteController : BaseApiController
 {
     private readonly IPerfilDocenteService _service;
@@ -44,6 +44,7 @@ public class PerfilDocenteController : BaseApiController
     }
 
     [HttpPost]
+    [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> Create(
         [FromBody] PerfilDocenteCreateRequestDto request)
     {
@@ -56,6 +57,7 @@ public class PerfilDocenteController : BaseApiController
     }
 
     [HttpPut("{id:int}")]
+    [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> Update(
         int id,
         [FromBody] PerfilDocenteUpdateRequestDto request)
@@ -69,6 +71,7 @@ public class PerfilDocenteController : BaseApiController
     }
 
     [HttpDelete("{id:int}")]
+    [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> Delete(int id)
     {
         var eliminado = await _service.DeleteAsync(id);

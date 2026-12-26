@@ -1,5 +1,6 @@
 namespace AGPTUG.Web.Controllers.View.Herramientas.Similitud;
 
+[Authorize(Policy = AppPolicies.UsuarioAutenticado)]
 public class SimilitudController : BaseViewController
 {
     public IActionResult Index()

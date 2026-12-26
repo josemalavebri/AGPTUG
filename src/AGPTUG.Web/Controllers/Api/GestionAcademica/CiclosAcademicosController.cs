@@ -1,6 +1,6 @@
 namespace AGPTUG.Web.Controllers.Api.GestionAcademica;
 
-[Authorize]
+[Authorize(Policy = AppPolicies.AdministradorCoordinador)]
 public class CiclosAcademicosController : BaseApiController
 {
     private readonly ICiclosAcademicosService _cicloService;
@@ -45,6 +45,7 @@ public class CiclosAcademicosController : BaseApiController
     }
 
     [HttpPost]
+    [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> Create(
         CicloAcademicoCreateRequestDto request)
     {
@@ -54,6 +55,7 @@ public class CiclosAcademicosController : BaseApiController
     }
 
     [HttpPut("{id:int}")]
+    [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> Update(
         int id,
         CicloAcademicoUpdateRequestDto request)
@@ -64,6 +66,7 @@ public class CiclosAcademicosController : BaseApiController
     }
 
     [HttpDelete("{id:int}")]
+    [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> Delete(int id)
     {
         var deleted = await _cicloService.DeleteAsync(id);

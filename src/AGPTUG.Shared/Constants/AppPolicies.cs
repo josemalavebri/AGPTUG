@@ -8,6 +8,7 @@ public static class AppPolicies
     public const string SoloCoordinador = "SoloCoordinador";
 
     public const string SoloRevisor = "SoloRevisor";
+    public const string AdministradorRevisor = "AdministradorRevisor";
     public const string SoloDesarrollador = "SoloDesarrollador";
 
     public const string UsuarioAutenticado = "UsuarioAutenticado";

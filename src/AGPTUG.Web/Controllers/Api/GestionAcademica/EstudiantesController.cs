@@ -1,6 +1,6 @@
 namespace AGPTUG.Web.Controllers.Api.GestionAcademica;
 
-[Authorize]
+[Authorize(Policy = AppPolicies.SoloAdministrador)]
 public class EstudiantesController : BaseApiController
 {
     private readonly IEstudiantesService _estudianteService;

@@ -1,6 +1,6 @@
 namespace AGPTUG.Web.Controllers.Api.GestionInvestigacion;
 
-[Authorize]
+[Authorize(Policy = AppPolicies.SoloAdministrador)]
 public class TiposTrabajoTitulacionController : BaseApiController
 {
     private readonly ITiposTrabajosTitulacionService _tipoTrabajoService;
@@ -28,6 +28,7 @@ public class TiposTrabajoTitulacionController : BaseApiController
     }
 
     [HttpPost]
+    [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> Create(
         TipoTrabajoTitulacionCreateRequestDto request)
     {
@@ -37,6 +38,7 @@ public class TiposTrabajoTitulacionController : BaseApiController
     }
 
     [HttpPut("{id:int}")]
+    [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> Update(
         int id,
         TipoTrabajoTitulacionUpdateRequestDto request)

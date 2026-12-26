@@ -1,5 +1,6 @@
 namespace AGPTUG.Web.Controllers.View.GestionUsuarios;
 
+[Authorize(Policy = AppPolicies.SoloAdministrador)]
 public class UsuarioController : BaseViewController
 {
     public IActionResult Index()

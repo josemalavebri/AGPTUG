@@ -1,6 +1,6 @@
 namespace AGPTUG.Web.Controllers.Api.GestionUsuarios;
 
-[Authorize]
+[Authorize(Policy = AppPolicies.AdministradorCoordinador)]
 public class UsuariosController : BaseApiController
 {
     private readonly IUsuariosService _usuarioService;
@@ -28,6 +28,7 @@ public class UsuariosController : BaseApiController
     }
 
     [HttpPost]
+    [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> Create(UsuarioCreateRequestDto request)
     {
         var usuario = await _usuarioService.CreateAsync(request);
@@ -36,6 +37,7 @@ public class UsuariosController : BaseApiController
     }
 
     [HttpDelete("{id:int}")]
+    [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> Delete(int id)
     {
         var eliminado = await _usuarioService.DeleteAsync(id);
@@ -44,6 +46,7 @@ public class UsuariosController : BaseApiController
     }
 
     [HttpPut("{id:int}")]
+    [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> Update(
         int id,
         UsuarioUpdateRequestDto request)

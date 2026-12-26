@@ -53,4 +53,79 @@ public sealed class AuthorizationTests
         Assert.Equal(expected, response.StatusCode);
         Assert.Null(response.Headers.Location);
     }
+
+    [Fact]
+    public async Task Get_RevisionesDelUsuario_UsaIdentidadDeLaCookie()
+    {
+        await using var factory = new ApiFactory();
+        using var client = factory.CrearCliente();
+        using var login = await client.PostAsync("/api/test-contract/session/Revisor", null);
+        Assert.Equal(HttpStatusCode.NoContent, login.StatusCode);
+
+        using var response = await client.GetAsync("/api/Revisiones/usuarios");
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(1, factory.Revisiones.LastUsuarioId);
+    }
+
+    [Fact]
+    public async Task Get_RevisionesDelUsuario_SinCookie_Devuelve401()
+    {
+        await using var factory = new ApiFactory();
+        using var client = factory.CrearCliente();
+        using var response = await client.GetAsync("/api/Revisiones/usuarios");
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        Assert.Null(factory.Revisiones.LastUsuarioId);
+    }
+
+    [Theory]
+    [InlineData("Revisor", HttpStatusCode.Forbidden)]
+    [InlineData("Administrador", HttpStatusCode.OK)]
+    [InlineData("Coordinador", HttpStatusCode.OK)]
+    public async Task Get_DetalleDeOtroPerfil_RespetaRolDeCookie(string role, HttpStatusCode expected)
+    {
+        await using var factory = new ApiFactory();
+        using var client = factory.CrearCliente();
+        using var login = await client.PostAsync($"/api/test-contract/session/{role}", null);
+        Assert.Equal(HttpStatusCode.NoContent, login.StatusCode);
+
+        using var response = await client.GetAsync("/api/Perfilusuario/detail/2");
+        Assert.Equal(expected, response.StatusCode);
+        Assert.Equal(expected == HttpStatusCode.OK ? 2 : null, factory.Perfiles.LastDetailUsuarioId);
+    }
+
+    [Theory]
+    [InlineData("Revisor", "/api/AreasConocimiento", HttpStatusCode.Forbidden)]
+    [InlineData("Coordinador", "/api/AreasConocimiento", HttpStatusCode.Forbidden)]
+    [InlineData("Administrador", "/api/AreasConocimiento", HttpStatusCode.OK)]
+    [InlineData("Revisor", "/api/Usuarios", HttpStatusCode.Forbidden)]
+    [InlineData("Administrador", "/api/DashboardAcademico", HttpStatusCode.Forbidden)]
+    [InlineData("Revisor", "/api/Asignaciones", HttpStatusCode.Forbidden)]
+    [InlineData("Coordinador", "/api/Revisiones/usuarios", HttpStatusCode.Forbidden)]
+    public async Task Get_Modulos_RespetaAccesoDelSidebar(
+        string role, string route, HttpStatusCode expected)
+    {
+        await using var factory = new ApiFactory();
+        using var client = factory.CrearCliente();
+        using var login = await client.PostAsync($"/api/test-contract/session/{role}", null);
+        Assert.Equal(HttpStatusCode.NoContent, login.StatusCode);
+
+        using var response = await client.GetAsync(route);
+        Assert.Equal(expected, response.StatusCode);
+    }
+
+    [Theory]
+    [InlineData("Coordinador", "/api/AreasConocimiento")]
+    [InlineData("Coordinador", "/api/Propuestas")]
+    [InlineData("Administrador", "/api/Pilotos")]
+    public async Task Post_EscrituraFueraDelModulo_Devuelve403(string role, string route)
+    {
+        await using var factory = new ApiFactory();
+        using var client = factory.CrearCliente();
+        using var login = await client.PostAsync($"/api/test-contract/session/{role}", null);
+        Assert.Equal(HttpStatusCode.NoContent, login.StatusCode);
+
+        using var response = await client.PostAsync(route, null);
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+        Assert.Equal(0, factory.Areas.Writes);
+    }
 }

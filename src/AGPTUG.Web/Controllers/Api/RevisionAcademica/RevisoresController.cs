@@ -1,7 +1,7 @@
 
 namespace AGPTUG.Web.Controllers.Api.RevisionAcademica;
 
-[Authorize]
+[Authorize(Policy = AppPolicies.SoloCoordinador)]
 public class RevisoresController : BaseApiController
 {
     private readonly IRevisoresService _revisorService;

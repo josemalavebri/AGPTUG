@@ -1,6 +1,6 @@
 namespace AGPTUG.Web.Controllers.Api.GestionAcademica;
 
-[Authorize]
+[Authorize(Policy = AppPolicies.SoloAdministrador)]
 public class VersionesPropuestaController : BaseApiController
 {
     private readonly IVersionesPropuestasService _versionService;

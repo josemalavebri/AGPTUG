@@ -1,6 +1,6 @@
 namespace AGPTUG.Web.Controllers.Api.GestionUsuarios;
 
-[Authorize]
+[Authorize(Policy = AppPolicies.SoloAdministrador)]
 public class RolesController : BaseApiController
 {
     private readonly IRolesService _rolService;

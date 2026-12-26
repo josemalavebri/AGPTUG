@@ -1,6 +1,12 @@
 using AGPTUG.Business.Services.GestionInvestigacion.Interfaces;
+using AGPTUG.Business.Services.GestionUsuarios.Interfaces;
+using AGPTUG.Business.Services.RevisionAcademica.Interfaces;
+using AGPTUG.Models.GestionUsuarios.PerfilUsuario.Request;
+using AGPTUG.Models.GestionUsuarios.PerfilUsuario.Response;
 using AGPTUG.Models.GestionInvestigacion.AreasConocimiento.Request;
 using AGPTUG.Models.GestionInvestigacion.AreasConocimiento.Response;
+using AGPTUG.Models.RevisionAcademica.Revisiones.Request;
+using AGPTUG.Models.RevisionAcademica.Revisiones.Response;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Configuration;
@@ -12,6 +18,8 @@ namespace AGPTUG.Tests.Integration.Api.Infrastructure;
 public sealed class ApiFactory : WebApplicationFactory<Program>
 {
     public AreasServiceDouble Areas { get; } = new();
+    public RevisionesServiceDouble Revisiones { get; } = new();
+    public PerfilUsuarioServiceDouble Perfiles { get; } = new();
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
@@ -26,6 +34,10 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
         {
             services.RemoveAll<IAreasConocimientoService>();
             services.AddSingleton<IAreasConocimientoService>(Areas);
+            services.RemoveAll<IRevisionesService>();
+            services.AddSingleton<IRevisionesService>(Revisiones);
+            services.RemoveAll<IPerfilUsuarioService>();
+            services.AddSingleton<IPerfilUsuarioService>(Perfiles);
             services.AddControllers().AddApplicationPart(typeof(ContractProbeController).Assembly);
         });
     }
@@ -35,6 +47,39 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
         BaseAddress = new Uri("https://localhost"),
         AllowAutoRedirect = false
     });
+}
+
+public sealed class RevisionesServiceDouble : IRevisionesService
+{
+    public int? LastUsuarioId { get; private set; }
+    public Task<List<RevisionListResponseDto>> GetAllByUsuarioAsync(int usuarioId)
+    {
+        LastUsuarioId = usuarioId;
+        return Task.FromResult(new List<RevisionListResponseDto>());
+    }
+    public Task<List<RevisionResponseDto>> GetAllAsync(RevisionQueryDto query) => throw new NotImplementedException();
+    public Task<RevisionDetailResponseDto?> GetDetailByAsignacionAsync(int asignacionId) => throw new NotImplementedException();
+    public Task<RevisionResponseDto?> GetByIdAsync(int id) => throw new NotImplementedException();
+    public Task<RevisionResponseDto?> CreateAsync(int asignacionId, RevisionCreateRequestDto request) => throw new NotImplementedException();
+    public Task<RevisionResponseDto?> RequestReviewerChangeAsync(int asignacionId, RevisionCreateRequestDto request) => throw new NotImplementedException();
+    public Task<bool> UpdateAsync(int id, RevisionUpdateRequestDto request) => throw new NotImplementedException();
+    public Task<bool> ExistsAsync(int id) => throw new NotImplementedException();
+    public Task<bool> ExistsByVersionAsync(int versionPropuestaId) => throw new NotImplementedException();
+    public Task<List<ObservacionResponseDto>> GetObservacionesAsync(int revisionId) => throw new NotImplementedException();
+    public Task<ObservacionResponseDto?> CreateObservacionAsync(ObservacionCreateRequestDto request) => throw new NotImplementedException();
+}
+
+public sealed class PerfilUsuarioServiceDouble : IPerfilUsuarioService
+{
+    public int? LastDetailUsuarioId { get; private set; }
+    public Task<PerfilUsuarioEditResponseDto?> GetByUsuarioIdAsync(int usuarioId) => throw new NotImplementedException();
+    public Task<PerfilUsuarioDetailResponseDto?> GetDetailByUsuarioIdAsync(int usuarioId)
+    {
+        LastDetailUsuarioId = usuarioId;
+        return Task.FromResult<PerfilUsuarioDetailResponseDto?>(new PerfilUsuarioDetailResponseDto());
+    }
+    public Task<bool> UpdateAsync(int usuarioId, PerfilUsuarioUpdateRequestDto request) => throw new NotImplementedException();
+    public Task<bool> UpdatePasswordAsync(int usuarioId, PerfilUsuarioPasswordUpdateRequestDto request) => throw new NotImplementedException();
 }
 
 public sealed class AreasServiceDouble : IAreasConocimientoService

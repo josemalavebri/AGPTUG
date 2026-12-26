@@ -30,6 +30,7 @@ public class PerfilusuarioController : BaseApiController
     }
 
 
+    [Authorize(Policy = AppPolicies.AdministradorCoordinador)]
     [HttpGet("detail/{usuarioId:int}")]
     public async Task<IActionResult> GetDetail(int usuarioId)
     {
