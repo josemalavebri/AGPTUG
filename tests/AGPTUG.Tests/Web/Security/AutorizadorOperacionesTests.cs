@@ -1,10 +1,9 @@
 using AGPTUG.Business.Common.Exceptions;
-using AGPTUG.Business.Security;
-using AGPTUG.Models.RevisionAcademica.Asignaciones.Response;
+using AGPTUG.Web.Infrastructure.Authorization;
 using AGPTUG.Shared.Enums;
 using AGPTUG.Shared.Security;
 
-namespace AGPTUG.Tests.Unit.Business.Security;
+namespace AGPTUG.Tests.Unit.Web.Security;
 
 public sealed class AutorizadorOperacionesTests
 {
@@ -45,27 +44,6 @@ public sealed class AutorizadorOperacionesTests
 
         Assert.True(_autorizador.Can(actor, Modulo.Asignaciones, Accion.Crear));
         Assert.True(_autorizador.Can(actor, Modulo.Revisiones, Accion.Consultar));
-    }
-
-    [Fact]
-    public void RequireAsignacion_RechazaAsignacionDeOtroRevisor()
-    {
-        var asignacion = new AsignacionDetailResponseDto { Id = 3, UsuarioId = 9 };
-
-        var error = Assert.Throws<BusinessException>(() =>
-            _autorizador.RequireAsignacion(
-                Actor(1, Role.Revisor), asignacion, Accion.Consultar));
-
-        Assert.Equal(ErrorCode.Forbidden, error.Code);
-    }
-
-    [Fact]
-    public void RequireAsignacion_PermiteAsignacionPropia()
-    {
-        var asignacion = new AsignacionDetailResponseDto { Id = 3, UsuarioId = 1 };
-
-        _autorizador.RequireAsignacion(
-            Actor(1, Role.Revisor), asignacion, Accion.Consultar);
     }
 
     private static UsuarioActor Actor(int id, params Role[] roles) =>

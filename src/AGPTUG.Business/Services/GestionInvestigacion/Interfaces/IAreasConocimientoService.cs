@@ -3,18 +3,14 @@ namespace AGPTUG.Business.Services.GestionInvestigacion.Interfaces;
 
 public interface IAreasConocimientoService
 {
-    Task<List<AreaConocimientoResponseDto>> GetAllAsync(UsuarioActor actor);
+    Task<List<AreaConocimientoResponseDto>> GetAllAsync();
 
-    Task<AreaConocimientoResponseDto?> GetByIdAsync(UsuarioActor actor,
-        int id);
+    Task<AreaConocimientoResponseDto?> GetByIdAsync(int id);
 
-    Task<AreaConocimientoResponseDto> CreateAsync(UsuarioActor actor,
-        AreaConocimientoCreateRequestDto request);
+    Task<AreaConocimientoResponseDto> CreateAsync(AreaConocimientoCreateRequestDto request);
 
-    Task<bool> UpdateAsync(UsuarioActor actor,
-        int id,
+    Task<bool> UpdateAsync(int id,
         AreaConocimientoUpdateRequestDto request);
 
-    Task<bool> DeleteAsync(UsuarioActor actor,
-        int id);
+    Task<bool> DeleteAsync(int id);
 }

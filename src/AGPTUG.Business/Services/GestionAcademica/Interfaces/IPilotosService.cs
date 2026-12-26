@@ -2,17 +2,13 @@ namespace AGPTUG.Business.Services.GestionAcademica.Interfaces;
 
 public interface IPilotosService
 {
-    Task<List<PilotoListResponseDto>> GetAllAsync(UsuarioActor actor,
-        PilotoQueryDto query);
+    Task<List<PilotoListResponseDto>> GetAllAsync(PilotoQueryDto query);
 
-    Task<PilotoDetailResponseDto?> GetDetailAsync(UsuarioActor actor,
-        int id);
+    Task<PilotoDetailResponseDto?> GetDetailAsync(int id);
 
-    Task<PilotoDetailResponseDto?> CreateAsync(UsuarioActor actor,
-        PilotoCreateRequestDto request);
+    Task<PilotoDetailResponseDto?> CreateAsync(PilotoCreateRequestDto request);
 
-    Task<bool> UpdateAsync(UsuarioActor actor,
-        int id,
+    Task<bool> UpdateAsync(int id,
         PilotoUpdateRequestDto request);
 
     Task<bool> ExistsAsync(int id);

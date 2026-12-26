@@ -23,7 +23,7 @@ public class PerfilusuarioController : BaseApiController
     public async Task<IActionResult> GetProfile()
     {
         var perfil = await _perfilUsuarioService
-            .GetByUsuarioIdAsync(_authenticatedUser.Usuario);
+            .GetByUsuarioIdAsync(_authenticatedUser.Usuario.Id);
 
         return Success(perfil);
     }
@@ -34,7 +34,7 @@ public class PerfilusuarioController : BaseApiController
     public async Task<IActionResult> GetDetail(int usuarioId)
     {
         var perfil = await _perfilUsuarioService
-            .GetDetailByUsuarioIdAsync(_authenticatedUser.Usuario, usuarioId);
+            .GetDetailByUsuarioIdAsync(usuarioId);
 
         if (perfil is null)
             return NotFound();
@@ -52,7 +52,7 @@ public class PerfilusuarioController : BaseApiController
         PerfilUsuarioUpdateRequestDto request)
     {
         await _perfilUsuarioService.UpdateAsync(
-            _authenticatedUser.Usuario,
+            _authenticatedUser.Usuario.Id,
             request);
 
         return SuccessNoContent();
@@ -68,7 +68,7 @@ public class PerfilusuarioController : BaseApiController
         PerfilUsuarioPasswordUpdateRequestDto request)
     {
         await _perfilUsuarioService.UpdatePasswordAsync(
-            _authenticatedUser.Usuario,
+            _authenticatedUser.Usuario.Id,
             request);
 
         return SuccessNoContent();

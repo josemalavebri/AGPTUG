@@ -2,18 +2,17 @@ namespace AGPTUG.Business.Services.GestionUsuarios.Interfaces;
 
 public interface IPerfilUsuarioService
 {
-    Task<PerfilUsuarioEditResponseDto?> GetByUsuarioIdAsync(UsuarioActor usuario);
+    Task<PerfilUsuarioEditResponseDto?> GetByUsuarioIdAsync(int usuarioId);
 
 
     Task<PerfilUsuarioDetailResponseDto?> GetDetailByUsuarioIdAsync(
-        UsuarioActor actor,
         int usuarioId);
 
     Task<bool> UpdateAsync(
-        UsuarioActor usuario,
+        int usuarioId,
         PerfilUsuarioUpdateRequestDto request);
 
     Task<bool> UpdatePasswordAsync(
-        UsuarioActor usuario,
+        int usuarioId,
         PerfilUsuarioPasswordUpdateRequestDto request);
 }

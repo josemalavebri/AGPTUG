@@ -75,46 +75,51 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
 public sealed class RevisionesServiceDouble : IRevisionesService
 {
     public int? LastUsuarioId { get; private set; }
-    public Task<List<RevisionListResponseDto>> GetAllByUsuarioAsync(UsuarioActor usuario)
+    public int? LastPropietarioRequeridoId { get; private set; }
+    public Task<List<RevisionListResponseDto>> GetAllByUsuarioAsync(int usuarioId)
     {
-        LastUsuarioId = usuario.Id;
+        LastUsuarioId = usuarioId;
         return Task.FromResult(new List<RevisionListResponseDto>());
     }
-    public Task<List<RevisionResponseDto>> GetAllAsync(UsuarioActor actor, RevisionQueryDto query) => throw new NotImplementedException();
-    public Task<RevisionDetailResponseDto?> GetDetailByAsignacionAsync(UsuarioActor actor, int asignacionId) => throw new NotImplementedException();
-    public Task<RevisionResponseDto?> GetByIdAsync(UsuarioActor actor, int id) => throw new NotImplementedException();
-    public Task<RevisionResponseDto?> CreateAsync(UsuarioActor actor, int asignacionId, RevisionCreateRequestDto request) => throw new NotImplementedException();
-    public Task<RevisionResponseDto?> RequestReviewerChangeAsync(UsuarioActor actor, int asignacionId, RevisionCreateRequestDto request) => throw new NotImplementedException();
-    public Task<bool> UpdateAsync(UsuarioActor actor, int id, RevisionUpdateRequestDto request) => throw new NotImplementedException();
+    public Task<List<RevisionResponseDto>> GetAllAsync(RevisionQueryDto query, int? propietarioRequeridoId)
+    {
+        LastPropietarioRequeridoId = propietarioRequeridoId;
+        return Task.FromResult(new List<RevisionResponseDto>());
+    }
+    public Task<RevisionDetailResponseDto?> GetDetailByAsignacionAsync(int asignacionId, int? propietarioRequeridoId) => throw new NotImplementedException();
+    public Task<RevisionResponseDto?> GetByIdAsync(int id, int? propietarioRequeridoId) => throw new NotImplementedException();
+    public Task<RevisionResponseDto?> CreateAsync(int asignacionId, RevisionCreateRequestDto request, int? propietarioRequeridoId) => throw new NotImplementedException();
+    public Task<RevisionResponseDto?> RequestReviewerChangeAsync(int asignacionId, RevisionCreateRequestDto request, int? propietarioRequeridoId) => throw new NotImplementedException();
+    public Task<bool> UpdateAsync(int id, RevisionUpdateRequestDto request, int? propietarioRequeridoId) => throw new NotImplementedException();
     public Task<bool> ExistsAsync(int id) => throw new NotImplementedException();
     public Task<bool> ExistsByVersionAsync(int versionPropuestaId) => throw new NotImplementedException();
-    public Task<List<ObservacionResponseDto>> GetObservacionesAsync(UsuarioActor actor, int revisionId) => throw new NotImplementedException();
-    public Task<ObservacionResponseDto?> CreateObservacionAsync(UsuarioActor actor, ObservacionCreateRequestDto request) => throw new NotImplementedException();
+    public Task<List<ObservacionResponseDto>> GetObservacionesAsync(int revisionId, int? propietarioRequeridoId) => throw new NotImplementedException();
+    public Task<ObservacionResponseDto?> CreateObservacionAsync(ObservacionCreateRequestDto request, int? propietarioRequeridoId) => throw new NotImplementedException();
 }
 
 public sealed class PerfilUsuarioServiceDouble : IPerfilUsuarioService
 {
     public int? LastDetailUsuarioId { get; private set; }
-    public Task<PerfilUsuarioEditResponseDto?> GetByUsuarioIdAsync(UsuarioActor usuario) => throw new NotImplementedException();
-    public Task<PerfilUsuarioDetailResponseDto?> GetDetailByUsuarioIdAsync(UsuarioActor actor, int usuarioId)
+    public Task<PerfilUsuarioEditResponseDto?> GetByUsuarioIdAsync(int usuarioId) => throw new NotImplementedException();
+    public Task<PerfilUsuarioDetailResponseDto?> GetDetailByUsuarioIdAsync(int usuarioId)
     {
         LastDetailUsuarioId = usuarioId;
         return Task.FromResult<PerfilUsuarioDetailResponseDto?>(new PerfilUsuarioDetailResponseDto());
     }
-    public Task<bool> UpdateAsync(UsuarioActor usuario, PerfilUsuarioUpdateRequestDto request) => throw new NotImplementedException();
-    public Task<bool> UpdatePasswordAsync(UsuarioActor usuario, PerfilUsuarioPasswordUpdateRequestDto request) => throw new NotImplementedException();
+    public Task<bool> UpdateAsync(int usuarioId, PerfilUsuarioUpdateRequestDto request) => throw new NotImplementedException();
+    public Task<bool> UpdatePasswordAsync(int usuarioId, PerfilUsuarioPasswordUpdateRequestDto request) => throw new NotImplementedException();
 }
 
 public sealed class AreasServiceDouble : IAreasConocimientoService
 {
     public int Writes { get; private set; }
-    public Task<List<AreaConocimientoResponseDto>> GetAllAsync(UsuarioActor actor) => Task.FromResult(new List<AreaConocimientoResponseDto>());
-    public Task<AreaConocimientoResponseDto?> GetByIdAsync(UsuarioActor actor, int id) => Task.FromResult<AreaConocimientoResponseDto?>(new() { Id = id, Nombre = "Área de prueba" });
-    public Task<AreaConocimientoResponseDto> CreateAsync(UsuarioActor actor, AreaConocimientoCreateRequestDto request)
+    public Task<List<AreaConocimientoResponseDto>> GetAllAsync() => Task.FromResult(new List<AreaConocimientoResponseDto>());
+    public Task<AreaConocimientoResponseDto?> GetByIdAsync(int id) => Task.FromResult<AreaConocimientoResponseDto?>(new() { Id = id, Nombre = "Área de prueba" });
+    public Task<AreaConocimientoResponseDto> CreateAsync(AreaConocimientoCreateRequestDto request)
     {
         Writes++;
         return Task.FromResult(new AreaConocimientoResponseDto { Id = 1, Nombre = request.Nombre });
     }
-    public Task<bool> UpdateAsync(UsuarioActor actor, int id, AreaConocimientoUpdateRequestDto request) { Writes++; return Task.FromResult(true); }
-    public Task<bool> DeleteAsync(UsuarioActor actor, int id) { Writes++; return Task.FromResult(true); }
+    public Task<bool> UpdateAsync(int id, AreaConocimientoUpdateRequestDto request) { Writes++; return Task.FromResult(true); }
+    public Task<bool> DeleteAsync(int id) { Writes++; return Task.FromResult(true); }
 }

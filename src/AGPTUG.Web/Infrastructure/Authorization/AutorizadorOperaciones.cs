@@ -1,4 +1,8 @@
-namespace AGPTUG.Business.Security;
+using AGPTUG.Business.Common.Exceptions;
+using AGPTUG.Shared.Enums;
+using AGPTUG.Shared.Security;
+
+namespace AGPTUG.Web.Infrastructure.Authorization;
 
 public sealed class AutorizadorOperaciones : IAutorizadorOperaciones
 {
@@ -17,19 +21,6 @@ public sealed class AutorizadorOperaciones : IAutorizadorOperaciones
             throw new BusinessException(
                 ErrorCode.Forbidden,
                 "No tiene permiso para realizar esta operación.");
-    }
-
-    public void RequireAsignacion(
-        UsuarioActor actor,
-        AsignacionDetailResponseDto asignacion,
-        Accion accion)
-    {
-        Require(actor, Modulo.Revisiones, accion);
-
-        if (!actor.Roles.Contains(Role.Dev) && asignacion.UsuarioId != actor.Id)
-            throw new BusinessException(
-                ErrorCode.Forbidden,
-                "No tiene permiso para esta asignación.");
     }
 
     private static bool TienePermiso(Role rol, Modulo modulo, Accion accion)

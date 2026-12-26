@@ -4,47 +4,39 @@ namespace AGPTUG.Business.Services.GestionUsuarios.Implementations;
 public class PerfilUsuarioService : IPerfilUsuarioService
 {
     private readonly IPerfilUsuarioRepository _perfilUsuarioRepository;
-    private readonly IAutorizadorOperaciones _autorizador;
 
     public PerfilUsuarioService(
-        IPerfilUsuarioRepository perfilUsuarioRepository,
-        IAutorizadorOperaciones autorizador)
+        IPerfilUsuarioRepository perfilUsuarioRepository)
     {
         _perfilUsuarioRepository = perfilUsuarioRepository;
-        _autorizador = autorizador;
     }
 
-    public Task<PerfilUsuarioEditResponseDto?> GetByUsuarioIdAsync(UsuarioActor usuario)
+    public Task<PerfilUsuarioEditResponseDto?> GetByUsuarioIdAsync(int usuarioId)
     {
-        _autorizador.Require(usuario, Modulo.PerfilPropio, Accion.Consultar);
-        return _perfilUsuarioRepository.GetByUsuarioIdAsync(usuario.Id);
+        return _perfilUsuarioRepository.GetByUsuarioIdAsync(usuarioId);
     }
 
     public Task<PerfilUsuarioDetailResponseDto?> GetDetailByUsuarioIdAsync(
-    UsuarioActor actor,
-    int usuarioId)
+        int usuarioId)
     {
-        _autorizador.Require(actor, Modulo.Usuarios, Accion.Consultar);
         return _perfilUsuarioRepository.GetDetailByUsuarioIdAsync(
             usuarioId);
     }
 
 
     public Task<bool> UpdateAsync(
-        UsuarioActor usuario,
+        int usuarioId,
         PerfilUsuarioUpdateRequestDto request)
     {
-        _autorizador.Require(usuario, Modulo.PerfilPropio, Accion.Editar);
-        return _perfilUsuarioRepository.UpdateAsync(usuario.Id, request);
+        return _perfilUsuarioRepository.UpdateAsync(usuarioId, request);
     }
 
     public Task<bool> UpdatePasswordAsync(
-        UsuarioActor usuario,
+        int usuarioId,
         PerfilUsuarioPasswordUpdateRequestDto request)
     {
-        _autorizador.Require(usuario, Modulo.PerfilPropio, Accion.CambiarContrasena);
         return _perfilUsuarioRepository.UpdatePasswordAsync(
-            usuario.Id,
+            usuarioId,
             request);
     }
 }

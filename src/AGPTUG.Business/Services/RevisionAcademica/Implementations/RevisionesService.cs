@@ -7,70 +7,65 @@ public class RevisionesService : IRevisionesService
     private readonly IVersionesPropuestasRepository _versionRepository;
     private readonly IAsignacionesRepository _asignacionRepository;
     private readonly IRevisionesBusinessValidator _validator;
-    private readonly IAutorizadorOperaciones _autorizador;
 
     public RevisionesService(
         IRevisionesRepository revisionRepository,
         IVersionesPropuestasRepository versionRepository,
         IAsignacionesRepository asignacionRepository,
-        IRevisionesBusinessValidator validator,
-        IAutorizadorOperaciones autorizador)
+        IRevisionesBusinessValidator validator)
     {
         _revisionRepository = revisionRepository;
         _versionRepository = versionRepository;
         _asignacionRepository = asignacionRepository;
         _validator = validator;
-        _autorizador = autorizador;
     }
 
     public async Task<List<RevisionResponseDto>> GetAllAsync(
-        UsuarioActor actor,
-        RevisionQueryDto query)
+        RevisionQueryDto query,
+        int? propietarioRequeridoId)
     {
-        _autorizador.Require(actor, Modulo.Revisiones, Accion.Consultar);
-        if (query.AsignacionId is null && !actor.Roles.Contains(Role.Dev))
+        if (query.AsignacionId is null && propietarioRequeridoId.HasValue)
             throw new BusinessException(
                 ErrorCode.Forbidden,
                 "Debe consultar una asignación propia.");
 
         if (query.AsignacionId.HasValue)
             await GetAuthorizedAsignacionAsync(
-                actor, query.AsignacionId.Value, Accion.Consultar);
+                query.AsignacionId.Value, propietarioRequeridoId);
         return await _revisionRepository.GetAllAsync(query);
     }
 
     public async Task<List<RevisionListResponseDto>> GetAllByUsuarioAsync(
-        UsuarioActor usuario)
+        int usuarioId)
     {
-        _autorizador.Require(usuario, Modulo.Revisiones, Accion.Consultar);
-        return await _revisionRepository.GetAllByUsuarioAsync(usuario.Id);
+        return await _revisionRepository.GetAllByUsuarioAsync(usuarioId);
     }
 
     public async Task<RevisionDetailResponseDto?> GetDetailByAsignacionAsync(
-        UsuarioActor actor,
-        int asignacionId)
+        int asignacionId,
+        int? propietarioRequeridoId)
     {
         await GetAuthorizedAsignacionAsync(
-            actor, asignacionId, Accion.Consultar);
+            asignacionId, propietarioRequeridoId);
         return await _revisionRepository.GetDetailByAsignacionAsync(
             asignacionId);
     }
 
-    public async Task<RevisionResponseDto?> GetByIdAsync(UsuarioActor actor, int id)
+    public async Task<RevisionResponseDto?> GetByIdAsync(int id, int? propietarioRequeridoId)
     {
         var revision = await _revisionRepository.GetByIdAsync(id);
-        await GetAuthorizedRevisionAsync(actor, revision, Accion.Consultar);
+        await GetAuthorizedRevisionAsync(revision, propietarioRequeridoId);
 
         return revision;
     }
 
     public async Task<RevisionResponseDto?> CreateAsync(
-        UsuarioActor actor,
         int asignacionId,
-        RevisionCreateRequestDto request)
+        RevisionCreateRequestDto request,
+        int? propietarioRequeridoId)
     {
         var asignacion = await GetAuthorizedAsignacionAsync(
-            actor, asignacionId, Accion.Crear);
+            asignacionId, propietarioRequeridoId);
 
         _validator.ValidateCreate(request);
 
@@ -87,12 +82,12 @@ public class RevisionesService : IRevisionesService
     }
 
     public async Task<RevisionResponseDto?> RequestReviewerChangeAsync(
-        UsuarioActor actor,
         int asignacionId,
-        RevisionCreateRequestDto request)
+        RevisionCreateRequestDto request,
+        int? propietarioRequeridoId)
     {
         var asignacion = await GetAuthorizedAsignacionAsync(
-            actor, asignacionId, Accion.SolicitarCambioRevisor);
+            asignacionId, propietarioRequeridoId);
 
         _validator.ValidateCreate(request);
 
@@ -110,12 +105,12 @@ public class RevisionesService : IRevisionesService
 
 
     public async Task<bool> UpdateAsync(
-        UsuarioActor actor,
         int id,
-        RevisionUpdateRequestDto request)
+        RevisionUpdateRequestDto request,
+        int? propietarioRequeridoId)
     {
         var revision = await _revisionRepository.GetByIdAsync(id);
-        await GetAuthorizedRevisionAsync(actor, revision, Accion.Editar);
+        await GetAuthorizedRevisionAsync(revision, propietarioRequeridoId);
         _validator.ValidateUpdate(request);
 
         var updated = await _revisionRepository.UpdateAsync(id, request);
@@ -137,23 +132,22 @@ public class RevisionesService : IRevisionesService
     }
 
     public async Task<List<ObservacionResponseDto>> GetObservacionesAsync(
-        UsuarioActor actor,
-        int revisionId)
+        int revisionId,
+        int? propietarioRequeridoId)
     {
         var revision = await _revisionRepository.GetByIdAsync(revisionId);
 
-        await GetAuthorizedRevisionAsync(actor, revision, Accion.Consultar);
+        await GetAuthorizedRevisionAsync(revision, propietarioRequeridoId);
 
         return await _revisionRepository.GetObservacionesAsync(revisionId);
     }
 
     public async Task<ObservacionResponseDto?> CreateObservacionAsync(
-        UsuarioActor actor,
-        ObservacionCreateRequestDto request)
+        ObservacionCreateRequestDto request,
+        int? propietarioRequeridoId)
     {
         var revision = await _revisionRepository.GetByIdAsync(request.RevisionId);
-        await GetAuthorizedRevisionAsync(
-            actor, revision, Accion.AgregarObservacion);
+        await GetAuthorizedRevisionAsync(revision, propietarioRequeridoId);
         _validator.ValidateObservacionCreate(request);
 
         var observacion =
@@ -165,31 +159,33 @@ public class RevisionesService : IRevisionesService
     }
 
     private async Task<AsignacionDetailResponseDto> GetAuthorizedAsignacionAsync(
-        UsuarioActor actor,
         int asignacionId,
-        Accion accion)
+        int? propietarioRequeridoId)
     {
-        _autorizador.Require(actor, Modulo.Revisiones, accion);
         var asignacion = await _asignacionRepository.GetByIdAsync(asignacionId)
             ?? throw new BusinessException(
                 ErrorCode.NotFound,
                 "La asignación no existe.");
 
-        _autorizador.RequireAsignacion(actor, asignacion, accion);
+        if (propietarioRequeridoId.HasValue &&
+            asignacion.UsuarioId != propietarioRequeridoId.Value)
+        {
+            throw new BusinessException(
+                ErrorCode.Forbidden,
+                "No tiene permiso para esta asignación.");
+        }
         return asignacion;
     }
 
     private async Task GetAuthorizedRevisionAsync(
-        UsuarioActor actor,
         RevisionResponseDto? revision,
-        Accion accion)
+        int? propietarioRequeridoId)
     {
-        _autorizador.Require(actor, Modulo.Revisiones, accion);
         _validator.ValidateExists(revision);
         if (revision is null)
             throw new BusinessException(ErrorCode.NotFound, "La revisión no existe.");
 
-        await GetAuthorizedAsignacionAsync(actor, revision.AsignacionId, accion);
+        await GetAuthorizedAsignacionAsync(revision.AsignacionId, propietarioRequeridoId);
     }
 
     private async Task RequireVersionDeAsignacionAsync(

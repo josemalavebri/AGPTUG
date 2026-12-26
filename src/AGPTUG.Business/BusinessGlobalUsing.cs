@@ -8,7 +8,6 @@ global using Microsoft.Extensions.DependencyInjection;
 
 // AGPTUG - Business
 global using AGPTUG.Business.Common.Exceptions;
-global using AGPTUG.Business.Security;
 global using AGPTUG.Business.Services.Dashboard.Implementations;
 global using AGPTUG.Business.Services.Dashboard.Interfaces;
 
@@ -86,5 +85,4 @@ global using AGPTUG.Models.Herramientas.Similitud.Response;
 
 // AGPTUG - Shared
 global using AGPTUG.Shared.Enums;
-global using AGPTUG.Shared.Security;
 global using AGPTUG.Shared.Exceptions;

@@ -4,13 +4,10 @@ namespace AGPTUG.Web.Controllers.Api.GestionAcademica;
 [Authorize(Policy = AppPolicies.AdministradorCoordinador)]
 public class PropuestasController : BaseApiController
 {
-    private readonly IAuthenticatedUser _authenticatedUser;
     private readonly IPropuestasService _propuestaService;
 
-    public PropuestasController(IPropuestasService propuestaService,
-        IAuthenticatedUser authenticatedUser)
+    public PropuestasController(IPropuestasService propuestaService)
     {
-        _authenticatedUser = authenticatedUser;
         _propuestaService = propuestaService;
     }
 
@@ -18,7 +15,7 @@ public class PropuestasController : BaseApiController
     public async Task<IActionResult> GetAll(
         [FromQuery] PropuestaQueryDto query)
     {
-        var propuestas = await _propuestaService.GetAllAsync(_authenticatedUser.Usuario, query);
+        var propuestas = await _propuestaService.GetAllAsync(query);
 
         return Success(propuestas);
     }
@@ -26,7 +23,7 @@ public class PropuestasController : BaseApiController
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id)
     {
-        var propuesta = await _propuestaService.GetByIdAsync(_authenticatedUser.Usuario, id);
+        var propuesta = await _propuestaService.GetByIdAsync(id);
 
         return Success(propuesta);
     }
@@ -36,7 +33,7 @@ public class PropuestasController : BaseApiController
     public async Task<IActionResult> Create(
         PropuestaCreateRequestDto request)
     {
-        var propuesta = await _propuestaService.CreateAsync(_authenticatedUser.Usuario, request);
+        var propuesta = await _propuestaService.CreateAsync(request);
 
         return SuccessCreate(propuesta);
     }
@@ -47,7 +44,7 @@ public class PropuestasController : BaseApiController
         int id,
         PropuestaUpdateRequestDto request)
     {
-        await _propuestaService.UpdateAsync(_authenticatedUser.Usuario, id, request);
+        await _propuestaService.UpdateAsync(id, request);
 
         return SuccessNoContent();
     }
@@ -56,7 +53,7 @@ public class PropuestasController : BaseApiController
     [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> Delete(int id)
     {
-        await _propuestaService.DeleteAsync(_authenticatedUser.Usuario, id);
+        await _propuestaService.DeleteAsync(id);
 
         return SuccessNoContent();
     }

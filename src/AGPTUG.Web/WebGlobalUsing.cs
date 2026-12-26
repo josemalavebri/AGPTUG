@@ -21,7 +21,6 @@ global using Microsoft.AspNetCore.SignalR;
 
 // AGPTUG - Business
 global using AGPTUG.Business;
-global using AGPTUG.Business.Security;
 global using AGPTUG.Business.Services.Dashboard.Interfaces;
 global using AGPTUG.Business.Services.GestionAcademica.Interfaces;
 global using AGPTUG.Business.Services.GestionInvestigacion.Interfaces;

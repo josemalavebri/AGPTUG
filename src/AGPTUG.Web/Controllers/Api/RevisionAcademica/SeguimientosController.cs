@@ -4,20 +4,17 @@ namespace AGPTUG.Web.Controllers.Api.RevisionAcademica;
 [Authorize(Policy = AppPolicies.SoloCoordinador)]
 public class SeguimientosController : BaseApiController
 {
-    private readonly IAuthenticatedUser _authenticatedUser;
     private readonly ISeguimientosService _SeguimientoService;
 
-    public SeguimientosController(ISeguimientosService dashboardService,
-        IAuthenticatedUser authenticatedUser)
+    public SeguimientosController(ISeguimientosService dashboardService)
     {
-        _authenticatedUser = authenticatedUser;
         _SeguimientoService = dashboardService;
     }
 
     [HttpGet]
     public async Task<IActionResult> GetSeguimiento()
     {
-        var dashboard = await _SeguimientoService.GetSeguimientoAsync(_authenticatedUser.Usuario);
+        var dashboard = await _SeguimientoService.GetSeguimientoAsync();
 
         return Success(dashboard);
     }

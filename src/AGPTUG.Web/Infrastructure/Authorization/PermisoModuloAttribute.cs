@@ -1,4 +1,3 @@
-using AGPTUG.Business.Security;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AGPTUG.Web.Infrastructure.Authorization;

@@ -2,19 +2,15 @@ namespace AGPTUG.Business.Services.Dashboard.Implementations;
 
 public class DashboardAcademicoService : IDashboardAcademicoService
 {
-    private readonly IAutorizadorOperaciones _autorizador;
     private readonly IDashboardAcademicoRepository _repository;
 
-    public DashboardAcademicoService(IDashboardAcademicoRepository repository,
-        IAutorizadorOperaciones autorizador)
+    public DashboardAcademicoService(IDashboardAcademicoRepository repository)
     {
-        _autorizador = autorizador;
         _repository = repository;
     }
 
-    public async Task<DashboardAcademicoResponseDto> GetDashboardAcademicoAsync(UsuarioActor actor)
+    public async Task<DashboardAcademicoResponseDto> GetDashboardAcademicoAsync()
     {
-        _autorizador.Require(actor, Modulo.Dashboard, Accion.Consultar);
         return await _repository.GetDashboardAcademicoAsync();
     }
 

@@ -16,12 +16,21 @@ public class RevisionesController : BaseApiController
         _authenticatedUser = authenticatedUser;
     }
 
+    private int? PropietarioRequeridoId
+    {
+        get
+        {
+            var usuario = _authenticatedUser.Usuario;
+            return usuario.Roles.Contains(Role.Dev) ? null : usuario.Id;
+        }
+    }
+
     [HttpGet]
     public async Task<IActionResult> GetAll(
         [FromQuery] RevisionQueryDto query)
     {
         var revisiones = await _revisionService.GetAllAsync(
-            _authenticatedUser.Usuario, query);
+            query, PropietarioRequeridoId);
 
         return Success(revisiones);
     }
@@ -30,7 +39,7 @@ public class RevisionesController : BaseApiController
     public async Task<IActionResult> GetAllUsuariosRevisiones()
     {
         var revisiones = await _revisionService
-            .GetAllByUsuarioAsync(_authenticatedUser.Usuario);
+            .GetAllByUsuarioAsync(_authenticatedUser.Usuario.Id);
 
         return Success(revisiones);
     }
@@ -39,7 +48,7 @@ public class RevisionesController : BaseApiController
     public async Task<IActionResult> GetDetailByAsignacion(int asignacionId)
     {
         var detalle = await _revisionService
-            .GetDetailByAsignacionAsync(_authenticatedUser.Usuario, asignacionId);
+            .GetDetailByAsignacionAsync(asignacionId, PropietarioRequeridoId);
 
         if (detalle is null)
             return NotFound();
@@ -51,7 +60,7 @@ public class RevisionesController : BaseApiController
     public async Task<IActionResult> GetById(int id)
     {
         var revision = await _revisionService.GetByIdAsync(
-            _authenticatedUser.Usuario, id);
+            id, PropietarioRequeridoId);
 
         return Success(revision);
     }
@@ -62,9 +71,9 @@ public class RevisionesController : BaseApiController
         [FromBody] RevisionCreateRequestDto request)
     {
         var revision = await _revisionService.CreateAsync(
-            _authenticatedUser.Usuario,
             asignacionId,
-            request);
+            request,
+            PropietarioRequeridoId);
 
         return SuccessCreate(revision);
     }
@@ -76,9 +85,9 @@ public class RevisionesController : BaseApiController
         [FromBody] RevisionCreateRequestDto request)
     {
         var revision = await _revisionService.RequestReviewerChangeAsync(
-            _authenticatedUser.Usuario,
             asignacionId,
-            request);
+            request,
+            PropietarioRequeridoId);
 
         return SuccessCreate(revision);
     }
@@ -88,7 +97,7 @@ public class RevisionesController : BaseApiController
     {
         var observaciones =
             await _revisionService.GetObservacionesAsync(
-                _authenticatedUser.Usuario, revisionId);
+                revisionId, PropietarioRequeridoId);
 
         return Success(observaciones);
     }
@@ -100,7 +109,7 @@ public class RevisionesController : BaseApiController
     {
         var observacion =
             await _revisionService.CreateObservacionAsync(
-                _authenticatedUser.Usuario, request);
+                request, PropietarioRequeridoId);
 
         return SuccessCreate(observacion);
     }

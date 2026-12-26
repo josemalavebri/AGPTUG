@@ -1,4 +1,6 @@
-namespace AGPTUG.Business.Security;
+using AGPTUG.Shared.Security;
+
+namespace AGPTUG.Web.Infrastructure.Authorization;
 
 public interface IAutorizadorOperaciones
 {
@@ -6,8 +8,4 @@ public interface IAutorizadorOperaciones
 
     void Require(UsuarioActor actor, Modulo modulo, Accion accion);
 
-    void RequireAsignacion(
-        UsuarioActor actor,
-        AsignacionDetailResponseDto asignacion,
-        Accion accion);
 }

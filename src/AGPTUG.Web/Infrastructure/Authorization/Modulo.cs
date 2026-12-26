@@ -1,4 +1,4 @@
-namespace AGPTUG.Business.Security;
+namespace AGPTUG.Web.Infrastructure.Authorization;
 
 public enum Modulo
 {

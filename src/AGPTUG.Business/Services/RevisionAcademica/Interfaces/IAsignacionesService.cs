@@ -2,17 +2,13 @@ namespace AGPTUG.Business.Services.RevisionAcademica.Interfaces;
 
 public interface IAsignacionesService
 {
-    Task<List<AsignacionListResponseDto>> GetAllAsync(UsuarioActor actor,
-        AsignacionQueryDto query);
+    Task<List<AsignacionListResponseDto>> GetAllAsync(AsignacionQueryDto query);
 
-    Task<AsignacionDetailResponseDto?> GetByIdAsync(UsuarioActor actor,
-        int id);
+    Task<AsignacionDetailResponseDto?> GetByIdAsync(int id);
 
-    Task<AsignacionDetailResponseDto?> GetByPropuestaAsync(UsuarioActor actor,
-        int propuestaId);
+    Task<AsignacionDetailResponseDto?> GetByPropuestaAsync(int propuestaId);
 
-    Task<AsignacionDetailResponseDto?> CreateAsync(UsuarioActor actor,
-        AsignacionCreateRequestDto request);
+    Task<AsignacionDetailResponseDto?> CreateAsync(AsignacionCreateRequestDto request);
 
     Task<bool> ExistsAsync(int id);
 

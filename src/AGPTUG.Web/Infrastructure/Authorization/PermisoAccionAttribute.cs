@@ -1,4 +1,3 @@
-using AGPTUG.Business.Security;
 
 namespace AGPTUG.Web.Infrastructure.Authorization;
 

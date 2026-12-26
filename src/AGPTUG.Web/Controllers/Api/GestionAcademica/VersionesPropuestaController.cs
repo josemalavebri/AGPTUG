@@ -4,14 +4,11 @@ namespace AGPTUG.Web.Controllers.Api.GestionAcademica;
 [Authorize(Policy = AppPolicies.SoloAdministrador)]
 public class VersionesPropuestaController : BaseApiController
 {
-    private readonly IAuthenticatedUser _authenticatedUser;
     private readonly IVersionesPropuestasService _versionService;
 
     public VersionesPropuestaController(
-        IVersionesPropuestasService versionService,
-        IAuthenticatedUser authenticatedUser)
+        IVersionesPropuestasService versionService)
     {
-        _authenticatedUser = authenticatedUser;
         _versionService = versionService;
     }
 
@@ -19,7 +16,7 @@ public class VersionesPropuestaController : BaseApiController
     public async Task<IActionResult> GetAllByPropuesta(int propuestaId)
     {
         var versiones =
-            await _versionService.GetAllByPropuestaAsync(_authenticatedUser.Usuario, propuestaId);
+            await _versionService.GetAllByPropuestaAsync(propuestaId);
 
         return Success(versiones);
     }
@@ -27,7 +24,7 @@ public class VersionesPropuestaController : BaseApiController
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id)
     {
-        var version = await _versionService.GetByIdAsync(_authenticatedUser.Usuario, id);
+        var version = await _versionService.GetByIdAsync(id);
 
         return Success(version);
     }
@@ -37,7 +34,7 @@ public class VersionesPropuestaController : BaseApiController
         int propuestaId,
         VersionPropuestaCreateRequestDto request)
     {
-        var version = await _versionService.CreateAsync(_authenticatedUser.Usuario, propuestaId,
+        var version = await _versionService.CreateAsync(propuestaId,
             request);
 
         return SuccessCreate(version);

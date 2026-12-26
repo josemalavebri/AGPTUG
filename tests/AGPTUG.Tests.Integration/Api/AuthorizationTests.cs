@@ -78,6 +78,22 @@ public sealed class AuthorizationTests
     }
 
     [Theory]
+    [InlineData("Revisor", 1)]
+    [InlineData("Dev", null)]
+    public async Task Get_Revisiones_AplicaAlcanceDesdeLaSesion(
+        string role, int? expectedOwnerId)
+    {
+        await using var factory = new ApiFactory();
+        using var client = factory.CrearCliente();
+        using var login = await client.PostAsync($"/api/test-contract/session/{role}", null);
+        Assert.Equal(HttpStatusCode.NoContent, login.StatusCode);
+
+        using var response = await client.GetAsync("/api/Revisiones?asignacionId=4");
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(expectedOwnerId, factory.Revisiones.LastPropietarioRequeridoId);
+    }
+
+    [Theory]
     [InlineData("Revisor", HttpStatusCode.Forbidden)]
     [InlineData("Administrador", HttpStatusCode.OK)]
     [InlineData("Coordinador", HttpStatusCode.OK)]

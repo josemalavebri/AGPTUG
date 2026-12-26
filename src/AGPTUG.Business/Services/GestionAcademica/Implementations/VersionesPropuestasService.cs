@@ -2,7 +2,6 @@ namespace AGPTUG.Business.Services.GestionAcademica.Implementations;
 
 public class VersionesPropuestasService : IVersionesPropuestasService
 {
-    private readonly IAutorizadorOperaciones _autorizador;
     private readonly IVersionesPropuestasRepository _versionRepository;
     private readonly IPropuestasRepository _propuestaRepository;
     private readonly IVersionesPropuestasBusinessValidator _validator;
@@ -10,20 +9,16 @@ public class VersionesPropuestasService : IVersionesPropuestasService
     public VersionesPropuestasService(
         IVersionesPropuestasRepository versionRepository,
         IPropuestasRepository propuestaRepository,
-        IVersionesPropuestasBusinessValidator validator,
-        IAutorizadorOperaciones autorizador)
+        IVersionesPropuestasBusinessValidator validator)
     {
-        _autorizador = autorizador;
         _versionRepository = versionRepository;
         _propuestaRepository = propuestaRepository;
         _validator = validator;
     }
 
     public async Task<List<VersionPropuestaResponseDto>> GetAllByPropuestaAsync(
-        UsuarioActor actor,
         int propuestaId)
     {
-        _autorizador.Require(actor, Modulo.VersionesPropuestas, Accion.Consultar);
         var propuestaExists =
             await _propuestaRepository.ExistsAsync(propuestaId);
 
@@ -33,10 +28,8 @@ public class VersionesPropuestasService : IVersionesPropuestasService
     }
 
     public async Task<VersionPropuestaResponseDto?> GetByIdAsync(
-        UsuarioActor actor,
         int id)
     {
-        _autorizador.Require(actor, Modulo.VersionesPropuestas, Accion.Consultar);
         var version = await _versionRepository.GetByIdAsync(id);
 
         _validator.ValidateExists(version);
@@ -45,11 +38,9 @@ public class VersionesPropuestasService : IVersionesPropuestasService
     }
 
     public async Task<VersionPropuestaResponseDto?> CreateAsync(
-        UsuarioActor actor,
         int propuestaId,
         VersionPropuestaCreateRequestDto request)
     {
-        _autorizador.Require(actor, Modulo.VersionesPropuestas, Accion.Crear);
         var propuestaExists =
             await _propuestaRepository.ExistsAsync(propuestaId);
 

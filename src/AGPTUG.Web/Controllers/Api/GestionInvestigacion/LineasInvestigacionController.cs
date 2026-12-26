@@ -4,21 +4,18 @@ namespace AGPTUG.Web.Controllers.Api.GestionInvestigacion;
 [Authorize(Policy = AppPolicies.AdministradorRevisor)]
 public class LineasInvestigacionController : BaseApiController
 {
-    private readonly IAuthenticatedUser _authenticatedUser;
     private readonly ILineaInvestigacionService _lineaService;
 
     public LineasInvestigacionController(
-        ILineaInvestigacionService lineaService,
-        IAuthenticatedUser authenticatedUser)
+        ILineaInvestigacionService lineaService)
     {
-        _authenticatedUser = authenticatedUser;
         _lineaService = lineaService;
     }
 
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
-        var lineas = await _lineaService.GetAllAsync(_authenticatedUser.Usuario);
+        var lineas = await _lineaService.GetAllAsync();
 
         return Success(lineas);
     }
@@ -28,7 +25,7 @@ public class LineasInvestigacionController : BaseApiController
         CancellationToken cancellationToken)
     {
         var sublineas = await _lineaService
-            .GetAllSublineasAsync(_authenticatedUser.Usuario, cancellationToken);
+            .GetAllSublineasAsync(cancellationToken);
 
         return Success(sublineas);
     }
@@ -36,7 +33,7 @@ public class LineasInvestigacionController : BaseApiController
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id)
     {
-        var linea = await _lineaService.GetByIdAsync(_authenticatedUser.Usuario, id);
+        var linea = await _lineaService.GetByIdAsync(id);
 
         return Success(linea);
     }
@@ -44,7 +41,7 @@ public class LineasInvestigacionController : BaseApiController
     [HttpGet("sublineas/{id:int}")]
     public async Task<IActionResult> GetSublineaById(int id)
     {
-        var sublinea = await _lineaService.GetSublineaByIdAsync(_authenticatedUser.Usuario, id);
+        var sublinea = await _lineaService.GetSublineaByIdAsync(id);
 
         return Success(sublinea);
     }
@@ -54,7 +51,7 @@ public class LineasInvestigacionController : BaseApiController
     public async Task<IActionResult> Create(
         LineaInvestigacionCreateRequestDto request)
     {
-        var linea = await _lineaService.CreateAsync(_authenticatedUser.Usuario, request);
+        var linea = await _lineaService.CreateAsync(request);
 
         return SuccessCreate(linea);
     }
@@ -65,7 +62,7 @@ public class LineasInvestigacionController : BaseApiController
         int id,
         LineaInvestigacionUpdateRequestDto request)
     {
-        await _lineaService.UpdateAsync(_authenticatedUser.Usuario, id, request);
+        await _lineaService.UpdateAsync(id, request);
 
         return SuccessNoContent();
     }
@@ -74,7 +71,7 @@ public class LineasInvestigacionController : BaseApiController
     [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> Delete(int id)
     {
-        await _lineaService.DeleteAsync(_authenticatedUser.Usuario, id);
+        await _lineaService.DeleteAsync(id);
 
         return SuccessNoContent();
     }
@@ -84,7 +81,7 @@ public class LineasInvestigacionController : BaseApiController
     public async Task<IActionResult> CreateSublinea(
         SublineaInvestigacionCreateRequestDto request)
     {
-        var sublinea = await _lineaService.CreateSublineaAsync(_authenticatedUser.Usuario, request);
+        var sublinea = await _lineaService.CreateSublineaAsync(request);
 
         return SuccessCreate(sublinea);
     }
@@ -95,7 +92,7 @@ public class LineasInvestigacionController : BaseApiController
         int id,
         SublineaInvestigacionUpdateRequestDto request)
     {
-        await _lineaService.UpdateSublineaAsync(_authenticatedUser.Usuario, id, request);
+        await _lineaService.UpdateSublineaAsync(id, request);
 
         return SuccessNoContent();
     }
@@ -104,7 +101,7 @@ public class LineasInvestigacionController : BaseApiController
     [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> DeleteSublinea(int id)
     {
-        await _lineaService.DeleteSublineaAsync(_authenticatedUser.Usuario, id);
+        await _lineaService.DeleteSublineaAsync(id);
 
         return SuccessNoContent();
     }

@@ -2,8 +2,7 @@ namespace AGPTUG.Business.Services.GestionUsuarios.Interfaces;
 
 public interface IRolesService
 {
-    Task<List<UsuarioRolResponseDto>> GetAllAsync(UsuarioActor actor);
+    Task<List<UsuarioRolResponseDto>> GetAllAsync();
 
-    Task<UsuarioRolResponseDto?> GetByIdAsync(UsuarioActor actor,
-        int id);
+    Task<UsuarioRolResponseDto?> GetByIdAsync(int id);
 }

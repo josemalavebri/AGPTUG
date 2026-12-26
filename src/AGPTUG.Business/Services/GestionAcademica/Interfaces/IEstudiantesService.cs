@@ -2,20 +2,15 @@ namespace AGPTUG.Business.Services.GestionAcademica.Interfaces;
 
 public interface IEstudiantesService
 {
-    Task<List<EstudianteListResponseDto>> GetAllAsync(UsuarioActor actor,
-        EstudianteQueryDto query);
+    Task<List<EstudianteListResponseDto>> GetAllAsync(EstudianteQueryDto query);
 
-    Task<EstudianteDetailResponseDto?> GetByIdAsync(UsuarioActor actor,
-        int id);
+    Task<EstudianteDetailResponseDto?> GetByIdAsync(int id);
 
-    Task<EstudianteResponseDto?> GetByCedulaAsync(UsuarioActor actor,
-        string cedula);
+    Task<EstudianteResponseDto?> GetByCedulaAsync(string cedula);
 
-    Task<EstudianteResponseDto?> CreateAsync(UsuarioActor actor,
-        EstudianteCreateRequestDto request);
+    Task<EstudianteResponseDto?> CreateAsync(EstudianteCreateRequestDto request);
 
-    Task<EstudianteResponseDto?> UpdateAsync(UsuarioActor actor,
-        int id,
+    Task<EstudianteResponseDto?> UpdateAsync(int id,
         EstudianteUpdateRequestDto request);
 
     Task<bool> ExistsAsync(int id);

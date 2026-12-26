@@ -10,20 +10,17 @@ namespace AGPTUG.Web.Controllers.Api.GestionUsuarios;
 [Authorize(Policy = AppPolicies.AdministradorCoordinador)]
 public class PerfilDocenteController : BaseApiController
 {
-    private readonly IAuthenticatedUser _authenticatedUser;
     private readonly IPerfilDocenteService _service;
 
-    public PerfilDocenteController(IPerfilDocenteService service,
-        IAuthenticatedUser authenticatedUser)
+    public PerfilDocenteController(IPerfilDocenteService service)
     {
-        _authenticatedUser = authenticatedUser;
         _service = service;
     }
 
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
-        var perfiles = await _service.GetAllAsync(_authenticatedUser.Usuario);
+        var perfiles = await _service.GetAllAsync();
 
         return Success(perfiles);
     }
@@ -31,7 +28,7 @@ public class PerfilDocenteController : BaseApiController
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id)
     {
-        var perfil = await _service.GetByIdAsync(_authenticatedUser.Usuario, id);
+        var perfil = await _service.GetByIdAsync(id);
 
         if (perfil is null)
             return NotFound();
@@ -42,7 +39,7 @@ public class PerfilDocenteController : BaseApiController
     [HttpGet("personas-disponibles")]
     public async Task<IActionResult> GetPersonasDisponibles()
     {
-        var personas = await _service.GetPersonasDisponiblesAsync(_authenticatedUser.Usuario);
+        var personas = await _service.GetPersonasDisponiblesAsync();
 
         return Success(personas);
     }
@@ -52,7 +49,7 @@ public class PerfilDocenteController : BaseApiController
     public async Task<IActionResult> Create(
         [FromBody] PerfilDocenteCreateRequestDto request)
     {
-        var perfil = await _service.CreateAsync(_authenticatedUser.Usuario, request);
+        var perfil = await _service.CreateAsync(request);
 
         if (perfil is null)
             return BadRequest();
@@ -66,7 +63,7 @@ public class PerfilDocenteController : BaseApiController
         int id,
         [FromBody] PerfilDocenteUpdateRequestDto request)
     {
-        var perfil = await _service.UpdateAsync(_authenticatedUser.Usuario, id, request);
+        var perfil = await _service.UpdateAsync(id, request);
 
         if (perfil is null)
             return NotFound();
@@ -78,7 +75,7 @@ public class PerfilDocenteController : BaseApiController
     [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> Delete(int id)
     {
-        var eliminado = await _service.DeleteAsync(_authenticatedUser.Usuario, id);
+        var eliminado = await _service.DeleteAsync(id);
 
         if (!eliminado)
             return NotFound();

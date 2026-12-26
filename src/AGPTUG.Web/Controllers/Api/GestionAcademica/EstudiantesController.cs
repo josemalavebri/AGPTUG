@@ -4,20 +4,17 @@ namespace AGPTUG.Web.Controllers.Api.GestionAcademica;
 [Authorize(Policy = AppPolicies.SoloAdministrador)]
 public class EstudiantesController : BaseApiController
 {
-    private readonly IAuthenticatedUser _authenticatedUser;
     private readonly IEstudiantesService _estudianteService;
 
-    public EstudiantesController(IEstudiantesService estudianteService,
-        IAuthenticatedUser authenticatedUser)
+    public EstudiantesController(IEstudiantesService estudianteService)
     {
-        _authenticatedUser = authenticatedUser;
         _estudianteService = estudianteService;
     }
 
     [HttpGet]
     public async Task<IActionResult> GetAll([FromQuery] EstudianteQueryDto query)
     {
-        var estudiantes = await _estudianteService.GetAllAsync(_authenticatedUser.Usuario, query);
+        var estudiantes = await _estudianteService.GetAllAsync(query);
 
         return Success(estudiantes);
     }
@@ -25,7 +22,7 @@ public class EstudiantesController : BaseApiController
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id)
     {
-        var estudiante = await _estudianteService.GetByIdAsync(_authenticatedUser.Usuario, id);
+        var estudiante = await _estudianteService.GetByIdAsync(id);
 
         return Success(estudiante);
     }
@@ -34,7 +31,7 @@ public class EstudiantesController : BaseApiController
     public async Task<IActionResult> GetByCedula(string cedula)
     {
         var estudiante =
-            await _estudianteService.GetByCedulaAsync(_authenticatedUser.Usuario, cedula);
+            await _estudianteService.GetByCedulaAsync(cedula);
 
         return Success(estudiante);
     }
@@ -43,7 +40,7 @@ public class EstudiantesController : BaseApiController
     public async Task<IActionResult> Create(
         EstudianteCreateRequestDto request)
     {
-        var estudiante = await _estudianteService.CreateAsync(_authenticatedUser.Usuario, request);
+        var estudiante = await _estudianteService.CreateAsync(request);
 
         return SuccessCreate(estudiante);
     }
@@ -54,7 +51,7 @@ public class EstudiantesController : BaseApiController
         EstudianteUpdateRequestDto request)
     {
         var estudiante =
-            await _estudianteService.UpdateAsync(_authenticatedUser.Usuario, id, request);
+            await _estudianteService.UpdateAsync(id, request);
 
         return Success(estudiante);
     }

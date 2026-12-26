@@ -4,14 +4,11 @@ namespace AGPTUG.Web.Controllers.Api.RevisionAcademica;
 [Authorize(Policy = AppPolicies.SoloCoordinador)]
 public class AsignacionesController : BaseApiController
 {
-    private readonly IAuthenticatedUser _authenticatedUser;
     private readonly IAsignacionesService _asignacionService;
 
     public AsignacionesController(
-        IAsignacionesService asignacionService,
-        IAuthenticatedUser authenticatedUser)
+        IAsignacionesService asignacionService)
     {
-        _authenticatedUser = authenticatedUser;
         _asignacionService = asignacionService;
     }
 
@@ -19,7 +16,7 @@ public class AsignacionesController : BaseApiController
     public async Task<IActionResult> GetAll(
         [FromQuery] AsignacionQueryDto query)
     {
-        var asignaciones = await _asignacionService.GetAllAsync(_authenticatedUser.Usuario, query);
+        var asignaciones = await _asignacionService.GetAllAsync(query);
 
         return Success(asignaciones);
     }
@@ -27,7 +24,7 @@ public class AsignacionesController : BaseApiController
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id)
     {
-        var asignacion = await _asignacionService.GetByIdAsync(_authenticatedUser.Usuario, id);
+        var asignacion = await _asignacionService.GetByIdAsync(id);
 
         return Success(asignacion);
     }
@@ -36,7 +33,7 @@ public class AsignacionesController : BaseApiController
     public async Task<IActionResult> GetByPropuesta(int propuestaId)
     {
         var asignacion =
-            await _asignacionService.GetByPropuestaAsync(_authenticatedUser.Usuario, propuestaId);
+            await _asignacionService.GetByPropuestaAsync(propuestaId);
 
         return Success(asignacion);
     }
@@ -45,7 +42,7 @@ public class AsignacionesController : BaseApiController
     public async Task<IActionResult> Create(
         AsignacionCreateRequestDto request)
     {
-        var asignacion = await _asignacionService.CreateAsync(_authenticatedUser.Usuario, request);
+        var asignacion = await _asignacionService.CreateAsync(request);
 
         return SuccessCreate(asignacion);
     }

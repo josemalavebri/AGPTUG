@@ -2,7 +2,6 @@ namespace AGPTUG.Business.Services.RevisionAcademica.Implementations;
 
 public class AsignacionesService : IAsignacionesService
 {
-    private readonly IAutorizadorOperaciones _autorizador;
     private readonly IAsignacionesRepository _asignacionRepository;
     private readonly IPropuestasRepository _propuestaRepository;
     private readonly IUsuariosRepository _usuarioRepository;
@@ -12,10 +11,8 @@ public class AsignacionesService : IAsignacionesService
         IAsignacionesRepository asignacionRepository,
         IPropuestasRepository propuestaRepository,
         IUsuariosRepository usuarioRepository,
-        IAsignacionesBusinessValidator validator,
-        IAutorizadorOperaciones autorizador)
+        IAsignacionesBusinessValidator validator)
     {
-        _autorizador = autorizador;
         _asignacionRepository = asignacionRepository;
         _propuestaRepository = propuestaRepository;
         _usuarioRepository = usuarioRepository;
@@ -23,18 +20,14 @@ public class AsignacionesService : IAsignacionesService
     }
 
     public async Task<List<AsignacionListResponseDto>> GetAllAsync(
-        UsuarioActor actor,
         AsignacionQueryDto query)
     {
-        _autorizador.Require(actor, Modulo.Asignaciones, Accion.Consultar);
         return await _asignacionRepository.GetAllAsync(query);
     }
 
     public async Task<AsignacionDetailResponseDto?> GetByIdAsync(
-        UsuarioActor actor,
         int id)
     {
-        _autorizador.Require(actor, Modulo.Asignaciones, Accion.Consultar);
         var asignacion = await _asignacionRepository.GetByIdAsync(id);
 
         _validator.ValidateExists(asignacion);
@@ -43,10 +36,8 @@ public class AsignacionesService : IAsignacionesService
     }
 
     public async Task<AsignacionDetailResponseDto?> GetByPropuestaAsync(
-        UsuarioActor actor,
         int propuestaId)
     {
-        _autorizador.Require(actor, Modulo.Asignaciones, Accion.Consultar);
         var asignacion =
             await _asignacionRepository.GetByPropuestaAsync(propuestaId);
 
@@ -56,10 +47,8 @@ public class AsignacionesService : IAsignacionesService
     }
 
     public async Task<AsignacionDetailResponseDto?> CreateAsync(
-        UsuarioActor actor,
         AsignacionCreateRequestDto request)
     {
-        _autorizador.Require(actor, Modulo.Asignaciones, Accion.Crear);
         var propuestaExists =
             await _propuestaRepository.ExistsAsync(request.PropuestaId);
 

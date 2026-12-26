@@ -1,5 +1,4 @@
 using AGPTUG.Business.Common.Exceptions;
-using AGPTUG.Business.Security;
 using AGPTUG.Business.Services.RevisionAcademica.Implementations;
 using AGPTUG.Business.Validations.RevisionAcademica.Revisiones;
 using AGPTUG.Data.Repositories.GestionAcademica.Interfaces;
@@ -11,7 +10,6 @@ using AGPTUG.Models.RevisionAcademica.Asignaciones.Response;
 using AGPTUG.Models.RevisionAcademica.Revisiones.Request;
 using AGPTUG.Models.RevisionAcademica.Revisiones.Response;
 using AGPTUG.Shared.Enums;
-using AGPTUG.Shared.Security;
 
 namespace AGPTUG.Tests.Unit.Business.Security;
 
@@ -24,7 +22,7 @@ public sealed class RevisionesAuthorizationTests
         var service = CrearService(revisiones);
 
         var error = await Assert.ThrowsAsync<BusinessException>(() =>
-            service.GetDetailByAsignacionAsync(Actor(2), 4));
+            service.GetDetailByAsignacionAsync(4, 2));
 
         Assert.Equal(ErrorCode.Forbidden, error.Code);
         Assert.Equal(0, revisiones.DetallesConsultados);
@@ -36,7 +34,18 @@ public sealed class RevisionesAuthorizationTests
         var revisiones = new RevisionesRepositoryDouble();
         var service = CrearService(revisiones);
 
-        await service.GetDetailByAsignacionAsync(Actor(1), 4);
+        await service.GetDetailByAsignacionAsync(4, 1);
+
+        Assert.Equal(1, revisiones.DetallesConsultados);
+    }
+
+    [Fact]
+    public async Task GetDetailByAsignacion_SinRestriccionDePropietario_ConsultaDetalle()
+    {
+        var revisiones = new RevisionesRepositoryDouble();
+        var service = CrearService(revisiones);
+
+        await service.GetDetailByAsignacionAsync(4, null);
 
         Assert.Equal(1, revisiones.DetallesConsultados);
     }
@@ -48,12 +57,12 @@ public sealed class RevisionesAuthorizationTests
         var service = CrearService(revisiones);
 
         var error = await Assert.ThrowsAsync<BusinessException>(() =>
-            service.CreateAsync(Actor(1), 4, new RevisionCreateRequestDto
+            service.CreateAsync(4, new RevisionCreateRequestDto
             {
                 VersionPropuestaId = 50,
                 EstadoRevisionId = 1,
                 Observacion = "Observación de prueba"
-            }));
+            }, 1));
 
         Assert.Equal(ErrorCode.BadRequest, error.Code);
         Assert.Equal(0, revisiones.Creaciones);
@@ -65,12 +74,12 @@ public sealed class RevisionesAuthorizationTests
         var revisiones = new RevisionesRepositoryDouble();
         var service = CrearService(revisiones, versionPertenece: true);
 
-        await service.CreateAsync(Actor(1), 4, new RevisionCreateRequestDto
+        await service.CreateAsync(4, new RevisionCreateRequestDto
         {
             VersionPropuestaId = 50,
             EstadoRevisionId = 1,
             Observacion = "Observación de prueba"
-        });
+        }, 1);
 
         Assert.Equal(1, revisiones.Creaciones);
     }
@@ -80,9 +89,7 @@ public sealed class RevisionesAuthorizationTests
         bool versionPertenece = false) =>
         new(revisiones, new VersionesRepositoryDouble(versionPertenece),
             new AsignacionesRepositoryDouble(),
-            new RevisionesBusinessValidator(), new AutorizadorOperaciones());
-
-    private static UsuarioActor Actor(int id) => new(id, new HashSet<Role> { Role.Revisor });
+            new RevisionesBusinessValidator());
 
     private sealed class AsignacionesRepositoryDouble : IAsignacionesRepository
     {

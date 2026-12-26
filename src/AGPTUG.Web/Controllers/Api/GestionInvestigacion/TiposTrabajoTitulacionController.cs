@@ -4,21 +4,18 @@ namespace AGPTUG.Web.Controllers.Api.GestionInvestigacion;
 [Authorize(Policy = AppPolicies.SoloAdministrador)]
 public class TiposTrabajoTitulacionController : BaseApiController
 {
-    private readonly IAuthenticatedUser _authenticatedUser;
     private readonly ITiposTrabajosTitulacionService _tipoTrabajoService;
 
     public TiposTrabajoTitulacionController(
-        ITiposTrabajosTitulacionService tipoTrabajoService,
-        IAuthenticatedUser authenticatedUser)
+        ITiposTrabajosTitulacionService tipoTrabajoService)
     {
-        _authenticatedUser = authenticatedUser;
         _tipoTrabajoService = tipoTrabajoService;
     }
 
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
-        var tipos = await _tipoTrabajoService.GetAllAsync(_authenticatedUser.Usuario);
+        var tipos = await _tipoTrabajoService.GetAllAsync();
 
         return Success(tipos);
     }
@@ -26,7 +23,7 @@ public class TiposTrabajoTitulacionController : BaseApiController
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id)
     {
-        var tipo = await _tipoTrabajoService.GetByIdAsync(_authenticatedUser.Usuario, id);
+        var tipo = await _tipoTrabajoService.GetByIdAsync(id);
 
         return Success(tipo);
     }
@@ -36,7 +33,7 @@ public class TiposTrabajoTitulacionController : BaseApiController
     public async Task<IActionResult> Create(
         TipoTrabajoTitulacionCreateRequestDto request)
     {
-        await _tipoTrabajoService.CreateAsync(_authenticatedUser.Usuario, request);
+        await _tipoTrabajoService.CreateAsync(request);
 
         return SuccessNoContent();
     }
@@ -47,7 +44,7 @@ public class TiposTrabajoTitulacionController : BaseApiController
         int id,
         TipoTrabajoTitulacionUpdateRequestDto request)
     {
-        await _tipoTrabajoService.UpdateAsync(_authenticatedUser.Usuario, id, request);
+        await _tipoTrabajoService.UpdateAsync(id, request);
 
         return SuccessNoContent();
     }

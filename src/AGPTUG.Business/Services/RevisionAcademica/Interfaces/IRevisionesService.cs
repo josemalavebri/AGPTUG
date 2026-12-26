@@ -3,41 +3,41 @@ namespace AGPTUG.Business.Services.RevisionAcademica.Interfaces;
 public interface IRevisionesService
 {
     Task<List<RevisionResponseDto>> GetAllAsync(
-        UsuarioActor actor,
-        RevisionQueryDto query);
+        RevisionQueryDto query,
+        int? propietarioRequeridoId);
 
     Task<List<RevisionListResponseDto>> GetAllByUsuarioAsync(
-        UsuarioActor usuario);
+        int usuarioId);
 
     Task<RevisionDetailResponseDto?> GetDetailByAsignacionAsync(
-        UsuarioActor actor,
-        int asignacionId);
-
-    Task<RevisionResponseDto?> GetByIdAsync(UsuarioActor actor, int id);
-    Task<RevisionResponseDto?> CreateAsync(
-        UsuarioActor actor,
         int asignacionId,
-        RevisionCreateRequestDto request);
+        int? propietarioRequeridoId);
+
+    Task<RevisionResponseDto?> GetByIdAsync(int id, int? propietarioRequeridoId);
+    Task<RevisionResponseDto?> CreateAsync(
+        int asignacionId,
+        RevisionCreateRequestDto request,
+        int? propietarioRequeridoId);
 
     Task<RevisionResponseDto?> RequestReviewerChangeAsync(
-        UsuarioActor actor,
         int asignacionId,
-        RevisionCreateRequestDto request);
+        RevisionCreateRequestDto request,
+        int? propietarioRequeridoId);
 
     Task<bool> UpdateAsync(
-        UsuarioActor actor,
         int id,
-        RevisionUpdateRequestDto request);
+        RevisionUpdateRequestDto request,
+        int? propietarioRequeridoId);
 
     Task<bool> ExistsAsync(int id);
 
     Task<bool> ExistsByVersionAsync(int versionPropuestaId);
 
     Task<List<ObservacionResponseDto>> GetObservacionesAsync(
-        UsuarioActor actor,
-        int revisionId);
+        int revisionId,
+        int? propietarioRequeridoId);
 
     Task<ObservacionResponseDto?> CreateObservacionAsync(
-        UsuarioActor actor,
-        ObservacionCreateRequestDto request);
+        ObservacionCreateRequestDto request,
+        int? propietarioRequeridoId);
 }
