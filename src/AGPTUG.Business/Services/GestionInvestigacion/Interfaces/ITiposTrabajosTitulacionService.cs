@@ -2,13 +2,15 @@ namespace AGPTUG.Business.Services.GestionInvestigacion.Interfaces;
 
 public interface ITiposTrabajosTitulacionService
 {
-    Task<List<TipoTrabajoTitulacionListResponseDto>> GetAllAsync();
+    Task<List<TipoTrabajoTitulacionListResponseDto>> GetAllAsync(UsuarioActor actor);
 
-    Task<TipoTrabajoTitulacionDetailResponseDto?> GetByIdAsync(int id);
+    Task<TipoTrabajoTitulacionDetailResponseDto?> GetByIdAsync(UsuarioActor actor,
+        int id);
 
-    Task CreateAsync(TipoTrabajoTitulacionCreateRequestDto request);
+    Task CreateAsync(UsuarioActor actor,
+        TipoTrabajoTitulacionCreateRequestDto request);
 
-    Task<bool> UpdateAsync(
+    Task<bool> UpdateAsync(UsuarioActor actor,
         int id,
         TipoTrabajoTitulacionUpdateRequestDto request);
 }

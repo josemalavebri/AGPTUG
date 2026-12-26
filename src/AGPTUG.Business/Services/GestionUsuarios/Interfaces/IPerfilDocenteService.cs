@@ -3,20 +3,22 @@ namespace AGPTUG.Business.Services.GestionUsuarios.Interfaces;
 
 public interface IPerfilDocenteService
 {
-    Task<List<PerfilDocenteListResponseDto>> GetAllAsync();
+    Task<List<PerfilDocenteListResponseDto>> GetAllAsync(UsuarioActor actor);
 
-    Task<PerfilDocenteDetailResponseDto?> GetByIdAsync(int id);
+    Task<PerfilDocenteDetailResponseDto?> GetByIdAsync(UsuarioActor actor,
+        int id);
 
-    Task<List<PersonaDisponibleResponseDto>> GetPersonasDisponiblesAsync();
+    Task<List<PersonaDisponibleResponseDto>> GetPersonasDisponiblesAsync(UsuarioActor actor);
 
-    Task<PerfilDocenteResponseDto?> CreateAsync(
+    Task<PerfilDocenteResponseDto?> CreateAsync(UsuarioActor actor,
         PerfilDocenteCreateRequestDto request);
 
-    Task<PerfilDocenteResponseDto?> UpdateAsync(
+    Task<PerfilDocenteResponseDto?> UpdateAsync(UsuarioActor actor,
         int id,
         PerfilDocenteUpdateRequestDto request);
 
-    Task<bool> DeleteAsync(int id);
+    Task<bool> DeleteAsync(UsuarioActor actor,
+        int id);
 
     Task<bool> ExistsAsync(int id);
 }

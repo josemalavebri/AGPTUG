@@ -2,12 +2,13 @@ namespace AGPTUG.Business.Services.GestionAcademica.Interfaces;
 
 public interface IVersionesPropuestasService
 {
-    Task<List<VersionPropuestaResponseDto>> GetAllByPropuestaAsync(
+    Task<List<VersionPropuestaResponseDto>> GetAllByPropuestaAsync(UsuarioActor actor,
         int propuestaId);
 
-    Task<VersionPropuestaResponseDto?> GetByIdAsync(int id);
+    Task<VersionPropuestaResponseDto?> GetByIdAsync(UsuarioActor actor,
+        int id);
 
-    Task<VersionPropuestaResponseDto?> CreateAsync(
+    Task<VersionPropuestaResponseDto?> CreateAsync(UsuarioActor actor,
         int propuestaId,
         VersionPropuestaCreateRequestDto request);
 

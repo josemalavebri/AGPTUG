@@ -2,19 +2,23 @@ namespace AGPTUG.Business.Services.GestionAcademica.Interfaces;
 
 public interface ICiclosAcademicosService
 {
-    Task<List<CicloAcademicoListResponseDto>> GetAllAsync(
+    Task<List<CicloAcademicoListResponseDto>> GetAllAsync(UsuarioActor actor,
         CicloAcademicoQueryDto query);
 
-    Task<CicloAcademicoDetailResponseDto?> GetByIdAsync(int id);
+    Task<CicloAcademicoDetailResponseDto?> GetByIdAsync(UsuarioActor actor,
+        int id);
 
-    Task<CicloAcademicoDetailResponseDto?> GetVigenteAsync();
+    Task<CicloAcademicoDetailResponseDto?> GetVigenteAsync(UsuarioActor actor);
 
-    Task<List<EstadoCicloResponseDto>> GetEstadosAsync();
+    Task<List<EstadoCicloResponseDto>> GetEstadosAsync(UsuarioActor actor);
 
-    Task CreateAsync(CicloAcademicoCreateRequestDto request);
+    Task CreateAsync(UsuarioActor actor,
+        CicloAcademicoCreateRequestDto request);
 
-    Task<bool> UpdateAsync(int id, CicloAcademicoUpdateRequestDto request);
+    Task<bool> UpdateAsync(UsuarioActor actor,
+        int id, CicloAcademicoUpdateRequestDto request);
 
     Task<bool> ExistsAsync(int id);
-    Task<bool> DeleteAsync(int id);
+    Task<bool> DeleteAsync(UsuarioActor actor,
+        int id);
 }

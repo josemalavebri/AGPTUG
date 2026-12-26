@@ -108,13 +108,13 @@ public sealed class PerfilUsuarioServiceDouble : IPerfilUsuarioService
 public sealed class AreasServiceDouble : IAreasConocimientoService
 {
     public int Writes { get; private set; }
-    public Task<List<AreaConocimientoResponseDto>> GetAllAsync() => Task.FromResult(new List<AreaConocimientoResponseDto>());
-    public Task<AreaConocimientoResponseDto?> GetByIdAsync(int id) => Task.FromResult<AreaConocimientoResponseDto?>(new() { Id = id, Nombre = "Área de prueba" });
-    public Task<AreaConocimientoResponseDto> CreateAsync(AreaConocimientoCreateRequestDto request)
+    public Task<List<AreaConocimientoResponseDto>> GetAllAsync(UsuarioActor actor) => Task.FromResult(new List<AreaConocimientoResponseDto>());
+    public Task<AreaConocimientoResponseDto?> GetByIdAsync(UsuarioActor actor, int id) => Task.FromResult<AreaConocimientoResponseDto?>(new() { Id = id, Nombre = "Área de prueba" });
+    public Task<AreaConocimientoResponseDto> CreateAsync(UsuarioActor actor, AreaConocimientoCreateRequestDto request)
     {
         Writes++;
         return Task.FromResult(new AreaConocimientoResponseDto { Id = 1, Nombre = request.Nombre });
     }
-    public Task<bool> UpdateAsync(int id, AreaConocimientoUpdateRequestDto request) { Writes++; return Task.FromResult(true); }
-    public Task<bool> DeleteAsync(int id) { Writes++; return Task.FromResult(true); }
+    public Task<bool> UpdateAsync(UsuarioActor actor, int id, AreaConocimientoUpdateRequestDto request) { Writes++; return Task.FromResult(true); }
+    public Task<bool> DeleteAsync(UsuarioActor actor, int id) { Writes++; return Task.FromResult(true); }
 }

@@ -2,5 +2,5 @@ namespace AGPTUG.Business.Services.Dashboard.Interfaces;
 
 public interface IDashboardAcademicoService
 {
-    Task<DashboardAcademicoResponseDto> GetDashboardAcademicoAsync();
+    Task<DashboardAcademicoResponseDto> GetDashboardAcademicoAsync(UsuarioActor actor);
 }

@@ -3,11 +3,13 @@ namespace AGPTUG.Business.Security;
 public enum Modulo
 {
     Usuarios,
+    Roles,
     PerfilesDocentes,
     PerfilPropio,
     CiclosAcademicos,
     Estudiantes,
     Propuestas,
+    VersionesPropuestas,
     AreasConocimiento,
     LineasInvestigacion,
     TiposTrabajosTitulacion,

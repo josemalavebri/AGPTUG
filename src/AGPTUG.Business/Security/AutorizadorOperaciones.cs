@@ -56,8 +56,9 @@ public sealed class AutorizadorOperaciones : IAutorizadorOperaciones
         var permisos = PermisosComunes();
         foreach (var modulo in new[]
         {
-            Modulo.Usuarios, Modulo.PerfilesDocentes, Modulo.CiclosAcademicos,
-            Modulo.Estudiantes, Modulo.Propuestas, Modulo.AreasConocimiento,
+            Modulo.Usuarios, Modulo.Roles, Modulo.PerfilesDocentes,
+            Modulo.CiclosAcademicos, Modulo.Estudiantes,
+            Modulo.Propuestas, Modulo.VersionesPropuestas, Modulo.AreasConocimiento,
             Modulo.LineasInvestigacion, Modulo.TiposTrabajosTitulacion
         })
             permisos[modulo] = Acciones(Accion.Consultar, Accion.Crear,

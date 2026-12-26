@@ -2,6 +2,7 @@ namespace AGPTUG.Business.Services.GestionAcademica.Implementations;
 
 public class PilotosService : IPilotosService
 {
+    private readonly IAutorizadorOperaciones _autorizador;
     private readonly IPilotosRepository _pilotoRepository;
     private readonly ICiclosAcademicosRepository _cicloRepository;
     private readonly IPilotosBusinessValidator _validator;
@@ -9,20 +10,28 @@ public class PilotosService : IPilotosService
     public PilotosService(
         IPilotosRepository pilotoRepository,
         ICiclosAcademicosRepository cicloRepository,
-        IPilotosBusinessValidator validator)
+        IPilotosBusinessValidator validator,
+        IAutorizadorOperaciones autorizador)
     {
+        _autorizador = autorizador;
         _pilotoRepository = pilotoRepository;
         _cicloRepository = cicloRepository;
         _validator = validator;
     }
 
-    public async Task<List<PilotoListResponseDto>> GetAllAsync(PilotoQueryDto query)
+    public async Task<List<PilotoListResponseDto>> GetAllAsync(
+        UsuarioActor actor,
+        PilotoQueryDto query)
     {
+        _autorizador.Require(actor, Modulo.Pilotos, Accion.Consultar);
         return await _pilotoRepository.GetAllAsync(query);
     }
 
-    public async Task<PilotoDetailResponseDto?> GetDetailAsync(int id)
+    public async Task<PilotoDetailResponseDto?> GetDetailAsync(
+        UsuarioActor actor,
+        int id)
     {
+        _autorizador.Require(actor, Modulo.Pilotos, Accion.Consultar);
         var piloto = await _pilotoRepository.GetDetailAsync(id);
 
         _validator.ValidateExists(piloto);
@@ -31,8 +40,10 @@ public class PilotosService : IPilotosService
     }
 
     public async Task<PilotoDetailResponseDto?> CreateAsync(
+        UsuarioActor actor,
         PilotoCreateRequestDto request)
     {
+        _autorizador.Require(actor, Modulo.Pilotos, Accion.Crear);
         _validator.ValidateCreate(request);
 
         var cicloVigente = await _cicloRepository.GetVigenteAsync();
@@ -47,9 +58,11 @@ public class PilotosService : IPilotosService
     }
 
     public async Task<bool> UpdateAsync(
+        UsuarioActor actor,
         int id,
         PilotoUpdateRequestDto request)
     {
+        _autorizador.Require(actor, Modulo.Pilotos, Accion.Editar);
         var piloto = await _pilotoRepository.GetDetailAsync(id);
 
         _validator.ValidateExists(piloto);

@@ -4,11 +4,14 @@ namespace AGPTUG.Web.Controllers.Api.GestionAcademica;
 [Authorize(Policy = AppPolicies.AdministradorCoordinador)]
 public class CiclosAcademicosController : BaseApiController
 {
+    private readonly IAuthenticatedUser _authenticatedUser;
     private readonly ICiclosAcademicosService _cicloService;
 
     public CiclosAcademicosController(
-        ICiclosAcademicosService cicloService)
+        ICiclosAcademicosService cicloService,
+        IAuthenticatedUser authenticatedUser)
     {
+        _authenticatedUser = authenticatedUser;
         _cicloService = cicloService;
     }
 
@@ -16,7 +19,7 @@ public class CiclosAcademicosController : BaseApiController
     public async Task<IActionResult> GetAll(
         [FromQuery] CicloAcademicoQueryDto query)
     {
-        var ciclos = await _cicloService.GetAllAsync(query);
+        var ciclos = await _cicloService.GetAllAsync(_authenticatedUser.Usuario, query);
 
         return Success(ciclos);
     }
@@ -24,7 +27,7 @@ public class CiclosAcademicosController : BaseApiController
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id)
     {
-        var ciclo = await _cicloService.GetByIdAsync(id);
+        var ciclo = await _cicloService.GetByIdAsync(_authenticatedUser.Usuario, id);
 
         return Success(ciclo);
     }
@@ -32,7 +35,7 @@ public class CiclosAcademicosController : BaseApiController
     [HttpGet("vigente")]
     public async Task<IActionResult> GetVigente()
     {
-        var ciclo = await _cicloService.GetVigenteAsync();
+        var ciclo = await _cicloService.GetVigenteAsync(_authenticatedUser.Usuario);
 
         return Success(ciclo);
     }
@@ -40,7 +43,7 @@ public class CiclosAcademicosController : BaseApiController
     [HttpGet("estados")]
     public async Task<IActionResult> GetEstados()
     {
-        var estados = await _cicloService.GetEstadosAsync();
+        var estados = await _cicloService.GetEstadosAsync(_authenticatedUser.Usuario);
 
         return Success(estados);
     }
@@ -50,7 +53,7 @@ public class CiclosAcademicosController : BaseApiController
     public async Task<IActionResult> Create(
         CicloAcademicoCreateRequestDto request)
     {
-        await _cicloService.CreateAsync(request);
+        await _cicloService.CreateAsync(_authenticatedUser.Usuario, request);
 
         return SuccessNoContent();
     }
@@ -61,7 +64,7 @@ public class CiclosAcademicosController : BaseApiController
         int id,
         CicloAcademicoUpdateRequestDto request)
     {
-        await _cicloService.UpdateAsync(id, request);
+        await _cicloService.UpdateAsync(_authenticatedUser.Usuario, id, request);
 
         return SuccessNoContent();
     }
@@ -70,7 +73,7 @@ public class CiclosAcademicosController : BaseApiController
     [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> Delete(int id)
     {
-        var deleted = await _cicloService.DeleteAsync(id);
+        var deleted = await _cicloService.DeleteAsync(_authenticatedUser.Usuario, id);
 
         if (!deleted)
             return NotFound();

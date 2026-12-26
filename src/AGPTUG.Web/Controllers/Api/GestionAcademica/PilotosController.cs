@@ -4,24 +4,27 @@ namespace AGPTUG.Web.Controllers.Api.GestionAcademica;
 [Authorize(Policy = AppPolicies.AdministradorCoordinador)]
 public class PilotosController : BaseApiController
 {
+    private readonly IAuthenticatedUser _authenticatedUser;
     private readonly IPilotosService _pilotoService;
 
-    public PilotosController(IPilotosService pilotoService)
+    public PilotosController(IPilotosService pilotoService,
+        IAuthenticatedUser authenticatedUser)
     {
+        _authenticatedUser = authenticatedUser;
         _pilotoService = pilotoService;
     }
 
     [HttpGet("coordinacion")]
     public async Task<IActionResult> GetAll([FromQuery] PilotoQueryDto query)
     {
-        var pilotos = await _pilotoService.GetAllAsync(query);
+        var pilotos = await _pilotoService.GetAllAsync(_authenticatedUser.Usuario, query);
         return Success(pilotos);
     }
 
     [HttpGet("coordinacion/{id:int}")]
     public async Task<IActionResult> GetDetail(int id)
     {
-        var piloto = await _pilotoService.GetDetailAsync(id);
+        var piloto = await _pilotoService.GetDetailAsync(_authenticatedUser.Usuario, id);
         return Success(piloto);
     }
 
@@ -30,7 +33,7 @@ public class PilotosController : BaseApiController
     public async Task<IActionResult> Create(
         PilotoCreateRequestDto request)
     {
-        var piloto = await _pilotoService.CreateAsync(request);
+        var piloto = await _pilotoService.CreateAsync(_authenticatedUser.Usuario, request);
         return SuccessCreate(piloto);
     }
 
@@ -40,7 +43,7 @@ public class PilotosController : BaseApiController
         int id,
         PilotoUpdateRequestDto request)
     {
-        await _pilotoService.UpdateAsync(id, request);
+        await _pilotoService.UpdateAsync(_authenticatedUser.Usuario, id, request);
 
         return SuccessNoContent();
     }

@@ -4,11 +4,14 @@ namespace AGPTUG.Web.Controllers.Api.Herramientas;
 [Authorize]
 public class PropuestasHistoricasController : BaseApiController
 {
+    private readonly IAuthenticatedUser _authenticatedUser;
     private readonly IPropuestasHistoricasService _propuestasService;
 
     public PropuestasHistoricasController(
-        IPropuestasHistoricasService propuestasService)
+        IPropuestasHistoricasService propuestasService,
+        IAuthenticatedUser authenticatedUser)
     {
+        _authenticatedUser = authenticatedUser;
         _propuestasService = propuestasService;
     }
 
@@ -18,8 +21,7 @@ public class PropuestasHistoricasController : BaseApiController
         [FromQuery] int pageSize = 10,
         [FromQuery] string? search = null)
     {
-        var propuestas = await _propuestasService.GetAllAsync(
-            page,
+        var propuestas = await _propuestasService.GetAllAsync(_authenticatedUser.Usuario, page,
             pageSize,
             search);
 
@@ -29,7 +31,7 @@ public class PropuestasHistoricasController : BaseApiController
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id)
     {
-        var propuesta = await _propuestasService.GetByIdAsync(id);
+        var propuesta = await _propuestasService.GetByIdAsync(_authenticatedUser.Usuario, id);
 
         if (propuesta is null)
             return NotFound();

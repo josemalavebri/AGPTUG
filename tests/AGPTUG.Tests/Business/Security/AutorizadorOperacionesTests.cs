@@ -27,6 +27,8 @@ public sealed class AutorizadorOperacionesTests
     [InlineData(Role.Coordinador, Modulo.Propuestas, Accion.Editar)]
     [InlineData(Role.Administrador, Modulo.Pilotos, Accion.Crear)]
     [InlineData(Role.Revisor, Modulo.Revisiones, Accion.Editar)]
+    [InlineData(Role.Coordinador, Modulo.Roles, Accion.Consultar)]
+    [InlineData(Role.Coordinador, Modulo.VersionesPropuestas, Accion.Consultar)]
     public void Require_PermisoDenegado_Devuelve403(
         Role rol, Modulo modulo, Accion accion)
     {

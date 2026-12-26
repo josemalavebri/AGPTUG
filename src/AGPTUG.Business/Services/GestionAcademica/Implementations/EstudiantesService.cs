@@ -2,25 +2,33 @@ namespace AGPTUG.Business.Services.GestionAcademica.Implementations;
 
 public class EstudiantesService : IEstudiantesService
 {
+    private readonly IAutorizadorOperaciones _autorizador;
     private readonly IEstudiantesRepository _estudianteRepository;
     private readonly IEstudiantesBusinessValidator _validator;
 
     public EstudiantesService(
         IEstudiantesRepository estudianteRepository,
-        IEstudiantesBusinessValidator validator)
+        IEstudiantesBusinessValidator validator,
+        IAutorizadorOperaciones autorizador)
     {
+        _autorizador = autorizador;
         _estudianteRepository = estudianteRepository;
         _validator = validator;
     }
 
     public async Task<List<EstudianteListResponseDto>> GetAllAsync(
+        UsuarioActor actor,
         EstudianteQueryDto query)
     {
+        _autorizador.Require(actor, Modulo.Estudiantes, Accion.Consultar);
         return await _estudianteRepository.GetAllAsync(query);
     }
 
-    public async Task<EstudianteDetailResponseDto?> GetByIdAsync(int id)
+    public async Task<EstudianteDetailResponseDto?> GetByIdAsync(
+        UsuarioActor actor,
+        int id)
     {
+        _autorizador.Require(actor, Modulo.Estudiantes, Accion.Consultar);
         var estudiante = await _estudianteRepository.GetByIdAsync(id);
 
         _validator.ValidateExists(estudiante);
@@ -28,8 +36,11 @@ public class EstudiantesService : IEstudiantesService
         return estudiante;
     }
 
-    public async Task<EstudianteResponseDto?> GetByCedulaAsync(string cedula)
+    public async Task<EstudianteResponseDto?> GetByCedulaAsync(
+        UsuarioActor actor,
+        string cedula)
     {
+        _autorizador.Require(actor, Modulo.Estudiantes, Accion.Consultar);
         var estudiante =
             await _estudianteRepository.GetByCedulaAsync(cedula);
 
@@ -39,8 +50,10 @@ public class EstudiantesService : IEstudiantesService
     }
 
     public async Task<EstudianteResponseDto?> CreateAsync(
+        UsuarioActor actor,
         EstudianteCreateRequestDto request)
     {
+        _autorizador.Require(actor, Modulo.Estudiantes, Accion.Crear);
         _validator.ValidateCreate(request);
 
         var estudiante =
@@ -52,9 +65,11 @@ public class EstudiantesService : IEstudiantesService
     }
 
     public async Task<EstudianteResponseDto?> UpdateAsync(
+        UsuarioActor actor,
         int id,
         EstudianteUpdateRequestDto request)
     {
+        _autorizador.Require(actor, Modulo.Estudiantes, Accion.Editar);
         var estudianteExistente =
             await _estudianteRepository.GetByIdAsync(id);
 
