@@ -1,28 +1,3 @@
 # Entity Framework Core (EF Core)
 
-## Crear migración
-
-```powershell
-dotnet ef migrations add "NombreMigracion" `
-    --project .\src\AGPTUG.Data\AGPTUG.Data.csproj `
-    --startup-project .\src\AGPTUG.Data\AGPTUG.Data.csproj `
-    --context AGPTUGDbContext
-```
-
-## Eliminar base de datos
-
-```powershell
-dotnet ef database drop --force `
-    --project .\src\AGPTUG.Data\AGPTUG.Data.csproj `
-    --startup-project .\src\AGPTUG.Data\AGPTUG.Data.csproj `
-    --context AGPTUGDbContext
-```
-
-## Actualizar base de datos
-
-```powershell
-dotnet ef database update `
-    --project .\src\AGPTUG.Data\AGPTUG.Data.csproj `
-    --startup-project .\src\AGPTUG.Data\AGPTUG.Data.csproj `
-    --context AGPTUGDbContext
-```
+Consulta [Desarrollo local](../docs/desarrollo-local.md#migraciones-del-contexto-principal) para los comandos de migración y actualización del contexto principal.

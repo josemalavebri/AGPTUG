@@ -1,0 +1,15 @@
+# Mapa de módulos
+
+La columna de ubicación identifica el dominio principal para buscar vistas, controladores, DTO, servicios y repositorios. Las operaciones transversales pueden aparecer en otros dominios.
+
+| Dominio | Flujos y entradas |
+| --- | --- |
+| `GestionAcademica` | Ciclos, estudiantes, pilotos, propuestas y versiones. Empieza por los controladores de Propuestas o VersionesPropuesta para seguir los cambios de propuestas. |
+| `GestionInvestigacion` | Áreas de conocimiento, líneas, sublíneas y tipos de trabajo de titulación. Áreas de Conocimiento es la referencia para catálogos. |
+| `GestionUsuarios` | Usuarios, roles y perfiles. Perfil Docente sirve de referencia para formularios separados y relaciones. |
+| `RevisionAcademica` | Asignaciones, revisores, revisiones, observaciones y seguimiento. Sigue la versión de la propuesta al revisar relaciones entre operaciones. |
+| `Auth` | Acceso, sesión y cierre de sesión. El controlador API de Auth está en `Controllers/Api/GestionAcademica` y la vista en `Controllers/View/Auth`. |
+| `Dashboard` | Vista de panel y API DashboardAcademico. |
+| `Herramientas` | Propuestas históricas y similitud. Combina Web, el contexto histórico y el servicio Python. |
+
+Usa las cinco rutas del **slice lógico** en [AGENTS.md](../AGENTS.md) para localizar un cambio y las guías de [Frontend](frontend.md) y [Backend](backend.md) para seguirlo de punta a punta.

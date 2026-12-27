@@ -58,7 +58,7 @@ Las páginas de `pages` y la página de similitud de `hub` usan inicialización 
 - Para filas dinámicas, clona el `<template>` del parcial, usa `textContent` para datos externos y limpia el contenedor antes de renderizar. Evita duplicar manejadores tras recargar la lista.
 - Confirma eliminaciones. Bloquea envíos repetidos y restaura el botón en `finally`. Ante un fallo de guardado conserva los valores del formulario. Distingue un error al guardar de un error al recargar.
 
-Las pruebas de flujo, errores, transporte y SignalR se ejecutan desde la raíz con `node --experimental-vm-modules --test "tests/JavaScript/*.test.cjs"` (Node 24). `pages.test.cjs` usa un DOM simulado construido con las vistas y parciales Razor del repositorio; comprueba carga, eventos, validación, concurrencia y fallos. `similitud.test.cjs` usa una conexión SignalR simulada. Estas pruebas no ejecutan Razor en el servidor ni sustituyen la revisión visual en navegador o la integración con la API real.
+Consulta [Pruebas](pruebas.md#javascript-navegador-y-python) para ejecutar la suite JavaScript y conocer sus límites.
 
 ## Estilos y comprobación
 
