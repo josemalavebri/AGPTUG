@@ -17,4 +17,5 @@ public interface IUsuariosRepository
     Task<bool> DeleteAsync(int id);
 
     Task<bool> ExistsAsync(int id);
+    Task<bool> ExistsActiveReviewerAsync(int id);
 }

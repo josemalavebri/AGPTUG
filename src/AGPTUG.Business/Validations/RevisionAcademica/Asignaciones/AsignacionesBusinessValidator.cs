@@ -5,27 +5,50 @@ public class AsignacionesBusinessValidator : IAsignacionesBusinessValidator
 {
     public void ValidateExists(AsignacionDetailResponseDto? asignacion)
     {
-        // Validar que la asignación exista.
+        if (asignacion is null)
+            throw new BusinessException(ErrorCode.NotFound, "No se encontró la asignación.");
     }
 
     public void ValidateCreate(AsignacionCreateRequestDto request)
     {
-        // Validar los datos de creación.
-        // Validar que la propuesta exista.
-        // Validar que la propuesta no tenga otra asignación.
-        // Validar que el usuario exista y esté activo.
-        // Validar que el usuario tenga el rol de revisor.
+        if (request.PropuestaId <= 0 || request.UsuarioId <= 0)
+            throw new BusinessException(ErrorCode.Validation, "La propuesta y el usuario son obligatorios.");
+    }
+
+    public void ValidatePropuestaExists(bool exists)
+    {
+        if (!exists)
+            throw new BusinessException(ErrorCode.NotFound, "No se encontró la propuesta.");
+    }
+
+    public void ValidateNoAsignacion(bool exists)
+    {
+        if (exists)
+            throw new BusinessException(ErrorCode.Conflict, "La propuesta ya tiene una asignación.");
+    }
+
+    public void ValidateUsuarioExists(bool exists)
+    {
+        if (!exists)
+            throw new BusinessException(ErrorCode.NotFound, "No se encontró el usuario.");
+    }
+
+    public void ValidateRevisorActivo(bool exists)
+    {
+        if (!exists)
+            throw new BusinessException(ErrorCode.Conflict, "El usuario debe estar activo y tener el rol de revisor.");
     }
 
     public void ValidateCreateResult(
         AsignacionDetailResponseDto? asignacion)
     {
-        // Validar el resultado de la creación.
+        if (asignacion is null)
+            throw new BusinessException(ErrorCode.Conflict, "No se pudo crear la asignación.");
     }
 
     public void ValidatePropuestaExists(
         AsignacionDetailResponseDto? asignacion)
     {
-        // Validar que exista una asignación para la propuesta.
+        ValidateExists(asignacion);
     }
 }

@@ -233,4 +233,15 @@ public class UsuariosRepository : IUsuariosRepository
         return await _persistenceService.ExecuteAsync(
             () => _context.Usuarios.AnyAsync(u => u.Id == id));
     }
+
+    public async Task<bool> ExistsActiveReviewerAsync(int id)
+    {
+        const int rolRevisorId = 1;
+
+        return await _persistenceService.ExecuteAsync(
+            () => _context.Usuarios.AnyAsync(u =>
+                u.Id == id && u.Activo &&
+                u.UsuariosRoles.Any(ur =>
+                    ur.RolId == rolRevisorId && ur.Activo)));
+    }
 }

@@ -4,15 +4,24 @@ public class PropuestasService : IPropuestasService
 {
     private readonly IPropuestasRepository _propuestaRepository;
     private readonly ICiclosAcademicosRepository _cicloRepository;
+    private readonly IEstudiantesRepository _estudianteRepository;
+    private readonly ILineasInvestigacionRepository _lineaRepository;
+    private readonly IPilotosRepository _pilotoRepository;
     private readonly IPropuestaBusinessValidator _validator;
 
     public PropuestasService(
         IPropuestasRepository propuestaRepository,
         ICiclosAcademicosRepository cicloRepository,
+        IEstudiantesRepository estudianteRepository,
+        ILineasInvestigacionRepository lineaRepository,
+        IPilotosRepository pilotoRepository,
         IPropuestaBusinessValidator validator)
     {
         _propuestaRepository = propuestaRepository;
         _cicloRepository = cicloRepository;
+        _estudianteRepository = estudianteRepository;
+        _lineaRepository = lineaRepository;
+        _pilotoRepository = pilotoRepository;
         _validator = validator;
     }
 
@@ -38,8 +47,24 @@ public class PropuestasService : IPropuestasService
         _validator.ValidateCreate(request);
 
         var cicloVigente = await _cicloRepository.GetVigenteAsync();
+        _validator.ValidateCicloVigente(cicloVigente is not null);
 
-        // El validator verificará que exista un ciclo vigente.
+        _validator.ValidateSublineaExists(
+            await _lineaRepository.ExistsSublineaAsync(request.SublineaInvestigacionId));
+
+        foreach (var estudianteId in request.EstudiantesIds)
+        {
+            _validator.ValidateEstudianteExists(
+                await _estudianteRepository.ExistsAsync(estudianteId));
+            _validator.ValidateEstudianteDisponible(
+                await _estudianteRepository.HasParticipationInCycleAsync(
+                    estudianteId, cicloVigente!.Id));
+        }
+
+        if (request.PilotoId.HasValue)
+            _validator.ValidatePilotoExists(
+                await _pilotoRepository.ExistsAsync(request.PilotoId.Value));
+
         var propuesta = await _propuestaRepository.CreateAsync(
             cicloVigente!.Id,
             request);

@@ -49,17 +49,21 @@ public class AsignacionesService : IAsignacionesService
     public async Task<AsignacionDetailResponseDto?> CreateAsync(
         AsignacionCreateRequestDto request)
     {
+        _validator.ValidateCreate(request);
+
         var propuestaExists =
             await _propuestaRepository.ExistsAsync(request.PropuestaId);
+        _validator.ValidatePropuestaExists(propuestaExists);
+
+        _validator.ValidateNoAsignacion(
+            await _asignacionRepository.ExistsByPropuestaAsync(request.PropuestaId));
 
         var usuarioExists =
             await _usuarioRepository.ExistsAsync(request.UsuarioId);
+        _validator.ValidateUsuarioExists(usuarioExists);
 
-        _validator.ValidateCreate(request);
-
-        // La validación de existencia de propuesta y usuario,
-        // así como sus condiciones de negocio, se implementará
-        // en AsignacionBusinessValidator.
+        _validator.ValidateRevisorActivo(
+            await _usuarioRepository.ExistsActiveReviewerAsync(request.UsuarioId));
 
         var asignacion =
             await _asignacionRepository.CreateAsync(request);
