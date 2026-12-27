@@ -11,6 +11,20 @@ namespace AGPTUG.Data.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.Sql("""
+                UPDATE [Personas]
+                SET [CarreraId] = 2
+                WHERE [CarreraId] IS NULL;
+
+                UPDATE [Personas]
+                SET [Telefono] = '0000000000'
+                WHERE [Telefono] IS NULL OR LEN([Telefono]) <> 10;
+
+                UPDATE [Estudiantes]
+                SET [Telefono] = '0000000000'
+                WHERE [Telefono] IS NULL OR LEN([Telefono]) <> 10;
+                """);
+
+            migrationBuilder.Sql("""
                 IF EXISTS (SELECT 1 FROM [Personas] WHERE [CarreraId] IS NULL)
                     THROW 50001, 'Existen personas sin carrera. Asigne una carrera antes de aplicar esta migracion.', 1;
                 IF EXISTS (SELECT 1 FROM [Personas] WHERE [Telefono] IS NULL OR LEN([Telefono]) > 10)

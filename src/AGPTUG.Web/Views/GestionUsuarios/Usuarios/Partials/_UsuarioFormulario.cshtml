@@ -23,8 +23,14 @@
   </div>
 
   <div class="col-md-6">
-    <label for="correoInput" class="form-label">Correo electrónico</label>
-    <input type="text" id="correoInput" class="form-control" inputmode="email" maxlength="150" required />
+    <label for="correoInput" class="form-label">Correo personal</label>
+    <input type="email" id="correoInput" class="form-control" maxlength="150" required />
+    <div class="invalid-feedback"></div>
+  </div>
+
+  <div class="col-md-6">
+    <label for="correoEstudiantilInput" class="form-label">Correo estudiantil (opcional)</label>
+    <input type="email" id="correoEstudiantilInput" class="form-control" maxlength="150" />
     <div class="invalid-feedback"></div>
   </div>
 

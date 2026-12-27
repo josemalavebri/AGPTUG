@@ -35,7 +35,8 @@ const filter = (context, estudiantes, search) => {
       estudiante.cedula,
       estudiante.nombres,
       estudiante.apellidos,
-      estudiante.correo,
+      estudiante.correoPersonal,
+      estudiante.correoEstudiantil,
       estudiante.telefono,
     ].join(" "), { ignoreAccents: true });
     return searchableText.includes(term);

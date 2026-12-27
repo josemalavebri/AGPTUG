@@ -37,9 +37,6 @@ public class AGPTUGDbContext : DbContext
     public DbSet<VersionPropuesta> VersionesPropuestas => Set<VersionPropuesta>();
     public DbSet<ParticipacionPropuesta> ParticipacionesPropuestas => Set<ParticipacionPropuesta>();
 
-    // Gestión de proyectos piloto
-    public DbSet<Piloto> Pilotos => Set<Piloto>();
-
     // Gestión de asignaciones y revisiones
     public DbSet<Asignacion> Asignaciones => Set<Asignacion>();
     public DbSet<EstadoAsignacion> EstadosAsignacion => Set<EstadoAsignacion>();

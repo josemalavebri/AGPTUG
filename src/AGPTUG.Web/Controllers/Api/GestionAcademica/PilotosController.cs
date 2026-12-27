@@ -25,23 +25,4 @@ public class PilotosController : BaseApiController
         return Success(piloto);
     }
 
-    [HttpPost]
-    [Authorize(Policy = AppPolicies.SoloCoordinador)]
-    public async Task<IActionResult> Create(
-        PilotoCreateRequestDto request)
-    {
-        var piloto = await _pilotoService.CreateAsync(request);
-        return SuccessCreate(piloto);
-    }
-
-    [HttpPut("{id:int}")]
-    [Authorize(Policy = AppPolicies.SoloCoordinador)]
-    public async Task<IActionResult> Update(
-        int id,
-        PilotoUpdateRequestDto request)
-    {
-        await _pilotoService.UpdateAsync(id, request);
-
-        return SuccessNoContent();
-    }
 }

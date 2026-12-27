@@ -70,8 +70,13 @@ public sealed class SqlServerConstraintsTests(SqlServerFixture database)
         await using var context = database.CrearContexto();
         context.Estudiantes.Add(new Estudiante
         {
-            Cedula = "0912345678", Nombres = "Ana", Apellidos = "Pérez", Correo = "ana@example.test",
-            Telefono = telefono!, Carrera = new() { Nombre = $"Carrera {Guid.NewGuid():N}" }
+            Persona = new AGPTUG.Data.Persistence.Entities.GestionUsuarios.Persona
+            {
+                Cedula = "0912345678", Nombres = "Ana", Apellidos = "Pérez",
+                CorreoPersonal = $"ana-{Guid.NewGuid():N}@example.test",
+                CorreoEstudiantil = $"est-{Guid.NewGuid():N}@example.test",
+                Telefono = telefono!, CarreraId = 2
+            }
         });
         await Assert.ThrowsAsync<DbUpdateException>(() => context.SaveChangesAsync());
     }

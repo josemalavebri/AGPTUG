@@ -42,6 +42,21 @@ const formCases = [
   ['lineasInvestigacionPage', 'lineaForm', 'lineasInvestigacionService.js', 'create'],
   ['lineasInvestigacionPage', 'sublineaForm', 'sublineasInvestigacionService.js', 'create'],
 ];
+for (const [name, formId, method] of [
+  ['crearUsuarioPage', 'usuarioForm', 'create'],
+  ['estudiantesPage', 'estudianteForm', 'create']
+]) {
+  test(name + ': envía correo personal y estudiantil por separado', async () => {
+    const fixture = await createPageFixture(pageFile(name));
+    const form = fixture.document.getElementById(formId);
+    fillForm(form, fixture.document);
+    await form.emit('submit');
+    const write = fixture.calls.find(call => call.method === method);
+    assert.ok(write);
+    assert.equal(write.args[0].correoPersonal, 'prueba@example.test');
+    assert.equal(write.args[0].correoEstudiantil, 'prueba@example.test');
+  });
+}
 function fillForm(form, document) {
   for (const input of form.elements) {
     if (input.tagName === 'BUTTON')
@@ -183,7 +198,7 @@ for (const [kind, buttonId, inputId, resultsId, selectId, service] of [
   test('selector de ' + kind + ': busca y entrega el registro elegido al formulario', async () => {
     const timer = fakeTimers(), responses = {}, fixture = await createPageFixture(pageFile('crearPropuestaPage'), { responses, runtime: timer.runtime });
     const key = 'services/gestionAcademica/' + service + ':getAll';
-    responses[key] = [{ ...sample, id: 4, titulo: 'Piloto elegido', nombres: 'Estudiante', apellidos: 'Elegido' }];
+    responses[key] = [{ ...sample, id: 4, titulo: 'Piloto elegido', estadoVigencia: 'Vigente', nombres: 'Estudiante', apellidos: 'Elegido' }];
     await fixture.document.querySelector(buttonId).emit('click');
     const input = fixture.document.getElementById(inputId);
     input.value = 'Elegido';
@@ -210,6 +225,54 @@ for (const [kind, buttonId, inputId, resultsId, selectId, service] of [
     assert.equal(fixture.errors.length, 0);
   });
 }
+
+test('crearPropuestaPage: un piloto nuevo no envía un antecedente seleccionado', async () => {
+  const fixture = await createPageFixture(pageFile('crearPropuestaPage'));
+  const form = fixture.document.getElementById('propuestaForm');
+  fillForm(form, fixture.document);
+  const antecedente = fixture.document.getElementById('pilotoAnterior');
+  antecedente.value = '1';
+  const esPiloto = fixture.document.getElementById('esPiloto');
+  esPiloto.checked = true;
+  await esPiloto.emit('change');
+  assert.equal(antecedente.value, '');
+  assert.equal(antecedente.disabled, true);
+  assert.equal(fixture.document.getElementById('buscarPilotoButton').disabled, true);
+  await form.emit('submit');
+  const write = fixture.calls.find(call => call.method === 'create');
+  assert.equal(write.args[0].esPiloto, true);
+  assert.equal(write.args[0].pilotoId, null);
+});
+
+test('editarPropuestaPage: distingue piloto propio de antecedente y bloquea ambos campos', async () => {
+  const responses = { 'services/gestionAcademica/propuestaService.js:getById': { ...sample, esPiloto: false, pilotoId: 4 } };
+  const fixture = await createPageFixture(pageFile('editarPropuestaPage'), { responses });
+  assert.equal(fixture.result.success, true);
+  assert.equal(fixture.document.getElementById('esPiloto').checked, false);
+  assert.equal(fixture.document.getElementById('esPiloto').disabled, true);
+  assert.equal(fixture.document.getElementById('pilotoAnterior').value, '4');
+  assert.equal(fixture.document.getElementById('pilotoAnterior').disabled, true);
+});
+
+test('editarPropuestaPage: muestra el indicador de piloto devuelto por la API', async () => {
+  const responses = { 'services/gestionAcademica/propuestaService.js:getById': { ...sample, esPiloto: true, pilotoId: null } };
+  const fixture = await createPageFixture(pageFile('editarPropuestaPage'), { responses });
+  assert.equal(fixture.result.success, true);
+  assert.equal(fixture.document.getElementById('esPiloto').checked, true);
+  assert.equal(fixture.document.getElementById('esPiloto').disabled, true);
+  assert.equal(fixture.document.getElementById('pilotoAnterior').value, '');
+});
+
+test('editarPropuestaPage: bloquea el guardado después de dos versiones', async () => {
+  const responses = { 'services/gestionAcademica/propuestaService.js:getById': {
+    ...sample, versionActual: { ...sample.versionActual, numeroVersion: 2 }
+  } };
+  const fixture = await createPageFixture(pageFile('editarPropuestaPage'), { responses });
+  const button = fixture.document.getElementById('guardarPropuestaButton');
+  assert.equal(button.disabled, true);
+  await fixture.document.getElementById('propuestaForm').emit('submit');
+  assert.equal(fixture.calls.some(call => call.method === 'update'), false);
+});
 
 test('líneas: la consulta de sublíneas se reutiliza y un fallo permite reintentar', async () => {
   const responses = {}, fixture = await createPageFixture(pageFile('lineasInvestigacionPage'), { responses, records: true });

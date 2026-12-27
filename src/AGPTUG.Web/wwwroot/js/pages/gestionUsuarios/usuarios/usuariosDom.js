@@ -25,6 +25,7 @@ const initUsuarioFormComponentDom = (root) => {
   dom.apellidosInput = root.querySelector("#apellidosInput");
   dom.cedulaInput = root.querySelector("#cedulaInput");
   dom.correoInput = root.querySelector("#correoInput");
+  dom.correoEstudiantilInput = root.querySelector("#correoEstudiantilInput");
   dom.telefonoInput = root.querySelector("#telefonoInput");
   dom.carreraSelect = root.querySelector("#carreraSelect");
   dom.contrasenaInput = root.querySelector("#contrasenaInput");

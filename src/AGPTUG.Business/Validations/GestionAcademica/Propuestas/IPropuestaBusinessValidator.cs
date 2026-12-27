@@ -9,7 +9,10 @@ public interface IPropuestaBusinessValidator
     void ValidateEstudianteDisponible(bool hasParticipation);
     void ValidateSublineaExists(bool exists);
     void ValidatePilotoExists(bool exists);
+    void ValidatePilotoDisponible(bool available);
     void ValidateCreateResult(PropuestaResponseDto? propuesta);
     void ValidateUpdate(PropuestaUpdateRequestDto request);
+    void ValidatePilotIdentityUnchanged(PropuestaDetailResponseDto propuesta, PropuestaUpdateRequestDto request);
+    void ValidateNoDerivedProposals(bool hasDerivedProposals);
     void ValidateUpdateResult(bool updated);
 }

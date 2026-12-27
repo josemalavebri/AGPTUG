@@ -36,6 +36,8 @@ public class PerfilUsuarioRepository : IPerfilUsuarioRepository
                     Nombres = p.Persona.Nombres,
                     Apellidos = p.Persona.Apellidos,
                     Correo = p.Persona.CorreoPersonal,
+                    CorreoPersonal = p.Persona.CorreoPersonal,
+                    CorreoEstudiantil = p.Persona.CorreoEstudiantil,
                     Telefono = p.Persona.Telefono,
 
                     TituloTercerNivel = p.TituloTercerNivel,
@@ -110,6 +112,8 @@ public class PerfilUsuarioRepository : IPerfilUsuarioRepository
                     Apellidos = u.Persona.Apellidos,
 
                     Correo = u.Persona.CorreoPersonal,
+                    CorreoPersonal = u.Persona.CorreoPersonal,
+                    CorreoEstudiantil = u.Persona.CorreoEstudiantil,
                     Telefono = u.Persona.Telefono,
 
                     TituloTercerNivel =
@@ -154,6 +158,8 @@ public class PerfilUsuarioRepository : IPerfilUsuarioRepository
             {
                 var usuario = await _context.Usuarios
                     .Include(u => u.Persona)
+                    .ThenInclude(p => p.Estudiante)
+                    .Include(u => u.Persona)
                     .ThenInclude(p => p.PerfilDocente)
                     .ThenInclude(p => p!.AreasConocimiento)
                     .FirstOrDefaultAsync(u => u.Id == usuarioId);
@@ -171,7 +177,7 @@ public class PerfilUsuarioRepository : IPerfilUsuarioRepository
                 if (string.IsNullOrWhiteSpace(request.Cedula) ||
                     string.IsNullOrWhiteSpace(request.Nombres) ||
                     string.IsNullOrWhiteSpace(request.Apellidos) ||
-                    string.IsNullOrWhiteSpace(request.Correo) ||
+                    string.IsNullOrWhiteSpace(request.CorreoPersonal) ||
                     string.IsNullOrWhiteSpace(request.Telefono))
                 {
                     return false;
@@ -212,7 +218,10 @@ public class PerfilUsuarioRepository : IPerfilUsuarioRepository
                 persona.Cedula = request.Cedula.Trim();
                 persona.Nombres = request.Nombres.Trim();
                 persona.Apellidos = request.Apellidos.Trim();
-                persona.CorreoPersonal = request.Correo.Trim();
+                persona.CorreoPersonal = request.CorreoPersonal.Trim();
+                if (persona.Estudiante is null || !string.IsNullOrWhiteSpace(request.CorreoEstudiantil))
+                    persona.CorreoEstudiantil = string.IsNullOrWhiteSpace(request.CorreoEstudiantil)
+                        ? null : request.CorreoEstudiantil.Trim();
                 persona.Telefono = request.Telefono.Trim();
 
                 // Actualizar PerfilDocente.

@@ -10,40 +10,16 @@ public class EstudianteConfiguracion
 
         builder.HasKey(e => e.Id);
 
-        builder.Property(e => e.Cedula)
-            .HasMaxLength(10)
-            .IsRequired();
-
-        builder.Property(e => e.Nombres)
-            .HasMaxLength(100)
-            .IsRequired();
-
-        builder.Property(e => e.Apellidos)
-            .HasMaxLength(100)
-            .IsRequired();
-
-        builder.Property(e => e.Correo)
-            .HasMaxLength(150)
-            .IsRequired();
-
-        builder.Property(e => e.Telefono)
-            .HasMaxLength(10)
-            .IsRequired();
+        builder.Property(e => e.PersonaId).IsRequired();
+        builder.HasIndex(e => e.PersonaId).IsUnique();
+        builder.HasOne(e => e.Persona)
+            .WithOne(e => e.Estudiante)
+            .HasForeignKey<Estudiante>(e => e.PersonaId)
+            .OnDelete(DeleteBehavior.Restrict);
 
         builder.Property(e => e.Activo)
             .HasDefaultValue(true)
             .IsRequired();
-
-        builder.HasIndex(e => e.Cedula)
-            .IsUnique();
-
-        builder.Property(e => e.CarreraId)
-            .IsRequired();
-
-        builder.HasOne(e => e.Carrera)
-            .WithMany(e => e.Estudiantes)
-            .HasForeignKey(e => e.CarreraId)
-            .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasMany(e => e.Participaciones)
             .WithOne(e => e.Estudiante)

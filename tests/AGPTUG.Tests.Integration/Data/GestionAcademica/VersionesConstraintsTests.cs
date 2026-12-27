@@ -71,7 +71,20 @@ public sealed class VersionesConstraintsTests(SqlServerFixture database)
         var data = await db.PropuestaAsync(piloto: true);
         await using var lectura = database.CrearContexto();
         Assert.True(await lectura.Propuestas.AnyAsync(x => x.Id == data.Propuesta));
+        Assert.True(await lectura.Propuestas.AnyAsync(x => x.Id == data.Propuesta && x.EsPiloto));
+        Assert.True((await lectura.Repository<PropuestasRepository>()
+            .GetByIdAsync(data.Propuesta))!.EsPiloto);
         Assert.True(await lectura.ParticipacionesPropuestas.AnyAsync(x => x.PropuestaId == data.Propuesta));
-        Assert.True(await lectura.Pilotos.AnyAsync(x => x.VersionPropuestaId == data.Version && x.CicloInicioId == data.Ciclo));
+        Assert.True(await lectura.Repository<PilotosRepository>().ExistsAsync(data.Propuesta));
+    }
+
+    [Fact]
+    public async Task Propuesta_SinPiloto_ConservaIndicadorDesactivado()
+    {
+        await using var db = database.CrearContexto();
+        var data = await db.PropuestaAsync();
+        await using var lectura = database.CrearContexto();
+        Assert.True(await lectura.Propuestas.AnyAsync(x =>
+            x.Id == data.Propuesta && !x.EsPiloto));
     }
 }

@@ -8,6 +8,8 @@ public class PropuestaDetailResponseDto
 
     public bool Activa { get; set; }
 
+    public bool EsPiloto { get; set; }
+
     public int CicloAcademicoId { get; set; }
 
     public string CicloAcademico { get; set; } = string.Empty;

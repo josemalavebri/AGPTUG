@@ -17,7 +17,8 @@ public class UsuarioUpdateRequestDto
     [Required]
     [EmailAddress]
     [StringLength(150)]
-    public string Correo { get; set; } = string.Empty;
+    public string CorreoPersonal { get; set; } = string.Empty;
+    public string? CorreoEstudiantil { get; set; }
 
     [Required]
     [StringLength(10)]

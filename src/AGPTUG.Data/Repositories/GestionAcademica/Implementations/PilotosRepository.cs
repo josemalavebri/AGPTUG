@@ -31,22 +31,22 @@ public class PilotosRepository : IPilotosRepository
                 .ThenBy(c => c.Id)
                 .ToListAsync();
 
-            var pilotosQuery = _context.Pilotos
+            var pilotosQuery = _context.Propuestas
                 .AsNoTracking()
-                .AsQueryable();
+                .Where(p => p.EsPiloto);
 
             // Búsqueda opcional
-            AplicarBusqueda(pilotosQuery, query);
+            pilotosQuery = AplicarBusqueda(pilotosQuery, query);
             var pilotos = await pilotosQuery
                 .Select(p => new
                 {
                     p.Id,
-                    p.VersionPropuestaId,
-                    p.VersionPropuesta.Titulo,
-                    p.CicloInicioId,
-                    CicloInicio = p.CicloInicio.Nombre,
-                    FechaInicioCiclo = p.CicloInicio.FechaInicio,
-                    p.FechaCreacion,
+                    Titulo = p.Versiones.Where(v => v.EsActual)
+                        .Select(v => v.Titulo).FirstOrDefault() ?? string.Empty,
+                    CicloInicioId = p.CicloAcademicoId,
+                    CicloInicio = p.CicloAcademico.Nombre,
+                    FechaInicioCiclo = p.CicloAcademico.FechaInicio,
+                    FechaCreacion = p.FechaRegistro,
                     p.Activo,
                     TotalPropuestasRelacionadas =
                         p.PropuestasDerivadas.Count()
@@ -64,7 +64,6 @@ public class PilotosRepository : IPilotosRepository
                     return new PilotoListResponseDto
                     {
                         Id = p.Id,
-                        VersionPropuestaId = p.VersionPropuestaId,
                         Titulo = p.Titulo,
                         CicloInicioId = p.CicloInicioId,
                         CicloInicio = p.CicloInicio,
@@ -85,59 +84,21 @@ public class PilotosRepository : IPilotosRepository
         });
     }
 
-    private IQueryable<Piloto> AplicarBusqueda(
-        IQueryable<Piloto> pilotosQuery,
+    private IQueryable<Propuesta> AplicarBusqueda(
+        IQueryable<Propuesta> pilotosQuery,
         PilotoQueryDto query)
     {
-        Console.WriteLine("========== DEPURACIÓN BÚSQUEDA PILOTOS ==========");
-
-        // Verificar DTO
-        Console.WriteLine($"1. Query es null: {query is null}");
-
         if (query is null)
             throw new ArgumentNullException(nameof(query));
 
-        Console.WriteLine($"2. Buscar recibido: '{query.Buscar ?? "NULL"}'");
-
-        // Verificar si existe un término de búsqueda
         if (string.IsNullOrWhiteSpace(query.Buscar))
-        {
-            Console.WriteLine("3. Búsqueda vacía. Se devuelve la consulta original.");
             return pilotosQuery;
-        }
 
-        // Obtener término
         var termino = query.Buscar.Trim();
 
-        Console.WriteLine($"4. Término procesado: '{termino}'");
-
-        // Verificar la consulta
-        Console.WriteLine($"5. pilotosQuery es null: {pilotosQuery is null}");
-
-        if (pilotosQuery is null)
-            throw new ArgumentNullException(nameof(pilotosQuery));
-
-        // Verificar navegación VersionPropuesta
-        Console.WriteLine("6. Verificando VersionPropuesta...");
-
-        // Verificar navegación CicloInicio
-        Console.WriteLine("7. Verificando CicloInicio...");
-
-        // Aplicar búsqueda por título
-        Console.WriteLine("8. Aplicando búsqueda por título...");
-
-        pilotosQuery = pilotosQuery.Where(p =>
-            p.VersionPropuesta.Titulo.Contains(termino));
-
-        // Aplicar búsqueda por ciclo
-        Console.WriteLine("9. Aplicando búsqueda por ciclo...");
-
-        pilotosQuery = pilotosQuery.Where(p =>
-            p.CicloInicio.Nombre.Contains(termino));
-
-        Console.WriteLine("10. Búsqueda aplicada correctamente.");
-
-        return pilotosQuery;
+        return pilotosQuery.Where(p =>
+            p.Versiones.Any(v => v.EsActual && v.Titulo.Contains(termino)) ||
+            p.CicloAcademico.Nombre.Contains(termino));
     }
 
     public async Task<PilotoDetailResponseDto?> GetDetailAsync(int id)
@@ -154,15 +115,7 @@ public class PilotosRepository : IPilotosRepository
             var cicloVigente = await GetCicloVigenteAsync();
 
             var ciclosVigencia = await GetCiclosVigenciaAsync(
-                piloto.CicloInicioId);
-
-            // Identificar propuesta de origen
-            var propuestaOrigenId = await GetPropuestaOrigenIdAsync(
-                piloto.VersionPropuestaId);
-
-            if (propuestaOrigenId is null)
-                throw new InvalidOperationException(
-                    $"No se encontró la propuesta de origen del piloto {id}.");
+                piloto.CicloAcademicoId);
 
             // Recuperar propuestas derivadas
             var propuestasDerivadas = await GetPropuestasDerivadasAsync(
@@ -170,7 +123,7 @@ public class PilotosRepository : IPilotosRepository
 
             // Recuperar propuesta original y derivadas
             var propuestas = await GetPropuestasAsync(
-                propuestaOrigenId.Value,
+                piloto.Id,
                 propuestasDerivadas);
 
             // Recuperar versiones, revisiones y observaciones
@@ -185,7 +138,7 @@ public class PilotosRepository : IPilotosRepository
 
             // Identificar propuesta original
             var propuestaOrigen = propuestas.First(
-                p => p.Id == propuestaOrigenId.Value);
+                p => p.Id == piloto.Id);
 
             // Construir respuesta
             return BuildDetailResponse(
@@ -202,22 +155,12 @@ public class PilotosRepository : IPilotosRepository
     // CONSULTAS DE PILOTO Y PROPUESTAS
     // =========================================================
 
-    private async Task<Piloto?> GetPilotoAsync(int id)
+    private async Task<Propuesta?> GetPilotoAsync(int id)
     {
-        return await _context.Pilotos
+        return await _context.Propuestas
             .AsNoTracking()
-            .Include(p => p.CicloInicio)
-            .FirstOrDefaultAsync(p => p.Id == id);
-    }
-
-    private async Task<int?> GetPropuestaOrigenIdAsync(
-        int versionPropuestaId)
-    {
-        return await _context.Set<VersionPropuesta>()
-            .AsNoTracking()
-            .Where(v => v.Id == versionPropuestaId)
-            .Select(v => (int?)v.PropuestaId)
-            .FirstOrDefaultAsync();
+            .Include(p => p.CicloAcademico)
+            .FirstOrDefaultAsync(p => p.Id == id && p.EsPiloto);
     }
 
     private async Task<List<Propuesta>> GetPropuestasDerivadasAsync(
@@ -226,7 +169,7 @@ public class PilotosRepository : IPilotosRepository
         return await _context.Set<Propuesta>()
             .AsNoTracking()
             .Include(p => p.CicloAcademico)
-            .Where(p => p.PilotoAntecedenteId == pilotoId)
+            .Where(p => p.PropuestaPilotoAntecedenteId == pilotoId)
             .OrderBy(p => p.CicloAcademico.FechaInicio)
             .ThenBy(p => p.Id)
             .ToListAsync();
@@ -297,7 +240,7 @@ public class PilotosRepository : IPilotosRepository
     // =========================================================
 
     private static PilotoDetailResponseDto BuildDetailResponse(
-        Piloto piloto,
+        Propuesta piloto,
         CicloAcademico? cicloVigente,
         List<CicloAcademico> ciclosVigencia,
         Propuesta propuestaOrigen,
@@ -309,10 +252,9 @@ public class PilotosRepository : IPilotosRepository
         return new PilotoDetailResponseDto
         {
             Id = piloto.Id,
-            VersionPropuestaId = piloto.VersionPropuestaId,
-            CicloInicioId = piloto.CicloInicioId,
-            CicloInicio = piloto.CicloInicio.Nombre,
-            FechaCreacion = piloto.FechaCreacion,
+            CicloInicioId = piloto.CicloAcademicoId,
+            CicloInicio = piloto.CicloAcademico.Nombre,
+            FechaCreacion = piloto.FechaRegistro,
             Activo = piloto.Activo,
 
             EstadoVigencia = CalcularEstadoVigencia(
@@ -470,52 +412,6 @@ public class PilotosRepository : IPilotosRepository
     }
 
     // =========================================================
-    // CREACION
-    // =========================================================
-
-    public async Task<PilotoDetailResponseDto?> CreateAsync(
-        int cicloInicioId,
-        PilotoCreateRequestDto request)
-    {
-        var piloto = new Piloto
-        {
-            VersionPropuestaId = request.VersionPropuestaId,
-            CicloInicioId = cicloInicioId,
-            Activo = true
-        };
-
-        _context.Pilotos.Add(piloto);
-
-        await _persistenceService.SaveChangesAsync();
-
-        return await GetDetailAsync(piloto.Id);
-    }
-
-    // =========================================================
-    // ACTUALIZACION
-    // =========================================================
-
-    public async Task<bool> UpdateAsync(
-        int id,
-        PilotoUpdateRequestDto request)
-    {
-        var piloto = await _persistenceService.ExecuteAsync(async () =>
-        {
-            return await _context.Pilotos
-                .FirstOrDefaultAsync(p => p.Id == id);
-        });
-
-        if (piloto is null)
-            return false;
-
-        piloto.Activo = request.Activo;
-
-        await _persistenceService.SaveChangesAsync();
-
-        return true;
-    }
-
-    // =========================================================
     // VALIDACIONES DE EXISTENCIA
     // =========================================================
 
@@ -523,18 +419,31 @@ public class PilotosRepository : IPilotosRepository
     {
         return await _persistenceService.ExecuteAsync(async () =>
         {
-            return await _context.Pilotos
-                .AnyAsync(p => p.Id == id);
+            return await _context.Propuestas
+                .AnyAsync(p => p.Id == id && p.EsPiloto);
         });
     }
 
-    public async Task<bool> ExistsByVersionPropuestaAsync(
-        int versionPropuestaId)
+    public async Task<bool> ExistsDisponibleAsync(int id, int cicloVigenteId)
     {
         return await _persistenceService.ExecuteAsync(async () =>
         {
-            return await _context.Pilotos
-                .AnyAsync(p => p.VersionPropuestaId == versionPropuestaId);
+            var cicloVigente = await _context.CiclosAcademicos
+                .AsNoTracking()
+                .Where(c => c.Id == cicloVigenteId)
+                .Select(c => new { c.FechaInicio })
+                .FirstOrDefaultAsync();
+
+            if (cicloVigente is null)
+                return false;
+
+            return await _context.Propuestas
+                .AsNoTracking()
+                .AnyAsync(p => p.Id == id && p.EsPiloto && p.Activo &&
+                    p.CicloAcademico.FechaInicio <= cicloVigente.FechaInicio &&
+                    _context.CiclosAcademicos.Count(c =>
+                        c.FechaInicio >= p.CicloAcademico.FechaInicio &&
+                        c.FechaInicio <= cicloVigente.FechaInicio) <= 3);
         });
     }
 }

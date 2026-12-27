@@ -11,6 +11,8 @@ public class UsuarioListResponseDto
     public string Apellidos { get; set; } = string.Empty;
 
     public string Correo { get; set; } = string.Empty;
+    public string CorreoPersonal { get; set; } = string.Empty;
+    public string? CorreoEstudiantil { get; set; }
 
     public bool Activo { get; set; }
 

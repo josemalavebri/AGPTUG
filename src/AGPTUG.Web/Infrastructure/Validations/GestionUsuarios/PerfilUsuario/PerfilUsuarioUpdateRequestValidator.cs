@@ -9,7 +9,9 @@ public sealed class PerfilUsuarioUpdateRequestValidator : AbstractValidator<Perf
         RuleFor(x => x.Cedula).RequiredCedula();
         RuleFor(x => x.Nombres).RequiredPersonName("Los nombres");
         RuleFor(x => x.Apellidos).RequiredPersonName("Los apellidos");
-        RuleFor(x => x.Correo).RequiredEmail(150);
+        RuleFor(x => x.CorreoPersonal).RequiredEmail(150);
+        RuleFor(x => x.CorreoEstudiantil).MaximumLength(150).EmailAddress()
+            .When(x => !string.IsNullOrWhiteSpace(x.CorreoEstudiantil));
         RuleFor(x => x.Telefono).RequiredPhone();
         RuleFor(x => x.TituloTercerNivel).RequiredText("El título de tercer nivel", 200);
         RuleFor(x => x.TituloCuartoNivel).OptionalText("El título de cuarto nivel", 200);

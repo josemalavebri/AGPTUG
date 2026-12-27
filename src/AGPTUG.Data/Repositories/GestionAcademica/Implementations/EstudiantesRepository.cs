@@ -33,26 +33,29 @@ public class EstudiantesRepository : IEstudiantesRepository
                 var termino = query.Buscar.Trim();
 
                 consulta = consulta.Where(e =>
-                    e.Cedula.Contains(termino) ||
-                    e.Nombres.Contains(termino) ||
-                    e.Apellidos.Contains(termino) ||
-                    e.Correo.Contains(termino) ||
-                    e.Carrera.Nombre.Contains(termino));
+                    e.Persona.Cedula.Contains(termino) ||
+                    e.Persona.Nombres.Contains(termino) ||
+                    e.Persona.Apellidos.Contains(termino) ||
+                    e.Persona.CorreoPersonal.Contains(termino) ||
+                    (e.Persona.CorreoEstudiantil != null && e.Persona.CorreoEstudiantil.Contains(termino)) ||
+                    e.Persona.Carrera.Nombre.Contains(termino));
             }
 
             return await consulta
-                .OrderBy(e => e.Apellidos)
-                .ThenBy(e => e.Nombres)
+                .OrderBy(e => e.Persona.Apellidos)
+                .ThenBy(e => e.Persona.Nombres)
                 .Select(e => new EstudianteListResponseDto
                 {
                     Id = e.Id,
-                    Cedula = e.Cedula,
-                    Nombres = e.Nombres,
-                    Apellidos = e.Apellidos,
-                    Telefono = e.Telefono,
-                    Correo = e.Correo,
-                    CarreraId = e.CarreraId,
-                    Carrera = e.Carrera.Nombre,
+                    Cedula = e.Persona.Cedula,
+                    Nombres = e.Persona.Nombres,
+                    Apellidos = e.Persona.Apellidos,
+                    Telefono = e.Persona.Telefono,
+                    Correo = e.Persona.CorreoEstudiantil ?? string.Empty,
+                    CorreoPersonal = e.Persona.CorreoPersonal,
+                    CorreoEstudiantil = e.Persona.CorreoEstudiantil ?? string.Empty,
+                    CarreraId = e.Persona.CarreraId,
+                    Carrera = e.Persona.Carrera.Nombre,
                     Activo = e.Activo
                 })
                 .ToListAsync();
@@ -68,13 +71,15 @@ public class EstudiantesRepository : IEstudiantesRepository
                 .Select(e => new EstudianteDetailResponseDto
                 {
                     Id = e.Id,
-                    Cedula = e.Cedula,
-                    Nombres = e.Nombres,
-                    Apellidos = e.Apellidos,
-                    Correo = e.Correo,
-                    Telefono = e.Telefono,
-                    CarreraId = e.CarreraId,
-                    Carrera = e.Carrera.Nombre,
+                    Cedula = e.Persona.Cedula,
+                    Nombres = e.Persona.Nombres,
+                    Apellidos = e.Persona.Apellidos,
+                    Correo = e.Persona.CorreoEstudiantil ?? string.Empty,
+                    CorreoPersonal = e.Persona.CorreoPersonal,
+                    CorreoEstudiantil = e.Persona.CorreoEstudiantil ?? string.Empty,
+                    Telefono = e.Persona.Telefono,
+                    CarreraId = e.Persona.CarreraId,
+                    Carrera = e.Persona.Carrera.Nombre,
                     Activo = e.Activo
                 })
                 .FirstOrDefaultAsync());
@@ -86,30 +91,52 @@ public class EstudiantesRepository : IEstudiantesRepository
         return await _persistenceService.ExecuteAsync(async () =>
             await _context.Estudiantes
                 .AsNoTracking()
-                .Where(e => e.Cedula == cedula)
+                .Where(e => e.Persona.Cedula == cedula)
                 .Select(e => new EstudianteResponseDto
                 {
                     Id = e.Id,
-                    Cedula = e.Cedula,
-                    Nombres = e.Nombres,
-                    Apellidos = e.Apellidos,
-                    Correo = e.Correo,
-                    CarreraId = e.CarreraId,
-                    Carrera = e.Carrera.Nombre
+                    Cedula = e.Persona.Cedula,
+                    Nombres = e.Persona.Nombres,
+                    Apellidos = e.Persona.Apellidos,
+                    Correo = e.Persona.CorreoEstudiantil ?? string.Empty,
+                    CorreoPersonal = e.Persona.CorreoPersonal,
+                    CorreoEstudiantil = e.Persona.CorreoEstudiantil ?? string.Empty,
+                    CarreraId = e.Persona.CarreraId,
+                    Carrera = e.Persona.Carrera.Nombre
                 })
                 .FirstOrDefaultAsync());
     }
 
     public async Task<EstudianteResponseDto?> CreateAsync(EstudianteCreateRequestDto request)
     {
+        var persona = await _context.Personas.IgnoreQueryFilters()
+            .FirstOrDefaultAsync(p => p.Cedula == request.Cedula);
+        if (persona is null)
+        {
+            persona = new Persona
+            {
+                Cedula = request.Cedula,
+                Nombres = request.Nombres,
+                Apellidos = request.Apellidos,
+                CorreoPersonal = request.CorreoPersonal.Trim(),
+                CorreoEstudiantil = request.CorreoEstudiantil.Trim(),
+                Telefono = request.Telefono,
+                CarreraId = request.CarreraId,
+                Activo = true
+            };
+        }
+        else
+        {
+            persona.Nombres = request.Nombres;
+            persona.Apellidos = request.Apellidos;
+            persona.CorreoPersonal = request.CorreoPersonal.Trim();
+            persona.CorreoEstudiantil = request.CorreoEstudiantil.Trim();
+            persona.Telefono = request.Telefono;
+            persona.CarreraId = request.CarreraId;
+        }
         var estudiante = new Estudiante
         {
-            Cedula = request.Cedula,
-            Nombres = request.Nombres,
-            Apellidos = request.Apellidos,
-            Correo = request.Correo,
-            Telefono = request.Telefono,
-            CarreraId = request.CarreraId,
+            Persona = persona,
             Activo = true
         };
 
@@ -120,12 +147,14 @@ public class EstudiantesRepository : IEstudiantesRepository
         return new EstudianteResponseDto
         {
             Id = estudiante.Id,
-            Cedula = estudiante.Cedula,
-            Nombres = estudiante.Nombres,
-            Apellidos = estudiante.Apellidos,
-            Correo = estudiante.Correo,
-            Telefono = estudiante.Telefono,
-            CarreraId = estudiante.CarreraId
+            Cedula = estudiante.Persona.Cedula,
+            Nombres = estudiante.Persona.Nombres,
+            Apellidos = estudiante.Persona.Apellidos,
+            Correo = persona.CorreoEstudiantil ?? string.Empty,
+            CorreoPersonal = persona.CorreoPersonal,
+            CorreoEstudiantil = persona.CorreoEstudiantil ?? string.Empty,
+            Telefono = estudiante.Persona.Telefono,
+            CarreraId = estudiante.Persona.CarreraId
         };
     }
 
@@ -134,17 +163,19 @@ public class EstudiantesRepository : IEstudiantesRepository
         EstudianteUpdateRequestDto request)
     {
         var estudiante = await _context.Estudiantes
+            .Include(e => e.Persona)
             .FirstOrDefaultAsync(e => e.Id == id);
 
         if (estudiante is null)
             return null;
 
-        estudiante.Nombres = request.Nombres;
-        estudiante.Apellidos = request.Apellidos;
-        estudiante.Correo = request.Correo;
-        estudiante.Telefono = request.Telefono;
-        estudiante.Cedula = request.Cedula;
-        estudiante.CarreraId = request.CarreraId;
+        estudiante.Persona.CorreoPersonal = request.CorreoPersonal.Trim();
+        estudiante.Persona.CorreoEstudiantil = request.CorreoEstudiantil.Trim();
+        estudiante.Persona.Nombres = request.Nombres;
+        estudiante.Persona.Apellidos = request.Apellidos;
+        estudiante.Persona.Cedula = request.Cedula;
+        estudiante.Persona.Telefono = request.Telefono;
+        estudiante.Persona.CarreraId = request.CarreraId;
         estudiante.Activo = request.Activo;
 
         await _persistenceService.SaveChangesAsync();
@@ -152,12 +183,14 @@ public class EstudiantesRepository : IEstudiantesRepository
         return new EstudianteResponseDto
         {
             Id = estudiante.Id,
-            Cedula = estudiante.Cedula,
-            Nombres = estudiante.Nombres,
-            Apellidos = estudiante.Apellidos,
-            Correo = estudiante.Correo,
-            Telefono = estudiante.Telefono,
-            CarreraId = estudiante.CarreraId
+            Cedula = estudiante.Persona.Cedula,
+            Nombres = estudiante.Persona.Nombres,
+            Apellidos = estudiante.Persona.Apellidos,
+            Correo = estudiante.Persona.CorreoEstudiantil ?? string.Empty,
+            CorreoPersonal = estudiante.Persona.CorreoPersonal,
+            CorreoEstudiantil = estudiante.Persona.CorreoEstudiantil ?? string.Empty,
+            Telefono = estudiante.Persona.Telefono,
+            CarreraId = estudiante.Persona.CarreraId
         };
     }
 
@@ -172,7 +205,7 @@ public class EstudiantesRepository : IEstudiantesRepository
     {
         return await _persistenceService.ExecuteAsync(
             () => _context.Estudiantes
-                .AnyAsync(e => e.Cedula == cedula));
+                .AnyAsync(e => e.Persona.Cedula == cedula));
     }
 
     public async Task<bool> HasParticipationInCycleAsync(

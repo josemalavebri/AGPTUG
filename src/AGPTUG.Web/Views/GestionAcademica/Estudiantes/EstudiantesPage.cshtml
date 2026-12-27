@@ -75,7 +75,7 @@
             <tr>
               <th scope="col" class="ps-4">Estudiante</th>
               <th scope="col">Cédula</th>
-              <th scope="col">Correo electrónico</th>
+              <th scope="col">Correos</th>
               <th scope="col">Teléfono</th>
               <th scope="col" class="text-end pe-4">Acciones</th>
             </tr>
@@ -186,15 +186,21 @@
           </div>
           
           <div class="mb-3">
-            <label for="estudianteCorreo" class="form-label">
-              Correo electrónico
+            <label for="estudianteCorreoPersonal" class="form-label">
+              Correo personal
             </label>
 
-            <input type="text" id="estudianteCorreo" class="form-control" inputmode="email" maxlength="150" required />
+            <input type="email" id="estudianteCorreoPersonal" class="form-control" maxlength="150" required />
 
             <div class="invalid-feedback">
               Ingresa un correo electrónico válido.
             </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="estudianteCorreoEstudiantil" class="form-label">Correo estudiantil</label>
+            <input type="email" id="estudianteCorreoEstudiantil" class="form-control" maxlength="150" required />
+            <div class="invalid-feedback">Ingresa un correo estudiantil válido.</div>
           </div>
 
           <div class="mb-3">

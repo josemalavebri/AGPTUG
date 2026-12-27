@@ -20,6 +20,9 @@ public class PropuestaBusinessValidator : IPropuestaBusinessValidator
 
         if (request.PilotoId is <= 0)
             throw new BusinessException(ErrorCode.Validation, "El identificador del piloto no es válido.");
+
+        if (request.EsPiloto && request.PilotoId.HasValue)
+            throw new BusinessException(ErrorCode.Validation, "Una propuesta piloto no puede tener un piloto antecedente.");
     }
 
     public void ValidateCicloVigente(bool exists)
@@ -52,6 +55,12 @@ public class PropuestaBusinessValidator : IPropuestaBusinessValidator
             throw new BusinessException(ErrorCode.NotFound, "No se encontró el piloto antecedente.");
     }
 
+    public void ValidatePilotoDisponible(bool available)
+    {
+        if (!available)
+            throw new BusinessException(ErrorCode.Conflict, "El piloto antecedente no está activo o vigente.");
+    }
+
     public void ValidateCreateResult(PropuestaResponseDto? propuesta)
     {
         if (propuesta is null)
@@ -60,8 +69,30 @@ public class PropuestaBusinessValidator : IPropuestaBusinessValidator
 
     public void ValidateUpdate(PropuestaUpdateRequestDto request)
     {
-        // Validar los datos de actualización.
-        // La modificación académica debe generar una nueva versión.
+        if (request.EstudiantesIds is null || request.EstudiantesIds.Count is < 1 or > 2 ||
+            request.EstudiantesIds.Any(id => id <= 0) ||
+            request.EstudiantesIds.Distinct().Count() != request.EstudiantesIds.Count)
+            throw new BusinessException(ErrorCode.Validation, "La propuesta debe tener uno o dos estudiantes distintos.");
+        if (request.SublineaInvestigacionId <= 0 || request.PilotoId is <= 0 ||
+            string.IsNullOrWhiteSpace(request.Titulo) ||
+            string.IsNullOrWhiteSpace(request.ObjetivoGeneral) ||
+            string.IsNullOrWhiteSpace(request.ObjetivosEspecificos) ||
+            string.IsNullOrWhiteSpace(request.Alcance) ||
+            (request.TieneDocenteAuspiciante && string.IsNullOrWhiteSpace(request.DocenteAuspicia)) ||
+            (request.EsProyectoFci && string.IsNullOrWhiteSpace(request.NombreFci)))
+            throw new BusinessException(ErrorCode.Validation, "Los datos de la propuesta no son válidos.");
+    }
+
+    public void ValidatePilotIdentityUnchanged(PropuestaDetailResponseDto propuesta, PropuestaUpdateRequestDto request)
+    {
+        if (propuesta.EsPiloto != request.EsPiloto || propuesta.PilotoId != request.PilotoId)
+            throw new BusinessException(ErrorCode.Conflict, "El tipo de piloto y su antecedente no se pueden cambiar al editar.");
+    }
+
+    public void ValidateNoDerivedProposals(bool hasDerivedProposals)
+    {
+        if (hasDerivedProposals)
+            throw new BusinessException(ErrorCode.Conflict, "No se puede desactivar un piloto con propuestas derivadas.");
     }
 
     public void ValidateUpdateResult(bool updated)

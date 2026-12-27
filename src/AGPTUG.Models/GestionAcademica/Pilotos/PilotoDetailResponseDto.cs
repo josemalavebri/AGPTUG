@@ -4,8 +4,6 @@ public class PilotoDetailResponseDto
 {
     public int Id { get; set; }
 
-    public int VersionPropuestaId { get; set; }
-
     public int CicloInicioId { get; set; }
 
     public string CicloInicio { get; set; } = string.Empty;

@@ -9,7 +9,9 @@ public sealed class UsuarioCreateRequestValidator : AbstractValidator<UsuarioCre
         RuleFor(x => x.Cedula).RequiredCedula();
         RuleFor(x => x.Nombres).RequiredPersonName("Los nombres");
         RuleFor(x => x.Apellidos).RequiredPersonName("Los apellidos");
-        RuleFor(x => x.Correo).RequiredEmail(150);
+        RuleFor(x => x.CorreoPersonal).RequiredEmail(150);
+        RuleFor(x => x.CorreoEstudiantil).MaximumLength(150).EmailAddress()
+            .When(x => !string.IsNullOrWhiteSpace(x.CorreoEstudiantil));
         RuleFor(x => x.Telefono).RequiredPhone();
         RuleFor(x => x.CarreraId).PositiveId("La carrera");
         RuleFor(x => x.Password).StrongPassword();

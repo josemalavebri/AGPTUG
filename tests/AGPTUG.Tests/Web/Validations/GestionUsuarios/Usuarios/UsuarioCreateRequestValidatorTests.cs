@@ -10,7 +10,7 @@ public sealed class UsuarioCreateRequestValidatorTests
         Cedula = "0912345678",
         Nombres = "Texto válido",
         Apellidos = "Texto válido",
-        Correo = "persona@example.test",
+        CorreoPersonal = "persona@example.test",
         Telefono = "0912345678",
         CarreraId = 1,
         Password = "Clave123",
@@ -253,43 +253,43 @@ public sealed class UsuarioCreateRequestValidatorTests
     public void Validate_CorreoNulo_ErrorDeCampo()
     {
         var request = CrearSolicitudValida();
-        request.Correo = null!;
+        request.CorreoPersonal = null!;
         var result = new UsuarioCreateRequestValidator().Validate(request);
-        Assert.Contains(result.Errors, error => error.PropertyName == "Correo" || error.PropertyName.StartsWith("Correo[", StringComparison.Ordinal));
+        Assert.Contains(result.Errors, error => error.PropertyName == "CorreoPersonal" || error.PropertyName.StartsWith("CorreoPersonal[", StringComparison.Ordinal));
     }
 
     [Fact]
     public void Validate_CorreoVacio_ErrorDeCampo()
     {
         var request = CrearSolicitudValida();
-        request.Correo = "";
+        request.CorreoPersonal = "";
         var result = new UsuarioCreateRequestValidator().Validate(request);
-        Assert.Contains(result.Errors, error => error.PropertyName == "Correo" || error.PropertyName.StartsWith("Correo[", StringComparison.Ordinal));
+        Assert.Contains(result.Errors, error => error.PropertyName == "CorreoPersonal" || error.PropertyName.StartsWith("CorreoPersonal[", StringComparison.Ordinal));
     }
 
     [Fact]
     public void Validate_CorreoEspacios_ErrorDeCampo()
     {
         var request = CrearSolicitudValida();
-        request.Correo = "   ";
+        request.CorreoPersonal = "   ";
         var result = new UsuarioCreateRequestValidator().Validate(request);
-        Assert.Contains(result.Errors, error => error.PropertyName == "Correo" || error.PropertyName.StartsWith("Correo[", StringComparison.Ordinal));
+        Assert.Contains(result.Errors, error => error.PropertyName == "CorreoPersonal" || error.PropertyName.StartsWith("CorreoPersonal[", StringComparison.Ordinal));
     }
 
     [Fact]
     public void Validate_CorreoSinArroba_ErrorDeCampo()
     {
         var request = CrearSolicitudValida();
-        request.Correo = "correo-invalido";
+        request.CorreoPersonal = "correo-invalido";
         var result = new UsuarioCreateRequestValidator().Validate(request);
-        Assert.Contains(result.Errors, error => error.PropertyName == "Correo" || error.PropertyName.StartsWith("Correo[", StringComparison.Ordinal));
+        Assert.Contains(result.Errors, error => error.PropertyName == "CorreoPersonal" || error.PropertyName.StartsWith("CorreoPersonal[", StringComparison.Ordinal));
     }
 
     [Fact]
     public void Validate_CorreoLimite_SinErrores()
     {
         var request = CrearSolicitudValida();
-        request.Correo = new string('a', 137) + "@example.test";
+        request.CorreoPersonal = new string('a', 137) + "@example.test";
         var result = new UsuarioCreateRequestValidator().Validate(request);
         Assert.True(result.IsValid, string.Join("; ", result.Errors));
     }
@@ -298,9 +298,9 @@ public sealed class UsuarioCreateRequestValidatorTests
     public void Validate_CorreoExcedeLimite_ErrorDeCampo()
     {
         var request = CrearSolicitudValida();
-        request.Correo = new string('a', 138) + "@example.test";
+        request.CorreoPersonal = new string('a', 138) + "@example.test";
         var result = new UsuarioCreateRequestValidator().Validate(request);
-        Assert.Contains(result.Errors, error => error.PropertyName == "Correo" || error.PropertyName.StartsWith("Correo[", StringComparison.Ordinal));
+        Assert.Contains(result.Errors, error => error.PropertyName == "CorreoPersonal" || error.PropertyName.StartsWith("CorreoPersonal[", StringComparison.Ordinal));
     }
 
     [Fact]

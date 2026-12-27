@@ -86,7 +86,6 @@ const createPilotoElement = (context, piloto) => {
   const row = clone.querySelector(".piloto-item");
   row.dataset.pilotoId = piloto.id;
   setTextIn(clone, ".piloto-title", piloto.titulo, "—");
-  setTextIn(clone, ".piloto-version", `Versión de origen #${piloto.versionPropuestaId}`, "—");
   setTextIn(clone, ".piloto-ciclo", piloto.cicloInicio, "—");
   setTextIn(clone, ".piloto-fecha", formatDate(piloto.fechaCreacion), "—");
   configureBadge(context, clone.querySelector(".piloto-vigencia"), piloto.estadoVigencia, {

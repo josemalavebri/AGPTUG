@@ -6,15 +6,8 @@ public interface IPilotosRepository
 
     Task<PilotoDetailResponseDto?> GetDetailAsync(int id);
 
-    Task<PilotoDetailResponseDto?> CreateAsync(
-        int cicloInicioId,
-        PilotoCreateRequestDto request);
-
-    Task<bool> UpdateAsync(
-        int id,
-        PilotoUpdateRequestDto request);
-
     Task<bool> ExistsAsync(int id);
 
-    Task<bool> ExistsByVersionPropuestaAsync(int versionPropuestaId);
+    Task<bool> ExistsDisponibleAsync(int id, int cicloVigenteId);
+
 }

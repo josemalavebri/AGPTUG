@@ -29,6 +29,8 @@ public class UsuariosRepository : IUsuariosRepository
                     Nombres = u.Persona.Nombres,
                     Apellidos = u.Persona.Apellidos,
                     Correo = u.Persona.CorreoPersonal,
+                    CorreoPersonal = u.Persona.CorreoPersonal,
+                    CorreoEstudiantil = u.Persona.CorreoEstudiantil,
                     Activo = u.Activo,
 
                     TipoTrabajoTitulacion =
@@ -58,6 +60,8 @@ public class UsuariosRepository : IUsuariosRepository
                     Nombres = u.Persona.Nombres,
                     Apellidos = u.Persona.Apellidos,
                     Correo = u.Persona.CorreoPersonal,
+                    CorreoPersonal = u.Persona.CorreoPersonal,
+                    CorreoEstudiantil = u.Persona.CorreoEstudiantil,
                     Telefono = u.Persona.Telefono,
                     Activo = u.Activo,
 
@@ -91,16 +95,21 @@ public class UsuariosRepository : IUsuariosRepository
     {
         var ahora = DateTime.UtcNow;
 
-        var persona = new Persona
+        var persona = await _context.Personas.IgnoreQueryFilters()
+            .Include(p => p.Estudiante)
+            .FirstOrDefaultAsync(p => p.Cedula == request.Cedula);
+        if (persona is null)
         {
-            Cedula = request.Cedula,
-            Nombres = request.Nombres,
-            Apellidos = request.Apellidos,
-            CorreoPersonal = request.Correo,
-            Telefono = request.Telefono,
-            CarreraId = request.CarreraId,
-            Activo = true
-        };
+            persona = new Persona { Cedula = request.Cedula, Activo = true };
+        }
+        persona.Nombres = request.Nombres;
+        persona.Activo = true;
+        persona.Apellidos = request.Apellidos;
+        persona.CorreoPersonal = request.CorreoPersonal.Trim();
+        if (!string.IsNullOrWhiteSpace(request.CorreoEstudiantil))
+            persona.CorreoEstudiantil = request.CorreoEstudiantil.Trim();
+        persona.Telefono = request.Telefono;
+        persona.CarreraId = request.CarreraId;
 
         var usuario = new Usuario
         {
@@ -133,6 +142,8 @@ public class UsuariosRepository : IUsuariosRepository
             NombreCompleto =
                 $"{persona.Nombres} {persona.Apellidos}",
             Correo = persona.CorreoPersonal,
+            CorreoPersonal = persona.CorreoPersonal,
+            CorreoEstudiantil = persona.CorreoEstudiantil,
             Activo = usuario.Activo
         };
     }
@@ -142,6 +153,7 @@ public class UsuariosRepository : IUsuariosRepository
     {
         var usuario = await _context.Usuarios
             .Include(u => u.Persona)
+                .ThenInclude(p => p.Estudiante)
             .Include(u => u.UsuariosRoles)
             .FirstOrDefaultAsync(u => u.Id == id);
 
@@ -154,7 +166,10 @@ public class UsuariosRepository : IUsuariosRepository
         // Datos personales
         persona.Nombres = request.Nombres;
         persona.Apellidos = request.Apellidos;
-        persona.CorreoPersonal = request.Correo;
+        persona.CorreoPersonal = request.CorreoPersonal.Trim();
+        if (persona.Estudiante is null || !string.IsNullOrWhiteSpace(request.CorreoEstudiantil))
+            persona.CorreoEstudiantil = string.IsNullOrWhiteSpace(request.CorreoEstudiantil)
+                ? null : request.CorreoEstudiantil.Trim();
         persona.Telefono = request.Telefono;
 
         // Carrera
@@ -207,6 +222,8 @@ public class UsuariosRepository : IUsuariosRepository
             NombreCompleto =
                 $"{persona.Nombres} {persona.Apellidos}",
             Correo = persona.CorreoPersonal,
+            CorreoPersonal = persona.CorreoPersonal,
+            CorreoEstudiantil = persona.CorreoEstudiantil,
             Activo = usuario.Activo
         };
     }

@@ -132,7 +132,6 @@ public sealed class AuthorizationTests
     [Theory]
     [InlineData("Coordinador", "/api/AreasConocimiento")]
     [InlineData("Coordinador", "/api/Propuestas")]
-    [InlineData("Administrador", "/api/Pilotos")]
     public async Task Post_EscrituraFueraDelModulo_Devuelve403(string role, string route)
     {
         await using var factory = new ApiFactory();
@@ -143,6 +142,21 @@ public sealed class AuthorizationTests
         using var response = await client.PostAsync(route, null);
         Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
         Assert.Equal(0, factory.Areas.Writes);
+    }
+
+    [Theory]
+    [InlineData("POST", "/api/Pilotos")]
+    [InlineData("PUT", "/api/Pilotos/1")]
+    public async Task Pilotos_NoPermiteEscriturasIndependientes(string method, string route)
+    {
+        await using var factory = new ApiFactory();
+        using var client = factory.CrearCliente();
+        using var login = await client.PostAsync("/api/test-contract/session/Coordinador", null);
+        Assert.Equal(HttpStatusCode.NoContent, login.StatusCode);
+
+        using var request = new HttpRequestMessage(new HttpMethod(method), route);
+        using var response = await client.SendAsync(request);
+        Assert.Equal(HttpStatusCode.MethodNotAllowed, response.StatusCode);
     }
 
     [Theory]

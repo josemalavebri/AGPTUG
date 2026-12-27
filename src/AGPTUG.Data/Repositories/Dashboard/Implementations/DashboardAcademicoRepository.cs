@@ -94,21 +94,21 @@ public class DashboardAcademicoRepository : IDashboardAcademicoRepository
             .Select(c => c.Id)
             .ToList();
 
-        var pilotosDisponibles = _context.Pilotos
+        var pilotosDisponibles = _context.Propuestas
             .AsNoTracking()
             .Where(p =>
-                ciclosVigenciaIds.Contains(p.CicloInicioId) &&
-                !p.PropuestasDerivadas.Any());
+                p.EsPiloto &&
+                ciclosVigenciaIds.Contains(p.CicloAcademicoId));
 
         var cicloVencimiento = ciclosVigencia.Count == 3
             ? ciclosVigencia[2]
             : null;
 
-        var pilotosVencidos = _context.Pilotos
+        var pilotosVencidos = _context.Propuestas
             .AsNoTracking()
             .Where(p =>
-                p.CicloInicio.FechaInicio <= ciclo.FechaInicio &&
-                !p.PropuestasDerivadas.Any());
+                p.EsPiloto &&
+                p.CicloAcademico.FechaInicio <= ciclo.FechaInicio);
 
         return new DashboardResumenResponseDto
         {
@@ -145,15 +145,15 @@ public class DashboardAcademicoRepository : IDashboardAcademicoRepository
 
             PilotosPorVencer = cicloVencimiento != null
                 ? await pilotosDisponibles.CountAsync(p =>
-                    p.CicloInicioId == cicloVencimiento.Id)
+                    p.CicloAcademicoId == cicloVencimiento.Id)
                 : 0,
 
             PilotosConvertidosEsteCiclo = await propuestas.CountAsync(p =>
-                p.PilotoAntecedenteId != null),
+                p.PropuestaPilotoAntecedenteId != null),
 
             PilotosVencidos = cicloVencimiento != null
                 ? await pilotosVencidos.CountAsync(p =>
-                    p.CicloInicio.FechaInicio < cicloVencimiento.FechaInicio)
+                    p.CicloAcademico.FechaInicio < cicloVencimiento.FechaInicio)
                 : 0
         };
     }

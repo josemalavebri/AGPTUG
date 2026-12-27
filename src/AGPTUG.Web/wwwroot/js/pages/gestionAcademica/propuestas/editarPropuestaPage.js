@@ -56,6 +56,7 @@ const validateDom = (dom) => {
 
 const populateForm = (context, propuesta) => {
   propuestaFormComponent.setData(context.components.propuestaForm, propuesta);
+  propuestaFormComponent.setPilotReadonly(context.components.propuestaForm);
   return true;
 };
 // ======================================================
@@ -84,10 +85,17 @@ const loadPropuesta = async (context) => {
     throw new Error("No se encontró la propuesta solicitada.");
   }
   populateForm(context, context.state.propuestaActual);
+  if ((context.state.propuestaActual.versionActual?.numeroVersion ?? 0) >= 2) {
+    const saveButton = context.components.propuestaForm.dom.saveButton;
+    saveButton.disabled = true;
+    saveButton.textContent = "La propuesta ya tiene dos versiones";
+  }
   return { success: true };
 };
 
 const handleSubmit = async (context) => {
+  if ((context.state.propuestaActual?.versionActual?.numeroVersion ?? 0) >= 2)
+    return { success: false, reason: "version-limit" };
   if (!propuestaFormComponent.validate(context.components.propuestaForm))
     return false;
   const request = propuestaFormComponent.getFormData(context.components.propuestaForm);

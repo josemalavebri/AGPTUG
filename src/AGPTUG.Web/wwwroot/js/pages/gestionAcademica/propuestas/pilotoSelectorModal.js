@@ -52,7 +52,8 @@ const search = async (context, term) => {
     });
     if (currentRequestId !== context.state.requestId)
       return false;
-    const availablePilotos = pilotos.filter((piloto) => piloto.activo === true && piloto.estadoVigencia !== "Vencido");
+    const availablePilotos = pilotos.filter((piloto) => piloto.activo === true &&
+      ["Vigente", "Por vencer"].includes(piloto.estadoVigencia));
     if (availablePilotos.length === 0) {
       showState(context, "empty");
       return false;

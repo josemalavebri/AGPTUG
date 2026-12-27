@@ -25,7 +25,6 @@ global using AGPTUG.Business.Validations.Auth;
 global using AGPTUG.Business.Validations.GestionAcademica.CiclosAcademicos;
 global using AGPTUG.Business.Validations.GestionAcademica.Estudiantes;
 global using AGPTUG.Business.Validations.GestionInvestigacion;
-global using AGPTUG.Business.Validations.GestionAcademica.Pilotos;
 global using AGPTUG.Business.Validations.GestionAcademica.Propuestas;
 global using AGPTUG.Business.Validations.GestionInvestigacion.TiposTrabajosTitulacion;
 global using AGPTUG.Business.Validations.GestionUsuarios;

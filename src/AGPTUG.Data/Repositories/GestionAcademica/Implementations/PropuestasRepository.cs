@@ -40,7 +40,7 @@ public class PropuestasRepository : IPropuestasRepository
             if (query.PilotoId.HasValue)
             {
                 propuestas = propuestas.Where(p =>
-                    p.PilotoAntecedenteId == query.PilotoId.Value);
+                    p.PropuestaPilotoAntecedenteId == query.PilotoId.Value);
             }
 
             if (query.Vigente.HasValue)
@@ -71,9 +71,9 @@ public class PropuestasRepository : IPropuestasRepository
                         v.EsActual &&
                         v.Titulo.Contains(termino)) ||
                     p.Participaciones.Any(participacion =>
-                        participacion.Estudiante.Cedula.Contains(termino) ||
-                        participacion.Estudiante.Nombres.Contains(termino) ||
-                        participacion.Estudiante.Apellidos.Contains(termino)));
+                        participacion.Estudiante.Persona.Cedula.Contains(termino) ||
+                        participacion.Estudiante.Persona.Nombres.Contains(termino) ||
+                        participacion.Estudiante.Persona.Apellidos.Contains(termino)));
             }
 
             return await propuestas
@@ -85,7 +85,7 @@ public class PropuestasRepository : IPropuestasRepository
                     CicloAcademicoId = p.CicloAcademicoId,
                     CicloAcademico = p.CicloAcademico.Nombre,
 
-                    TieneAntecedentePiloto = p.PilotoAntecedenteId.HasValue,
+                    TieneAntecedentePiloto = p.PropuestaPilotoAntecedenteId.HasValue,
 
                     Vigente = p.CicloAcademico.EstadoCicloId
                         == estadoCicloVigenteId,
@@ -102,10 +102,10 @@ public class PropuestasRepository : IPropuestasRepository
                             new PropuestaParticipanteResponseDto
                             {
                                 EstudianteId = participacion.EstudianteId,
-                                Cedula = participacion.Estudiante.Cedula,
-                                Nombres = participacion.Estudiante.Nombres,
-                                Apellidos = participacion.Estudiante.Apellidos,
-                                Correo = participacion.Estudiante.Correo
+                                Cedula = participacion.Estudiante.Persona.Cedula,
+                                Nombres = participacion.Estudiante.Persona.Nombres,
+                                Apellidos = participacion.Estudiante.Persona.Apellidos,
+                                Correo = participacion.Estudiante.Persona.CorreoEstudiantil ?? string.Empty
                             })
                         .ToList()
                 })
@@ -127,9 +127,10 @@ public class PropuestasRepository : IPropuestasRepository
                     Id = p.Id,
                     FechaRegistro = p.FechaRegistro,
                     Activa = p.Activo,
+                    EsPiloto = p.EsPiloto,
                     CicloAcademicoId = p.CicloAcademicoId,
                     CicloAcademico = p.CicloAcademico.Nombre,
-                    PilotoId = p.PilotoAntecedenteId,
+                    PilotoId = p.PropuestaPilotoAntecedenteId,
 
                     Participantes = p.Participaciones
                         .Where(participacion =>
@@ -138,10 +139,10 @@ public class PropuestasRepository : IPropuestasRepository
                             new PropuestaParticipanteResponseDto
                             {
                                 EstudianteId = participacion.EstudianteId,
-                                Cedula = participacion.Estudiante.Cedula,
-                                Nombres = participacion.Estudiante.Nombres,
-                                Apellidos = participacion.Estudiante.Apellidos,
-                                Correo = participacion.Estudiante.Correo
+                                Cedula = participacion.Estudiante.Persona.Cedula,
+                                Nombres = participacion.Estudiante.Persona.Nombres,
+                                Apellidos = participacion.Estudiante.Persona.Apellidos,
+                                Correo = participacion.Estudiante.Persona.CorreoEstudiantil ?? string.Empty
                             })
                         .ToList(),
 
@@ -154,6 +155,10 @@ public class PropuestasRepository : IPropuestasRepository
                             VersionAnteriorId = v.VersionAnteriorId,
                             SublineaInvestigacionId = v.SublineaInvestigacionId,
                             SublineaInvestigacion = v.SublineaInvestigacion.Nombre,
+                            TieneDocenteAuspiciante = v.TieneDocenteAuspiciante,
+                            DocenteAuspicia = v.DocenteAuspicia,
+                            EsProyectoFci = v.EsProyectoFci,
+                            NombreFci = v.NombreFci,
                             Titulo = v.Titulo,
                             ObjetivoGeneral = v.ObjetivoGeneral,
                             ObjetivosEspecificos = v.ObjetivosEspecificos,
@@ -173,6 +178,10 @@ public class PropuestasRepository : IPropuestasRepository
                             VersionAnteriorId = v.VersionAnteriorId,
                             SublineaInvestigacionId = v.SublineaInvestigacionId,
                             SublineaInvestigacion = v.SublineaInvestigacion.Nombre,
+                            TieneDocenteAuspiciante = v.TieneDocenteAuspiciante,
+                            DocenteAuspicia = v.DocenteAuspicia,
+                            EsProyectoFci = v.EsProyectoFci,
+                            NombreFci = v.NombreFci,
                             Titulo = v.Titulo,
                             ObjetivoGeneral = v.ObjetivoGeneral,
                             ObjetivosEspecificos = v.ObjetivosEspecificos,
@@ -209,17 +218,6 @@ public class PropuestasRepository : IPropuestasRepository
             _context.Propuestas.Add(propuesta);
 
             await _persistenceService.SaveChangesAsync();
-
-            if (request.EsPiloto)
-            {
-                await CreatePilotoAsync(
-                    propuesta,
-                    version,
-                    cicloAcademicoId,
-                    fechaActual);
-
-                await _persistenceService.SaveChangesAsync();
-            }
 
             await transaction.CommitAsync();
 
@@ -278,7 +276,9 @@ public class PropuestasRepository : IPropuestasRepository
         {
             CicloAcademicoId = cicloAcademicoId,
 
-            PilotoAntecedenteId = request.EsPiloto
+            EsPiloto = request.EsPiloto,
+
+            PropuestaPilotoAntecedenteId = request.EsPiloto
                 ? null
                 : request.PilotoId,
 
@@ -298,23 +298,6 @@ public class PropuestasRepository : IPropuestasRepository
         };
     }
 
-    private async Task CreatePilotoAsync(
-        Propuesta propuesta,
-        VersionPropuesta version,
-        int cicloAcademicoId,
-        DateTime fechaActual)
-    {
-        var piloto = new Piloto
-        {
-            VersionPropuestaId = version.Id,
-            CicloInicioId = cicloAcademicoId,
-            Activo = true,
-            FechaCreacion = fechaActual
-        };
-
-        _context.Pilotos.Add(piloto);
-    }
-
     private async Task<PropuestaResponseDto?> GetResponseAsync(
     int propuestaId)
     {
@@ -329,7 +312,7 @@ public class PropuestasRepository : IPropuestasRepository
                     FechaRegistro = p.FechaRegistro,
                     Activa = p.Activo,
                     CicloAcademicoId = p.CicloAcademicoId,
-                    PilotoId = p.PilotoAntecedenteId,
+                    PilotoId = p.PropuestaPilotoAntecedenteId,
 
                     NumeroVersionActual = p.Versiones
                         .Where(v => v.EsActual)
@@ -343,10 +326,10 @@ public class PropuestasRepository : IPropuestasRepository
                             new PropuestaParticipanteResponseDto
                             {
                                 EstudianteId = participacion.EstudianteId,
-                                Cedula = participacion.Estudiante.Cedula,
-                                Nombres = participacion.Estudiante.Nombres,
-                                Apellidos = participacion.Estudiante.Apellidos,
-                                Correo = participacion.Estudiante.Correo
+                                Cedula = participacion.Estudiante.Persona.Cedula,
+                                Nombres = participacion.Estudiante.Persona.Nombres,
+                                Apellidos = participacion.Estudiante.Persona.Apellidos,
+                                Correo = participacion.Estudiante.Persona.CorreoEstudiantil ?? string.Empty
                             })
                         .ToList()
                 })
@@ -358,20 +341,67 @@ public class PropuestasRepository : IPropuestasRepository
         int id,
         PropuestaUpdateRequestDto request)
     {
-        var propuesta = await _persistenceService.ExecuteAsync(async () =>
+        await using var transaction = await _context.Database.BeginTransactionAsync();
+        try
         {
-            return await _context.Propuestas
+            var propuesta = await _context.Propuestas
+                .Include(p => p.Participaciones)
+                .Include(p => p.Versiones.Where(v => v.EsActual))
                 .FirstOrDefaultAsync(p => p.Id == id);
-        });
 
-        if (propuesta is null)
-            return false;
+            if (propuesta is null)
+                return false;
 
-        propuesta.Activo = true;
+            var versionActual = propuesta.Versiones.SingleOrDefault();
+            if (versionActual is null)
+                return false;
 
-        await _persistenceService.SaveChangesAsync();
+            var estudiantesNuevos = request.EstudiantesIds.ToHashSet();
+            _context.ParticipacionesPropuestas.RemoveRange(propuesta.Participaciones
+                .Where(p => !estudiantesNuevos.Contains(p.EstudianteId)));
+            foreach (var estudianteId in estudiantesNuevos)
+            {
+                if (propuesta.Participaciones.All(p => p.EstudianteId != estudianteId))
+                    _context.ParticipacionesPropuestas.Add(new ParticipacionPropuesta
+                    {
+                        PropuestaId = id,
+                        CicloAcademicoId = propuesta.CicloAcademicoId,
+                        EstudianteId = estudianteId
+                    });
+            }
 
-        return true;
+            // El índice filtrado permite una sola versión actual: se libera antes de insertar.
+            versionActual.EsActual = false;
+            await _persistenceService.SaveChangesAsync();
+
+            var version = new VersionPropuesta
+            {
+                PropuestaId = id,
+                VersionAnteriorId = versionActual.Id,
+                NumeroVersion = versionActual.NumeroVersion + 1,
+                SublineaInvestigacionId = request.SublineaInvestigacionId,
+                TieneDocenteAuspiciante = request.TieneDocenteAuspiciante,
+                DocenteAuspicia = request.TieneDocenteAuspiciante ? request.DocenteAuspicia.Trim() : string.Empty,
+                EsProyectoFci = request.EsProyectoFci,
+                NombreFci = request.EsProyectoFci ? request.NombreFci?.Trim() : null,
+                Titulo = request.Titulo.Trim(),
+                ObjetivoGeneral = request.ObjetivoGeneral.Trim(),
+                ObjetivosEspecificos = request.ObjetivosEspecificos.Trim(),
+                Alcance = request.Alcance.Trim(),
+                Documento = request.Documento,
+                FechaCreacion = DateTime.UtcNow,
+                EsActual = true
+            };
+            _context.VersionesPropuestas.Add(version);
+            await _persistenceService.SaveChangesAsync();
+            await transaction.CommitAsync();
+            return true;
+        }
+        catch
+        {
+            await transaction.RollbackAsync();
+            throw;
+        }
     }
 
     public async Task<bool> DeleteAsync(int id)
@@ -400,4 +430,13 @@ public class PropuestasRepository : IPropuestasRepository
                 .AnyAsync(p => p.Id == id);
         });
     }
+
+    public Task<bool> HasDerivedProposalsAsync(int id) =>
+        _context.Propuestas.IgnoreQueryFilters()
+            .AnyAsync(p => p.PropuestaPilotoAntecedenteId == id);
+
+    public Task<bool> HasOtherStudentParticipationAsync(int estudianteId, int cicloAcademicoId, int propuestaId) =>
+        _context.ParticipacionesPropuestas.AsNoTracking()
+            .AnyAsync(p => p.EstudianteId == estudianteId &&
+                p.CicloAcademicoId == cicloAcademicoId && p.PropuestaId != propuestaId);
 }

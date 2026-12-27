@@ -34,7 +34,7 @@ internal static class RepositoryScenario
         await context.SaveChangesAsync();
         var response = await context.Repository<UsuariosRepository>().CreateAsync(new()
         {
-            Cedula = Cedula(), Nombres = "Ana", Apellidos = "Pérez", Correo = Nombre() + "@example.test",
+            Cedula = Cedula(), Nombres = "Ana", Apellidos = "Pérez", CorreoPersonal = Nombre() + "@example.test",
             Telefono = "0912345678", CarreraId = carrera.Id, RolesIds = [1], Password = "Clave123"
         });
         return await context.Usuarios.Include(x => x.Persona).SingleAsync(x => x.Id == response!.Id);
@@ -43,7 +43,17 @@ internal static class RepositoryScenario
     public static async Task<(int Ciclo, int Estudiante, int Propuesta, int Version)> PropuestaAsync(this AGPTUGDbContext context, bool piloto = false)
     {
         var ciclo = new CicloAcademico { Nombre = Nombre(), FechaInicio = new(2026, 1, 1), FechaFin = new(2026, 12, 31), EstadoCicloId = 2 };
-        var estudiante = new Estudiante { Cedula = Cedula(), Nombres = "Ana", Apellidos = "Pérez", Correo = Nombre() + "@example.test", Telefono = "0912345678", Carrera = new() { Nombre = Nombre() } };
+        var cedula = Cedula();
+        var correo = Nombre() + "@example.test";
+        var estudiante = new Estudiante
+        {
+            Persona = new Persona
+            {
+                Cedula = cedula, Nombres = "Ana", Apellidos = "Pérez",
+                CorreoPersonal = correo, CorreoEstudiantil = correo, Telefono = "0912345678",
+                Carrera = new() { Nombre = Nombre() }
+            }
+        };
         context.AddRange(ciclo, estudiante);
         await context.SaveChangesAsync();
         var response = await context.Repository<PropuestasRepository>().CreateAsync(ciclo.Id, new()

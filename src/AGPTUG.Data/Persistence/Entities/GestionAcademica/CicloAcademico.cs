@@ -20,6 +20,4 @@ public class CicloAcademico
     public ICollection<ParticipacionPropuesta> Participaciones { get; set; }
         = new List<ParticipacionPropuesta>();
 
-    public ICollection<Piloto> Pilotos { get; set; }
-        = new List<Piloto>();
 }

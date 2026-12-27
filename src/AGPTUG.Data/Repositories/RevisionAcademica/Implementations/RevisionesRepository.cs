@@ -127,9 +127,9 @@ public class RevisionesRepository : IRevisionesRepository
                         .Select(p => new RevisionEstudianteResponseDto
                         {
                             Id = p.EstudianteId,
-                            Nombres = p.Estudiante.Nombres,
-                            Apellidos = p.Estudiante.Apellidos,
-                            Cedula = p.Estudiante.Cedula
+                            Nombres = p.Estudiante.Persona.Nombres,
+                            Apellidos = p.Estudiante.Persona.Apellidos,
+                            Cedula = p.Estudiante.Persona.Cedula
                         })
                         .ToList()
                 })
@@ -173,7 +173,7 @@ public class RevisionesRepository : IRevisionesRepository
                     Activa = p.Activo,
                     CicloAcademicoId = p.CicloAcademicoId,
                     CicloAcademico = p.CicloAcademico.Nombre,
-                    PilotoId = p.PilotoAntecedenteId,
+                    PilotoId = p.PropuestaPilotoAntecedenteId,
 
                     Participantes = p.Participaciones
                         .Where(participacion =>
@@ -182,10 +182,10 @@ public class RevisionesRepository : IRevisionesRepository
                             new RevisionParticipanteResponseDto
                             {
                                 EstudianteId = participacion.EstudianteId,
-                                Cedula = participacion.Estudiante.Cedula,
-                                Nombres = participacion.Estudiante.Nombres,
-                                Apellidos = participacion.Estudiante.Apellidos,
-                                Correo = participacion.Estudiante.Correo
+                                Cedula = participacion.Estudiante.Persona.Cedula,
+                                Nombres = participacion.Estudiante.Persona.Nombres,
+                                Apellidos = participacion.Estudiante.Persona.Apellidos,
+                                Correo = participacion.Estudiante.Persona.CorreoEstudiantil ?? string.Empty
                             })
                         .ToList()
                 })

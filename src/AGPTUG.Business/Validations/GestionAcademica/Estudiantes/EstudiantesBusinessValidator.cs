@@ -14,8 +14,7 @@ public class EstudiantesBusinessValidator : IEstudiantesBusinessValidator
 
     public void ValidateCreate(EstudianteCreateRequestDto request)
     {
-        // Validar los datos de creación.
-        // Validar formato de cédula y correo.
+        ValidateEmails(request.CorreoPersonal, request.CorreoEstudiantil);
     }
 
     public void ValidateCreateResult(EstudianteResponseDto? estudiante)
@@ -25,7 +24,14 @@ public class EstudiantesBusinessValidator : IEstudiantesBusinessValidator
 
     public void ValidateUpdate(EstudianteUpdateRequestDto request)
     {
-        // Validar los datos de actualización.
+        ValidateEmails(request.CorreoPersonal, request.CorreoEstudiantil);
+    }
+
+    private static void ValidateEmails(string? personal, string? estudiantil)
+    {
+        if (string.IsNullOrWhiteSpace(personal) || string.IsNullOrWhiteSpace(estudiantil))
+            throw new BusinessException(ErrorCode.Validation,
+                "El correo personal y el correo estudiantil son obligatorios.");
     }
 
     public void ValidateUpdateResult(EstudianteResponseDto? estudiante)

@@ -48,6 +48,11 @@ const initializeState = (context) => {
         return null;
       }
     },
+    correoEstudiantil: {
+      input: context.dom.correoEstudiantilInput,
+      validate: (value) => value && !context.dom.correoEstudiantilInput.checkValidity()
+        ? "El correo estudiantil no es válido." : null
+    },
     telefono: {
       input: context.dom.telefonoInput,
       validate: (value) => {
@@ -76,7 +81,7 @@ const initializeState = (context) => {
 // ======================================================
 
 const validateDom = (dom) => {
-  return Boolean(dom && dom.rolesSelect && dom.cedulaInput && dom.nombresInput && dom.apellidosInput && dom.correoInput && dom.telefonoInput && dom.carreraSelect && dom.usuarioIdInput && dom.saveButton && dom.form);
+  return Boolean(dom && dom.rolesSelect && dom.cedulaInput && dom.nombresInput && dom.apellidosInput && dom.correoInput && dom.correoEstudiantilInput && dom.telefonoInput && dom.carreraSelect && dom.usuarioIdInput && dom.saveButton && dom.form);
 };
 // ======================================================
 // HELPERS INTERNOS
@@ -122,7 +127,8 @@ const getData = (context) => {
     cedula: context.dom.cedulaInput.value.trim(),
     nombres: context.dom.nombresInput.value.trim(),
     apellidos: context.dom.apellidosInput.value.trim(),
-    correo: context.dom.correoInput.value.trim(),
+    correoPersonal: context.dom.correoInput.value.trim(),
+    correoEstudiantil: context.dom.correoEstudiantilInput.value.trim() || null,
     telefono: context.dom.telefonoInput.value.trim(),
     carreraId: Number(context.dom.carreraSelect.value),
     rolesIds: getSelectedRoleIds(context)
@@ -166,8 +172,9 @@ const setData = (context, usuario) => {
     context.dom.cedulaInput.value = usuario.cedula ?? "";
   }
   if (context.dom.correoInput) {
-    context.dom.correoInput.value = usuario.correo ?? "";
+    context.dom.correoInput.value = usuario.correoPersonal ?? usuario.correo ?? "";
   }
+  context.dom.correoEstudiantilInput.value = usuario.correoEstudiantil ?? "";
   if (context.dom.telefonoInput) {
     context.dom.telefonoInput.value = usuario.telefono ?? "";
   }
@@ -197,7 +204,8 @@ const showServerErrors = (context, error) => {
     cedula: context.dom.cedulaInput,
     nombres: context.dom.nombresInput,
     apellidos: context.dom.apellidosInput,
-    correo: context.dom.correoInput,
+    correoPersonal: context.dom.correoInput,
+    correoEstudiantil: context.dom.correoEstudiantilInput,
     telefono: context.dom.telefonoInput,
     carreraId: context.dom.carreraSelect,
     password: context.dom.contrasenaInput,

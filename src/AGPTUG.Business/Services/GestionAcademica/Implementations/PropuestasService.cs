@@ -62,8 +62,13 @@ public class PropuestasService : IPropuestasService
         }
 
         if (request.PilotoId.HasValue)
+        {
             _validator.ValidatePilotoExists(
                 await _pilotoRepository.ExistsAsync(request.PilotoId.Value));
+            _validator.ValidatePilotoDisponible(
+                await _pilotoRepository.ExistsDisponibleAsync(
+                    request.PilotoId.Value, cicloVigente!.Id));
+        }
 
         var propuesta = await _propuestaRepository.CreateAsync(
             cicloVigente!.Id,
@@ -82,6 +87,18 @@ public class PropuestasService : IPropuestasService
 
         _validator.ValidateExists(propuesta);
         _validator.ValidateUpdate(request);
+        _validator.ValidatePilotIdentityUnchanged(propuesta!, request);
+        if (propuesta!.VersionActual is null || propuesta.VersionActual.NumeroVersion >= 2)
+            throw new BusinessException(ErrorCode.Conflict, "La propuesta ya alcanzó el máximo de dos versiones.");
+        _validator.ValidateSublineaExists(
+            await _lineaRepository.ExistsSublineaAsync(request.SublineaInvestigacionId));
+        foreach (var estudianteId in request.EstudiantesIds)
+        {
+            _validator.ValidateEstudianteExists(await _estudianteRepository.ExistsAsync(estudianteId));
+            _validator.ValidateEstudianteDisponible(
+                await _propuestaRepository.HasOtherStudentParticipationAsync(
+                    estudianteId, propuesta!.CicloAcademicoId, id));
+        }
 
         var updated = await _propuestaRepository.UpdateAsync(id, request);
 
@@ -96,6 +113,9 @@ public class PropuestasService : IPropuestasService
         var propuesta = await _propuestaRepository.GetByIdAsync(id);
 
         _validator.ValidateExists(propuesta);
+        if (propuesta!.EsPiloto)
+            _validator.ValidateNoDerivedProposals(
+                await _propuestaRepository.HasDerivedProposalsAsync(id));
 
         var deleted = await _propuestaRepository.DeleteAsync(id);
 

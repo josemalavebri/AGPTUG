@@ -60,7 +60,7 @@ public sealed class ValidationContractTests
         using var client = factory.CrearCliente();
         using var response = await client.PostAsJsonAsync("/api/test-contract/usuario", new
         {
-            cedula = "0912345678", nombres = "María", apellidos = "Pérez", correo = "persona@example.test",
+            cedula = "0912345678", nombres = "María", apellidos = "Pérez", correoPersonal = "persona@example.test",
             telefono = "0912345678", carreraId = 1, password = "Clave123", rolesIds = new[] { 0 }
         });
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);

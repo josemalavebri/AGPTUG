@@ -34,7 +34,7 @@ const filterUsers = (context, users = []) => {
     const nombres = normalizeSearchText(user.nombres);
     const apellidos = normalizeSearchText(user.apellidos);
     const cedula = normalizeSearchText(user.cedula);
-    const correo = normalizeSearchText(user.correo);
+    const correo = normalizeSearchText(`${user.correoPersonal ?? ""} ${user.correoEstudiantil ?? ""}`);
     const roles = user.roles
       ?.filter((role) => role.activo)
       .map((role) => normalizeSearchText(role.nombre))

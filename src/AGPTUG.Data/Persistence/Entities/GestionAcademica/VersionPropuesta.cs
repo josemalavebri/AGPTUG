@@ -43,7 +43,6 @@ public class VersionPropuesta
     public SublineaInvestigacion SublineaInvestigacion { get; set; }
         = null!;
 
-    public Piloto? Piloto { get; set; }
 
     public ICollection<Revision> Revisiones { get; set; }
         = new List<Revision>();

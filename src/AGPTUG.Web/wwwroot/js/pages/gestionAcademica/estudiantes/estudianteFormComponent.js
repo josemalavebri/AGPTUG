@@ -41,7 +41,8 @@ const getFormData = (context) => {
     nombres: context.dom.fields.nombres.value.trim(),
     apellidos: context.dom.fields.apellidos.value.trim(),
     carreraId: Number(context.dom.fields.carrera.value),
-    correo: context.dom.fields.correo.value.trim(),
+    correoPersonal: context.dom.fields.correoPersonal.value.trim(),
+    correoEstudiantil: context.dom.fields.correoEstudiantil.value.trim(),
     telefono: context.dom.fields.telefono.value.trim()
   };
 };
@@ -53,7 +54,7 @@ const getId = (context) => {
 const validate = (context) => {
   context.dom.form.classList.add("was-validated");
   const isValid = context.dom.form.checkValidity();
-  [context.dom.fields.cedula, context.dom.fields.correo, context.dom.fields.telefono].forEach((field) => {
+  [context.dom.fields.cedula, context.dom.fields.correoPersonal, context.dom.fields.correoEstudiantil, context.dom.fields.telefono].forEach((field) => {
     field.setCustomValidity("");
   });
   return isValid;
@@ -69,7 +70,8 @@ const showServerErrors = (context, error) => {
     cedula: context.dom.fields.cedula,
     nombres: context.dom.fields.nombres,
     apellidos: context.dom.fields.apellidos,
-    correo: context.dom.fields.correo,
+    correoPersonal: context.dom.fields.correoPersonal,
+    correoEstudiantil: context.dom.fields.correoEstudiantil,
     telefono: context.dom.fields.telefono,
     carreraId: context.dom.fields.carrera
   });
@@ -102,7 +104,8 @@ const openEdit = (context, estudiante) => {
   context.dom.fields.nombres.value = estudiante.nombres;
   context.dom.fields.apellidos.value = estudiante.apellidos;
   context.dom.fields.carrera.value = estudiante.carreraId;
-  context.dom.fields.correo.value = estudiante.correo;
+  context.dom.fields.correoPersonal.value = estudiante.correoPersonal ?? estudiante.correo ?? "";
+  context.dom.fields.correoEstudiantil.value = estudiante.correoEstudiantil ?? estudiante.correo ?? "";
   context.dom.fields.telefono.value = estudiante.telefono ?? "";
   context.state.modal.show();
   return true;

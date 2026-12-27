@@ -38,7 +38,8 @@ const render = (context, estudiantes = []) => {
     element.dataset.id = estudiante.id;
     element.querySelector("[data-field=\"nombre\"]").textContent = `${estudiante.nombres} ${estudiante.apellidos}`;
     element.querySelector("[data-field=\"cedula\"]").textContent = estudiante.cedula ?? "";
-    element.querySelector("[data-field=\"correo\"]").textContent = estudiante.correo ?? "";
+    element.querySelector("[data-field=\"correo\"]").textContent =
+      `Personal: ${estudiante.correoPersonal ?? ""} · Estudiantil: ${estudiante.correoEstudiantil ?? ""}`;
     element.querySelector("[data-field=\"telefono\"]").textContent = estudiante.telefono ?? "";
     fragment.appendChild(row);
   });

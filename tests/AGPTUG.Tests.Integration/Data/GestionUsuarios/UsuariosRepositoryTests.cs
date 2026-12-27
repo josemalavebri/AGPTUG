@@ -18,7 +18,7 @@ public sealed class UsuariosRepositoryTests(SqlServerFixture database)
         Assert.True(await repo.ExistsAsync(user.Id));
         Assert.Contains(await repo.GetAllAsync(), x => x.Id == user.Id);
         Assert.Single((await repo.GetByIdAsync(user.Id))!.Roles);
-        Assert.NotNull(await repo.UpdateAsync(user.Id, new() { Nombres = "María", Apellidos = "Pérez", Correo = user.Persona.CorreoPersonal, Telefono = user.Persona.Telefono, CarreraId = user.Persona.CarreraId, RolesIds = [1, 2], Activo = true }));
+        Assert.NotNull(await repo.UpdateAsync(user.Id, new() { Nombres = "María", Apellidos = "Pérez", CorreoPersonal = user.Persona.CorreoPersonal, Telefono = user.Persona.Telefono, CarreraId = user.Persona.CarreraId, RolesIds = [1, 2], Activo = true }));
         Assert.Equal(2, (await repo.GetByIdAsync(user.Id))!.Roles.Count);
         Assert.True(await repo.DeleteAsync(user.Id));
         Assert.Null(await repo.GetByIdAsync(user.Id));
@@ -70,7 +70,7 @@ public sealed class UsuariosRepositoryTests(SqlServerFixture database)
         var repo = db.Repository<PerfilUsuarioRepository>();
         Assert.NotNull(await repo.GetByUsuarioIdAsync(user.Id));
         Assert.NotNull(await repo.GetDetailByUsuarioIdAsync(user.Id));
-        Assert.True(await repo.UpdateAsync(user.Id, new() { Cedula = user.Persona.Cedula, Nombres = "María", Apellidos = "Pérez", Correo = user.Persona.CorreoPersonal, Telefono = "0912345678", TituloTercerNivel = "Ingeniería actualizada", TipoTrabajoTitulacionId = tipo, AreasConocimientoIds = [area] }));
+        Assert.True(await repo.UpdateAsync(user.Id, new() { Cedula = user.Persona.Cedula, Nombres = "María", Apellidos = "Pérez", CorreoPersonal = user.Persona.CorreoPersonal, Telefono = "0912345678", TituloTercerNivel = "Ingeniería actualizada", TipoTrabajoTitulacionId = tipo, AreasConocimientoIds = [area] }));
         Assert.Equal("María", (await repo.GetDetailByUsuarioIdAsync(user.Id))!.Nombres);
         Assert.True(await repo.UpdatePasswordAsync(user.Id, new() { ContrasenaActual = "Clave123", NuevaContrasena = "NuevaClave123", ConfirmarContrasena = "NuevaClave123" }));
         Assert.True(await db.Repository<AuthRepository>().VerifyCredentialsAsync(user.Persona.Cedula, "NuevaClave123"));

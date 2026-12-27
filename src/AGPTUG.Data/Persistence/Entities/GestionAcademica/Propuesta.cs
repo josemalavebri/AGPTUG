@@ -6,7 +6,9 @@ public class Propuesta
 
     public int CicloAcademicoId { get; set; }
 
-    public int? PilotoAntecedenteId { get; set; }
+    public bool EsPiloto { get; set; }
+
+    public int? PropuestaPilotoAntecedenteId { get; set; }
 
     public DateTime FechaRegistro { get; set; }
 
@@ -14,7 +16,10 @@ public class Propuesta
 
     public CicloAcademico CicloAcademico { get; set; } = null!;
 
-    public Piloto? Piloto { get; set; }
+    public Propuesta? PilotoAntecedente { get; set; }
+
+    public ICollection<Propuesta> PropuestasDerivadas { get; set; }
+        = new List<Propuesta>();
 
     public ICollection<Asignacion> Asignaciones { get; set; }
         = new List<Asignacion>();
