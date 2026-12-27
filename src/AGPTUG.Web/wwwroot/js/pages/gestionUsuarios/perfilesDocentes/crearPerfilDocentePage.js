@@ -85,9 +85,13 @@ const initComponents = (context) => {
 
 const initializePage = async (context) => {
   initEvents(context);
-  return await perfilDocenteForm.loadCatalogs(context.components.perfilDocenteForm, {
+  const result = await perfilDocenteForm.loadCatalogs(context.components.perfilDocenteForm, {
     personas: true
   });
+  const personaId = Number(new URLSearchParams(context.dependencies.browser.location?.search ?? "").get("personaId"));
+  if (Number.isInteger(personaId) && personaId > 0)
+    context.dom.components.perfilDocenteForm.personaSelect.value = String(personaId);
+  return result;
 };
 // ======================================================
 // INICIALIZACIÓN DEL MÓDULO

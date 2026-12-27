@@ -1,5 +1,9 @@
 using AGPTUG.Data.Repositories.Auth.Implementations;
 using AGPTUG.Data.Repositories.GestionUsuarios.Implementations;
+using AGPTUG.Data.Repositories.GestionAcademica.Implementations;
+using AGPTUG.Business.Services.GestionUsuarios.Implementations;
+using AGPTUG.Business.Validations.GestionUsuarios;
+using AGPTUG.Business.Common.Exceptions;
 using AGPTUG.Tests.Integration.Data.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 
@@ -8,6 +12,42 @@ namespace AGPTUG.Tests.Integration.Data.GestionUsuarios;
 [Collection("SqlServer"), Trait("Category", "Persistence")]
 public sealed class UsuariosRepositoryTests(SqlServerFixture database)
 {
+    [Fact]
+    public async Task UsuarioSinPerfilDocente_ConsultaYActualizaDatosPersonales()
+    {
+        await using var db = database.CrearContexto();
+        var usuario = await db.UsuarioAsync();
+        var servicio = new PerfilUsuarioService(db.Repository<PerfilUsuarioRepository>());
+
+        var perfil = await servicio.GetByUsuarioIdAsync(usuario.Id);
+        Assert.NotNull(perfil);
+        Assert.False(perfil.TienePerfilDocente);
+        Assert.Equal(usuario.Persona.CorreoPersonal, perfil.CorreoPersonal);
+        Assert.True(await servicio.UpdateAsync(usuario.Id, new()
+        {
+            Cedula = usuario.Persona.Cedula, Nombres = "Nombre nuevo", Apellidos = "Pérez",
+            CorreoPersonal = usuario.Persona.CorreoPersonal, Telefono = usuario.Persona.Telefono
+        }));
+        Assert.Equal("Nombre nuevo", (await servicio.GetByUsuarioIdAsync(usuario.Id))!.Nombres);
+
+        var error = await Assert.ThrowsAsync<BusinessException>(() => servicio.UpdatePasswordAsync(usuario.Id, new()
+        {
+            ContrasenaActual = "Incorrecta123", NuevaContrasena = "NuevaClave123",
+            ConfirmarContrasena = "NuevaClave123"
+        }));
+        Assert.Equal(AGPTUG.Shared.Enums.ErrorCode.Validation, error.Code);
+    }
+
+    [Fact]
+    public async Task Usuario_IdInexistente_EmiteNotFound()
+    {
+        await using var db = database.CrearContexto();
+        var servicio = new UsuariosService(db.Repository<UsuariosRepository>(),
+            new UsuariosBusinessValidator(), db.Repository<AGPTUG.Data.Repositories.GestionAcademica.Implementations.EstudiantesRepository>());
+
+        var error = await Assert.ThrowsAsync<BusinessException>(() => servicio.DeleteAsync(int.MaxValue));
+        Assert.Equal(AGPTUG.Shared.Enums.ErrorCode.NotFound, error.Code);
+    }
     [Fact]
     public async Task Usuarios_CreaHashYRolesActualizaYDesactivaPersona()
     {
@@ -45,6 +85,16 @@ public sealed class UsuariosRepositoryTests(SqlServerFixture database)
         var repo = db.Repository<PerfilDocenteRepository>();
         var tipo = await db.TiposTrabajosTitulacion.Select(x => x.Id).FirstAsync();
         var areas = await db.AreasConocimiento.Take(2).Select(x => x.Id).ToListAsync();
+        var cedulaEstudiante = RepositoryScenario.Cedula();
+        var correoEstudiante = RepositoryScenario.Nombre() + "@example.test";
+        var estudiante = await db.Repository<EstudiantesRepository>().CreateAsync(new()
+        {
+            Cedula = cedulaEstudiante, Nombres = "Ana", Apellidos = "Pérez",
+            CorreoPersonal = correoEstudiante, CorreoEstudiantil = correoEstudiante,
+            Telefono = "0912345678", CarreraId = user.Persona.CarreraId
+        });
+        Assert.NotNull(estudiante);
+        Assert.DoesNotContain(await repo.GetPersonasDisponiblesAsync(), x => x.Cedula == cedulaEstudiante);
         Assert.Contains(await repo.GetPersonasDisponiblesAsync(), x => x.Id == user.PersonaId);
         var perfil = await repo.CreateAsync(new() { PersonaId = user.PersonaId, TituloTercerNivel = "Ingeniería", TituloCuartoNivel = null, TipoTrabajoTitulacionId = tipo, AreasConocimientoIds = [areas[0]] });
         Assert.NotNull(perfil);
@@ -57,6 +107,17 @@ public sealed class UsuariosRepositoryTests(SqlServerFixture database)
         Assert.Equal(areas[1], (await db.PerfilesDocentesAreasConocimiento.SingleAsync(x => x.PerfilDocenteId == perfil.Id)).AreaConocimientoId);
         Assert.True(await repo.DeleteAsync(perfil.Id));
         Assert.Null(await repo.GetByIdAsync(perfil.Id));
+        Assert.False((await db.Repository<PerfilUsuarioRepository>()
+            .GetByUsuarioIdAsync(user.Id))!.TienePerfilDocente);
+        Assert.Contains(await repo.GetPersonasDisponiblesAsync(), x => x.Id == user.PersonaId);
+        var reactivado = await repo.CreateAsync(new()
+        {
+            PersonaId = user.PersonaId, TituloTercerNivel = "Ingeniería nueva",
+            TipoTrabajoTitulacionId = tipo, AreasConocimientoIds = [areas[0]]
+        });
+        Assert.Equal(perfil.Id, reactivado!.Id);
+        Assert.True((await db.Repository<PerfilUsuarioRepository>()
+            .GetByUsuarioIdAsync(user.Id))!.TienePerfilDocente);
     }
 
     [Fact]

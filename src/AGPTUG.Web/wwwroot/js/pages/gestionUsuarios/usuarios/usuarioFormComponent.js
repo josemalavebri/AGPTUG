@@ -133,6 +133,10 @@ const getData = (context) => {
     carreraId: Number(context.dom.carreraSelect.value),
     rolesIds: getSelectedRoleIds(context)
   };
+  if (!context.state.requirePassword) {
+    request.activo = context.state.activo;
+    delete request.cedula;
+  }
   if (context.state.requirePassword) {
     request.password = context.dom.contrasenaInput.value;
   }
@@ -170,7 +174,9 @@ const setData = (context, usuario) => {
   }
   if (context.dom.cedulaInput) {
     context.dom.cedulaInput.value = usuario.cedula ?? "";
+    context.dom.cedulaInput.readOnly = true;
   }
+  context.state.activo = usuario.activo;
   if (context.dom.correoInput) {
     context.dom.correoInput.value = usuario.correoPersonal ?? usuario.correo ?? "";
   }

@@ -25,6 +25,9 @@ public class UsuariosRepository : IUsuariosRepository
                 .Select(u => new UsuarioListResponseDto
                 {
                     Id = u.Id,
+                    PersonaId = u.PersonaId,
+                    PerfilDocenteId = u.Persona.PerfilDocente != null
+                        ? u.Persona.PerfilDocente.Id : null,
                     Cedula = u.Persona.Cedula,
                     Nombres = u.Persona.Nombres,
                     Apellidos = u.Persona.Apellidos,
@@ -249,6 +252,13 @@ public class UsuariosRepository : IUsuariosRepository
     {
         return await _persistenceService.ExecuteAsync(
             () => _context.Usuarios.AnyAsync(u => u.Id == id));
+    }
+
+    public async Task<bool> ExistsByCedulaAsync(string cedula)
+    {
+        return await _persistenceService.ExecuteAsync(
+            () => _context.Usuarios.IgnoreQueryFilters()
+                .AnyAsync(u => u.Persona.Cedula == cedula));
     }
 
     public async Task<bool> ExistsActiveReviewerAsync(int id)

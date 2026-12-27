@@ -4,6 +4,7 @@ namespace AGPTUG.Models.GestionUsuarios.PerfilUsuario.Response;
 
 public class PerfilUsuarioEditResponseDto
 {
+    public bool TienePerfilDocente { get; set; }
     // Datos personales
     public string Cedula { get; set; } = string.Empty;
 

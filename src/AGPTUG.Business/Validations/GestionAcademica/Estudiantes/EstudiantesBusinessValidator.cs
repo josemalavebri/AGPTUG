@@ -17,6 +17,13 @@ public class EstudiantesBusinessValidator : IEstudiantesBusinessValidator
         ValidateEmails(request.CorreoPersonal, request.CorreoEstudiantil);
     }
 
+    public void ValidatePersonIsNotUser(bool exists)
+    {
+        if (exists)
+            throw new BusinessException(ErrorCode.Conflict,
+                "Una persona con cuenta de usuario no puede registrarse como estudiante.");
+    }
+
     public void ValidateCreateResult(EstudianteResponseDto? estudiante)
     {
         // Validar el resultado de la creación.

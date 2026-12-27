@@ -13,12 +13,15 @@ public sealed class PerfilUsuarioUpdateRequestValidator : AbstractValidator<Perf
         RuleFor(x => x.CorreoEstudiantil).MaximumLength(150).EmailAddress()
             .When(x => !string.IsNullOrWhiteSpace(x.CorreoEstudiantil));
         RuleFor(x => x.Telefono).RequiredPhone();
-        RuleFor(x => x.TituloTercerNivel).RequiredText("El título de tercer nivel", 200);
+        RuleFor(x => x.TituloTercerNivel).RequiredText("El título de tercer nivel", 200)
+            .When(x => x.TienePerfilDocente);
         RuleFor(x => x.TituloCuartoNivel).OptionalText("El título de cuarto nivel", 200);
-        RuleFor(x => x.TipoTrabajoTitulacionId).PositiveId("El tipo de trabajo de titulación");
+        RuleFor(x => x.TipoTrabajoTitulacionId).PositiveId("El tipo de trabajo de titulación")
+            .When(x => x.TienePerfilDocente);
         RuleForEach(x => x.AreasConocimientoIds).GreaterThan(0)
             .WithMessage("El identificador del área debe ser mayor que cero.");
         RuleFor(x => x.AreasConocimientoIds).NotEmpty()
-            .WithMessage("Debe seleccionar al menos un área de conocimiento.");
+            .WithMessage("Debe seleccionar al menos un área de conocimiento.")
+            .When(x => x.TienePerfilDocente);
     }
 }

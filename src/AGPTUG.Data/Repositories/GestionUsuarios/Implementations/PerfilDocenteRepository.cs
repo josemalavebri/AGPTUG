@@ -82,6 +82,8 @@ public class PerfilDocenteRepository : IPerfilDocenteRepository
                 .AsNoTracking()
                 .Where(p =>
                     p.Activo &&
+                    p.Usuario != null &&
+                    p.Usuario.Activo &&
                     !perfiles.Any(pd =>
                         pd.PersonaId == p.Id &&
                         pd.Activo))
@@ -110,7 +112,9 @@ public class PerfilDocenteRepository : IPerfilDocenteRepository
             var persona = await _context.Personas
                 .FirstOrDefaultAsync(p =>
                     p.Id == request.PersonaId &&
-                    p.Activo);
+                    p.Activo &&
+                    p.Usuario != null &&
+                    p.Usuario.Activo);
 
             if (persona is null)
                 return null;

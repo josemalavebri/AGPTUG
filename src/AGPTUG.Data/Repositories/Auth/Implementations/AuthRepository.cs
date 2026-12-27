@@ -22,6 +22,12 @@ public class AuthRepository : IAuthRepository
     {
         return await _persistenceService.ExecuteAsync(async () =>
         {
+            if (await _context.Estudiantes.IgnoreQueryFilters().AnyAsync(e =>
+                e.Persona.Usuario != null &&
+                (e.Persona.Cedula == identificador ||
+                 e.Persona.CorreoPersonal == identificador)))
+                return false;
+
             // Persona solo interviene en el filtro; sus datos académicos no son necesarios para autenticar.
             var usuario = await _context.Usuarios
                 .AsNoTracking()
@@ -47,7 +53,14 @@ public class AuthRepository : IAuthRepository
         string identificador)
     {
         return await _persistenceService.ExecuteAsync(async () =>
-            await _context.Usuarios
+        {
+            if (await _context.Estudiantes.IgnoreQueryFilters().AnyAsync(e =>
+                e.Persona.Usuario != null &&
+                (e.Persona.Cedula == identificador ||
+                 e.Persona.CorreoPersonal == identificador)))
+                return null;
+
+            return await _context.Usuarios
                 .AsNoTracking()
                 .Where(u =>
                     u.Activo &&
@@ -66,6 +79,7 @@ public class AuthRepository : IAuthRepository
                         .Select(ur => ur.Rol.Nombre)
                         .ToList()
                 })
-                .FirstOrDefaultAsync());
+                .FirstOrDefaultAsync();
+        });
     }
 }

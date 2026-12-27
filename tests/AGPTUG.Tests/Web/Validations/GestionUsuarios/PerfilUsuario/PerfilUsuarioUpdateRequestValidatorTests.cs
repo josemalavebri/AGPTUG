@@ -7,6 +7,7 @@ public sealed class PerfilUsuarioUpdateRequestValidatorTests
 {
     private static PerfilUsuarioUpdateRequestDto CrearSolicitudValida() => new()
     {
+        TienePerfilDocente = true,
         Cedula = "0912345678",
         Nombres = "Texto válido",
         Apellidos = "Texto válido",
@@ -22,6 +23,20 @@ public sealed class PerfilUsuarioUpdateRequestValidatorTests
     public void Validate_SolicitudValida_SinErrores()
     {
         var result = new PerfilUsuarioUpdateRequestValidator().Validate(CrearSolicitudValida());
+        Assert.True(result.IsValid, string.Join("; ", result.Errors));
+    }
+
+    [Fact]
+    public void Validate_SinPerfilDocente_AceptaDatosPersonales()
+    {
+        var request = CrearSolicitudValida();
+        request.TienePerfilDocente = false;
+        request.TituloTercerNivel = string.Empty;
+        request.TipoTrabajoTitulacionId = 0;
+        request.AreasConocimientoIds = [];
+
+        var result = new PerfilUsuarioUpdateRequestValidator().Validate(request);
+
         Assert.True(result.IsValid, string.Join("; ", result.Errors));
     }
 

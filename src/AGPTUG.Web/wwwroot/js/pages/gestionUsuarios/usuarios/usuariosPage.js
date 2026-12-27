@@ -5,6 +5,7 @@
 import usuarioFilter from "./usuariosFilterComponent.js";
 import usuarioList from "./usuariosListComponent.js";
 import usuarioService from "../../../services/gestionUsuarios/usuarioService.js";
+import perfilDocenteService from "../../../services/gestionUsuarios/perfilDocenteService.js";
 import alertUI from "../../../components/ui/feedback/alert.js";
 import debounce from "../../../utils/interaction/debounce.js";
 import emptyStateUI from "../../../components/ui/feedback/emptyState.js";
@@ -23,6 +24,7 @@ const getDependencies = (options) => {
     bootstrap: options.bootstrap ?? browser?.bootstrap,
     handleError: options.handleError,
     usuarioService: options.usuarioService ?? usuarioService,
+    perfilDocenteService: options.perfilDocenteService ?? perfilDocenteService,
     alertUI: options.alertUI ?? alertUI,
     debounce: options.debounce ?? debounce,
     emptyStateUI: options.emptyStateUI ?? emptyStateUI,
@@ -82,6 +84,38 @@ const handleEdit = (context, id) => {
   return true;
 };
 
+const handleProfile = (context, personaId, perfilDocenteId) => {
+  context.dependencies.browser.location.href = perfilDocenteId
+    ? `/PerfilDocente/Editar/${perfilDocenteId}`
+    : `/PerfilDocente/Crear?personaId=${personaId}`;
+  return true;
+};
+
+const handleProfileDelete = async (context, id) => {
+  if (!Number.isInteger(id) || id <= 0 || context.state.pendingDeletes.has(`perfil:${id}`))
+    return false;
+  context.state.pendingDeletes.add(`perfil:${id}`);
+  try {
+    const confirmed = await context.dependencies.alertUI.confirm({
+      title: "Desactivar perfil docente",
+      message: "¿Deseas desactivar este perfil docente? La cuenta del usuario seguirá activa.",
+      confirmText: "Sí, desactivar",
+      cancelText: "Cancelar"
+    });
+    if (!confirmed)
+      return false;
+    await context.dependencies.perfilDocenteService.delete(id);
+    await context.dependencies.alertUI.success(context.dependencies.MESSAGES.SUCCESS.DELETE);
+    return await loadUsuarios(context);
+  }
+  catch (error) {
+    return context.onError(error);
+  }
+  finally {
+    context.state.pendingDeletes.delete(`perfil:${id}`);
+  }
+};
+
 const handleDelete = async (context, id) => {
   if (context.state.pendingDeletes.has(`handleDelete:${id}`))
     return { success: false, reason: "busy" };
@@ -118,7 +152,9 @@ const initEvents = (context) => {
   usuarioFilter.initEvents(context.components.usuarioFilter, renderUsers.bind(null, context));
   usuarioList.initEvent(context.components.usuarioList, {
     onEdit: handleEdit.bind(null, context),
-    onDelete: handleDelete.bind(null, context)
+    onDelete: handleDelete.bind(null, context),
+    onProfile: handleProfile.bind(null, context),
+    onProfileDelete: handleProfileDelete.bind(null, context)
   });
   return true;
 };

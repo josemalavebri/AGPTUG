@@ -2,6 +2,7 @@ namespace AGPTUG.Models.GestionUsuarios.PerfilUsuario.Request;
 
 public class PerfilUsuarioUpdateRequestDto
 {
+    public bool TienePerfilDocente { get; set; }
     public string Cedula { get; set; } = string.Empty;
 
     public string Nombres { get; set; } = string.Empty;

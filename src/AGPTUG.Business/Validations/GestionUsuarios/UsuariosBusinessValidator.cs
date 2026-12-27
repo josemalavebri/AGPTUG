@@ -13,6 +13,13 @@ public class UsuariosBusinessValidator : IUsuariosBusinessValidator
         // Validar cédula, correo personal, contraseña y roles.
     }
 
+    public void ValidatePersonIsNotStudent(bool exists)
+    {
+        if (exists)
+            throw new BusinessException(ErrorCode.Conflict,
+                "Una persona registrada como estudiante no puede tener una cuenta de usuario.");
+    }
+
     public void ValidateCreateResult(UsuarioResponseDto? usuario)
     {
         // Validar el resultado de la creación.

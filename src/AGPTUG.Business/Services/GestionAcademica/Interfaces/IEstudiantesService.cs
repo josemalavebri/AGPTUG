@@ -13,6 +13,8 @@ public interface IEstudiantesService
     Task<EstudianteResponseDto?> UpdateAsync(int id,
         EstudianteUpdateRequestDto request);
 
+    Task<bool> DeleteAsync(int id);
+
     Task<bool> ExistsAsync(int id);
 
     Task<bool> ExistsByCedulaAsync(string cedula);

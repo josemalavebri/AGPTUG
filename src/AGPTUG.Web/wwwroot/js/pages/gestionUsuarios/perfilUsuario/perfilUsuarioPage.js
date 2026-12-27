@@ -48,6 +48,7 @@ const validateDom = (dom) => {
 
 const getProfileRequest = (context) => {
   return {
+    tienePerfilDocente: context.state.perfilUsuario.tienePerfilDocente === true,
     cedula: context.dom.elements.cedula.value.trim(),
     nombres: context.dom.elements.nombres.value.trim(),
     apellidos: context.dom.elements.apellidos.value.trim(),
@@ -73,6 +74,10 @@ const getPasswordRequest = (context) => {
 // ======================================================
 
 const renderProfile = (context) => {
+  const tienePerfilDocente = context.state.perfilUsuario.tienePerfilDocente === true;
+  context.dom.elements.seccionAcademica.classList.toggle("d-none", !tienePerfilDocente);
+  ["tituloTercerNivel", "tituloCuartoNivel", "tipoTrabajoTitulacionId", "areasConocimientoIds"]
+    .forEach((campo) => { context.dom.elements[campo].disabled = !tienePerfilDocente; });
   context.dom.elements.cedula.value = context.state.perfilUsuario.cedula ?? "";
   context.dom.elements.nombres.value = context.state.perfilUsuario.nombres ?? "";
   context.dom.elements.apellidos.value = context.state.perfilUsuario.apellidos ?? "";

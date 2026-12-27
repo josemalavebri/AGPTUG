@@ -1,5 +1,6 @@
 using System.Data.SqlTypes;
 using AGPTUG.Data.Persistence.Entities.GestionUsuarios;
+using AGPTUG.Data.Persistence.Entities.GestionAcademica;
 using AGPTUG.Data.Repositories.Auth.Implementations;
 using AGPTUG.Data.Repositories.GestionUsuarios.Implementations;
 using AGPTUG.Tests.Integration.Data.Infrastructure;
@@ -10,6 +11,24 @@ namespace AGPTUG.Tests.Integration.Data.Auth;
 [Collection("SqlServer"), Trait("Category", "Persistence")]
 public sealed class AuthRepositoryTests(SqlServerFixture database)
 {
+    [Fact]
+    public async Task Login_CuandoPersonaEsEstudiante_RechazaCuentaPreexistente()
+    {
+        await using var db = database.CrearContexto();
+        var usuario = await db.UsuarioAsync();
+        db.Estudiantes.Add(new Estudiante
+        {
+            PersonaId = usuario.PersonaId,
+            Activo = true
+        });
+        await db.SaveChangesAsync();
+        db.ChangeTracker.Clear();
+
+        var repo = db.Repository<AuthRepository>();
+        Assert.False(await repo.VerifyCredentialsAsync(usuario.Persona.Cedula, "Clave123"));
+        Assert.Null(await repo.GetAuthUserByIdentificadorAsync(usuario.Persona.Cedula));
+    }
+
     [Fact]
     public async Task Login_CuandoCredencialesSonValidas_BuscaPorCorreoYCedulaSinCargarPerfilDocente()
     {

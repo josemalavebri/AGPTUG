@@ -27,35 +27,33 @@ public class PerfilUsuarioRepository : IPerfilUsuarioRepository
     {
         return await _persistenceService.ExecuteAsync(async () =>
         {
-            var perfil = await _context.PerfilesDocentes
+            var perfil = await _context.Usuarios
                 .AsNoTracking()
-                .Where(p => p.Persona.Usuario!.Id == usuarioId)
-                .Select(p => new PerfilUsuarioEditResponseDto
+                .Where(u => u.Id == usuarioId)
+                .Select(u => new PerfilUsuarioEditResponseDto
                 {
-                    Cedula = p.Persona.Cedula,
-                    Nombres = p.Persona.Nombres,
-                    Apellidos = p.Persona.Apellidos,
-                    Correo = p.Persona.CorreoPersonal,
-                    CorreoPersonal = p.Persona.CorreoPersonal,
-                    CorreoEstudiantil = p.Persona.CorreoEstudiantil,
-                    Telefono = p.Persona.Telefono,
-
-                    TituloTercerNivel = p.TituloTercerNivel,
-                    TituloCuartoNivel = p.TituloCuartoNivel,
-
-                    TipoTrabajoTitulacionId =
-                        p.TipoTrabajoTitulacionId,
-
-                    TipoTrabajoTitulacion =
-                        p.TipoTrabajoTitulacion.Nombre,
-
-                    AreasConocimientoIds = p.AreasConocimiento
-                        .Select(a => a.AreaConocimientoId)
-                        .ToList(),
-
-                    AreasConocimiento = p.AreasConocimiento
-                        .Select(a => a.AreaConocimiento.Nombre)
-                        .ToList()
+                    Cedula = u.Persona.Cedula,
+                    Nombres = u.Persona.Nombres,
+                    Apellidos = u.Persona.Apellidos,
+                    Correo = u.Persona.CorreoPersonal,
+                    CorreoPersonal = u.Persona.CorreoPersonal,
+                    CorreoEstudiantil = u.Persona.CorreoEstudiantil,
+                    Telefono = u.Persona.Telefono,
+                    TienePerfilDocente = u.Persona.PerfilDocente != null,
+                    TituloTercerNivel = u.Persona.PerfilDocente != null
+                        ? u.Persona.PerfilDocente.TituloTercerNivel : string.Empty,
+                    TituloCuartoNivel = u.Persona.PerfilDocente != null
+                        ? u.Persona.PerfilDocente.TituloCuartoNivel : null,
+                    TipoTrabajoTitulacionId = u.Persona.PerfilDocente != null
+                        ? u.Persona.PerfilDocente.TipoTrabajoTitulacionId : 0,
+                    TipoTrabajoTitulacion = u.Persona.PerfilDocente != null
+                        ? u.Persona.PerfilDocente.TipoTrabajoTitulacion.Nombre : string.Empty,
+                    AreasConocimientoIds = u.Persona.PerfilDocente != null
+                        ? u.Persona.PerfilDocente.AreasConocimiento
+                            .Select(a => a.AreaConocimientoId).ToList() : new List<int>(),
+                    AreasConocimiento = u.Persona.PerfilDocente != null
+                        ? u.Persona.PerfilDocente.AreasConocimiento
+                            .Select(a => a.AreaConocimiento.Nombre).ToList() : new List<string>()
                 })
                 .FirstOrDefaultAsync();
 
@@ -170,9 +168,6 @@ public class PerfilUsuarioRepository : IPerfilUsuarioRepository
                 var persona = usuario.Persona;
                 var perfilDocente = persona.PerfilDocente;
 
-                if (perfilDocente is null)
-                    return false;
-
                 // Validar datos personales.
                 if (string.IsNullOrWhiteSpace(request.Cedula) ||
                     string.IsNullOrWhiteSpace(request.Nombres) ||
@@ -193,26 +188,16 @@ public class PerfilUsuarioRepository : IPerfilUsuarioRepository
                 if (cedulaExiste)
                     return false;
 
-                // Validar tipo de trabajo de titulación.
-                var tipoValido =
-                    await _context.TiposTrabajosTitulacion
-                        .AnyAsync(t =>
-                            t.Id == request.TipoTrabajoTitulacionId);
-
-                if (!tipoValido)
-                    return false;
-
-                // Validar áreas de conocimiento.
-                var areasIds = request.AreasConocimientoIds
-                    .Distinct()
-                    .ToList();
-
-                var areasValidas =
-                    await _context.AreasConocimiento
-                        .CountAsync(a => areasIds.Contains(a.Id));
-
-                if (areasValidas != areasIds.Count)
-                    return false;
+                var areasIds = request.AreasConocimientoIds?.Distinct().ToList() ?? [];
+                if (perfilDocente is not null)
+                {
+                    if (string.IsNullOrWhiteSpace(request.TituloTercerNivel) ||
+                        areasIds.Count == 0 ||
+                        !await _context.TiposTrabajosTitulacion.AnyAsync(t =>
+                            t.Id == request.TipoTrabajoTitulacionId) ||
+                        await _context.AreasConocimiento.CountAsync(a => areasIds.Contains(a.Id)) != areasIds.Count)
+                        return false;
+                }
 
                 // Actualizar Persona.
                 persona.Cedula = request.Cedula.Trim();
@@ -224,23 +209,14 @@ public class PerfilUsuarioRepository : IPerfilUsuarioRepository
                         ? null : request.CorreoEstudiantil.Trim();
                 persona.Telefono = request.Telefono.Trim();
 
-                // Actualizar PerfilDocente.
-                perfilDocente.TituloTercerNivel =
-                    request.TituloTercerNivel.Trim();
-
-                perfilDocente.TituloCuartoNivel =
-                    request.TituloCuartoNivel?.Trim();
-
-                perfilDocente.TipoTrabajoTitulacionId =
-                    request.TipoTrabajoTitulacionId;
-
-                // Reemplazar áreas de conocimiento.
-                perfilDocente.AreasConocimiento.Clear();
-
-                foreach (var areaId in areasIds)
+                if (perfilDocente is not null)
                 {
-                    perfilDocente.AreasConocimiento.Add(
-                        new PerfilDocenteAreaConocimiento
+                    perfilDocente.TituloTercerNivel = request.TituloTercerNivel.Trim();
+                    perfilDocente.TituloCuartoNivel = request.TituloCuartoNivel?.Trim();
+                    perfilDocente.TipoTrabajoTitulacionId = request.TipoTrabajoTitulacionId;
+                    perfilDocente.AreasConocimiento.Clear();
+                    foreach (var areaId in areasIds)
+                        perfilDocente.AreasConocimiento.Add(new PerfilDocenteAreaConocimiento
                         {
                             PerfilDocenteId = perfilDocente.Id,
                             AreaConocimientoId = areaId

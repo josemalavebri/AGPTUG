@@ -177,6 +177,7 @@ public class EstudiantesRepository : IEstudiantesRepository
         estudiante.Persona.Telefono = request.Telefono;
         estudiante.Persona.CarreraId = request.CarreraId;
         estudiante.Activo = request.Activo;
+        estudiante.Persona.Activo = request.Activo;
 
         await _persistenceService.SaveChangesAsync();
 
@@ -194,6 +195,21 @@ public class EstudiantesRepository : IEstudiantesRepository
         };
     }
 
+    public async Task<bool> DeleteAsync(int id)
+    {
+        var estudiante = await _context.Estudiantes
+            .Include(e => e.Persona)
+            .FirstOrDefaultAsync(e => e.Id == id);
+
+        if (estudiante is null)
+            return false;
+
+        estudiante.Activo = false;
+        estudiante.Persona.Activo = false;
+        await _persistenceService.SaveChangesAsync();
+        return true;
+    }
+
     public async Task<bool> ExistsAsync(int id)
     {
         return await _persistenceService.ExecuteAsync(
@@ -204,7 +220,7 @@ public class EstudiantesRepository : IEstudiantesRepository
     public async Task<bool> ExistsByCedulaAsync(string cedula)
     {
         return await _persistenceService.ExecuteAsync(
-            () => _context.Estudiantes
+            () => _context.Estudiantes.IgnoreQueryFilters()
                 .AnyAsync(e => e.Persona.Cedula == cedula));
     }
 
@@ -216,5 +232,12 @@ public class EstudiantesRepository : IEstudiantesRepository
             () => _context.ParticipacionesPropuestas.AnyAsync(p =>
                 p.EstudianteId == estudianteId &&
                 p.CicloAcademicoId == cicloAcademicoId));
+    }
+
+    public async Task<bool> HasProposalsAsync(int estudianteId)
+    {
+        return await _persistenceService.ExecuteAsync(
+            () => _context.ParticipacionesPropuestas.IgnoreQueryFilters()
+                .AnyAsync(p => p.EstudianteId == estudianteId));
     }
 }

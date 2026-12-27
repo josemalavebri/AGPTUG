@@ -15,6 +15,8 @@ public interface IEstudiantesRepository
         int id,
         EstudianteUpdateRequestDto request);
 
+    Task<bool> DeleteAsync(int id);
+
     Task<bool> ExistsAsync(int id);
 
     Task<bool> ExistsByCedulaAsync(string cedula);
@@ -22,4 +24,6 @@ public interface IEstudiantesRepository
     Task<bool> HasParticipationInCycleAsync(
         int estudianteId,
         int cicloAcademicoId);
+
+    Task<bool> HasProposalsAsync(int estudianteId);
 }

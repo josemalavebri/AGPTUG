@@ -55,4 +55,11 @@ public class EstudiantesController : BaseApiController
 
         return Success(estudiante);
     }
+
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        await _estudianteService.DeleteAsync(id);
+        return SuccessNoContent();
+    }
 }

@@ -5,6 +5,7 @@
     <td class="ps-4">
       <div class="fw-semibold usuario-name"></div>
       <small class="text-muted usuario-id"></small>
+      <div><small class="text-muted usuario-perfil-estado"></small></div>
     </td>
 
     <td>
@@ -18,6 +19,16 @@
     <td class="text-end pe-4">
 
       <div class="btn-group">
+
+        <button type="button" class="btn btn-sm btn-outline-secondary usuario-perfil" data-action="perfil"
+                title="Gestionar perfil docente">
+          <i class="bi bi-person-badge"></i>
+        </button>
+
+        <button type="button" class="btn btn-sm btn-outline-danger usuario-perfil-delete d-none" data-action="perfil-delete"
+                title="Desactivar perfil docente">
+          <i class="bi bi-person-x"></i>
+        </button>
 
         <button type="button" class="btn btn-sm btn-outline-primary usuario-edit" data-action="edit"
                 title="Editar usuario">

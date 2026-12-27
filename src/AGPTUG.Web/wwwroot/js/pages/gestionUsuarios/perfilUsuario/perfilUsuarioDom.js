@@ -7,6 +7,7 @@ const initPerfilUsuarioPageDom = (root) => {
   dom.elements = {
     formPerfil: root.getElementById("formPerfilUsuario"),
     formContrasena: root.getElementById("formCambiarContrasena"),
+    seccionAcademica: root.getElementById("seccionAcademica"),
     cedula: root.getElementById("cedula"),
     nombres: root.getElementById("nombres"),
     apellidos: root.getElementById("apellidos"),

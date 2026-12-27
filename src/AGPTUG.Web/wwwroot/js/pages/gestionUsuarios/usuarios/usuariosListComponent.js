@@ -84,16 +84,24 @@ const createUsuarioElement = (context, usuario) => {
   if (!usuarioElement)
     return null;
   usuarioElement.dataset.usuarioId = usuario.id;
+  usuarioElement.dataset.personaId = usuario.personaId;
+  usuarioElement.dataset.perfilDocenteId = usuario.perfilDocenteId ?? "";
+  const perfilButton = clone.querySelector(".usuario-perfil");
+  if (perfilButton)
+    perfilButton.title = usuario.perfilDocenteId ? "Editar perfil docente" : "Asignar perfil docente";
+  clone.querySelector(".usuario-perfil-delete")?.classList.toggle("d-none", !usuario.perfilDocenteId);
   const nombreCompleto = `${usuario.nombres ?? ""} ${usuario.apellidos ?? ""}`.trim();
   setTextIn(clone, ".usuario-name", nombreCompleto);
   setTextIn(clone, ".usuario-id", `ID: ${usuario.id}`);
+  setTextIn(clone, ".usuario-perfil-estado", usuario.perfilDocenteId
+    ? "Con perfil docente" : "Sin perfil docente");
   setTextIn(clone, ".usuario-email", `Personal: ${usuario.correoPersonal ?? ""}${usuario.correoEstudiantil ? ` · Estudiantil: ${usuario.correoEstudiantil}` : ""}`);
   setTextIn(clone, ".usuario-status", usuario.activo ? "Activo" : "Inactivo");
   renderRoles(context, clone, usuario.roles);
   return clone;
 };
 
-const handleUsuarioContainerClick = async (context, onEdit, onDelete, event) => {
+const handleUsuarioContainerClick = async (context, actions, event) => {
   try {
     const button = event.target.closest("[data-action]");
     if (!button || !context.dom.usuarioContainer.contains(button))
@@ -106,10 +114,16 @@ const handleUsuarioContainerClick = async (context, onEdit, onDelete, event) => 
       return false;
     switch (button.dataset.action) {
       case "edit":
-        await onEdit?.(usuarioId);
+        await actions.onEdit?.(usuarioId);
         break;
       case "delete":
-        await onDelete?.(usuarioId);
+        await actions.onDelete?.(usuarioId);
+        break;
+      case "perfil":
+        await actions.onProfile?.(Number(usuarioElement.dataset.personaId), Number(usuarioElement.dataset.perfilDocenteId));
+        break;
+      case "perfil-delete":
+        await actions.onProfileDelete?.(Number(usuarioElement.dataset.perfilDocenteId));
         break;
     }
     return true;
@@ -122,15 +136,15 @@ const handleUsuarioContainerClick = async (context, onEdit, onDelete, event) => 
 // REGISTRO DE EVENTOS
 // ======================================================
 
-const initEvent = (context, { onEdit, onDelete } = {}) => {
+const initEvent = (context, actions = {}) => {
   if (!context.dom.usuarioContainer)
     return false;
-  initUsuarioContainerClickEvent(context, onEdit, onDelete);
+  initUsuarioContainerClickEvent(context, actions);
   return true;
 };
 
-const initUsuarioContainerClickEvent = (context, onEdit, onDelete) => {
-  context.dom.usuarioContainer.addEventListener("click", handleUsuarioContainerClick.bind(null, context, onEdit, onDelete));
+const initUsuarioContainerClickEvent = (context, actions) => {
+  context.dom.usuarioContainer.addEventListener("click", handleUsuarioContainerClick.bind(null, context, actions));
   return true;
 };
 // ======================================================

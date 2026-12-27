@@ -313,7 +313,73 @@ test('editarUsuarioPage: funciona sin el campo de contraseña que Razor omite en
   const write = fixture.calls.find(call => call.method === 'update');
   assert.ok(write);
   assert.equal(Object.hasOwn(write.args[1], 'password'), false);
+  assert.equal(Object.hasOwn(write.args[1], 'cedula'), false);
+  assert.equal(typeof write.args[1].activo, 'boolean');
+  assert.equal(document.getElementById('cedulaInput').readOnly, true);
   assert.equal(fixture.errors.length, 0);
+});
+
+test('usuariosPage: permite asignar, editar y desactivar el perfil docente desde usuarios', async () => {
+  const responses = { 'services/gestionUsuarios/usuarioService.js:getAll': [
+    { ...sample, id: 1, personaId: 11, perfilDocenteId: null },
+    { ...sample, id: 2, personaId: 22, perfilDocenteId: 33 }
+  ] };
+  const fixture = await createPageFixture(pageFile('usuariosPage'), { responses });
+  const container = fixture.document.getElementById('usuarioContainer');
+  const rows = container.querySelectorAll('.usuario-item');
+  assert.equal(rows.length, 2);
+  await container.emit('click', { target: rows[0].querySelector('[data-action="perfil"]') });
+  assert.equal(fixture.browser.location.href, '/PerfilDocente/Crear?personaId=11');
+  await container.emit('click', { target: rows[1].querySelector('[data-action="perfil"]') });
+  assert.equal(fixture.browser.location.href, '/PerfilDocente/Editar/33');
+  await container.emit('click', { target: rows[1].querySelector('[data-action="perfil-delete"]') });
+  assert.ok(fixture.calls.some(call => call.method === 'delete' && call.args[0] === 33));
+  assert.equal(fixture.errors.length, 0);
+});
+
+test('perfilUsuarioPage: usuario sin perfil docente puede guardar datos personales', async () => {
+  const fixture = await createPageFixture(pageFile('perfilUsuarioPage'), {
+    responses: { 'services/gestionUsuarios/perfilUsuarioService.js:getProfile': {
+      ...sample, tienePerfilDocente: false
+    } }
+  });
+  assert.equal(fixture.result.success, true);
+  assert.equal(fixture.document.getElementById('seccionAcademica').classList.contains('d-none'), true);
+  const form = fixture.document.getElementById('formPerfilUsuario');
+  fillForm(form, fixture.document);
+  await form.emit('submit');
+  const write = fixture.calls.find(call => call.method === 'updateProfile');
+  assert.ok(write);
+  assert.equal(write.args[0].tienePerfilDocente, false);
+});
+
+test('perfilUsuarioPage: conserva la edición académica cuando existe perfil docente', async () => {
+  const fixture = await createPageFixture(pageFile('perfilUsuarioPage'), {
+    responses: { 'services/gestionUsuarios/perfilUsuarioService.js:getProfile': {
+      ...sample, tienePerfilDocente: true, tipoTrabajoTitulacionId: 1
+    } }
+  });
+  assert.equal(fixture.document.getElementById('seccionAcademica').classList.contains('d-none'), false);
+  assert.equal(fixture.document.getElementById('tituloTercerNivel').disabled, false);
+  const form = fixture.document.getElementById('formPerfilUsuario');
+  fillForm(form, fixture.document);
+  await form.emit('submit');
+  const write = fixture.calls.find(call => call.method === 'updateProfile');
+  assert.ok(write);
+  assert.equal(write.args[0].tienePerfilDocente, true);
+});
+
+test('crearPerfilDocentePage: preselecciona el usuario enviado desde la lista', async () => {
+  const document = readView('crearPerfilDocentePage');
+  const fixture = await createPageFixture(pageFile('crearPerfilDocentePage'), {
+    rootDocument: document,
+    dependencies: { browser: { document, location: { search: '?personaId=22', href: '' } } },
+    responses: { 'services/gestionUsuarios/perfilDocenteService.js:getPersonasDisponibles': [
+      { id: 22, nombres: 'Ana', apellidos: 'Pérez', cedula: '0912345678' }
+    ] }
+  });
+  assert.equal(fixture.result.success, true);
+  assert.equal(document.getElementById('personaSelect').value, '22');
 });
 
 test('perfilUsuarioPage: una contraseña distinta se valida localmente y permite corregirla', async () => {

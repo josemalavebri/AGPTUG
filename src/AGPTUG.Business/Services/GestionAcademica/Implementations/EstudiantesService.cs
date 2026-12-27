@@ -1,16 +1,21 @@
+using AGPTUG.Business.Common.Extensions;
+
 namespace AGPTUG.Business.Services.GestionAcademica.Implementations;
 
 public class EstudiantesService : IEstudiantesService
 {
     private readonly IEstudiantesRepository _estudianteRepository;
     private readonly IEstudiantesBusinessValidator _validator;
+    private readonly IUsuariosRepository _usuarioRepository;
 
     public EstudiantesService(
         IEstudiantesRepository estudianteRepository,
-        IEstudiantesBusinessValidator validator)
+        IEstudiantesBusinessValidator validator,
+        IUsuariosRepository usuarioRepository)
     {
         _estudianteRepository = estudianteRepository;
         _validator = validator;
+        _usuarioRepository = usuarioRepository;
     }
 
     public async Task<List<EstudianteListResponseDto>> GetAllAsync(
@@ -22,11 +27,8 @@ public class EstudiantesService : IEstudiantesService
     public async Task<EstudianteDetailResponseDto?> GetByIdAsync(
         int id)
     {
-        var estudiante = await _estudianteRepository.GetByIdAsync(id);
-
-        _validator.ValidateExists(estudiante);
-
-        return estudiante;
+        return (await _estudianteRepository.GetByIdAsync(id))
+            .EnsureFound("El estudiante no existe.");
     }
 
     public async Task<EstudianteResponseDto?> GetByCedulaAsync(
@@ -35,15 +37,15 @@ public class EstudiantesService : IEstudiantesService
         var estudiante =
             await _estudianteRepository.GetByCedulaAsync(cedula);
 
-        _validator.ValidateExistsByCedula(estudiante);
-
-        return estudiante;
+        return estudiante.EnsureFound("El estudiante no existe.");
     }
 
     public async Task<EstudianteResponseDto?> CreateAsync(
         EstudianteCreateRequestDto request)
     {
         _validator.ValidateCreate(request);
+        _validator.ValidatePersonIsNotUser(
+            await _usuarioRepository.ExistsByCedulaAsync(request.Cedula));
 
         var estudiante =
             await _estudianteRepository.CreateAsync(request);
@@ -57,23 +59,31 @@ public class EstudiantesService : IEstudiantesService
         int id,
         EstudianteUpdateRequestDto request)
     {
-        var estudianteExistente =
-            await _estudianteRepository.GetByIdAsync(id);
-
-        _validator.ValidateExists(estudianteExistente);
+        (await _estudianteRepository.GetByIdAsync(id))
+            .EnsureFound("El estudiante no existe.");
         _validator.ValidateUpdate(request);
 
         var estudianteActualizado =
             await _estudianteRepository.UpdateAsync(id, request);
 
-        _validator.ValidateUpdateResult(estudianteActualizado);
-
-        return estudianteActualizado;
+        return estudianteActualizado.EnsureFound("El estudiante no existe.");
     }
 
     public async Task<bool> ExistsAsync(int id)
     {
         return await _estudianteRepository.ExistsAsync(id);
+    }
+
+    public async Task<bool> DeleteAsync(int id)
+    {
+        (await _estudianteRepository.GetByIdAsync(id))
+            .EnsureFound("El estudiante no existe.");
+        var tienePropuestas = await _estudianteRepository.HasProposalsAsync(id);
+        (!tienePropuestas).Ensure(ErrorCode.Conflict,
+            "No se puede desactivar un estudiante que tiene propuestas.");
+        var eliminado = await _estudianteRepository.DeleteAsync(id);
+        eliminado.Ensure(ErrorCode.NotFound, "El estudiante no existe.");
+        return true;
     }
 
     public async Task<bool> ExistsByCedulaAsync(string cedula)

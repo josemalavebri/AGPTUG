@@ -6,4 +6,10 @@ public static class GuardExtensions
     {
         return entity ?? throw new BusinessException(ErrorCode.NotFound, message);
     }
+
+    public static void Ensure(this bool condition, ErrorCode code, string message)
+    {
+        if (!condition)
+            throw new BusinessException(code, message);
+    }
 }

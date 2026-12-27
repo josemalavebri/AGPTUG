@@ -8,6 +8,9 @@ using AGPTUG.Business.Common.Exceptions;
 using AGPTUG.Data.Repositories.GestionInvestigacion.Implementations;
 using AGPTUG.Data.Repositories.Dashboard.Implementations;
 using AGPTUG.Data.Repositories.GestionUsuarios.Implementations;
+using AGPTUG.Business.Services.GestionUsuarios.Implementations;
+using AGPTUG.Business.Validations.GestionUsuarios;
+using AGPTUG.Business.Validations.GestionAcademica.Estudiantes;
 
 namespace AGPTUG.Tests.Integration.Data.GestionAcademica;
 
@@ -55,7 +58,90 @@ public sealed class AcademicaRepositoryTests(SqlServerFixture database)
     }
 
     [Fact]
-    public async Task EstudianteYUsuario_CompartenPersonaYCorreos()
+    public async Task Estudiantes_DesactivaEstudianteYPersonaAlEliminar()
+    {
+        await using var db = database.CrearContexto();
+        var cedula = RepositoryScenario.Cedula();
+        var correo = RepositoryScenario.Nombre() + "@example.test";
+        var repo = db.Repository<EstudiantesRepository>();
+        var creado = await repo.CreateAsync(new()
+        {
+            Cedula = cedula, Nombres = "Ana", Apellidos = "Pérez",
+            CorreoPersonal = correo, CorreoEstudiantil = correo,
+            Telefono = "0912345678", CarreraId = 2
+        });
+
+        Assert.NotNull(creado);
+        Assert.True(await repo.DeleteAsync(creado.Id));
+        Assert.Null(await repo.GetByIdAsync(creado.Id));
+        Assert.False(await repo.DeleteAsync(creado.Id));
+
+        await using var lectura = database.CrearContexto();
+        var estudiante = await lectura.Estudiantes.IgnoreQueryFilters()
+            .Include(e => e.Persona).SingleAsync(e => e.Id == creado.Id);
+        Assert.False(estudiante.Activo);
+        Assert.False(estudiante.Persona.Activo);
+    }
+
+    [Fact]
+    public async Task Estudiantes_DesactivaPersonaAlActualizarEstado()
+    {
+        await using var db = database.CrearContexto();
+        var cedula = RepositoryScenario.Cedula();
+        var correo = RepositoryScenario.Nombre() + "@example.test";
+        var repo = db.Repository<EstudiantesRepository>();
+        var creado = await repo.CreateAsync(new()
+        {
+            Cedula = cedula, Nombres = "Ana", Apellidos = "Pérez",
+            CorreoPersonal = correo, CorreoEstudiantil = correo,
+            Telefono = "0912345678", CarreraId = 2
+        });
+
+        Assert.NotNull(creado);
+        await repo.UpdateAsync(creado.Id, new()
+        {
+            Cedula = cedula, Nombres = "Ana", Apellidos = "Pérez",
+            CorreoPersonal = correo, CorreoEstudiantil = correo,
+            Telefono = "0912345678", CarreraId = 2, Activo = false
+        });
+
+        await using var lectura = database.CrearContexto();
+        var estudiante = await lectura.Estudiantes.IgnoreQueryFilters()
+            .Include(e => e.Persona).SingleAsync(e => e.Id == creado.Id);
+        Assert.False(estudiante.Activo);
+        Assert.False(estudiante.Persona.Activo);
+    }
+
+    [Fact]
+    public async Task Estudiantes_NoPermiteDesactivarConPropuesta()
+    {
+        await using var db = database.CrearContexto();
+        var data = await db.PropuestaAsync();
+        var servicio = new EstudiantesService(db.Repository<EstudiantesRepository>(),
+            new EstudiantesBusinessValidator(), db.Repository<UsuariosRepository>());
+
+        var error = await Assert.ThrowsAsync<BusinessException>(() => servicio.DeleteAsync(data.Estudiante));
+
+        Assert.Equal(AGPTUG.Shared.Enums.ErrorCode.Conflict, error.Code);
+        var estudiante = await db.Estudiantes.Include(e => e.Persona)
+            .SingleAsync(e => e.Id == data.Estudiante);
+        Assert.True(estudiante.Activo);
+        Assert.True(estudiante.Persona.Activo);
+    }
+
+    [Fact]
+    public async Task Estudiantes_IdInexistente_EmiteNotFound()
+    {
+        await using var db = database.CrearContexto();
+        var servicio = new EstudiantesService(db.Repository<EstudiantesRepository>(),
+            new EstudiantesBusinessValidator(), db.Repository<UsuariosRepository>());
+
+        var error = await Assert.ThrowsAsync<BusinessException>(() => servicio.DeleteAsync(int.MaxValue));
+        Assert.Equal(AGPTUG.Shared.Enums.ErrorCode.NotFound, error.Code);
+    }
+
+    [Fact]
+    public async Task EstudianteNoPuedeCrearUsuario()
     {
         await using var db = database.CrearContexto();
         var cedula = RepositoryScenario.Cedula();
@@ -67,37 +153,40 @@ public sealed class AcademicaRepositoryTests(SqlServerFixture database)
             CorreoPersonal = personal, CorreoEstudiantil = estudiantil,
             Telefono = "0912345678", CarreraId = 2
         });
-        var usuario = await db.Repository<UsuariosRepository>().CreateAsync(new()
+        var servicio = new UsuariosService(db.Repository<UsuariosRepository>(),
+            new UsuariosBusinessValidator(), db.Repository<EstudiantesRepository>());
+        var error = await Assert.ThrowsAsync<BusinessException>(() => servicio.CreateAsync(new()
         {
             Cedula = cedula, Nombres = "Ana", Apellidos = "Pérez",
             CorreoPersonal = personal, CorreoEstudiantil = estudiantil,
             Telefono = "0912345678", CarreraId = 2,
             Password = "Clave123", RolesIds = [1]
-        });
+        }));
 
         Assert.NotNull(estudiante);
-        Assert.NotNull(usuario);
-        Assert.Equal(1, await db.Personas.CountAsync(p => p.Cedula == cedula));
-        var persona = await db.Personas.SingleAsync(p => p.Cedula == cedula);
-        Assert.Equal(persona.Id, await db.Estudiantes.Where(e => e.Id == estudiante!.Id)
-            .Select(e => e.PersonaId).SingleAsync());
-        Assert.Equal(persona.Id, await db.Usuarios.Where(u => u.Id == usuario!.Id)
-            .Select(u => u.PersonaId).SingleAsync());
-        Assert.Equal(personal, persona.CorreoPersonal);
-        Assert.Equal(estudiantil, persona.CorreoEstudiantil);
+        Assert.Equal(AGPTUG.Shared.Enums.ErrorCode.Conflict, error.Code);
+        Assert.False(await db.Usuarios.AnyAsync(u => u.Persona.Cedula == cedula));
+    }
 
-        var personalNuevo = RepositoryScenario.Nombre() + "@example.test";
-        var estudiantilNuevo = RepositoryScenario.Nombre() + "@example.test";
-        await db.Repository<EstudiantesRepository>().UpdateAsync(estudiante!.Id, new()
+    [Fact]
+    public async Task UsuarioNoPuedeRegistrarseComoEstudiante()
+    {
+        await using var db = database.CrearContexto();
+        var usuario = await db.UsuarioAsync();
+        var persona = usuario.Persona;
+        var servicio = new EstudiantesService(db.Repository<EstudiantesRepository>(),
+            new EstudiantesBusinessValidator(), db.Repository<UsuariosRepository>());
+
+        var error = await Assert.ThrowsAsync<BusinessException>(() => servicio.CreateAsync(new()
         {
-            Cedula = cedula, Nombres = "Ana", Apellidos = "Pérez",
-            CorreoPersonal = personalNuevo, CorreoEstudiantil = estudiantilNuevo,
-            Telefono = "0912345678", CarreraId = 2, Activo = true
-        });
-        await using var lectura = database.CrearContexto();
-        var detalleUsuario = await lectura.Repository<UsuariosRepository>().GetByIdAsync(usuario!.Id);
-        Assert.Equal(personalNuevo, detalleUsuario!.CorreoPersonal);
-        Assert.Equal(estudiantilNuevo, detalleUsuario.CorreoEstudiantil);
+            Cedula = persona.Cedula, Nombres = persona.Nombres, Apellidos = persona.Apellidos,
+            CorreoPersonal = persona.CorreoPersonal,
+            CorreoEstudiantil = RepositoryScenario.Nombre() + "@example.test",
+            Telefono = persona.Telefono, CarreraId = persona.CarreraId
+        }));
+
+        Assert.Equal(AGPTUG.Shared.Enums.ErrorCode.Conflict, error.Code);
+        Assert.False(await db.Estudiantes.AnyAsync(e => e.PersonaId == persona.Id));
     }
 
     [Fact]

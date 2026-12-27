@@ -1,4 +1,6 @@
 
+using AGPTUG.Business.Common.Extensions;
+
 namespace AGPTUG.Business.Services.GestionUsuarios.Implementations;
 
 public class PerfilUsuarioService : IPerfilUsuarioService
@@ -11,32 +13,44 @@ public class PerfilUsuarioService : IPerfilUsuarioService
         _perfilUsuarioRepository = perfilUsuarioRepository;
     }
 
-    public Task<PerfilUsuarioEditResponseDto?> GetByUsuarioIdAsync(int usuarioId)
+    public async Task<PerfilUsuarioEditResponseDto?> GetByUsuarioIdAsync(int usuarioId)
     {
-        return _perfilUsuarioRepository.GetByUsuarioIdAsync(usuarioId);
+        return (await _perfilUsuarioRepository.GetByUsuarioIdAsync(usuarioId))
+            .EnsureFound("El usuario no existe.");
     }
 
-    public Task<PerfilUsuarioDetailResponseDto?> GetDetailByUsuarioIdAsync(
+    public async Task<PerfilUsuarioDetailResponseDto?> GetDetailByUsuarioIdAsync(
         int usuarioId)
     {
-        return _perfilUsuarioRepository.GetDetailByUsuarioIdAsync(
-            usuarioId);
+        return (await _perfilUsuarioRepository.GetDetailByUsuarioIdAsync(usuarioId))
+            .EnsureFound("El usuario no existe.");
     }
 
 
-    public Task<bool> UpdateAsync(
+    public async Task<bool> UpdateAsync(
         int usuarioId,
         PerfilUsuarioUpdateRequestDto request)
     {
-        return _perfilUsuarioRepository.UpdateAsync(usuarioId, request);
+        var perfil = (await _perfilUsuarioRepository.GetByUsuarioIdAsync(usuarioId))
+            .EnsureFound("El usuario no existe.");
+        if (perfil.TienePerfilDocente)
+            (!string.IsNullOrWhiteSpace(request.TituloTercerNivel) &&
+             request.TipoTrabajoTitulacionId > 0 &&
+             request.AreasConocimientoIds?.Count > 0)
+                .Ensure(ErrorCode.Validation, "Los datos académicos son obligatorios para un perfil docente.");
+        var actualizado = await _perfilUsuarioRepository.UpdateAsync(usuarioId, request);
+        actualizado.Ensure(ErrorCode.InvalidOperation, "No se pudo actualizar el perfil.");
+        return true;
     }
 
-    public Task<bool> UpdatePasswordAsync(
+    public async Task<bool> UpdatePasswordAsync(
         int usuarioId,
         PerfilUsuarioPasswordUpdateRequestDto request)
     {
-        return _perfilUsuarioRepository.UpdatePasswordAsync(
-            usuarioId,
-            request);
+        (await _perfilUsuarioRepository.GetDetailByUsuarioIdAsync(usuarioId))
+            .EnsureFound("El usuario no existe.");
+        var actualizado = await _perfilUsuarioRepository.UpdatePasswordAsync(usuarioId, request);
+        actualizado.Ensure(ErrorCode.Validation, "La contraseña actual no es correcta.");
+        return true;
     }
 }
