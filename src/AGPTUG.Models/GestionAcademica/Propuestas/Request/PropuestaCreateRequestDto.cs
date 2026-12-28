@@ -11,7 +11,7 @@ public class PropuestaCreateRequestDto
 
     public bool EsPiloto { get; set; }
 
-    public int? PilotoId { get; set; }
+    public int? PropuestaPilotoAntecedenteId { get; set; }
 
     [Range(1, int.MaxValue)]
     public int SublineaInvestigacionId { get; set; }

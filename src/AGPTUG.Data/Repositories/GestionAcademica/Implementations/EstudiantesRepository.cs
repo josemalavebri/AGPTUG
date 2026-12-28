@@ -176,8 +176,6 @@ public class EstudiantesRepository : IEstudiantesRepository
         estudiante.Persona.Cedula = request.Cedula;
         estudiante.Persona.Telefono = request.Telefono;
         estudiante.Persona.CarreraId = request.CarreraId;
-        estudiante.Activo = request.Activo;
-        estudiante.Persona.Activo = request.Activo;
 
         await _persistenceService.SaveChangesAsync();
 

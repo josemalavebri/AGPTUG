@@ -10,7 +10,7 @@ Rutas relativas a `src/`. Usa como referencia el flujo de `AreasConocimiento` en
 4. **Datos.** En `AGPTUG.Data/Repositories/<Dominio>` sigue la misma separación entre interfaz e implementación. Encapsula consultas y escrituras en el repositorio. Usa métodos asíncronos con sufijo `Async` y espera cada operación de EF Core.
 5. **Registro.** Revisa `BusinessDependencyInjection.cs` y `DataDependencyInjection.cs`. Registra servicios, validadores y repositorios con el ciclo de vida del módulo, normalmente `AddScoped`. Comprueba los registros de Web e Infrastructure si cambia una integración. El arranque está en `AGPTUG.Web/Program.cs`.
 
-En C# sigue los espacios de nombres de archivo, cuatro espacios de indentación, tipos y métodos PascalCase, parámetros camelCase y campos privados `_camelCase` del código vecino. Revisa los global usings antes de repetir imports.
+En C# sigue los espacios de nombres de archivo, cuatro espacios de indentación, tipos y métodos PascalCase, parámetros camelCase y campos privados `_camelCase` del código vecino. Declara las directivas `using` compartidas en el archivo de `global using` del proyecto, como `BusinessGlobalUsing.cs` en Business.
 
 ## Respuestas y errores
 
@@ -24,6 +24,10 @@ En C# sigue los espacios de nombres de archivo, cuatro espacios de indentación,
 Para errores de negocio sigue `BusinessException` y los códigos de `AGPTUG.Shared`. Por ejemplo, un área ausente usa `ErrorCode.NotFound` y un nombre duplicado usa `ErrorCode.Conflict`. Conserva la traducción central de excepciones en `ExceptionMiddleware`. Comprueba el registro efectivo de validadores en `WebDependencyInjection.cs` antes de depender de validación automática.
 
 Las solicitudes de la API se validan mediante `ValidationModelFilter`, que resuelve los validadores FluentValidation registrados por `WebDependencyInjection`. Las reglas de entrada deben respetar las restricciones de las configuraciones de Data. Una respuesta 400 por validación conserva `error.code` y `error.message` y añade `error.validationErrors`, un objeto cuyas claves son los campos JSON y cuyos valores son listas de mensajes. Los errores de formato JSON también usan este contrato.
+
+Para comprobaciones directas en servicios, `BusinessValidationExtensions` ofrece `RequireFound(mensaje)` para resultados obligatorios cuya ausencia produce `NotFound` y `RequireCondition(codigo, mensaje)` para condiciones que deben cumplirse. Las reglas de dominio encapsuladas se invocan mediante el validador del módulo.
+
+En el alta y la edición de propuestas, Web valida los campos del DTO antes de llamar al servicio. Business aplica las reglas de dominio, como la disponibilidad de los estudiantes, el tipo de antecedente permitido y la inmutabilidad del antecedente al editar.
 
 ## EF Core y SQL Server
 

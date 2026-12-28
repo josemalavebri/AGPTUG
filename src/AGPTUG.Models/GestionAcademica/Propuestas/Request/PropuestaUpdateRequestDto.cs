@@ -6,7 +6,7 @@ public class PropuestaUpdateRequestDto
 
     public bool EsPiloto { get; set; }
 
-    public int? PilotoId { get; set; }
+    public int? PropuestaPilotoAntecedenteId { get; set; }
 
     public int SublineaInvestigacionId { get; set; }
 

@@ -12,7 +12,7 @@ public class RevisionPropuestaDetailResponseDto
 
     public string CicloAcademico { get; set; } = string.Empty;
 
-    public int? PilotoId { get; set; }
+    public int? PropuestaPilotoAntecedenteId { get; set; }
 
     public List<RevisionParticipanteResponseDto> Participantes { get; set; } = [];
 }

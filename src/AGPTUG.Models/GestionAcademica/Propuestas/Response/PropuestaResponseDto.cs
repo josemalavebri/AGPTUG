@@ -10,7 +10,7 @@ public class PropuestaResponseDto
 
     public int CicloAcademicoId { get; set; }
 
-    public int? PilotoId { get; set; }
+    public int? PropuestaPilotoAntecedenteId { get; set; }
 
     public int NumeroVersionActual { get; set; }
 

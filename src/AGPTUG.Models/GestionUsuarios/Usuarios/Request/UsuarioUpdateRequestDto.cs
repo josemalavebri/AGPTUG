@@ -29,9 +29,6 @@ public class UsuarioUpdateRequestDto
 
     // Estado de la cuenta
 
-    [Required]
-    public bool Activo { get; set; } = true;
-
     // Roles
 
     [Required]

@@ -24,7 +24,7 @@ const render = (context, propuesta) => {
   context.dom.propuestaFechaRegistro.textContent = formatMediumDateTime(propuesta.fechaRegistro);
   context.dom.propuestaEstado.textContent = propuesta.activa ? "Activa" : "Inactiva";
   context.dom.propuestaEstado.className = propuesta.activa ? "text-success fw-medium" : "text-danger fw-medium";
-  context.dom.propuestaPiloto.textContent = propuesta.pilotoId ? "Sí" : "No";
+  context.dom.propuestaPiloto.textContent = propuesta.propuestaPilotoAntecedenteId ? "Sí" : "No";
 };
 // ======================================================
 // INICIALIZACIÓN DEL MÓDULO

@@ -4,7 +4,7 @@ public class PropuestaQueryDto
 {
     public int? CicloAcademicoId { get; set; }
     public int? EstudianteId { get; set; }
-    public int? PilotoId { get; set; }
+    public int? PropuestaPilotoAntecedenteId { get; set; }
 
     public bool? Vigente { get; set; }
 

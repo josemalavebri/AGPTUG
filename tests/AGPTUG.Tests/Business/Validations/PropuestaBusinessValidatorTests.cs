@@ -10,27 +10,6 @@ public sealed class PropuestaBusinessValidatorTests
     private readonly PropuestaBusinessValidator _validator = new();
 
     [Fact]
-    public void Create_AcceptsTwoDistinctStudents()
-    {
-        _validator.ValidateCreate(new PropuestaCreateRequestDto
-        {
-            EstudiantesIds = [1, 2],
-            SublineaInvestigacionId = 3
-        });
-    }
-
-    [Fact]
-    public void Create_RejectsRepeatedStudent()
-    {
-        Assert.Throws<BusinessException>(() => _validator.ValidateCreate(
-            new PropuestaCreateRequestDto
-            {
-                EstudiantesIds = [1, 1],
-                SublineaInvestigacionId = 3
-            }));
-    }
-
-    [Fact]
     public void StudentParticipation_RejectsExistingParticipation()
     {
         Assert.Throws<BusinessException>(() =>
@@ -47,14 +26,21 @@ public sealed class PropuestaBusinessValidatorTests
     [Fact]
     public void Create_RejectsPilotWithAntecedent()
     {
-        Assert.Throws<BusinessException>(() => _validator.ValidateCreate(
-            new PropuestaCreateRequestDto
-            {
-                EstudiantesIds = [1],
-                SublineaInvestigacionId = 3,
-                EsPiloto = true,
-                PilotoId = 4
-            }));
+        Assert.Throws<BusinessException>(() => _validator.ValidatePilotoSinAntecedente(true, 4));
+    }
+
+    [Fact]
+    public void ValidatePilotoAntecedente_AcceptsPilot()
+    {
+        _validator.ValidatePilotoAntecedente(true);
+    }
+
+    [Fact]
+    public void ValidatePilotoAntecedente_RejectsNonPilot()
+    {
+        var error = Assert.Throws<BusinessException>(() => _validator.ValidatePilotoAntecedente(false));
+
+        Assert.Equal("Una propuesta no puede tener de antecedente otra propuesta, solo una propuesta piloto", error.Message);
     }
 
     [Fact]

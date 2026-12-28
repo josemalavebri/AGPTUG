@@ -84,7 +84,7 @@ public sealed class AcademicaRepositoryTests(SqlServerFixture database)
     }
 
     [Fact]
-    public async Task Estudiantes_DesactivaPersonaAlActualizarEstado()
+    public async Task Estudiantes_ActualizaDatosYConservaEstadoCuandoElJsonIncluyeActivo()
     {
         await using var db = database.CrearContexto();
         var cedula = RepositoryScenario.Cedula();
@@ -98,18 +98,23 @@ public sealed class AcademicaRepositoryTests(SqlServerFixture database)
         });
 
         Assert.NotNull(creado);
-        await repo.UpdateAsync(creado.Id, new()
+        var json = JsonSerializer.Serialize(new
         {
-            Cedula = cedula, Nombres = "Ana", Apellidos = "Pérez",
-            CorreoPersonal = correo, CorreoEstudiantil = correo,
-            Telefono = "0912345678", CarreraId = 2, Activo = false
+            cedula, nombres = "María", apellidos = "Pérez",
+            correoPersonal = correo, correoEstudiantil = correo,
+            telefono = "0912345678", carreraId = 2, activo = false
         });
+        var solicitud = JsonSerializer.Deserialize<EstudianteUpdateRequestDto>(
+            json, new JsonSerializerOptions(JsonSerializerDefaults.Web));
+        Assert.NotNull(solicitud);
+        Assert.NotNull(await repo.UpdateAsync(creado.Id, solicitud));
 
         await using var lectura = database.CrearContexto();
         var estudiante = await lectura.Estudiantes.IgnoreQueryFilters()
             .Include(e => e.Persona).SingleAsync(e => e.Id == creado.Id);
-        Assert.False(estudiante.Activo);
-        Assert.False(estudiante.Persona.Activo);
+        Assert.Equal("María", estudiante.Persona.Nombres);
+        Assert.True(estudiante.Activo);
+        Assert.True(estudiante.Persona.Activo);
     }
 
     [Fact]

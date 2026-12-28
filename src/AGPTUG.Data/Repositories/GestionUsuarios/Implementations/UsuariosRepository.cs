@@ -178,10 +178,6 @@ public class UsuariosRepository : IUsuariosRepository
         // Carrera
         persona.CarreraId = request.CarreraId;
 
-        // Estado de la cuenta
-        usuario.Activo = request.Activo;
-        persona.Activo = request.Activo;
-
         // Roles solicitados
         var rolesSolicitados = request.RolesIds
             .Distinct()

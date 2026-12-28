@@ -1,5 +1,3 @@
-using AGPTUG.Business.Common.Extensions;
-
 namespace AGPTUG.Business.Services.GestionUsuarios.Implementations;
 
 public class UsuariosService : IUsuariosService
@@ -27,7 +25,7 @@ public class UsuariosService : IUsuariosService
         int id)
     {
         return (await _usuarioRepository.GetByIdAsync(id))
-            .EnsureFound("El usuario no existe.");
+            .RequireFound("El usuario no existe.");
     }
 
     public async Task<UsuarioResponseDto?> CreateAsync(
@@ -39,7 +37,7 @@ public class UsuariosService : IUsuariosService
 
         var usuario = await _usuarioRepository.CreateAsync(request);
 
-        return usuario.EnsureFound("No se pudo crear el usuario.");
+        return usuario.RequireFound("No se pudo crear el usuario.");
     }
 
     public async Task<UsuarioResponseDto?> UpdateAsync(
@@ -48,13 +46,13 @@ public class UsuariosService : IUsuariosService
     {
         var usuarioExistente = await _usuarioRepository.GetByIdAsync(id);
 
-        usuarioExistente.EnsureFound("El usuario no existe.");
+        usuarioExistente.RequireFound("El usuario no existe.");
         _validator.ValidateUpdate(request);
 
         var usuarioActualizado =
             await _usuarioRepository.UpdateAsync(id, request);
 
-        return usuarioActualizado.EnsureFound("El usuario no existe.");
+        return usuarioActualizado.RequireFound("El usuario no existe.");
     }
 
     public async Task<bool> DeleteAsync(
@@ -62,9 +60,9 @@ public class UsuariosService : IUsuariosService
     {
         var usuarioExistente = await _usuarioRepository.GetByIdAsync(id);
 
-        usuarioExistente.EnsureFound("El usuario no existe.");
+        usuarioExistente.RequireFound("El usuario no existe.");
         var eliminado = await _usuarioRepository.DeleteAsync(id);
-        eliminado.Ensure(ErrorCode.NotFound, "El usuario no existe.");
+        eliminado.RequireCondition(ErrorCode.NotFound, "El usuario no existe.");
         return true;
     }
 

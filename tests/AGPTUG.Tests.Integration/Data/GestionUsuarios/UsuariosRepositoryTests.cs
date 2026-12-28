@@ -58,7 +58,22 @@ public sealed class UsuariosRepositoryTests(SqlServerFixture database)
         Assert.True(await repo.ExistsAsync(user.Id));
         Assert.Contains(await repo.GetAllAsync(), x => x.Id == user.Id);
         Assert.Single((await repo.GetByIdAsync(user.Id))!.Roles);
-        Assert.NotNull(await repo.UpdateAsync(user.Id, new() { Nombres = "María", Apellidos = "Pérez", CorreoPersonal = user.Persona.CorreoPersonal, Telefono = user.Persona.Telefono, CarreraId = user.Persona.CarreraId, RolesIds = [1, 2], Activo = true }));
+        var json = JsonSerializer.Serialize(new
+        {
+            nombres = "María", apellidos = "Pérez", correoPersonal = user.Persona.CorreoPersonal,
+            telefono = user.Persona.Telefono, carreraId = user.Persona.CarreraId,
+            rolesIds = new[] { 1, 2 }, activo = false
+        });
+        var solicitud = JsonSerializer.Deserialize<UsuarioUpdateRequestDto>(
+            json, new JsonSerializerOptions(JsonSerializerDefaults.Web));
+        Assert.NotNull(solicitud);
+        Assert.NotNull(await repo.UpdateAsync(user.Id, solicitud));
+        await using var lectura = database.CrearContexto();
+        var actualizado = await lectura.Usuarios.IgnoreQueryFilters().Include(u => u.Persona)
+            .SingleAsync(u => u.Id == user.Id);
+        Assert.Equal("María", actualizado.Persona.Nombres);
+        Assert.True(actualizado.Activo);
+        Assert.True(actualizado.Persona.Activo);
         Assert.Equal(2, (await repo.GetByIdAsync(user.Id))!.Roles.Count);
         Assert.True(await repo.DeleteAsync(user.Id));
         Assert.Null(await repo.GetByIdAsync(user.Id));

@@ -134,7 +134,6 @@ const getData = (context) => {
     rolesIds: getSelectedRoleIds(context)
   };
   if (!context.state.requirePassword) {
-    request.activo = context.state.activo;
     delete request.cedula;
   }
   if (context.state.requirePassword) {
@@ -176,7 +175,6 @@ const setData = (context, usuario) => {
     context.dom.cedulaInput.value = usuario.cedula ?? "";
     context.dom.cedulaInput.readOnly = true;
   }
-  context.state.activo = usuario.activo;
   if (context.dom.correoInput) {
     context.dom.correoInput.value = usuario.correoPersonal ?? usuario.correo ?? "";
   }

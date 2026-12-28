@@ -44,7 +44,7 @@ public class PropuestasService : IPropuestasService
     public async Task<PropuestaResponseDto?> CreateAsync(
         PropuestaCreateRequestDto request)
     {
-        _validator.ValidateCreate(request);
+        _validator.ValidatePilotoSinAntecedente(request.EsPiloto, request.PropuestaPilotoAntecedenteId);
 
         var cicloVigente = await _cicloRepository.GetVigenteAsync();
         _validator.ValidateCicloVigente(cicloVigente is not null);
@@ -61,13 +61,12 @@ public class PropuestasService : IPropuestasService
                     estudianteId, cicloVigente!.Id));
         }
 
-        if (request.PilotoId.HasValue)
+        if (request.PropuestaPilotoAntecedenteId is int antecedenteId)
         {
-            _validator.ValidatePilotoExists(
-                await _pilotoRepository.ExistsAsync(request.PilotoId.Value));
+            _validator.ValidatePilotoAntecedente(
+                await _propuestaRepository.GetEsPilotoAsync(antecedenteId));
             _validator.ValidatePilotoDisponible(
-                await _pilotoRepository.ExistsDisponibleAsync(
-                    request.PilotoId.Value, cicloVigente!.Id));
+                await _pilotoRepository.ExistsDisponibleAsync(antecedenteId, cicloVigente!.Id));
         }
 
         var propuesta = await _propuestaRepository.CreateAsync(
@@ -86,10 +85,9 @@ public class PropuestasService : IPropuestasService
         var propuesta = await _propuestaRepository.GetByIdAsync(id);
 
         _validator.ValidateExists(propuesta);
-        _validator.ValidateUpdate(request);
         _validator.ValidatePilotIdentityUnchanged(propuesta!, request);
-        if (propuesta!.VersionActual is null || propuesta.VersionActual.NumeroVersion >= 2)
-            throw new BusinessException(ErrorCode.Conflict, "La propuesta ya alcanzó el máximo de dos versiones.");
+        (propuesta!.VersionActual is not null && propuesta.VersionActual.NumeroVersion < 2)
+            .RequireCondition(ErrorCode.Conflict, "La propuesta ya alcanzó el máximo de dos versiones.");
         _validator.ValidateSublineaExists(
             await _lineaRepository.ExistsSublineaAsync(request.SublineaInvestigacionId));
         foreach (var estudianteId in request.EstudiantesIds)

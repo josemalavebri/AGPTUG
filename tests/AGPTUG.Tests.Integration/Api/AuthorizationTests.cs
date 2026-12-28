@@ -1,5 +1,4 @@
 using System.Net;
-using System.Text.Json;
 using AGPTUG.Tests.Integration.Api.Infrastructure;
 
 namespace AGPTUG.Tests.Integration.Api;

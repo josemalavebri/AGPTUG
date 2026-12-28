@@ -14,6 +14,4 @@ public class EstudianteUpdateRequestDto
     public string Telefono { get; set; } = string.Empty;
 
     public int CarreraId { get; set; }
-
-    public bool Activo { get; set; } = true;
 }

@@ -1,5 +1,6 @@
 
 // System
+global using System.Diagnostics.CodeAnalysis;
 global using System.Globalization;
 global using System.Runtime.CompilerServices;
 
@@ -8,6 +9,7 @@ global using Microsoft.Extensions.DependencyInjection;
 
 // AGPTUG - Business
 global using AGPTUG.Business.Common.Exceptions;
+global using AGPTUG.Business.Common.Extensions;
 global using AGPTUG.Business.Services.Dashboard.Implementations;
 global using AGPTUG.Business.Services.Dashboard.Interfaces;
 

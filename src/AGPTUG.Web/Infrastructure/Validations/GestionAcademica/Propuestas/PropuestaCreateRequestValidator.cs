@@ -13,7 +13,7 @@ public sealed class PropuestaCreateRequestValidator : AbstractValidator<Propuest
             .WithMessage("No se permiten estudiantes duplicados.");
         RuleForEach(x => x.EstudiantesIds).GreaterThan(0)
             .WithMessage("El identificador del estudiante debe ser mayor que cero.");
-        RuleFor(x => x.PilotoId).OptionalPositiveId("El piloto");
+        RuleFor(x => x.PropuestaPilotoAntecedenteId).OptionalPositiveId("El piloto");
         RuleFor(x => x.SublineaInvestigacionId).PositiveId("La sublínea de investigación");
         RuleFor(x => x.DocenteAuspicia).NotNull().WithMessage("El docente auspiciante es obligatorio.")
             .MaximumLength(150).WithMessage("El docente auspiciante no puede superar los 150 caracteres.");

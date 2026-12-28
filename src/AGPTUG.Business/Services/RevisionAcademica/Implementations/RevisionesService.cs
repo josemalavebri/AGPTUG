@@ -1,4 +1,3 @@
-
 namespace AGPTUG.Business.Services.RevisionAcademica.Implementations;
 
 public class RevisionesService : IRevisionesService
@@ -24,8 +23,8 @@ public class RevisionesService : IRevisionesService
         RevisionQueryDto query,
         int? propietarioRequeridoId)
     {
-        if (query.AsignacionId is null && propietarioRequeridoId.HasValue)
-            throw new BusinessException(
+        (query.AsignacionId.HasValue || !propietarioRequeridoId.HasValue)
+            .RequireCondition(
                 ErrorCode.Forbidden,
                 "Debe consultar una asignación propia.");
 
@@ -162,18 +161,13 @@ public class RevisionesService : IRevisionesService
         int asignacionId,
         int? propietarioRequeridoId)
     {
-        var asignacion = await _asignacionRepository.GetByIdAsync(asignacionId)
-            ?? throw new BusinessException(
-                ErrorCode.NotFound,
-                "La asignación no existe.");
+        var asignacion = (await _asignacionRepository.GetByIdAsync(asignacionId))
+            .RequireFound("La asignación no existe.");
 
-        if (propietarioRequeridoId.HasValue &&
-            asignacion.UsuarioId != propietarioRequeridoId.Value)
-        {
-            throw new BusinessException(
+        (!propietarioRequeridoId.HasValue || asignacion.UsuarioId == propietarioRequeridoId.Value)
+            .RequireCondition(
                 ErrorCode.Forbidden,
                 "No tiene permiso para esta asignación.");
-        }
         return asignacion;
     }
 
@@ -182,8 +176,7 @@ public class RevisionesService : IRevisionesService
         int? propietarioRequeridoId)
     {
         _validator.ValidateExists(revision);
-        if (revision is null)
-            throw new BusinessException(ErrorCode.NotFound, "La revisión no existe.");
+        revision.RequireFound("La revisión no existe.");
 
         await GetAuthorizedAsignacionAsync(revision.AsignacionId, propietarioRequeridoId);
     }
@@ -192,12 +185,10 @@ public class RevisionesService : IRevisionesService
         int versionId,
         int propuestaId)
     {
-        if (!await _versionRepository.BelongsToPropuestaAsync(
-            versionId, propuestaId))
-        {
-            throw new BusinessException(
-                ErrorCode.BadRequest,
-                "La versión no pertenece a la propuesta asignada.");
-        }
+        var perteneceAPropuesta = await _versionRepository.BelongsToPropuestaAsync(
+            versionId, propuestaId);
+        perteneceAPropuesta.RequireCondition(
+            ErrorCode.BadRequest,
+            "La versión no pertenece a la propuesta asignada.");
     }
 }

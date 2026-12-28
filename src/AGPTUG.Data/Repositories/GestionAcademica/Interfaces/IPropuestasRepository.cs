@@ -10,4 +10,5 @@ public interface IPropuestasRepository
     Task<bool> HasDerivedProposalsAsync(int id);
     Task<bool> HasOtherStudentParticipationAsync(int estudianteId, int cicloAcademicoId, int propuestaId);
     Task<bool> ExistsAsync(int id);
+    Task<bool?> GetEsPilotoAsync(int id);
 }

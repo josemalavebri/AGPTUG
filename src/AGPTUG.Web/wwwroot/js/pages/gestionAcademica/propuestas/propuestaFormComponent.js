@@ -59,7 +59,7 @@ const getFormData = (context) => {
   return {
     estudiantesIds,
     esPiloto: context.dom.esPiloto.checked,
-    pilotoId: context.dom.esPiloto.checked ? null : getSelectValue(context, context.dom.pilotoAnterior),
+    propuestaPilotoAntecedenteId: context.dom.esPiloto.checked ? null : getSelectValue(context, context.dom.pilotoAnterior),
     sublineaInvestigacionId: getSelectValue(context, context.dom.sublineaInvestigacion),
     tieneDocenteAuspiciante: context.dom.tieneDocenteAuspiciante.checked,
     docenteAuspicia: context.dom.tieneDocenteAuspiciante.checked ? context.dom.docenteAuspicia.value.trim() : "",
@@ -122,10 +122,10 @@ const setData = (context, propuesta) => {
   context.dom.esProyectoFci.checked = Boolean(version.esProyectoFci);
   context.dom.nombreFci.value = version.nombreFci ?? "";
   context.dom.esPiloto.checked = propuesta.esPiloto === true;
-  if (propuesta.pilotoId && !Array.from(context.dom.pilotoAnterior.options).some((option) => Number(option.value) === propuesta.pilotoId)) {
-    context.dom.pilotoAnterior.appendChild(createOption(context.dependencies.root, String(propuesta.pilotoId), `Piloto #${propuesta.pilotoId}`));
+  if (propuesta.propuestaPilotoAntecedenteId && !Array.from(context.dom.pilotoAnterior.options).some((option) => Number(option.value) === propuesta.propuestaPilotoAntecedenteId)) {
+    context.dom.pilotoAnterior.appendChild(createOption(context.dependencies.root, String(propuesta.propuestaPilotoAntecedenteId), `Piloto #${propuesta.propuestaPilotoAntecedenteId}`));
   }
-  context.dom.pilotoAnterior.value = String(propuesta.pilotoId ?? "");
+  context.dom.pilotoAnterior.value = String(propuesta.propuestaPilotoAntecedenteId ?? "");
   context.state.documento = version.documento ?? propuesta.documento ?? null;
   updateConditionalFields(context);
   updateStudentOptions(context);
@@ -136,7 +136,7 @@ const showServerErrors = (context, error) => {
   return context.dependencies.showValidationErrors(context.dom.form, error, {
     estudiantesIds: context.dom.estudiante1,
     esPiloto: context.dom.esPiloto,
-    pilotoId: context.dom.pilotoAnterior,
+    propuestaPilotoAntecedenteId: context.dom.pilotoAnterior,
     sublineaInvestigacionId: context.dom.sublineaInvestigacion,
     docenteAuspicia: context.dom.docenteAuspicia,
     nombreFci: context.dom.nombreFci,

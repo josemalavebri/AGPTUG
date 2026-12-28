@@ -241,11 +241,11 @@ test('crearPropuestaPage: un piloto nuevo no envía un antecedente seleccionado'
   await form.emit('submit');
   const write = fixture.calls.find(call => call.method === 'create');
   assert.equal(write.args[0].esPiloto, true);
-  assert.equal(write.args[0].pilotoId, null);
+  assert.equal(write.args[0].propuestaPilotoAntecedenteId, null);
 });
 
 test('editarPropuestaPage: distingue piloto propio de antecedente y bloquea ambos campos', async () => {
-  const responses = { 'services/gestionAcademica/propuestaService.js:getById': { ...sample, esPiloto: false, pilotoId: 4 } };
+  const responses = { 'services/gestionAcademica/propuestaService.js:getById': { ...sample, esPiloto: false, propuestaPilotoAntecedenteId: 4 } };
   const fixture = await createPageFixture(pageFile('editarPropuestaPage'), { responses });
   assert.equal(fixture.result.success, true);
   assert.equal(fixture.document.getElementById('esPiloto').checked, false);
@@ -255,7 +255,7 @@ test('editarPropuestaPage: distingue piloto propio de antecedente y bloquea ambo
 });
 
 test('editarPropuestaPage: muestra el indicador de piloto devuelto por la API', async () => {
-  const responses = { 'services/gestionAcademica/propuestaService.js:getById': { ...sample, esPiloto: true, pilotoId: null } };
+  const responses = { 'services/gestionAcademica/propuestaService.js:getById': { ...sample, esPiloto: true, propuestaPilotoAntecedenteId: null } };
   const fixture = await createPageFixture(pageFile('editarPropuestaPage'), { responses });
   assert.equal(fixture.result.success, true);
   assert.equal(fixture.document.getElementById('esPiloto').checked, true);
@@ -314,7 +314,7 @@ test('editarUsuarioPage: funciona sin el campo de contraseña que Razor omite en
   assert.ok(write);
   assert.equal(Object.hasOwn(write.args[1], 'password'), false);
   assert.equal(Object.hasOwn(write.args[1], 'cedula'), false);
-  assert.equal(typeof write.args[1].activo, 'boolean');
+  assert.equal(Object.hasOwn(write.args[1], 'activo'), false);
   assert.equal(document.getElementById('cedulaInput').readOnly, true);
   assert.equal(fixture.errors.length, 0);
 });

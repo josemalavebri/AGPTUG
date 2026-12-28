@@ -37,10 +37,10 @@ public class PropuestasRepository : IPropuestasRepository
                         participacion.EstudianteId == query.EstudianteId.Value));
             }
 
-            if (query.PilotoId.HasValue)
+            if (query.PropuestaPilotoAntecedenteId.HasValue)
             {
                 propuestas = propuestas.Where(p =>
-                    p.PropuestaPilotoAntecedenteId == query.PilotoId.Value);
+                    p.PropuestaPilotoAntecedenteId == query.PropuestaPilotoAntecedenteId.Value);
             }
 
             if (query.Vigente.HasValue)
@@ -130,7 +130,7 @@ public class PropuestasRepository : IPropuestasRepository
                     EsPiloto = p.EsPiloto,
                     CicloAcademicoId = p.CicloAcademicoId,
                     CicloAcademico = p.CicloAcademico.Nombre,
-                    PilotoId = p.PropuestaPilotoAntecedenteId,
+                    PropuestaPilotoAntecedenteId = p.PropuestaPilotoAntecedenteId,
 
                     Participantes = p.Participaciones
                         .Where(participacion =>
@@ -280,7 +280,7 @@ public class PropuestasRepository : IPropuestasRepository
 
             PropuestaPilotoAntecedenteId = request.EsPiloto
                 ? null
-                : request.PilotoId,
+                : request.PropuestaPilotoAntecedenteId,
 
             FechaRegistro = fechaActual,
             Activo = true,
@@ -312,7 +312,7 @@ public class PropuestasRepository : IPropuestasRepository
                     FechaRegistro = p.FechaRegistro,
                     Activa = p.Activo,
                     CicloAcademicoId = p.CicloAcademicoId,
-                    PilotoId = p.PropuestaPilotoAntecedenteId,
+                    PropuestaPilotoAntecedenteId = p.PropuestaPilotoAntecedenteId,
 
                     NumeroVersionActual = p.Versiones
                         .Where(v => v.EsActual)
@@ -430,6 +430,13 @@ public class PropuestasRepository : IPropuestasRepository
                 .AnyAsync(p => p.Id == id);
         });
     }
+
+    public Task<bool?> GetEsPilotoAsync(int id) =>
+        _persistenceService.ExecuteAsync(() => _context.Propuestas
+            .AsNoTracking()
+            .Where(p => p.Id == id)
+            .Select(p => (bool?)p.EsPiloto)
+            .SingleOrDefaultAsync());
 
     public Task<bool> HasDerivedProposalsAsync(int id) =>
         _context.Propuestas.IgnoreQueryFilters()

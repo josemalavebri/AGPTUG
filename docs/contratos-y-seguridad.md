@@ -7,6 +7,10 @@
 3. Compara DTO y consumidor. Revisa nombres JSON, campos opcionales, nulabilidad, paginación y estados HTTP. Una respuesta 204 carece de cuerpo.
 4. Comprueba las respuestas de éxito y error. El filtro de validación y el middleware centralizan el contrato de error. Para la validación HTTP 400, `error.validationErrors` agrupa los mensajes por campo JSON. Véanse los helpers y reglas en [Backend](backend.md).
 
+## Edición y baja lógica
+
+Todos los formularios y DTO de actualización omiten el campo `activo`. Las operaciones de edición se aplican a registros activos y conservan su estado. La baja lógica se realiza exclusivamente mediante `DELETE`.
+
 ## Revisar permisos
 
 Inspecciona los atributos del controlador y la acción, las políticas registradas en `WebDependencyInjection.cs` y las comprobaciones de alcance en servicios. Revisa también el hub cuando cambie similitud. El menú y los botones reflejan permisos para la interfaz. La decisión de acceso se comprueba en el servidor.

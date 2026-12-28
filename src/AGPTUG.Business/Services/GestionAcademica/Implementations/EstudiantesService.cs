@@ -1,5 +1,3 @@
-using AGPTUG.Business.Common.Extensions;
-
 namespace AGPTUG.Business.Services.GestionAcademica.Implementations;
 
 public class EstudiantesService : IEstudiantesService
@@ -28,7 +26,7 @@ public class EstudiantesService : IEstudiantesService
         int id)
     {
         return (await _estudianteRepository.GetByIdAsync(id))
-            .EnsureFound("El estudiante no existe.");
+            .RequireFound("El estudiante no existe.");
     }
 
     public async Task<EstudianteResponseDto?> GetByCedulaAsync(
@@ -37,7 +35,7 @@ public class EstudiantesService : IEstudiantesService
         var estudiante =
             await _estudianteRepository.GetByCedulaAsync(cedula);
 
-        return estudiante.EnsureFound("El estudiante no existe.");
+        return estudiante.RequireFound("El estudiante no existe.");
     }
 
     public async Task<EstudianteResponseDto?> CreateAsync(
@@ -60,13 +58,13 @@ public class EstudiantesService : IEstudiantesService
         EstudianteUpdateRequestDto request)
     {
         (await _estudianteRepository.GetByIdAsync(id))
-            .EnsureFound("El estudiante no existe.");
+            .RequireFound("El estudiante no existe.");
         _validator.ValidateUpdate(request);
 
         var estudianteActualizado =
             await _estudianteRepository.UpdateAsync(id, request);
 
-        return estudianteActualizado.EnsureFound("El estudiante no existe.");
+        return estudianteActualizado.RequireFound("El estudiante no existe.");
     }
 
     public async Task<bool> ExistsAsync(int id)
@@ -77,12 +75,12 @@ public class EstudiantesService : IEstudiantesService
     public async Task<bool> DeleteAsync(int id)
     {
         (await _estudianteRepository.GetByIdAsync(id))
-            .EnsureFound("El estudiante no existe.");
+            .RequireFound("El estudiante no existe.");
         var tienePropuestas = await _estudianteRepository.HasProposalsAsync(id);
-        (!tienePropuestas).Ensure(ErrorCode.Conflict,
+        (!tienePropuestas).RequireCondition(ErrorCode.Conflict,
             "No se puede desactivar un estudiante que tiene propuestas.");
         var eliminado = await _estudianteRepository.DeleteAsync(id);
-        eliminado.Ensure(ErrorCode.NotFound, "El estudiante no existe.");
+        eliminado.RequireCondition(ErrorCode.NotFound, "El estudiante no existe.");
         return true;
     }
 

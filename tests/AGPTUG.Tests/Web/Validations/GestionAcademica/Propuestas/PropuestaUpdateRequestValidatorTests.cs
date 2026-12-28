@@ -14,7 +14,7 @@ public sealed class PropuestaUpdateRequestValidatorTests
         ObjetivosEspecificos = "Texto válido",
         Alcance = "Texto válido",
         EstudiantesIds = [1],
-        PilotoId = null,
+        PropuestaPilotoAntecedenteId = null,
         DocenteAuspicia = "",
         NombreFci = null,
     };
@@ -318,25 +318,25 @@ public sealed class PropuestaUpdateRequestValidatorTests
     public void Validate_PilotoIdCero_ErrorDeCampo()
     {
         var request = CrearSolicitudValida();
-        request.PilotoId = 0;
+        request.PropuestaPilotoAntecedenteId = 0;
         var result = new PropuestaUpdateRequestValidator().Validate(request);
-        Assert.Contains(result.Errors, error => error.PropertyName == "PilotoId" || error.PropertyName.StartsWith("PilotoId[", StringComparison.Ordinal));
+        Assert.Contains(result.Errors, error => error.PropertyName == "PropuestaPilotoAntecedenteId" || error.PropertyName.StartsWith("PropuestaPilotoAntecedenteId[", StringComparison.Ordinal));
     }
 
     [Fact]
     public void Validate_PilotoIdNegativo_ErrorDeCampo()
     {
         var request = CrearSolicitudValida();
-        request.PilotoId = -1;
+        request.PropuestaPilotoAntecedenteId = -1;
         var result = new PropuestaUpdateRequestValidator().Validate(request);
-        Assert.Contains(result.Errors, error => error.PropertyName == "PilotoId" || error.PropertyName.StartsWith("PilotoId[", StringComparison.Ordinal));
+        Assert.Contains(result.Errors, error => error.PropertyName == "PropuestaPilotoAntecedenteId" || error.PropertyName.StartsWith("PropuestaPilotoAntecedenteId[", StringComparison.Ordinal));
     }
 
     [Fact]
     public void Validate_PilotoIdPositivo_SinErrores()
     {
         var request = CrearSolicitudValida();
-        request.PilotoId = 1;
+        request.PropuestaPilotoAntecedenteId = 1;
         var result = new PropuestaUpdateRequestValidator().Validate(request);
         Assert.True(result.IsValid, string.Join("; ", result.Errors));
     }
@@ -345,7 +345,7 @@ public sealed class PropuestaUpdateRequestValidatorTests
     public void Validate_PilotoIdNulo_SinErrores()
     {
         var request = CrearSolicitudValida();
-        request.PilotoId = null;
+        request.PropuestaPilotoAntecedenteId = null;
         var result = new PropuestaUpdateRequestValidator().Validate(request);
         Assert.True(result.IsValid, string.Join("; ", result.Errors));
     }

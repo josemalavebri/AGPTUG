@@ -14,7 +14,7 @@ public class PropuestaDetailResponseDto
 
     public string CicloAcademico { get; set; } = string.Empty;
 
-    public int? PilotoId { get; set; }
+    public int? PropuestaPilotoAntecedenteId { get; set; }
 
     public List<PropuestaParticipanteResponseDto> Participantes { get; set; } = [];
 

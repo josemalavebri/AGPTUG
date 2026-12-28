@@ -1,7 +1,3 @@
-
-
-using AGPTUG.Business.Common.Extensions;
-
 namespace AGPTUG.Business.Services.GestionUsuarios.Implementations;
 
 public class PerfilDocenteService : IPerfilDocenteService
@@ -22,7 +18,7 @@ public class PerfilDocenteService : IPerfilDocenteService
         int id)
     {
         return (await _repository.GetByIdAsync(id))
-            .EnsureFound("El perfil docente no existe.");
+            .RequireFound("El perfil docente no existe.");
     }
 
     public async Task<List<PersonaDisponibleResponseDto>> GetPersonasDisponiblesAsync()
@@ -34,7 +30,7 @@ public class PerfilDocenteService : IPerfilDocenteService
         PerfilDocenteCreateRequestDto request)
     {
         var creado = await _repository.CreateAsync(request);
-        (creado is not null).Ensure(ErrorCode.Conflict,
+        (creado is not null).RequireCondition(ErrorCode.Conflict,
             "No se pudo asignar el perfil docente.");
         return creado;
     }
@@ -44,9 +40,9 @@ public class PerfilDocenteService : IPerfilDocenteService
         PerfilDocenteUpdateRequestDto request)
     {
         (await _repository.GetByIdAsync(id))
-            .EnsureFound("El perfil docente no existe.");
+            .RequireFound("El perfil docente no existe.");
         var actualizado = await _repository.UpdateAsync(id, request);
-        (actualizado is not null).Ensure(ErrorCode.InvalidOperation,
+        (actualizado is not null).RequireCondition(ErrorCode.InvalidOperation,
             "No se pudo actualizar el perfil docente.");
         return actualizado;
     }
@@ -55,9 +51,9 @@ public class PerfilDocenteService : IPerfilDocenteService
         int id)
     {
         (await _repository.GetByIdAsync(id))
-            .EnsureFound("El perfil docente no existe.");
+            .RequireFound("El perfil docente no existe.");
         var eliminado = await _repository.DeleteAsync(id);
-        eliminado.Ensure(ErrorCode.NotFound, "El perfil docente no existe.");
+        eliminado.RequireCondition(ErrorCode.NotFound, "El perfil docente no existe.");
         return true;
     }
 
