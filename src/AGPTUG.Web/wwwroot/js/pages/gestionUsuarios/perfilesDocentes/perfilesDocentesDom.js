@@ -22,6 +22,7 @@ const initPerfilDocenteFormComponentDom = (root) => {
   dom.form = root.querySelector("#perfilDocenteForm");
   dom.perfilDocenteIdInput = root.querySelector("#perfilDocenteId");
   dom.personaSelect = root.querySelector("#personaSelect");
+  dom.perfilInactivoNotice = root.querySelector("#perfilInactivoNotice");
   dom.tituloTercerNivelInput = root.querySelector("#tituloTercerNivelInput");
   dom.tituloCuartoNivelInput = root.querySelector("#tituloCuartoNivelInput");
   dom.tipoTrabajoSelect = root.querySelector("#tipoTrabajoSelect");

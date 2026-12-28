@@ -16,20 +16,24 @@ const createContext = (dom, dependencies, onError) => {
 // ======================================================
 
 const validateDom = (dom) => {
-  return Boolean(dom && dom.propuestasContainer && dom.propuestaTemplate && dom.propuestasCount) &&
-    Boolean(dom.propuestaTemplate?.content?.firstElementChild);
+  return (
+    Boolean(
+      dom &&
+      dom.propuestasContainer &&
+      dom.propuestaTemplate &&
+      dom.propuestasCount,
+    ) && Boolean(dom.propuestaTemplate?.content?.firstElementChild)
+  );
 };
 // ======================================================
 // HELPERS INTERNOS
 // ======================================================
 
 const showMessage = (context, message) => {
-  if (!context.dom.propuestasContainer)
-    return;
+  if (!context.dom.propuestasContainer) return;
   context.dom.propuestasContainer.replaceChildren();
   updateCount(context, 0);
-  if (!context.dom.emptyStateContainer)
-    return;
+  if (!context.dom.emptyStateContainer) return;
   context.dom.emptyStateContainer.replaceChildren();
   const messageElement = context.dependencies.root.createElement("div");
   messageElement.className = "text-center text-muted py-5";
@@ -42,9 +46,10 @@ const showMessage = (context, message) => {
 // ======================================================
 
 const renderParticipantes = (context, container, participantes = []) => {
-  const participantesContainer = container.querySelector(".propuesta-participantes");
-  if (!participantesContainer)
-    return;
+  const participantesContainer = container.querySelector(
+    ".propuesta-participantes",
+  );
+  if (!participantesContainer) return;
   participantesContainer.replaceChildren();
   if (!Array.isArray(participantes) || participantes.length === 0) {
     const empty = context.dependencies.root.createElement("span");
@@ -56,21 +61,24 @@ const renderParticipantes = (context, container, participantes = []) => {
   participantes.forEach((participante) => {
     const nombre = context.dependencies.root.createElement("div");
     nombre.className = "small";
-    nombre.textContent = `${participante.nombres ?? ""} ${participante.apellidos ?? ""}`.trim();
+    nombre.textContent =
+      `${participante.nombres ?? ""} ${participante.apellidos ?? ""}`.trim();
     participantesContainer.appendChild(nombre);
   });
 };
 
-const renderPilotoAntecedente = (context, container, tieneAntecedentePiloto) => {
+const renderPilotoAntecedente = (
+  context,
+  container,
+  tieneAntecedentePiloto,
+) => {
   const element = container.querySelector(".propuesta-piloto-antecedente");
-  if (!element)
-    return;
+  if (!element) return;
   element.className = "propuesta-piloto-antecedente badge";
   if (tieneAntecedentePiloto) {
     element.classList.add("text-bg-info");
     element.textContent = "Con piloto";
-  }
-  else {
+  } else {
     element.classList.add("text-bg-light", "border");
     element.textContent = "Sin piloto";
   }
@@ -78,37 +86,41 @@ const renderPilotoAntecedente = (context, container, tieneAntecedentePiloto) => 
 
 const renderVigencia = (context, container, vigente) => {
   const element = container.querySelector(".propuesta-vigencia");
-  if (!element)
-    return;
+  if (!element) return;
   element.className = "propuesta-vigencia badge";
   if (vigente) {
     element.classList.add("text-bg-success");
     element.textContent = "Vigente";
-  }
-  else {
+  } else {
     element.classList.add("text-bg-secondary");
     element.textContent = "No vigente";
   }
 };
 
-const renderEmptyState = (context, message = "No se encontraron propuestas.") => {
-  if (!context.dom.emptyStateContainer)
-    return;
-  context.dom.emptyStateContainer.replaceChildren(context.dependencies.emptyStateUI.createEmptyState({
-    icon: "bi-file-earmark-text",
-    title: "No se encontraron propuestas",
-    description: message
-  }));
+const renderEmptyState = (
+  context,
+  message = "No se encontraron propuestas.",
+) => {
+  if (!context.dom.emptyStateContainer) return;
+  context.dom.emptyStateContainer.replaceChildren(
+    context.dependencies.emptyStateUI.createEmptyState({
+      icon: "bi-file-earmark-text",
+      title: "No se encontraron propuestas",
+      description: message,
+    }),
+  );
   context.dom.emptyStateContainer.classList.remove("d-none");
 };
 
 const render = (context, propuestas = [], emptyMessage) => {
-  if (!context.dom.propuestasContainer || !Array.isArray(propuestas))
-    return;
+  if (!context.dom.propuestasContainer || !Array.isArray(propuestas)) return;
   context.dom.propuestasContainer.replaceChildren();
   updateCount(context, propuestas.length);
   if (propuestas.length === 0) {
-    renderEmptyState(context, emptyMessage ?? "No hay propuestas que coincidan con la búsqueda.");
+    renderEmptyState(
+      context,
+      emptyMessage ?? "No hay propuestas que coincidan con la búsqueda.",
+    );
     return;
   }
   context.dom.emptyStateContainer?.classList.add("d-none");
@@ -126,12 +138,10 @@ const render = (context, propuestas = [], emptyMessage) => {
 // ======================================================
 
 const createPropuestaElement = (context, propuesta) => {
-  if (!context.dom.propuestaTemplate)
-    return null;
+  if (!context.dom.propuestaTemplate) return null;
   const clone = context.dom.propuestaTemplate.content.cloneNode(true);
   const propuestaElement = clone.querySelector(".propuesta-item");
-  if (!propuestaElement)
-    return null;
+  if (!propuestaElement) return null;
   propuestaElement.dataset.propuestaId = propuesta.id;
   setTextIn(clone, ".propuesta-title", propuesta.titulo);
   setTextIn(clone, ".propuesta-id", `ID: ${propuesta.id}`);
@@ -143,23 +153,25 @@ const createPropuestaElement = (context, propuesta) => {
 };
 
 const updateCount = (context, count) => {
-  if (!context.dom.propuestasCount)
-    return false;
+  if (!context.dom.propuestasCount) return false;
   context.dom.propuestasCount.textContent = `${count} ${count === 1 ? "propuesta" : "propuestas"}`;
   return true;
 };
 
-const handlePropuestasContainerClick = async (context, onEdit, onDelete, event) => {
+const handlePropuestasContainerClick = async (
+  context,
+  onEdit,
+  onDelete,
+  event,
+) => {
   try {
     const button = event.target.closest("[data-action]");
     if (!button || !context.dom.propuestasContainer.contains(button))
       return false;
     const propuestaElement = button.closest(".propuesta-item");
-    if (!propuestaElement)
-      return false;
+    if (!propuestaElement) return false;
     const propuestaId = Number(propuestaElement.dataset.propuestaId);
-    if (!Number.isInteger(propuestaId) || propuestaId <= 0)
-      return false;
+    if (!Number.isInteger(propuestaId) || propuestaId <= 0) return false;
     switch (button.dataset.action) {
       case "edit":
         await onEdit?.(propuestaId);
@@ -169,8 +181,7 @@ const handlePropuestasContainerClick = async (context, onEdit, onDelete, event) 
         break;
     }
     return true;
-  }
-  catch (error) {
+  } catch (error) {
     return context.onError(errors.normalizeClientError(error));
   }
 };
@@ -179,14 +190,16 @@ const handlePropuestasContainerClick = async (context, onEdit, onDelete, event) 
 // ======================================================
 
 const initEvent = (context, { onEdit, onDelete } = {}) => {
-  if (!context.dom.propuestasContainer)
-    return false;
+  if (!context.dom.propuestasContainer) return false;
   initPropuestasContainerClickEvent(context, onEdit, onDelete);
   return true;
 };
 
 const initPropuestasContainerClickEvent = (context, onEdit, onDelete) => {
-  context.dom.propuestasContainer.addEventListener("click", handlePropuestasContainerClick.bind(null, context, onEdit, onDelete));
+  context.dom.propuestasContainer.addEventListener(
+    "click",
+    handlePropuestasContainerClick.bind(null, context, onEdit, onDelete),
+  );
   return true;
 };
 // ======================================================
@@ -194,10 +207,8 @@ const initPropuestasContainerClickEvent = (context, onEdit, onDelete) => {
 // ======================================================
 
 const init = (dom, dependencies, onError) => {
-  if (!validateDom(dom))
-    return null;
-  if (typeof onError !== "function")
-    return null;
+  if (!validateDom(dom)) return null;
+  if (typeof onError !== "function") return null;
   const context = createContext(dom, dependencies, onError);
   return context;
 };

@@ -95,7 +95,7 @@ const createUsuarioElement = (context, usuario) => {
   setTextIn(clone, ".usuario-id", `ID: ${usuario.id}`);
   setTextIn(clone, ".usuario-perfil-estado", usuario.perfilDocenteId
     ? "Con perfil docente" : "Sin perfil docente");
-  setTextIn(clone, ".usuario-email", `Personal: ${usuario.correoPersonal ?? ""}${usuario.correoEstudiantil ? ` · Estudiantil: ${usuario.correoEstudiantil}` : ""}`);
+  setTextIn(clone, ".usuario-email", `Personal: ${usuario.correoPersonal ?? ""}${usuario.correoInstitucional ? ` · Institucional: ${usuario.correoInstitucional}` : ""}`);
   setTextIn(clone, ".usuario-status", usuario.activo ? "Activo" : "Inactivo");
   renderRoles(context, clone, usuario.roles);
   return clone;

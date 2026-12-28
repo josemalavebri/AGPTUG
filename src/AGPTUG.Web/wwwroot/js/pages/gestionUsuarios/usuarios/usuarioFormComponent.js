@@ -2,7 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
-import { renderOptions, getSelectedNumericValues, renderBusyButtonHtml, validateField, renderFieldValidation, clearFormValidation } from "../../../components/ui/forms/formControls.js";
+import { renderOptions, getSelectedNumericValues, renderBusyButtonHtml, renderFieldError, clearFormValidation } from "../../../components/ui/forms/formControls.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
@@ -21,6 +21,8 @@ const initializeState = (context) => {
       validate: (value) => {
         if (!value)
           return "Los nombres son obligatorios.";
+        if (!/^[\p{L}\p{M}]+(?:[ '-][\p{L}\p{M}]+)*$/u.test(value))
+          return "Los nombres contienen caracteres no válidos.";
         return null;
       }
     },
@@ -29,6 +31,8 @@ const initializeState = (context) => {
       validate: (value) => {
         if (!value)
           return "Los apellidos son obligatorios.";
+        if (!/^[\p{L}\p{M}]+(?:[ '-][\p{L}\p{M}]+)*$/u.test(value))
+          return "Los apellidos contienen caracteres no válidos.";
         return null;
       }
     },
@@ -37,6 +41,8 @@ const initializeState = (context) => {
       validate: (value) => {
         if (!value)
           return "La cédula es obligatoria.";
+        if (!/^[0-9]{10}$/.test(value))
+          return "La cédula debe contener exactamente 10 dígitos.";
         return null;
       }
     },
@@ -48,16 +54,18 @@ const initializeState = (context) => {
         return null;
       }
     },
-    correoEstudiantil: {
-      input: context.dom.correoEstudiantilInput,
-      validate: (value) => value && !context.dom.correoEstudiantilInput.checkValidity()
-        ? "El correo estudiantil no es válido." : null
+    correoInstitucional: {
+      input: context.dom.correoInstitucionalInput,
+      validate: (value) => value && !context.dom.correoInstitucionalInput.checkValidity()
+        ? "El correo institucional no es válido." : null
     },
     telefono: {
       input: context.dom.telefonoInput,
       validate: (value) => {
         if (!value)
           return "El teléfono es obligatorio.";
+        if (!/^[0-9]{10}$/.test(value))
+          return "El teléfono debe contener exactamente 10 dígitos.";
         return null;
       }
     },
@@ -81,7 +89,7 @@ const initializeState = (context) => {
 // ======================================================
 
 const validateDom = (dom) => {
-  return Boolean(dom && dom.rolesSelect && dom.cedulaInput && dom.nombresInput && dom.apellidosInput && dom.correoInput && dom.correoEstudiantilInput && dom.telefonoInput && dom.carreraSelect && dom.usuarioIdInput && dom.saveButton && dom.form);
+  return Boolean(dom && dom.rolesSelect && dom.cedulaInput && dom.nombresInput && dom.apellidosInput && dom.correoInput && dom.correoInstitucionalInput && dom.telefonoInput && dom.carreraSelect && dom.usuarioIdInput && dom.saveButton && dom.form);
 };
 // ======================================================
 // HELPERS INTERNOS
@@ -89,6 +97,26 @@ const validateDom = (dom) => {
 
 const getSelectedRoleIds = (context) => {
   return getSelectedNumericValues(context.dom.rolesSelect);
+};
+
+const validateRule = (rule) => {
+  const message = rule.validate(rule.input.value.trim());
+  rule.input.classList.remove("is-valid");
+  renderFieldError(rule.input, message);
+  return !message;
+};
+
+const sanitizeInput = (input, disallowed) => {
+  const original = input.value;
+  const sanitized = original.replace(disallowed, "");
+  if (sanitized === original)
+    return;
+  const caret = input.selectionStart;
+  input.value = sanitized;
+  if (typeof caret === "number" && typeof input.setSelectionRange === "function") {
+    const newCaret = original.slice(0, caret).replace(disallowed, "").length;
+    input.setSelectionRange(newCaret, newCaret);
+  }
 };
 
 const validateRoles = (context) => {
@@ -103,7 +131,8 @@ const validateRoles = (context) => {
   else if (new Set(ids).size !== ids.length) {
     error = "No se permiten roles duplicados.";
   }
-  renderFieldValidation(context.dom.rolesSelect, error);
+  context.dom.rolesSelect.classList.remove("is-valid");
+  renderFieldError(context.dom.rolesSelect, error);
   return !error;
 };
 
@@ -112,7 +141,7 @@ const validate = (context) => {
   Object.entries(context.state.validationRules).forEach(([key, rule]) => {
     if (key === "contrasena" && !context.state.requirePassword)
       return;
-    if (!validateField(rule.input, rule.validate)) {
+    if (!validateRule(rule)) {
       isValid = false;
     }
   });
@@ -128,7 +157,7 @@ const getData = (context) => {
     nombres: context.dom.nombresInput.value.trim(),
     apellidos: context.dom.apellidosInput.value.trim(),
     correoPersonal: context.dom.correoInput.value.trim(),
-    correoEstudiantil: context.dom.correoEstudiantilInput.value.trim() || null,
+    correoInstitucional: context.dom.correoInstitucionalInput.value.trim() || null,
     telefono: context.dom.telefonoInput.value.trim(),
     carreraId: Number(context.dom.carreraSelect.value),
     rolesIds: getSelectedRoleIds(context)
@@ -178,7 +207,7 @@ const setData = (context, usuario) => {
   if (context.dom.correoInput) {
     context.dom.correoInput.value = usuario.correoPersonal ?? usuario.correo ?? "";
   }
-  context.dom.correoEstudiantilInput.value = usuario.correoEstudiantil ?? "";
+  context.dom.correoInstitucionalInput.value = usuario.correoInstitucional ?? "";
   if (context.dom.telefonoInput) {
     context.dom.telefonoInput.value = usuario.telefono ?? "";
   }
@@ -204,17 +233,38 @@ const setData = (context, usuario) => {
 };
 
 const showServerErrors = (context, error) => {
-  return context.dependencies.showValidationErrors(context.dom.form, error, {
+  const fields = {
     cedula: context.dom.cedulaInput,
     nombres: context.dom.nombresInput,
     apellidos: context.dom.apellidosInput,
     correoPersonal: context.dom.correoInput,
-    correoEstudiantil: context.dom.correoEstudiantilInput,
+    correoInstitucional: context.dom.correoInstitucionalInput,
     telefono: context.dom.telefonoInput,
     carreraId: context.dom.carreraSelect,
     password: context.dom.contrasenaInput,
     rolesIds: context.dom.rolesSelect
+  };
+  const displayed = context.dependencies.showValidationErrors(context.dom.form, error, fields);
+  if (!displayed)
+    return false;
+  context.dom.form.querySelectorAll(".is-valid").forEach((input) => input.classList.remove("is-valid"));
+  const validationErrors = error.validationErrors;
+  if (!validationErrors || typeof validationErrors !== "object" || Array.isArray(validationErrors))
+    return true;
+  const invalidFields = new Set(Object.keys(validationErrors).map((field) =>
+    field.replace(/^\$\./, "").split(/[.\[]/)[0]));
+  if (invalidFields.size === 0 || [...invalidFields].some((field) => !Object.hasOwn(fields, field)))
+    return true;
+  Object.entries(fields).forEach(([name, input]) => {
+    if (!input || input.disabled || input.readOnly || invalidFields.has(name))
+      return;
+    const hasValue = input.multiple
+      ? input.selectedOptions.length > 0
+      : Boolean(input.value?.trim());
+    if (hasValue)
+      input.classList.add("is-valid");
   });
+  return true;
 };
 
 const configurePassword = (context, required) => {
@@ -246,7 +296,20 @@ const setLoading = (context, loading) => {
 
 const handleInput = async (context, rule) => {
   try {
-    validateField(rule.input, rule.validate);
+    rule.input.classList.remove("is-valid");
+    renderFieldError(rule.input, null);
+    return true;
+  }
+  catch (error) {
+    return context.onError(errors.normalizeClientError(error));
+  }
+};
+
+const handleRestrictedInput = async (context, input, disallowed) => {
+  try {
+    sanitizeInput(input, disallowed);
+    input.classList.remove("is-valid");
+    renderFieldError(input, null);
     return true;
   }
   catch (error) {
@@ -263,7 +326,7 @@ const handleRolesSelectChange = async (context, ...args) => {
   }
 };
 
-const handleFormSubmit = async (context, onSubmit, event) => {
+const handleFormSubmit = async (context, onSubmit, validateWithServer, event) => {
   if (context.state.pendingSubmissions.has("handleFormSubmit")) {
     event.preventDefault();
     return { success: false, reason: "busy" };
@@ -271,7 +334,7 @@ const handleFormSubmit = async (context, onSubmit, event) => {
   context.state.pendingSubmissions.add("handleFormSubmit");
   try {
     event.preventDefault();
-    if (!validate(context))
+    if (!validate(context) && !validateWithServer)
       return false;
     return await onSubmit?.(getData(context));
   }
@@ -287,13 +350,23 @@ const handleFormSubmit = async (context, onSubmit, event) => {
 // ======================================================
 
 const initLiveValidationEvents = (context) => {
+  initRestrictedInputEvent(context, context.dom.nombresInput, /[^\p{L}\p{M} '-]/gu);
+  initRestrictedInputEvent(context, context.dom.apellidosInput, /[^\p{L}\p{M} '-]/gu);
+  initRestrictedInputEvent(context, context.dom.cedulaInput, /[^0-9]/g);
+  initRestrictedInputEvent(context, context.dom.telefonoInput, /[^0-9]/g);
   Object.entries(context.state.validationRules).forEach(([key, rule]) => {
     if (key === "contrasena" && !context.state.requirePassword)
       return;
-    initInputEvent(context, rule);
+    if (!["nombres", "apellidos", "cedula", "telefono"].includes(key))
+      initInputEvent(context, rule);
     initInputChangeEvent(context, rule);
   });
   initRolesSelectChangeEvent(context);
+  return true;
+};
+
+const initRestrictedInputEvent = (context, input, disallowed) => {
+  input?.addEventListener("input", handleRestrictedInput.bind(null, context, input, disallowed));
   return true;
 };
 
@@ -302,7 +375,7 @@ const initEvents = (context, onSubmit, options = {}) => {
     return false;
   configurePassword(context, options.requirePassword ?? false);
   initLiveValidationEvents(context);
-  initFormSubmitEvent(context, onSubmit);
+  initFormSubmitEvent(context, onSubmit, options.validateWithServer ?? false);
   return true;
 };
 
@@ -321,8 +394,8 @@ const initRolesSelectChangeEvent = (context) => {
   return true;
 };
 
-const initFormSubmitEvent = (context, onSubmit) => {
-  context.dom.form.addEventListener("submit", handleFormSubmit.bind(null, context, onSubmit));
+const initFormSubmitEvent = (context, onSubmit, validateWithServer) => {
+  context.dom.form.addEventListener("submit", handleFormSubmit.bind(null, context, onSubmit, validateWithServer));
   return true;
 };
 // ======================================================

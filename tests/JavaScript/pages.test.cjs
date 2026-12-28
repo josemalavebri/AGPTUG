@@ -54,7 +54,7 @@ for (const [name, formId, method] of [
     const write = fixture.calls.find(call => call.method === method);
     assert.ok(write);
     assert.equal(write.args[0].correoPersonal, 'prueba@example.test');
-    assert.equal(write.args[0].correoEstudiantil, 'prueba@example.test');
+    assert.equal(write.args[0].correoInstitucional, 'prueba@example.test');
   });
 }
 function fillForm(form, document) {
@@ -319,6 +319,93 @@ test('editarUsuarioPage: funciona sin el campo de contraseña que Razor omite en
   assert.equal(fixture.errors.length, 0);
 });
 
+test('crearUsuarioPage: muestra cédula y correos repetidos junto a cada campo', async () => {
+  const fixture = await createPageFixture(pageFile('crearUsuarioPage'), {
+    responses: { 'services/gestionUsuarios/usuarioService.js:create': () => {
+      throw { code: 'Validation', status: 400, validationErrors: {
+        cedula: ['La cédula ya está registrada.'],
+        correoPersonal: ['El correo personal ya está registrado.'],
+        correoInstitucional: ['El correo institucional ya está registrado.']
+      } };
+    } }
+  });
+  const form = fixture.document.getElementById('usuarioForm');
+  fillForm(form, fixture.document);
+  await form.emit('submit');
+  for (const id of ['cedulaInput', 'correoInput', 'correoInstitucionalInput'])
+    assert.equal(fixture.document.getElementById(id).classList.contains('is-invalid'), true);
+  assert.equal(fixture.document.getElementById('nombresInput').classList.contains('is-valid'), true);
+  assert.equal(fixture.document.getElementById('apellidosInput').classList.contains('is-valid'), true);
+  const cedula = fixture.document.getElementById('cedulaInput');
+  cedula.value = '0912345678';
+  await cedula.emit('input');
+  assert.equal(cedula.classList.contains('is-invalid'), false);
+  assert.equal(cedula.classList.contains('is-valid'), false);
+  assert.equal(fixture.errors.length, 0);
+  assert.equal(fixture.successes.length, 0);
+});
+
+test('crearUsuarioPage: limpia errores al escribir sin mostrar un visto verde y filtra caracteres', async () => {
+  const fixture = await createPageFixture(pageFile('crearUsuarioPage'), {
+    responses: { 'services/gestionUsuarios/usuarioService.js:create': (request) => {
+      if (!request.nombres)
+        throw { code: 'Validation', status: 400, validationErrors: { nombres: ['Los nombres son obligatorios.'] } };
+      return sample;
+    } }
+  });
+  const document = fixture.document;
+  const form = document.getElementById('usuarioForm');
+  fillForm(form, document);
+  const nombres = document.getElementById('nombresInput');
+  const apellidos = document.getElementById('apellidosInput');
+  const cedula = document.getElementById('cedulaInput');
+  const telefono = document.getElementById('telefonoInput');
+  nombres.value = '';
+  await form.emit('submit');
+  assert.equal(nombres.classList.contains('is-invalid'), true);
+  assert.equal(apellidos.classList.contains('is-valid'), true);
+
+  nombres.value = 'José 1234';
+  await nombres.emit('input');
+  assert.equal(nombres.value, 'José ');
+  assert.equal(nombres.classList.contains('is-invalid'), false);
+  assert.equal(nombres.classList.contains('is-valid'), false);
+  apellidos.value = 'Pérez7';
+  await apellidos.emit('input');
+  assert.equal(apellidos.value, 'Pérez');
+  cedula.value = '09A12345678';
+  await cedula.emit('input');
+  assert.equal(cedula.value, '0912345678');
+  telefono.value = '09B12345678';
+  await telefono.emit('input');
+  assert.equal(telefono.value, '0912345678');
+  await form.emit('submit');
+  assert.equal(nombres.classList.contains('is-valid'), false);
+  assert.equal(fixture.calls.filter(call => call.method === 'create').length, 2);
+});
+
+test('crearUsuarioPage: reúne errores obligatorios y duplicados en un envío', async () => {
+  const fixture = await createPageFixture(pageFile('crearUsuarioPage'), {
+    responses: { 'services/gestionUsuarios/usuarioService.js:create': () => {
+      throw { code: 'Validation', status: 400, validationErrors: {
+        nombres: ['Los nombres son obligatorios.'],
+        correoPersonal: ['El correo personal ya está registrado.'],
+        telefono: ['El teléfono debe contener exactamente 10 dígitos.']
+      } };
+    } }
+  });
+  const document = fixture.document;
+  const form = document.getElementById('usuarioForm');
+  fillForm(form, document);
+  document.getElementById('nombresInput').value = '';
+  document.getElementById('telefonoInput').value = '123';
+  await form.emit('submit');
+  assert.equal(fixture.calls.filter(call => call.method === 'create').length, 1);
+  for (const id of ['nombresInput', 'correoInput', 'telefonoInput'])
+    assert.equal(document.getElementById(id).classList.contains('is-invalid'), true);
+  assert.equal(fixture.errors.length, 0);
+});
+
 test('usuariosPage: permite asignar, editar y desactivar el perfil docente desde usuarios', async () => {
   const responses = { 'services/gestionUsuarios/usuarioService.js:getAll': [
     { ...sample, id: 1, personaId: 11, perfilDocenteId: null },
@@ -335,6 +422,20 @@ test('usuariosPage: permite asignar, editar y desactivar el perfil docente desde
   await container.emit('click', { target: rows[1].querySelector('[data-action="perfil-delete"]') });
   assert.ok(fixture.calls.some(call => call.method === 'delete' && call.args[0] === 33));
   assert.equal(fixture.errors.length, 0);
+});
+
+test('usuariosPage: explica por qué se bloquea la desactivación del usuario', async () => {
+  const fixture = await createPageFixture(pageFile('usuariosPage'), {
+    responses: {
+      'services/gestionUsuarios/usuarioService.js:getAll': [{ ...sample, id: 44 }],
+      'services/gestionUsuarios/usuarioService.js:delete': () => { throw { status: 409, code: 'Conflict' }; }
+    }
+  });
+  const container = fixture.document.getElementById('usuarioContainer');
+  await container.emit('click', { target: container.querySelector('[data-action="delete"]') });
+  assert.equal(fixture.errors.length, 1);
+  assert.match(fixture.errors[0].message, /revisiones pendientes/);
+  assert.equal(fixture.successes.length, 0);
 });
 
 test('perfilUsuarioPage: usuario sin perfil docente puede guardar datos personales', async () => {
@@ -380,6 +481,42 @@ test('crearPerfilDocentePage: preselecciona el usuario enviado desde la lista', 
   });
   assert.equal(fixture.result.success, true);
   assert.equal(document.getElementById('personaSelect').value, '22');
+});
+
+test('crearPerfilDocentePage: informa la reactivación del perfil inactivo', async () => {
+  const document = readView('crearPerfilDocentePage');
+  const fixture = await createPageFixture(pageFile('crearPerfilDocentePage'), {
+    rootDocument: document,
+    dependencies: { browser: { document, location: { search: '?personaId=22', href: '' } } },
+    responses: { 'services/gestionUsuarios/perfilDocenteService.js:getPersonasDisponibles': [
+      { id: 22, nombres: 'Ana', apellidos: 'Pérez', cedula: '0912345678', tienePerfilInactivo: true },
+      { id: 23, nombres: 'Luis', apellidos: 'Gómez', cedula: '0912345679', tienePerfilInactivo: false }
+    ] }
+  });
+  assert.equal(fixture.result.success, true);
+  const select = document.getElementById('personaSelect');
+  const notice = document.getElementById('perfilInactivoNotice');
+  const button = document.getElementById('savePerfilDocenteButton');
+  assert.equal(notice.classList.contains('d-none'), false);
+  assert.match(button.textContent, /Reactivar perfil docente/);
+  select.value = '23';
+  await select.emit('change');
+  assert.equal(notice.classList.contains('d-none'), true);
+  assert.match(button.textContent, /Crear perfil docente/);
+});
+
+test('perfilesDocentesPage: explica el conflicto al desactivar un perfil asignado', async () => {
+  const fixture = await createPageFixture(pageFile('perfilesDocentesPage'), {
+    responses: {
+      'services/gestionUsuarios/perfilDocenteService.js:getAll': [{ ...sample, id: 33 }],
+      'services/gestionUsuarios/perfilDocenteService.js:delete': () => { throw { status: 409, code: 'Conflict' }; }
+    }
+  });
+  const container = fixture.document.getElementById('perfilDocenteContainer');
+  await container.emit('click', { target: container.querySelector('[data-action="delete"]') });
+  assert.equal(fixture.errors.length, 1);
+  assert.match(fixture.errors[0].message, /asignaciones de revisión vigentes/);
+  assert.equal(fixture.successes.length, 0);
 });
 
 test('perfilUsuarioPage: una contraseña distinta se valida localmente y permite corregirla', async () => {

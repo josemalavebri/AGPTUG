@@ -1,21 +1,13 @@
 
-using System.ComponentModel.DataAnnotations;
-
 namespace AGPTUG.Models.GestionAcademica.CiclosAcademicos.Request;
 
 public class CicloAcademicoUpdateRequestDto
 {
-    [Required]
-    [StringLength(100)]
     public string Nombre { get; set; } = string.Empty;
 
-    [Required]
     public DateOnly FechaInicio { get; set; }
 
-    [Required]
     public DateOnly FechaFin { get; set; }
 
-    [Required]
-    [Range(1, int.MaxValue)]
     public int EstadoCicloId { get; set; }
 }

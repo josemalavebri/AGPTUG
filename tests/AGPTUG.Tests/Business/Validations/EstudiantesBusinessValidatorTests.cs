@@ -17,7 +17,7 @@ public sealed class EstudiantesBusinessValidatorTests
         validator.ValidateCreate(new EstudianteCreateRequestDto
         {
             CorreoPersonal = "personal@example.test",
-            CorreoEstudiantil = "estudiante@example.test"
+            CorreoInstitucional = "estudiante@example.test"
         });
     }
 
@@ -27,7 +27,7 @@ public sealed class EstudiantesBusinessValidatorTests
         var validator = new EstudiantesBusinessValidator();
         Assert.Throws<BusinessException>(() => validator.ValidateUpdate(new EstudianteUpdateRequestDto
         {
-            CorreoEstudiantil = "estudiante@example.test"
+            CorreoInstitucional = "estudiante@example.test"
         }));
     }
 }

@@ -29,12 +29,18 @@ const getDependencies = (options) => {
     pilotoService: options.pilotoService ?? pilotoService,
     showValidationErrors: options.showValidationErrors ?? showValidationErrors,
     alertUI: options.alertUI ?? alertUI,
-    MESSAGES: options.MESSAGES ?? MESSAGES
+    MESSAGES: options.MESSAGES ?? MESSAGES,
   };
 };
 
 const createContext = (dom, dependencies, onError) => {
-  return { dom, dependencies, onError, state: { pendingSubmissions: new Set() }, components: {} };
+  return {
+    dom,
+    dependencies,
+    onError,
+    state: { pendingSubmissions: new Set() },
+    components: {},
+  };
 };
 
 const initializeState = (context) => {
@@ -46,20 +52,28 @@ const initializeState = (context) => {
 // ======================================================
 
 const validateDom = (dom) => {
-  return Boolean(dom && dom.appRoot) &&
-    propuestaFormComponent.validateDom(dom.components.propuestaFormComponent);
+  return (
+    Boolean(dom && dom.appRoot) &&
+    propuestaFormComponent.validateDom(dom.components.propuestaFormComponent)
+  );
 };
 // ======================================================
 // ACCIONES Y MANEJADORES
 // ======================================================
 
 const handleModuleError = (context, error, options = {}) => {
-  return context.dependencies.handleError(errors.normalizeClientError(error), options);
+  return context.dependencies.handleError(
+    errors.normalizeClientError(error),
+    options,
+  );
 };
 
 const loadSublineas = async (context) => {
   const sublineas = await context.dependencies.sublineasService.getAll();
-  propuestaFormComponent.setSublineas(context.components.propuestaForm, sublineas);
+  propuestaFormComponent.setSublineas(
+    context.components.propuestaForm,
+    sublineas,
+  );
   return { success: true };
 };
 
@@ -67,18 +81,29 @@ const handleSubmit = async (context) => {
   if (!propuestaFormComponent.validate(context.components.propuestaForm)) {
     return false;
   }
-  const request = propuestaFormComponent.getFormData(context.components.propuestaForm);
+  const request = propuestaFormComponent.getFormData(
+    context.components.propuestaForm,
+  );
   propuestaFormComponent.setSubmitting(context.components.propuestaForm, true);
   try {
     await context.dependencies.propuestaService.create(request);
-    await context.dependencies.alertUI.success("Propuesta registrada correctamente.");
+    await context.dependencies.alertUI.success(
+      "Propuesta registrada correctamente.",
+    );
     context.dependencies.browser.location.href = "/Propuesta";
-  }
-  catch (error) {
-    return context.onError(error, { renderValidation: () => propuestaFormComponent.showServerErrors(context.components.propuestaForm, error) });
-  }
-  finally {
-    propuestaFormComponent.setSubmitting(context.components.propuestaForm, false);
+  } catch (error) {
+    return context.onError(error, {
+      renderValidation: () =>
+        propuestaFormComponent.showServerErrors(
+          context.components.propuestaForm,
+          error,
+        ),
+    });
+  } finally {
+    propuestaFormComponent.setSubmitting(
+      context.components.propuestaForm,
+      false,
+    );
   }
   return { success: true };
 };
@@ -92,11 +117,9 @@ const handleFormSubmit = async (context, event) => {
   try {
     event.preventDefault();
     return await handleSubmit(context);
-  }
-  catch (error) {
+  } catch (error) {
     return context.onError(errors.normalizeClientError(error));
-  }
-  finally {
+  } finally {
     context.state.pendingSubmissions.delete("handleFormSubmit");
   }
 };
@@ -110,7 +133,10 @@ const initEvent = (context) => {
 };
 
 const initFormSubmitEvent = (context) => {
-  context.components.propuestaForm.dom.form.addEventListener("submit", handleFormSubmit.bind(null, context));
+  context.components.propuestaForm.dom.form.addEventListener(
+    "submit",
+    handleFormSubmit.bind(null, context),
+  );
   return true;
 };
 // ======================================================
@@ -118,7 +144,11 @@ const initFormSubmitEvent = (context) => {
 // ======================================================
 
 const initComponents = (context) => {
-  context.components.propuestaForm = propuestaFormComponent.init(context.dom.components.propuestaFormComponent, context.dependencies, context.onError);
+  context.components.propuestaForm = propuestaFormComponent.init(
+    context.dom.components.propuestaFormComponent,
+    context.dependencies,
+    context.onError,
+  );
   return Boolean(context.components.propuestaForm);
 };
 
@@ -132,18 +162,15 @@ const initializePage = async (context) => {
 
 const initializePageFlow = async (dependencies) => {
   const dom = pageDom.initCrearPropuestaPageDom(dependencies.root);
-  if (!validateDom(dom))
-    return { success: false, reason: "dom" };
+  if (!validateDom(dom)) return { success: false, reason: "dom" };
   const context = createContext(dom, dependencies, dependencies.handleError);
   context.onError = handleModuleError.bind(null, context);
   initializeState(context);
-  if (!initComponents(context))
-    return { success: false, reason: "dom" };
+  if (!initComponents(context)) return { success: false, reason: "dom" };
   const result = await initializePage(context);
   if (result === false || result === null)
     return { success: false, reason: "initialization" };
-  else if (result?.success === false)
-    return result;
+  else if (result?.success === false) return result;
   return { success: true };
 };
 
@@ -154,8 +181,7 @@ const init = async (options = {}) => {
   try {
     const result = await initializePageFlow(dependencies);
     return result;
-  }
-  catch (error) {
+  } catch (error) {
     return dependencies.handleError(errors.normalizeClientError(error));
   }
 };

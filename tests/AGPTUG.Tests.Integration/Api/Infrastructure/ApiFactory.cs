@@ -22,6 +22,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
     public AreasServiceDouble Areas { get; } = new();
     public RevisionesServiceDouble Revisiones { get; } = new();
     public PerfilUsuarioServiceDouble Perfiles { get; } = new();
+    public UsuarioCreateValidationServiceDouble UsuariosValidation { get; } = new();
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
@@ -46,6 +47,8 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
             services.AddSingleton<IRevisionesService>(Revisiones);
             services.RemoveAll<IPerfilUsuarioService>();
             services.AddSingleton<IPerfilUsuarioService>(Perfiles);
+            services.RemoveAll<IUsuarioCreateValidationService>();
+            services.AddSingleton<IUsuarioCreateValidationService>(UsuariosValidation);
             services.AddControllers().AddApplicationPart(typeof(ContractProbeController).Assembly);
         });
     }
@@ -69,6 +72,15 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
         BaseAddress = new Uri("https://localhost"),
         AllowAutoRedirect = false
     });
+}
+
+public sealed class UsuarioCreateValidationServiceDouble : IUsuarioCreateValidationService
+{
+    public IReadOnlyDictionary<string, string[]> Errors { get; set; }
+        = new Dictionary<string, string[]>();
+
+    public Task<IReadOnlyDictionary<string, string[]>> GetCreateErrorsAsync(
+        UsuarioCreateRequestDto request) => Task.FromResult(Errors);
 }
 
 public sealed class RevisionesServiceDouble : IRevisionesService

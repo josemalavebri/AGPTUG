@@ -11,7 +11,7 @@ public class Persona
     public string Apellidos { get; set; } = null!;
 
     public string CorreoPersonal { get; set; } = null!;
-    public string? CorreoEstudiantil { get; set; }
+    public string? CorreoInstitucional { get; set; }
 
     public string Telefono { get; set; } = null!;
 

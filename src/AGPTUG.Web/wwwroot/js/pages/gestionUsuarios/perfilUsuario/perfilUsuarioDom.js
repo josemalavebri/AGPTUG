@@ -12,7 +12,7 @@ const initPerfilUsuarioPageDom = (root) => {
     nombres: root.getElementById("nombres"),
     apellidos: root.getElementById("apellidos"),
     correo: root.getElementById("correo"),
-    correoEstudiantil: root.getElementById("correoEstudiantil"),
+    correoInstitucional: root.getElementById("correoInstitucional"),
     telefono: root.getElementById("telefono"),
     tituloTercerNivel: root.getElementById("tituloTercerNivel"),
     tituloCuartoNivel: root.getElementById("tituloCuartoNivel"),

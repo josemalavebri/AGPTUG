@@ -25,7 +25,7 @@ public class PersonaConfiguracion
             .HasMaxLength(150)
             .IsRequired();
 
-        builder.Property(e => e.CorreoEstudiantil)
+        builder.Property(e => e.CorreoInstitucional)
             .HasMaxLength(150)
             .IsRequired(false);
 
@@ -46,9 +46,9 @@ public class PersonaConfiguracion
         builder.HasIndex(e => e.CorreoPersonal)
             .IsUnique();
 
-        builder.HasIndex(e => e.CorreoEstudiantil)
+        builder.HasIndex(e => e.CorreoInstitucional)
             .IsUnique()
-            .HasFilter("[CorreoEstudiantil] IS NOT NULL");
+            .HasFilter("[CorreoInstitucional] IS NOT NULL");
 
         builder.HasOne(e => e.Carrera)
             .WithMany(e => e.Personas)

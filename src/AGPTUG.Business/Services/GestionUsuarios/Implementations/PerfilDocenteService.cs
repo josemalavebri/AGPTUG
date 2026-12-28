@@ -52,6 +52,9 @@ public class PerfilDocenteService : IPerfilDocenteService
     {
         (await _repository.GetByIdAsync(id))
             .RequireFound("El perfil docente no existe.");
+        var tieneAsignacionesVigentes = await _repository.TieneAsignacionesVigentesAsync(id);
+        (!tieneAsignacionesVigentes).RequireCondition(ErrorCode.Conflict,
+            "No se puede desactivar un perfil docente con asignaciones vigentes.");
         var eliminado = await _repository.DeleteAsync(id);
         eliminado.RequireCondition(ErrorCode.NotFound, "El perfil docente no existe.");
         return true;

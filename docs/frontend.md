@@ -12,6 +12,8 @@ Rutas relativas a `src/AGPTUG.Web`. La aplicación usa vistas MVC Razor, Bootstr
 
 ## JavaScript y datos
 
+Los formularios y listados de estudiantes, usuarios y perfil de usuario usan `correoInstitucional` en las peticiones y respuestas, con la etiqueta «Correo institucional».
+
 Desde `wwwroot/js/`, usa nombres camelCase, importaciones relativas con extensión `.js` y la indentación local de dos espacios.
 
 | Archivo | Responsabilidad |

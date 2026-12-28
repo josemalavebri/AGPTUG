@@ -53,7 +53,7 @@ const getProfileRequest = (context) => {
     nombres: context.dom.elements.nombres.value.trim(),
     apellidos: context.dom.elements.apellidos.value.trim(),
     correoPersonal: context.dom.elements.correo.value.trim(),
-    correoEstudiantil: context.dom.elements.correoEstudiantil.value.trim() || null,
+    correoInstitucional: context.dom.elements.correoInstitucional.value.trim() || null,
     telefono: context.dom.elements.telefono.value.trim(),
     tituloTercerNivel: context.dom.elements.tituloTercerNivel.value.trim(),
     tituloCuartoNivel: context.dom.elements.tituloCuartoNivel.value.trim() || null,
@@ -82,7 +82,7 @@ const renderProfile = (context) => {
   context.dom.elements.nombres.value = context.state.perfilUsuario.nombres ?? "";
   context.dom.elements.apellidos.value = context.state.perfilUsuario.apellidos ?? "";
   context.dom.elements.correo.value = context.state.perfilUsuario.correoPersonal ?? context.state.perfilUsuario.correo ?? "";
-  context.dom.elements.correoEstudiantil.value = context.state.perfilUsuario.correoEstudiantil ?? "";
+  context.dom.elements.correoInstitucional.value = context.state.perfilUsuario.correoInstitucional ?? "";
   context.dom.elements.telefono.value = context.state.perfilUsuario.telefono ?? "";
   context.dom.elements.tituloTercerNivel.value = context.state.perfilUsuario.tituloTercerNivel ?? "";
   context.dom.elements.tituloCuartoNivel.value = context.state.perfilUsuario.tituloCuartoNivel ?? "";

@@ -8,8 +8,8 @@ public sealed class PerfilUsuarioUpdateRequestValidator : AbstractValidator<Perf
         RuleFor(x => x.Nombres).RequiredPersonName("Los nombres");
         RuleFor(x => x.Apellidos).RequiredPersonName("Los apellidos");
         RuleFor(x => x.CorreoPersonal).RequiredEmail(150);
-        RuleFor(x => x.CorreoEstudiantil).MaximumLength(150).EmailAddress()
-            .When(x => !string.IsNullOrWhiteSpace(x.CorreoEstudiantil));
+        RuleFor(x => x.CorreoInstitucional).MaximumLength(150).EmailAddress()
+            .When(x => !string.IsNullOrWhiteSpace(x.CorreoInstitucional));
         RuleFor(x => x.Telefono).RequiredPhone();
         RuleFor(x => x.TituloTercerNivel).RequiredText("El título de tercer nivel", 200)
             .When(x => x.TienePerfilDocente);

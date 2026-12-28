@@ -13,7 +13,7 @@ public class EstudianteListResponseDto
 
     public string Correo { get; set; } = string.Empty;
     public string CorreoPersonal { get; set; } = string.Empty;
-    public string CorreoEstudiantil { get; set; } = string.Empty;
+    public string CorreoInstitucional { get; set; } = string.Empty;
 
     public int CarreraId { get; set; }
 

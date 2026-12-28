@@ -26,6 +26,10 @@
           <partial name="~/Views/GestionUsuarios/PerfilesDocentes/Partials/_PerfilDocenteFormulario.cshtml"
                    model="true" />
 
+          <div id="perfilInactivoNotice" class="alert alert-info mt-3 d-none" role="status">
+            Esta persona ya tiene un perfil docente inactivo. Al guardar se reactivará el mismo perfil y se actualizarán sus datos académicos.
+          </div>
+
           <div class="d-flex justify-content-end gap-2 mt-4">
 
             <a asp-controller="PerfilDocente" asp-action="Index" class="btn btn-outline-secondary">
@@ -34,7 +38,7 @@
 
             <button type="submit" id="savePerfilDocenteButton" class="btn btn-primary">
               <i class="bi bi-check-lg me-1"></i>
-              Guardar perfil
+              Crear perfil docente
             </button>
 
           </div>

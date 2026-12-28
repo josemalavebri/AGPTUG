@@ -91,6 +91,7 @@ const initializePage = async (context) => {
   const personaId = Number(new URLSearchParams(context.dependencies.browser.location?.search ?? "").get("personaId"));
   if (Number.isInteger(personaId) && personaId > 0)
     context.dom.components.perfilDocenteForm.personaSelect.value = String(personaId);
+  perfilDocenteForm.renderCreateMode(context.components.perfilDocenteForm);
   return result;
 };
 // ======================================================

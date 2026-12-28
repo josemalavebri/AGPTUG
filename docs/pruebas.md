@@ -35,7 +35,7 @@ dotnet test tests/AGPTUG.Tests/AGPTUG.Tests.csproj
 dotnet test tests/AGPTUG.Tests.Integration/AGPTUG.Tests.Integration.csproj
 ```
 
-La suite unitaria cubre los 28 validadores FluentValidation de entrada, organizados en `Web/Validations/<Dominio>/<Modulo>`. Incluye solicitudes válidas, valores nulos o vacíos, límites, formatos, identificadores, colecciones y condiciones entre campos. Cada caso parte de una solicitud válida y modifica el campo que se comprueba.
+La suite unitaria cubre los validadores FluentValidation de escritura, organizados en `Web/Validations/<Dominio>/<Modulo>`. Incluye solicitudes válidas, valores nulos o vacíos, límites, formatos, identificadores, colecciones y condiciones entre campos. Las pruebas HTTP comprueban también los filtros inválidos de Asignaciones y Revisiones.
 
 Las pruebas HTTP de `AGPTUG.Tests.Integration/Api` arrancan la aplicación real con `WebApplicationFactory`. Comprueban el filtro automático, el middleware de errores, el contrato JSON y la autenticación por cookies. Áreas de Conocimiento utiliza un doble de servicio que cuenta las escrituras, para comprobar que una petición inválida no llega al servicio. No se accede a SQL Server ni a la API de similitud.
 

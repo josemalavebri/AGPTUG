@@ -7,6 +7,7 @@ public class PropuestasService : IPropuestasService
     private readonly IEstudiantesRepository _estudianteRepository;
     private readonly ILineasInvestigacionRepository _lineaRepository;
     private readonly IPilotosRepository _pilotoRepository;
+    private readonly IAsignacionesRepository _asignacionRepository;
     private readonly IPropuestaBusinessValidator _validator;
 
     public PropuestasService(
@@ -15,6 +16,7 @@ public class PropuestasService : IPropuestasService
         IEstudiantesRepository estudianteRepository,
         ILineasInvestigacionRepository lineaRepository,
         IPilotosRepository pilotoRepository,
+        IAsignacionesRepository asignacionRepository,
         IPropuestaBusinessValidator validator)
     {
         _propuestaRepository = propuestaRepository;
@@ -22,6 +24,7 @@ public class PropuestasService : IPropuestasService
         _estudianteRepository = estudianteRepository;
         _lineaRepository = lineaRepository;
         _pilotoRepository = pilotoRepository;
+        _asignacionRepository = asignacionRepository;
         _validator = validator;
     }
 
@@ -67,6 +70,8 @@ public class PropuestasService : IPropuestasService
                 await _propuestaRepository.GetEsPilotoAsync(antecedenteId));
             _validator.ValidatePilotoDisponible(
                 await _pilotoRepository.ExistsDisponibleAsync(antecedenteId, cicloVigente!.Id));
+            _validator.ValidateNoDerivedProposals(
+                await _propuestaRepository.HasDerivedProposalsAsync(antecedenteId));
         }
 
         var propuesta = await _propuestaRepository.CreateAsync(
@@ -114,6 +119,9 @@ public class PropuestasService : IPropuestasService
         if (propuesta!.EsPiloto)
             _validator.ValidateNoDerivedProposals(
                 await _propuestaRepository.HasDerivedProposalsAsync(id));
+
+        _validator.ValidateNoReviewerAssignment(
+            await _asignacionRepository.ExistsByPropuestaAsync(id));
 
         var deleted = await _propuestaRepository.DeleteAsync(id);
 

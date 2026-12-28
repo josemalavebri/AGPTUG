@@ -4,16 +4,20 @@
 
 const initCrearPropuestaPageDom = (root) => {
   const dom = {};
-  dom.appRoot = root.querySelector("#app[data-page=\"crearPropuestaPage\"]");
-  dom.components = { propuestaFormComponent: initPropuestaFormComponentDom(root) };
+  dom.appRoot = root.querySelector('#app[data-page="crearPropuestaPage"]');
+  dom.components = {
+    propuestaFormComponent: initPropuestaFormComponentDom(root),
+  };
   return dom;
 };
 
 const initEditarPropuestaPageDom = (root) => {
   const dom = {};
   dom.app = root.querySelector("#app");
-  dom.appRoot = root.querySelector("#app[data-page=\"editarPropuestaPage\"]");
-  dom.components = { propuestaFormComponent: initPropuestaFormComponentDom(root) };
+  dom.appRoot = root.querySelector('#app[data-page="editarPropuestaPage"]');
+  dom.components = {
+    propuestaFormComponent: initPropuestaFormComponentDom(root),
+  };
   return dom;
 };
 
@@ -21,7 +25,9 @@ const initEstudianteSelectorModalDom = (root) => {
   const dom = {};
   dom.modalElement = root.querySelector("#estudianteSelectorModal");
   dom.searchInput = dom.modalElement?.querySelector("#buscarEstudiante");
-  dom.clearButton = dom.modalElement?.querySelector("#limpiarBusquedaEstudiante");
+  dom.clearButton = dom.modalElement?.querySelector(
+    "#limpiarBusquedaEstudiante",
+  );
   dom.loading = dom.modalElement?.querySelector("#estudianteSearchLoading");
   dom.initial = dom.modalElement?.querySelector("#estudianteSearchInitial");
   dom.results = dom.modalElement?.querySelector("#estudianteSearchResults");
@@ -29,10 +35,12 @@ const initEstudianteSelectorModalDom = (root) => {
   dom.error = dom.modalElement?.querySelector("#estudianteSearchError");
   dom.estudiante2Element = root.querySelector("#estudiante2");
   dom.estudiante1Element = root.querySelector("#estudiante1");
-  dom.dataEstudianteTargetElement = root.querySelectorAll("[data-estudiante-target]");
+  dom.dataEstudianteTargetElement = root.querySelectorAll(
+    "[data-estudiante-target]",
+  );
   dom.bySelector = {
     "#estudiante1": dom.estudiante1Element,
-    "#estudiante2": dom.estudiante2Element
+    "#estudiante2": dom.estudiante2Element,
   };
   return dom;
 };
@@ -44,7 +52,9 @@ const initPilotoSelectorModalDom = (root) => {
   dom.clearButton = dom.modalElement?.querySelector("#limpiarBusquedaPiloto");
   dom.initialState = dom.modalElement?.querySelector("#pilotoSearchInitial");
   dom.loadingState = dom.modalElement?.querySelector("#pilotoSearchLoading");
-  dom.resultsContainer = dom.modalElement?.querySelector("#pilotoSearchResults");
+  dom.resultsContainer = dom.modalElement?.querySelector(
+    "#pilotoSearchResults",
+  );
   dom.emptyState = dom.modalElement?.querySelector("#pilotoSearchEmpty");
   dom.errorState = dom.modalElement?.querySelector("#pilotoSearchError");
   dom.pilotoAnterior = root.querySelector("#pilotoAnterior");
@@ -70,18 +80,27 @@ const initPropuestaFormComponentDom = (root) => {
   dom.objetivoGeneral = dom.form?.querySelector("#objetivoGeneral");
   dom.objetivosEspecificos = dom.form?.querySelector("#objetivosEspecificos");
   dom.alcance = dom.form?.querySelector("#alcance");
-  dom.tieneDocenteAuspiciante = dom.form?.querySelector("#tieneDocenteAuspiciante");
+  dom.tieneDocenteAuspiciante = dom.form?.querySelector(
+    "#tieneDocenteAuspiciante",
+  );
   dom.docenteAuspicia = dom.form?.querySelector("#docenteAuspicia");
-  dom.docenteAuspicianteGroup = dom.form?.querySelector("#docenteAuspicianteGroup");
+  dom.docenteAuspicianteGroup = dom.form?.querySelector(
+    "#docenteAuspicianteGroup",
+  );
   dom.esProyectoFci = dom.form?.querySelector("#esProyectoFci");
   dom.nombreFci = dom.form?.querySelector("#nombreFci");
   dom.nombreFciGroup = dom.form?.querySelector("#nombreFciGroup");
   dom.esPiloto = dom.form?.querySelector("#esPiloto");
   dom.pilotoAnterior = dom.form?.querySelector("#pilotoAnterior");
-  dom.pilotoAntecedenteGroup = dom.form?.querySelector("#pilotoAntecedenteGroup");
+  dom.pilotoAntecedenteGroup = dom.form?.querySelector(
+    "#pilotoAntecedenteGroup",
+  );
   dom.buscarPilotoButton = dom.form?.querySelector("#buscarPilotoButton");
   dom.saveButton = dom.form?.querySelector("#guardarPropuestaButton");
-  dom.components = { estudianteSelectorModal: initEstudianteSelectorModalDom(root), pilotoSelectorModal: initPilotoSelectorModalDom(root) };
+  dom.components = {
+    estudianteSelectorModal: initEstudianteSelectorModalDom(root),
+    pilotoSelectorModal: initPilotoSelectorModalDom(root),
+  };
   return dom;
 };
 
@@ -96,10 +115,24 @@ const initPropuestasListComponentDom = (root) => {
 
 const initPropuestasPageDom = (root) => {
   const dom = {};
-  dom.refreshPropuestasButtonElement = root.querySelector("#refreshPropuestasButton");
-  dom.appRoot = root.querySelector("#app[data-page=\"propuestasPage\"]");
-  dom.components = { propuestasListComponent: initPropuestasListComponentDom(root), propuestaFiltersComponent: initPropuestaFiltersComponentDom(root) };
+  dom.refreshPropuestasButtonElement = root.querySelector(
+    "#refreshPropuestasButton",
+  );
+  dom.appRoot = root.querySelector('#app[data-page="propuestasPage"]');
+  dom.components = {
+    propuestasListComponent: initPropuestasListComponentDom(root),
+    propuestaFiltersComponent: initPropuestaFiltersComponentDom(root),
+  };
   return dom;
 };
 
-export default { initCrearPropuestaPageDom, initEditarPropuestaPageDom, initEstudianteSelectorModalDom, initPilotoSelectorModalDom, initPropuestaFiltersComponentDom, initPropuestaFormComponentDom, initPropuestasListComponentDom, initPropuestasPageDom };
+export default {
+  initCrearPropuestaPageDom,
+  initEditarPropuestaPageDom,
+  initEstudianteSelectorModalDom,
+  initPilotoSelectorModalDom,
+  initPropuestaFiltersComponentDom,
+  initPropuestaFormComponentDom,
+  initPropuestasListComponentDom,
+  initPropuestasPageDom,
+};

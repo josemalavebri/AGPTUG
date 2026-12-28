@@ -50,7 +50,8 @@ public sealed class ExceptionMiddleware
                 statusCode,
                 applicationException.Code,
                 applicationException.Message,
-                (exception as ValidationWebException)?.ValidationErrors);
+                (exception as ValidationWebException)?.ValidationErrors
+                    ?? (exception as BusinessException)?.ValidationErrors);
 
             return;
         }

@@ -1,6 +1,6 @@
 # Guía de trabajo de AGPTUG
 
-Aplica estas instrucciones desde la raíz de la solución .NET 10. Antes de editar, lee la guía correspondiente al comportamiento que vas a cambiar. En `AGPTUG.Web` conviven ambas partes. Consulta el [índice de documentación](docs/README.md) para localizar las demás guías.
+Aplica estas instrucciones desde la raíz de la solución .NET 10. Antes de editar, lee la guía correspondiente al comportamiento que vas a cambiar. En `AGPTUG.Web` conviven ambas partes. Consulta el [índice de documentación](docs/README.md) para localizar las demás guías. Antes de decidir si un cambio requiere documentación y dónde registrarlo, lee la [guía de documentación](docs/guia-documentacion.md).
 
 | Trabajo | Guía |
 | --- | --- |
@@ -11,6 +11,7 @@ Aplica estas instrucciones desde la raíz de la solución .NET 10. Antes de edit
 | Arranque local y migraciones | [Desarrollo local](docs/desarrollo-local.md) |
 | Similitud, documentos y propuestas históricas | [Integraciones](docs/integraciones.md) |
 | Selección y ejecución de comprobaciones | [Pruebas](docs/pruebas.md) |
+| Decidir si un cambio se documenta y en qué archivo | [Guía de documentación](docs/guia-documentacion.md) |
 
 ## Antes de cambiar código
 
@@ -34,7 +35,7 @@ Identifica el dominio en el [mapa de módulos](docs/modulos.md) y consulta [Arqu
 
 Para cambios de punta a punta, sigue el orden **Models → Data → Business → Web → Tests** al leer y editar. En Web revisa también los controladores, validadores de entrada y consumidores JavaScript. Conserva las ubicaciones existentes de los flujos transversales.
 
-En escrituras, Web valida la entrada HTTP, Business aplica las reglas de dominio y Data se encarga de las consultas y la persistencia. Documenta cada cambio en la guía que corresponde a su responsabilidad. Usa la sección de EF Core y SQL Server para mapeos, consultas y cambios de esquema.
+En escrituras, Web valida la entrada HTTP, Business aplica las reglas de dominio y Data se encarga de las consultas y la persistencia. Documenta los cambios según los criterios de la guía de documentación: las guías técnicas recogen patrones compartidos y las reglas particulares permanecen junto al código y sus pruebas, salvo que necesiten una guía funcional del módulo. Usa la sección de EF Core y SQL Server para mapeos, consultas y cambios de esquema.
 
 ## Contrato entre frontend y backend
 
@@ -49,4 +50,4 @@ Por ejemplo, en Áreas de Conocimiento la vista se sirve desde `AreaConocimiento
 - Para cambios de Razor, estilos o navegación, comprueba también el flujo en navegador. Para cambios en Python, ejecuta el flujo afectado con una entrada conocida.
 - Comprueba el caso correcto y al menos un fallo relevante según la guía. Usa datos de prueba. Mantén credenciales, conexiones privadas y datos personales fuera de los cambios y de los informes.
 - Resume el comportamiento modificado, las comprobaciones ejecutadas y cualquier limitación. Distingue una revisión estática de una prueba ejecutada.
-- Actualiza la guía correspondiente cuando cambien contratos, flujos o comandos documentados.
+- Revisa la guía de documentación antes de actualizar archivos de `docs/`. Actualiza únicamente la documentación cuyo propósito corresponda al cambio.

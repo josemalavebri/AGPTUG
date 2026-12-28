@@ -13,5 +13,6 @@ public interface IPropuestaBusinessValidator
     void ValidateCreateResult(PropuestaResponseDto? propuesta);
     void ValidatePilotIdentityUnchanged(PropuestaDetailResponseDto propuesta, PropuestaUpdateRequestDto request);
     void ValidateNoDerivedProposals(bool hasDerivedProposals);
+    void ValidateNoReviewerAssignment(bool hasAssignment);
     void ValidateUpdateResult(bool updated);
 }

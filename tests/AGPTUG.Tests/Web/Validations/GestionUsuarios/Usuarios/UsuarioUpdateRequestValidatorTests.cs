@@ -220,6 +220,19 @@ public sealed class UsuarioUpdateRequestValidatorTests
         Assert.Contains(result.Errors, error => error.PropertyName == "CorreoPersonal" || error.PropertyName.StartsWith("CorreoPersonal[", StringComparison.Ordinal));
     }
 
+    [Theory]
+    [InlineData("persona@example.test\n")]
+    [InlineData("persona\r@example.test")]
+    public void Validate_CorreoConSaltoDeLinea_ErrorDeCampo(string correo)
+    {
+        var request = CrearSolicitudValida();
+        request.CorreoPersonal = correo;
+
+        var result = new UsuarioUpdateRequestValidator().Validate(request);
+
+        Assert.Contains(result.Errors, error => error.PropertyName == nameof(request.CorreoPersonal));
+    }
+
     [Fact]
     public void Validate_CorreoLimite_SinErrores()
     {

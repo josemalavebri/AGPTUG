@@ -13,11 +13,29 @@ public class UsuariosBusinessValidator : IUsuariosBusinessValidator
         // Validar cédula, correo personal, contraseña y roles.
     }
 
-    public void ValidatePersonIsNotStudent(bool exists)
+    public void ValidateCreateUniqueness(bool cedulaUsuario, bool cedulaEstudiante,
+        bool correoPersonal, bool correoInstitucional)
     {
-        if (exists)
-            throw new BusinessException(ErrorCode.Conflict,
-                "Una persona registrada como estudiante no puede tener una cuenta de usuario.");
+        var errores = GetCreateUniquenessErrors(cedulaUsuario, cedulaEstudiante,
+            correoPersonal, correoInstitucional);
+        if (errores.Count > 0)
+            throw new BusinessException(ErrorCode.Validation,
+                "La solicitud contiene datos ya registrados.", errores);
+    }
+
+    public IReadOnlyDictionary<string, string[]> GetCreateUniquenessErrors(bool cedulaUsuario,
+        bool cedulaEstudiante, bool correoPersonal, bool correoInstitucional)
+    {
+        var errores = new Dictionary<string, string[]>();
+        if (cedulaUsuario)
+            errores["cedula"] = ["La cédula ya está registrada para un usuario."];
+        else if (cedulaEstudiante)
+            errores["cedula"] = ["Una persona registrada como estudiante no puede tener una cuenta de usuario."];
+        if (correoPersonal)
+            errores["correoPersonal"] = ["El correo personal ya está registrado."];
+        if (correoInstitucional)
+            errores["correoInstitucional"] = ["El correo institucional ya está registrado."];
+        return errores;
     }
 
     public void ValidateCreateResult(UsuarioResponseDto? usuario)

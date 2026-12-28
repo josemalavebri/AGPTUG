@@ -7,8 +7,8 @@ public sealed class UsuarioUpdateRequestValidator : AbstractValidator<UsuarioUpd
         RuleFor(x => x.Nombres).RequiredPersonName("Los nombres");
         RuleFor(x => x.Apellidos).RequiredPersonName("Los apellidos");
         RuleFor(x => x.CorreoPersonal).RequiredEmail(150);
-        RuleFor(x => x.CorreoEstudiantil).MaximumLength(150).EmailAddress()
-            .When(x => !string.IsNullOrWhiteSpace(x.CorreoEstudiantil));
+        RuleFor(x => x.CorreoInstitucional).MaximumLength(150).EmailAddress()
+            .When(x => !string.IsNullOrWhiteSpace(x.CorreoInstitucional));
         RuleFor(x => x.Telefono).RequiredPhone();
         RuleFor(x => x.CarreraId).PositiveId("La carrera");
         RuleFor(x => x.RolesIds).NotEmpty().WithMessage("Debe seleccionar al menos un rol.")

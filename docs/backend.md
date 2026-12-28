@@ -23,18 +23,19 @@ En C# sigue los espacios de nombres de archivo, cuatro espacios de indentación,
 
 Para errores de negocio sigue `BusinessException` y los códigos de `AGPTUG.Shared`. Por ejemplo, un área ausente usa `ErrorCode.NotFound` y un nombre duplicado usa `ErrorCode.Conflict`. Conserva la traducción central de excepciones en `ExceptionMiddleware`. Comprueba el registro efectivo de validadores en `WebDependencyInjection.cs` antes de depender de validación automática.
 
-Las solicitudes de la API se validan mediante `ValidationModelFilter`, que resuelve los validadores FluentValidation registrados por `WebDependencyInjection`. Las reglas de entrada deben respetar las restricciones de las configuraciones de Data. Una respuesta 400 por validación conserva `error.code` y `error.message` y añade `error.validationErrors`, un objeto cuyas claves son los campos JSON y cuyos valores son listas de mensajes. Los errores de formato JSON también usan este contrato.
+Si una regla de negocio valida campos de una solicitud, incluye sus nombres JSON y mensajes en `BusinessException.ValidationErrors` con `ErrorCode.Validation`. El middleware devuelve el mismo contrato 400 por campo que usa la validación de entrada HTTP.
+
+Cuando una escritura necesita devolver juntos errores de formato y de negocio, el validador HTTP puede consultar un servicio de validación de Business y agregar sus resultados por campo. El servicio de escritura vuelve a comprobar las reglas antes de persistir para proteger otros consumidores y cambios concurrentes.
+
+Las solicitudes de la API se validan mediante `ValidationModelFilter`, que resuelve los validadores FluentValidation registrados por `WebDependencyInjection`. Define las reglas de entrada en `AGPTUG.Web/Infrastructure/Validations` y mantén los DTO de `AGPTUG.Models` libres de DataAnnotations. Las reglas de entrada deben respetar las restricciones de las configuraciones de Data. Una respuesta 400 por validación conserva `error.code` y `error.message` y añade `error.validationErrors`, un objeto cuyas claves son los campos JSON y cuyos valores son listas de mensajes. Los errores de formato JSON también usan este contrato.
 
 Para comprobaciones directas en servicios, `BusinessValidationExtensions` ofrece `RequireFound(mensaje)` para resultados obligatorios cuya ausencia produce `NotFound` y `RequireCondition(codigo, mensaje)` para condiciones que deben cumplirse. Las reglas de dominio encapsuladas se invocan mediante el validador del módulo.
-
-En el alta y la edición de propuestas, Web valida los campos del DTO antes de llamar al servicio. Business aplica las reglas de dominio, como la disponibilidad de los estudiantes, el tipo de antecedente permitido y la inmutabilidad del antecedente al editar.
 
 ## EF Core y SQL Server
 
 - Define entidades en `AGPTUG.Data/Persistence/Entities/<Dominio>` y mapeos en `Configurations/<Dominio>` con `IEntityTypeConfiguration<T>`. Revisa el `DbSet` de `Persistence/Context/AGPTUGDbContext.cs`. El contexto descubre configuraciones por ensamblado y aplica filtros globales.
 - En lecturas usa `AsNoTracking()`, filtros y proyección con `Select` antes de materializar. Ordena de forma estable antes de paginar. Reutiliza `ExecuteAsync` y `SaveChangesAsync` del servicio de persistencia donde el repositorio los emplea.
 - En entidades con `Activo` booleano, comprueba el filtro global y las reglas de baja lógica. Limita `IgnoreQueryFilters()` a consultas que realmente deban incluir registros ocultos. Verifica relaciones e índices únicos antes de desactivar o reutilizar nombres.
-- En Áreas de Conocimiento, por ejemplo, el nombre admite 150 caracteres y es único incluso entre inactivos. Al editar, excluye el propio ID del control de duplicados. Antes de desactivar, comprueba los perfiles docentes asociados.
 - Si cambia el esquema, revisa la migración y el snapshot del contexto correcto junto con índices, claves, datos iniciales y reversión. Mantén separadas la generación de la migración y su aplicación a una base de datos.
 
 ## Integraciones y pruebas

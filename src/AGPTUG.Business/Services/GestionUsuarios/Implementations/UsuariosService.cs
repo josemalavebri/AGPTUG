@@ -1,6 +1,6 @@
 namespace AGPTUG.Business.Services.GestionUsuarios.Implementations;
 
-public class UsuariosService : IUsuariosService
+public class UsuariosService : IUsuariosService, IUsuarioCreateValidationService
 {
     private readonly IUsuariosRepository _usuarioRepository;
     private readonly IUsuariosBusinessValidator _validator;
@@ -32,12 +32,32 @@ public class UsuariosService : IUsuariosService
         UsuarioCreateRequestDto request)
     {
         _validator.ValidateCreate(request);
-        _validator.ValidatePersonIsNotStudent(
-            await _estudianteRepository.ExistsByCedulaAsync(request.Cedula));
+        var errors = await GetCreateErrorsAsync(request);
+        if (errors.Count > 0)
+            throw new BusinessException(ErrorCode.Validation,
+                "La solicitud contiene datos ya registrados.", errors);
 
         var usuario = await _usuarioRepository.CreateAsync(request);
 
         return usuario.RequireFound("No se pudo crear el usuario.");
+    }
+
+    public async Task<IReadOnlyDictionary<string, string[]>> GetCreateErrorsAsync(
+        UsuarioCreateRequestDto request)
+    {
+        var cedula = request.Cedula?.Trim() ?? string.Empty;
+        var correoPersonal = request.CorreoPersonal?.Trim() ?? string.Empty;
+        var correoInstitucional = request.CorreoInstitucional?.Trim() ?? string.Empty;
+        var cedulaUsuario = cedula.Length > 0 &&
+            await _usuarioRepository.ExistsByCedulaAsync(cedula);
+        var cedulaEstudiante = cedula.Length > 0 &&
+            await _estudianteRepository.ExistsByCedulaAsync(cedula);
+        var correoPersonalDuplicado = correoPersonal.Length > 0 &&
+            await _usuarioRepository.ExistsByCorreoPersonalEnOtraPersonaAsync(correoPersonal, cedula);
+        var correoInstitucionalDuplicado = correoInstitucional.Length > 0 &&
+            await _usuarioRepository.ExistsByCorreoInstitucionalEnOtraPersonaAsync(correoInstitucional, cedula);
+        return _validator.GetCreateUniquenessErrors(cedulaUsuario, cedulaEstudiante,
+            correoPersonalDuplicado, correoInstitucionalDuplicado);
     }
 
     public async Task<UsuarioResponseDto?> UpdateAsync(
@@ -61,6 +81,15 @@ public class UsuariosService : IUsuariosService
         var usuarioExistente = await _usuarioRepository.GetByIdAsync(id);
 
         usuarioExistente.RequireFound("El usuario no existe.");
+        var tienePerfilActivo = await _usuarioRepository.TienePerfilDocenteActivoAsync(id);
+        (!tienePerfilActivo).RequireCondition(ErrorCode.Conflict,
+            "Desactiva primero el perfil docente del usuario.");
+        var tieneAsignacionesActivas = await _usuarioRepository.TieneAsignacionesActivasAsync(id);
+        (!tieneAsignacionesActivas).RequireCondition(ErrorCode.Conflict,
+            "El usuario tiene asignaciones de revisión activas.");
+        var tieneRevisionesPendientes = await _usuarioRepository.TieneRevisionesPendientesAsync(id);
+        (!tieneRevisionesPendientes).RequireCondition(ErrorCode.Conflict,
+            "El usuario tiene revisiones pendientes por terminar.");
         var eliminado = await _usuarioRepository.DeleteAsync(id);
         eliminado.RequireCondition(ErrorCode.NotFound, "El usuario no existe.");
         return true;

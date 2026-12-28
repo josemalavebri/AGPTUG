@@ -37,7 +37,7 @@ public class PerfilUsuarioRepository : IPerfilUsuarioRepository
                     Apellidos = u.Persona.Apellidos,
                     Correo = u.Persona.CorreoPersonal,
                     CorreoPersonal = u.Persona.CorreoPersonal,
-                    CorreoEstudiantil = u.Persona.CorreoEstudiantil,
+                    CorreoInstitucional = u.Persona.CorreoInstitucional,
                     Telefono = u.Persona.Telefono,
                     TienePerfilDocente = u.Persona.PerfilDocente != null,
                     TituloTercerNivel = u.Persona.PerfilDocente != null
@@ -111,7 +111,7 @@ public class PerfilUsuarioRepository : IPerfilUsuarioRepository
 
                     Correo = u.Persona.CorreoPersonal,
                     CorreoPersonal = u.Persona.CorreoPersonal,
-                    CorreoEstudiantil = u.Persona.CorreoEstudiantil,
+                    CorreoInstitucional = u.Persona.CorreoInstitucional,
                     Telefono = u.Persona.Telefono,
 
                     TituloTercerNivel =
@@ -204,9 +204,9 @@ public class PerfilUsuarioRepository : IPerfilUsuarioRepository
                 persona.Nombres = request.Nombres.Trim();
                 persona.Apellidos = request.Apellidos.Trim();
                 persona.CorreoPersonal = request.CorreoPersonal.Trim();
-                if (persona.Estudiante is null || !string.IsNullOrWhiteSpace(request.CorreoEstudiantil))
-                    persona.CorreoEstudiantil = string.IsNullOrWhiteSpace(request.CorreoEstudiantil)
-                        ? null : request.CorreoEstudiantil.Trim();
+                if (persona.Estudiante is null || !string.IsNullOrWhiteSpace(request.CorreoInstitucional))
+                    persona.CorreoInstitucional = string.IsNullOrWhiteSpace(request.CorreoInstitucional)
+                        ? null : request.CorreoInstitucional.Trim();
                 persona.Telefono = request.Telefono.Trim();
 
                 if (perfilDocente is not null)

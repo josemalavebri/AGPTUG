@@ -50,7 +50,7 @@ internal static class RepositoryScenario
             Persona = new Persona
             {
                 Cedula = cedula, Nombres = "Ana", Apellidos = "Pérez",
-                CorreoPersonal = correo, CorreoEstudiantil = correo, Telefono = "0912345678",
+                CorreoPersonal = correo, CorreoInstitucional = correo, Telefono = "0912345678",
                 Carrera = new() { Nombre = Nombre() }
             }
         };

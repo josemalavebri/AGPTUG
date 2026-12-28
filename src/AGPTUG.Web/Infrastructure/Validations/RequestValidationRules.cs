@@ -21,6 +21,7 @@ internal static class RequestValidationRules
         this IRuleBuilder<T, string> rule, int maxLength)
     {
         return rule.RequiredText("El correo", maxLength)
+            .Matches(@"\A[^\r\n]*\z").WithMessage("El correo no puede contener saltos de línea.")
             .EmailAddress().WithMessage("El correo no tiene un formato válido.");
     }
 

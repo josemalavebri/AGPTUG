@@ -287,6 +287,17 @@ public class PerfilDocenteRepository : IPerfilDocenteRepository
         });
     }
 
+    public async Task<bool> TieneAsignacionesVigentesAsync(int id)
+    {
+        return await _persistenceService.ExecuteAsync(async () =>
+            await _context.Asignaciones
+                .AsNoTracking()
+                .AnyAsync(a => a.Usuario.Persona.PerfilDocente != null &&
+                    a.Usuario.Persona.PerfilDocente.Id == id &&
+                    a.FechaFinalizacion == null &&
+                    a.EstadoAsignacionId == 2));
+    }
+
     public async Task<bool> ExistsAsync(int id)
     {
         return await _persistenceService.ExecuteAsync(async () =>

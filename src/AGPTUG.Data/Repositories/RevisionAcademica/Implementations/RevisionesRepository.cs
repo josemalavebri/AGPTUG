@@ -185,7 +185,7 @@ public class RevisionesRepository : IRevisionesRepository
                                 Cedula = participacion.Estudiante.Persona.Cedula,
                                 Nombres = participacion.Estudiante.Persona.Nombres,
                                 Apellidos = participacion.Estudiante.Persona.Apellidos,
-                                Correo = participacion.Estudiante.Persona.CorreoEstudiantil ?? string.Empty
+                                Correo = participacion.Estudiante.Persona.CorreoInstitucional ?? string.Empty
                             })
                         .ToList()
                 })

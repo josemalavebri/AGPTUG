@@ -16,7 +16,15 @@ public interface IUsuariosRepository
 
     Task<bool> DeleteAsync(int id);
 
+    Task<bool> TienePerfilDocenteActivoAsync(int id);
+
+    Task<bool> TieneAsignacionesActivasAsync(int id);
+
+    Task<bool> TieneRevisionesPendientesAsync(int id);
+
     Task<bool> ExistsAsync(int id);
     Task<bool> ExistsByCedulaAsync(string cedula);
+    Task<bool> ExistsByCorreoPersonalEnOtraPersonaAsync(string correoPersonal, string cedula);
+    Task<bool> ExistsByCorreoInstitucionalEnOtraPersonaAsync(string correoInstitucional, string cedula);
     Task<bool> ExistsActiveReviewerAsync(int id);
 }

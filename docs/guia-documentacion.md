@@ -1,0 +1,29 @@
+# Guía de documentación
+
+Este índice explica la función de cada documento y dónde registrar información nueva. Las guías técnicas describen patrones aplicables a varios módulos; no son un inventario de reglas particulares de cada entidad.
+
+| Documento | Qué contiene | Cuándo actualizarlo |
+| --- | --- | --- |
+| [AGENTS.md](../AGENTS.md) | Orden de trabajo, responsabilidades por capa y comprobaciones obligatorias para agentes. | Cuando cambia el proceso de trabajo del repositorio. |
+| [README.md](README.md) | Índice y rutas de entrada a la documentación. | Al añadir, retirar o cambiar el propósito de una guía. |
+| [arquitectura.md](arquitectura.md) | Proyectos, dependencias y recorrido general de una operación entre capas. | Cuando cambia la estructura o la responsabilidad de un proyecto. |
+| [modulos.md](modulos.md) | Dominios, módulos y puntos de entrada para localizar código. | Al añadir, mover o retirar un módulo. |
+| [frontend.md](frontend.md) | Convenciones de Razor, JavaScript, navegación, estilos y tratamiento de errores en la interfaz. | Cuando cambia un patrón compartido del frontend. |
+| [backend.md](backend.md) | Convenciones de API, servicios, repositorios, validación, EF Core y persistencia. | Cuando cambia un patrón técnico compartido del backend. |
+| [contratos-y-seguridad.md](contratos-y-seguridad.md) | Cómo revisar contratos HTTP, DTO, respuestas, permisos y alcance. | Cuando cambia una convención transversal de contratos o autorización. |
+| [desarrollo-local.md](desarrollo-local.md) | Requisitos, arranque local, configuración y migraciones. | Cuando cambia un comando o paso necesario para trabajar localmente. |
+| [pruebas.md](pruebas.md) | Tipos de pruebas, entorno de ejecución y comandos de comprobación. | Cuando cambia la organización, infraestructura o forma de ejecutar pruebas. |
+| [integraciones.md](integraciones.md) | Servicios externos, documentos, similitud y propuestas históricas. | Cuando cambia una integración o su proceso operativo. |
+| [estandarizacion/02-estandares.md](estandarizacion/02-estandares.md) | Decisiones y ejemplos de la fase de estandarización. | Solo al corregir o completar el registro de esa fase. |
+| [estandarizacion/03-plan-refactorizacion.md](estandarizacion/03-plan-refactorizacion.md) | Diagnóstico y plan histórico de refactorización. | Solo al corregir o completar ese plan histórico. |
+
+## Dónde registrar una regla nueva
+
+- **Patrón repetible entre módulos:** actualiza la guía técnica de la capa afectada. Describe la convención y el motivo; usa un módulo como referencia de navegación solo si ayuda a encontrar la implementación.
+- **Regla de negocio de un módulo:** mantenla junto al código que la aplica y sus pruebas. Si necesita documentación funcional, crea una guía del módulo dentro de `docs/` y enlázala desde el índice y el mapa de módulos. No agregues reglas particulares como ejemplos sueltos a `backend.md` o `frontend.md`.
+- **Contrato de un endpoint concreto:** comprueba acción, DTO, consumidor y pruebas. Si el contrato requiere una referencia estable fuera del código, descríbelo en la guía del módulo; `contratos-y-seguridad.md` conserva el procedimiento y las convenciones comunes.
+- **Cambio en permisos de un recurso:** documenta el alcance y las condiciones propias en la guía del módulo, además de probar el acceso directo. Reserva `contratos-y-seguridad.md` para criterios compartidos de autorización.
+- **Comando o procedimiento operativo:** actualiza `desarrollo-local.md`, `pruebas.md` o `integraciones.md`, según la operación.
+
+Antes de editar una guía, identifica si la información explica **cómo se trabaja en varias partes del sistema** o **qué hace un módulo concreto**. En el segundo caso, usa documentación del módulo cuando haga falta y mantén la guía técnica general.
+ 

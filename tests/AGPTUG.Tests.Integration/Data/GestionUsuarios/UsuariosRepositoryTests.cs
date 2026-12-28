@@ -48,6 +48,125 @@ public sealed class UsuariosRepositoryTests(SqlServerFixture database)
         var error = await Assert.ThrowsAsync<BusinessException>(() => servicio.DeleteAsync(int.MaxValue));
         Assert.Equal(AGPTUG.Shared.Enums.ErrorCode.NotFound, error.Code);
     }
+
+    [Fact]
+    public async Task Usuario_CuandoCedulaYaPerteneceAOtroUsuario_DevuelveErrorDeCampo()
+    {
+        await using var db = database.CrearContexto();
+        var existente = await db.UsuarioAsync();
+        var servicio = new UsuariosService(db.Repository<UsuariosRepository>(),
+            new UsuariosBusinessValidator(), db.Repository<EstudiantesRepository>());
+
+        var error = await Assert.ThrowsAsync<BusinessException>(() => servicio.CreateAsync(new()
+        {
+            Cedula = existente.Persona.Cedula, Nombres = "Otra", Apellidos = "Persona",
+            CorreoPersonal = RepositoryScenario.Nombre() + "@example.test",
+            Telefono = "0912345678", CarreraId = existente.Persona.CarreraId,
+            Password = "Clave123", RolesIds = [1]
+        }));
+
+        Assert.Equal(AGPTUG.Shared.Enums.ErrorCode.Validation, error.Code);
+        Assert.Contains("cedula", error.ValidationErrors!.Keys);
+        Assert.Equal(1, await db.Usuarios.IgnoreQueryFilters()
+            .CountAsync(x => x.PersonaId == existente.PersonaId));
+    }
+
+    [Fact]
+    public async Task Usuario_CuandoCorreosYaPertenecenAOtraPersona_DevuelveErroresDeCampo()
+    {
+        await using var db = database.CrearContexto();
+        var existente = await db.UsuarioAsync();
+        existente.Persona.CorreoInstitucional = RepositoryScenario.Nombre() + "@example.test";
+        await db.SaveChangesAsync();
+        var servicio = new UsuariosService(db.Repository<UsuariosRepository>(),
+            new UsuariosBusinessValidator(), db.Repository<EstudiantesRepository>());
+
+        var error = await Assert.ThrowsAsync<BusinessException>(() => servicio.CreateAsync(new()
+        {
+            Cedula = RepositoryScenario.Cedula(), Nombres = "Otra", Apellidos = "Persona",
+            CorreoPersonal = existente.Persona.CorreoPersonal,
+            CorreoInstitucional = existente.Persona.CorreoInstitucional,
+            Telefono = "0912345678", CarreraId = existente.Persona.CarreraId,
+            Password = "Clave123", RolesIds = [1]
+        }));
+
+        Assert.Equal(AGPTUG.Shared.Enums.ErrorCode.Validation, error.Code);
+        Assert.Contains("correoPersonal", error.ValidationErrors!.Keys);
+        Assert.Contains("correoInstitucional", error.ValidationErrors.Keys);
+        Assert.Equal(1, await db.Personas.IgnoreQueryFilters()
+            .CountAsync(x => x.CorreoPersonal == existente.Persona.CorreoPersonal));
+    }
+
+    [Fact]
+    public async Task Usuario_ConPerfilDocenteActivo_NoSeDesactivaHastaDesactivarElPerfil()
+    {
+        await using var db = database.CrearContexto();
+        var usuario = await db.UsuarioAsync();
+        var tipo = await db.TiposTrabajosTitulacion.Select(x => x.Id).FirstAsync();
+        var area = await db.AreasConocimiento.Select(x => x.Id).FirstAsync();
+        var perfiles = db.Repository<PerfilDocenteRepository>();
+        var perfil = await perfiles.CreateAsync(new()
+        {
+            PersonaId = usuario.PersonaId, TituloTercerNivel = "Ingeniería",
+            TipoTrabajoTitulacionId = tipo, AreasConocimientoIds = [area]
+        });
+        Assert.NotNull(perfil);
+        var servicio = new UsuariosService(db.Repository<UsuariosRepository>(),
+            new UsuariosBusinessValidator(), db.Repository<EstudiantesRepository>());
+
+        var error = await Assert.ThrowsAsync<BusinessException>(() => servicio.DeleteAsync(usuario.Id));
+        Assert.Equal(AGPTUG.Shared.Enums.ErrorCode.Conflict, error.Code);
+        Assert.NotNull(await servicio.GetByIdAsync(usuario.Id));
+
+        Assert.True(await perfiles.DeleteAsync(perfil.Id));
+        Assert.True(await servicio.DeleteAsync(usuario.Id));
+        Assert.False((await db.Personas.IgnoreQueryFilters().SingleAsync(x => x.Id == usuario.PersonaId)).Activo);
+    }
+
+    [Fact]
+    public async Task Usuario_ConAsignacionActivaORevisionPendiente_NoSeDesactivaHastaTerminarlas()
+    {
+        await using var db = database.CrearContexto();
+        var usuario = await db.UsuarioAsync();
+        var propuesta = await db.PropuestaAsync();
+        var asignacion = new AGPTUG.Data.Persistence.Entities.RevisionAcademica.Asignacion
+        {
+            PropuestaId = propuesta.Propuesta, UsuarioId = usuario.Id,
+            EstadoAsignacionId = 2, FechaAsignacion = DateTime.UtcNow
+        };
+        db.Asignaciones.Add(asignacion);
+        await db.SaveChangesAsync();
+        var servicio = new UsuariosService(db.Repository<UsuariosRepository>(),
+            new UsuariosBusinessValidator(), db.Repository<EstudiantesRepository>());
+
+        var errorAsignacion = await Assert.ThrowsAsync<BusinessException>(() => servicio.DeleteAsync(usuario.Id));
+        Assert.Equal(AGPTUG.Shared.Enums.ErrorCode.Conflict, errorAsignacion.Code);
+        Assert.NotNull(await servicio.GetByIdAsync(usuario.Id));
+
+        asignacion.EstadoAsignacionId = 3;
+        await db.SaveChangesAsync();
+        var errorCambio = await Assert.ThrowsAsync<BusinessException>(() => servicio.DeleteAsync(usuario.Id));
+        Assert.Equal(AGPTUG.Shared.Enums.ErrorCode.Conflict, errorCambio.Code);
+
+        asignacion.FechaFinalizacion = DateTime.UtcNow;
+        db.Revisiones.Add(new AGPTUG.Data.Persistence.Entities.RevisionAcademica.Revision
+        {
+            AsignacionId = asignacion.Id, VersionPropuestaId = propuesta.Version,
+            EstadoRevisionId = 1
+        });
+        await db.SaveChangesAsync();
+        var errorRevision = await Assert.ThrowsAsync<BusinessException>(() => servicio.DeleteAsync(usuario.Id));
+        Assert.Equal(AGPTUG.Shared.Enums.ErrorCode.Conflict, errorRevision.Code);
+        Assert.NotNull(await servicio.GetByIdAsync(usuario.Id));
+
+        db.Revisiones.Add(new AGPTUG.Data.Persistence.Entities.RevisionAcademica.Revision
+        {
+            AsignacionId = asignacion.Id, VersionPropuestaId = propuesta.Version,
+            EstadoRevisionId = 5, FechaRevision = DateTime.UtcNow.AddSeconds(1)
+        });
+        await db.SaveChangesAsync();
+        Assert.True(await servicio.DeleteAsync(usuario.Id));
+    }
     [Fact]
     public async Task Usuarios_CreaHashYRolesActualizaYDesactivaPersona()
     {
@@ -105,7 +224,7 @@ public sealed class UsuariosRepositoryTests(SqlServerFixture database)
         var estudiante = await db.Repository<EstudiantesRepository>().CreateAsync(new()
         {
             Cedula = cedulaEstudiante, Nombres = "Ana", Apellidos = "Pérez",
-            CorreoPersonal = correoEstudiante, CorreoEstudiantil = correoEstudiante,
+            CorreoPersonal = correoEstudiante, CorreoInstitucional = correoEstudiante,
             Telefono = "0912345678", CarreraId = user.Persona.CarreraId
         });
         Assert.NotNull(estudiante);
@@ -133,6 +252,35 @@ public sealed class UsuariosRepositoryTests(SqlServerFixture database)
         Assert.Equal(perfil.Id, reactivado!.Id);
         Assert.True((await db.Repository<PerfilUsuarioRepository>()
             .GetByUsuarioIdAsync(user.Id))!.TienePerfilDocente);
+    }
+
+    [Fact]
+    public async Task PerfilDocente_ConAsignacionVigente_NoSeDesactiva()
+    {
+        await using var db = database.CrearContexto();
+        var user = await db.UsuarioAsync();
+        var propuesta = await db.PropuestaAsync();
+        var tipo = await db.TiposTrabajosTitulacion.Select(x => x.Id).FirstAsync();
+        var area = await db.AreasConocimiento.Select(x => x.Id).FirstAsync();
+        var repo = db.Repository<PerfilDocenteRepository>();
+        var perfil = await repo.CreateAsync(new()
+        {
+            PersonaId = user.PersonaId, TituloTercerNivel = "Ingeniería",
+            TipoTrabajoTitulacionId = tipo, AreasConocimientoIds = [area]
+        });
+        Assert.NotNull(perfil);
+        db.Asignaciones.Add(new AGPTUG.Data.Persistence.Entities.RevisionAcademica.Asignacion
+        {
+            PropuestaId = propuesta.Propuesta, UsuarioId = user.Id,
+            EstadoAsignacionId = 2, FechaAsignacion = DateTime.UtcNow
+        });
+        await db.SaveChangesAsync();
+
+        var servicio = new PerfilDocenteService(repo);
+        var error = await Assert.ThrowsAsync<BusinessException>(() => servicio.DeleteAsync(perfil.Id));
+
+        Assert.Equal(AGPTUG.Shared.Enums.ErrorCode.Conflict, error.Code);
+        Assert.NotNull(await repo.GetByIdAsync(perfil.Id));
     }
 
     [Fact]

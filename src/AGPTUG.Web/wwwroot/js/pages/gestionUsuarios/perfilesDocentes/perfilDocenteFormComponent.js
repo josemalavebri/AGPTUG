@@ -154,9 +154,22 @@ const renderPersonas = (context, personas = []) => {
     value: Number(id),
     label: `${nombres} ${apellidos} - ${cedula}`,
   }));
-  return renderOptions(context.dom.personaSelect, options, {
+  const result = renderOptions(context.dom.personaSelect, options, {
     placeholder: { label: "Seleccione una persona", disabled: true, selected: true },
   });
+  renderCreateMode(context);
+  return result;
+};
+
+const renderCreateMode = (context) => {
+  if (!context.dom.perfilInactivoNotice)
+    return;
+  const personaId = Number(context.dom.personaSelect.value);
+  const reactivar = context.state.personasDisponibles.some((persona) =>
+    Number(persona.id) === personaId && persona.tienePerfilInactivo === true);
+  context.dom.perfilInactivoNotice.classList.toggle("d-none", !reactivar);
+  context.dom.saveButton.innerHTML = `<i class="bi bi-check-lg me-1"></i>${reactivar ? "Reactivar perfil docente" : "Crear perfil docente"}`;
+  context.state.defaultButtonHtml = context.dom.saveButton.innerHTML;
 };
 
 const renderTiposTrabajo = (context, tipos = []) => {
@@ -245,7 +258,13 @@ const initEvents = (context, onSubmit) => {
   if (!context.dom.form)
     return false;
   initLiveValidationEvents(context);
+  initPersonaSelectChangeEvent(context);
   initFormSubmitEvent(context, onSubmit);
+  return true;
+};
+
+const initPersonaSelectChangeEvent = (context) => {
+  context.dom.personaSelect.addEventListener("change", renderCreateMode.bind(null, context));
   return true;
 };
 
@@ -282,4 +301,4 @@ const init = (dom, dependencies, onError) => {
   return context;
 };
 
-export default { init, initEvents, loadCatalogs, getData, setData, renderPersonas, renderTiposTrabajo, renderAreasConocimiento, setLoading, reset, validate, showServerErrors, validateDom };
+export default { init, initEvents, loadCatalogs, getData, setData, renderPersonas, renderCreateMode, renderTiposTrabajo, renderAreasConocimiento, setLoading, reset, validate, showServerErrors, validateDom };

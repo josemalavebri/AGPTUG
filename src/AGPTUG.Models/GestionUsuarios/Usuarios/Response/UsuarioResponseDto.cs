@@ -8,7 +8,7 @@ public class UsuarioResponseDto
 
     public string Correo { get; set; } = string.Empty;
     public string CorreoPersonal { get; set; } = string.Empty;
-    public string? CorreoEstudiantil { get; set; }
+    public string? CorreoInstitucional { get; set; }
 
     public bool Activo { get; set; }
 }

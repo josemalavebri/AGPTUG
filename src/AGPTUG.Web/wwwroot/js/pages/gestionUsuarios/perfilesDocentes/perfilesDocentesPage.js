@@ -89,9 +89,9 @@ const handleDelete = async (context, id) => {
   try {
     let reloaded = true;
     const confirmed = await context.dependencies.alertUI.confirm({
-      title: "Eliminar perfil docente",
-      message: "¿Está seguro de eliminar este perfil docente?",
-      confirmText: "Sí, eliminar",
+      title: "Desactivar perfil docente",
+      message: "¿Deseas desactivar este perfil docente?",
+      confirmText: "Sí, desactivar",
       cancelText: "Cancelar"
     });
     if (!confirmed)
@@ -102,6 +102,10 @@ const handleDelete = async (context, id) => {
       reloaded = (await loadPerfilesDocentes(context))?.success !== false;
     }
     catch (error) {
+      if (error?.status === 409) {
+        await context.dependencies.alertUI.error("No se puede desactivar el perfil docente porque tiene asignaciones de revisión vigentes.");
+        return { success: false, reason: "conflict" };
+      }
       return context.onError(error);
     }
     return { success: true, reloaded };

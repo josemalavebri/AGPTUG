@@ -2,6 +2,7 @@
 
 | Si necesitas | Consulta |
 | --- | --- |
+| Saber qué documenta cada archivo y dónde registrar un cambio | [Guía de documentación](guia-documentacion.md) |
 | Entender los proyectos y seguir una operación | [Arquitectura](arquitectura.md) |
 | Configurar y ejecutar la aplicación | [Desarrollo local](desarrollo-local.md) |
 | Elegir y ejecutar las comprobaciones | [Pruebas](pruebas.md) |

@@ -74,7 +74,7 @@ public sealed class SqlServerConstraintsTests(SqlServerFixture database)
             {
                 Cedula = "0912345678", Nombres = "Ana", Apellidos = "Pérez",
                 CorreoPersonal = $"ana-{Guid.NewGuid():N}@example.test",
-                CorreoEstudiantil = $"est-{Guid.NewGuid():N}@example.test",
+                CorreoInstitucional = $"est-{Guid.NewGuid():N}@example.test",
                 Telefono = telefono!, CarreraId = 2
             }
         });

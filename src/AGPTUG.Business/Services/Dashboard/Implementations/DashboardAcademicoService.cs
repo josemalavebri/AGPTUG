@@ -13,6 +13,4 @@ public class DashboardAcademicoService : IDashboardAcademicoService
     {
         return await _repository.GetDashboardAcademicoAsync();
     }
-
-    
 }

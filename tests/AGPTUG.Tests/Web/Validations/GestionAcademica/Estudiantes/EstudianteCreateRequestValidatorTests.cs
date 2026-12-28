@@ -11,7 +11,7 @@ public sealed class EstudianteCreateRequestValidatorTests
         Nombres = "Texto válido",
         Apellidos = "Texto válido",
         CorreoPersonal = "persona@example.test",
-        CorreoEstudiantil = "estudiante@example.test",
+        CorreoInstitucional = "estudiante@example.test",
         Telefono = "0912345678",
         CarreraId = 1,
     };
@@ -24,12 +24,12 @@ public sealed class EstudianteCreateRequestValidatorTests
     }
 
     [Fact]
-    public void Validate_CorreoEstudiantilVacio_ErrorDeCampo()
+    public void Validate_CorreoInstitucionalVacio_ErrorDeCampo()
     {
         var request = CrearSolicitudValida();
-        request.CorreoEstudiantil = "";
+        request.CorreoInstitucional = "";
         var result = new EstudianteCreateRequestValidator().Validate(request);
-        Assert.Contains(result.Errors, error => error.PropertyName == "CorreoEstudiantil");
+        Assert.Contains(result.Errors, error => error.PropertyName == "CorreoInstitucional");
     }
 
     [Fact]

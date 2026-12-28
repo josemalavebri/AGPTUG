@@ -627,7 +627,7 @@ namespace AGPTUG.Data.Migrations
                         .HasMaxLength(10)
                         .HasColumnType("nvarchar(10)");
 
-                    b.Property<string>("CorreoEstudiantil")
+                    b.Property<string>("CorreoInstitucional")
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)");
 
@@ -656,9 +656,9 @@ namespace AGPTUG.Data.Migrations
                     b.HasIndex("Cedula")
                         .IsUnique();
 
-                    b.HasIndex("CorreoEstudiantil")
+                    b.HasIndex("CorreoInstitucional")
                         .IsUnique()
-                        .HasFilter("[CorreoEstudiantil] IS NOT NULL");
+                        .HasFilter("[CorreoInstitucional] IS NOT NULL");
 
                     b.HasIndex("CorreoPersonal")
                         .IsUnique();

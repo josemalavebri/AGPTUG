@@ -23,6 +23,8 @@ public static class BusinessDependencyInjection
         // ==========================================
 
         services.AddScoped<IUsuariosService, UsuariosService>();
+        services.AddScoped<IUsuarioCreateValidationService>(provider =>
+            (IUsuarioCreateValidationService)provider.GetRequiredService<IUsuariosService>());
         services.AddScoped<IEstudiantesService, EstudiantesService>();
         services.AddScoped<IPerfilDocenteService, PerfilDocenteService>();
         services.AddScoped<ICiclosAcademicosService, CiclosAcademicosService>();

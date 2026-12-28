@@ -69,7 +69,13 @@ public class PropuestaBusinessValidator : IPropuestaBusinessValidator
     public void ValidateNoDerivedProposals(bool hasDerivedProposals)
     {
         if (hasDerivedProposals)
-            throw new BusinessException(ErrorCode.Conflict, "No se puede desactivar un piloto con propuestas derivadas.");
+            throw new BusinessException(ErrorCode.Conflict, "El piloto ya está asignado a una propuesta o tiene propuestas derivadas.");
+    }
+
+    public void ValidateNoReviewerAssignment(bool hasAssignment)
+    {
+        if (hasAssignment)
+            throw new BusinessException(ErrorCode.Conflict, "No se puede desactivar una propuesta que ya fue asignada a un revisor.");
     }
 
     public void ValidateUpdateResult(bool updated)

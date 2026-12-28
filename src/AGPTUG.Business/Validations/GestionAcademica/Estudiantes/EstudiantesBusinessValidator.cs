@@ -14,7 +14,7 @@ public class EstudiantesBusinessValidator : IEstudiantesBusinessValidator
 
     public void ValidateCreate(EstudianteCreateRequestDto request)
     {
-        ValidateEmails(request.CorreoPersonal, request.CorreoEstudiantil);
+        ValidateEmails(request.CorreoPersonal, request.CorreoInstitucional);
     }
 
     public void ValidatePersonIsNotUser(bool exists)
@@ -31,7 +31,7 @@ public class EstudiantesBusinessValidator : IEstudiantesBusinessValidator
 
     public void ValidateUpdate(EstudianteUpdateRequestDto request)
     {
-        ValidateEmails(request.CorreoPersonal, request.CorreoEstudiantil);
+        ValidateEmails(request.CorreoPersonal, request.CorreoInstitucional);
     }
 
     private static void ValidateEmails(string? personal, string? estudiantil)

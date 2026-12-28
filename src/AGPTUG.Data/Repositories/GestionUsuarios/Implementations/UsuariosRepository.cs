@@ -33,7 +33,7 @@ public class UsuariosRepository : IUsuariosRepository
                     Apellidos = u.Persona.Apellidos,
                     Correo = u.Persona.CorreoPersonal,
                     CorreoPersonal = u.Persona.CorreoPersonal,
-                    CorreoEstudiantil = u.Persona.CorreoEstudiantil,
+                    CorreoInstitucional = u.Persona.CorreoInstitucional,
                     Activo = u.Activo,
 
                     TipoTrabajoTitulacion =
@@ -64,7 +64,7 @@ public class UsuariosRepository : IUsuariosRepository
                     Apellidos = u.Persona.Apellidos,
                     Correo = u.Persona.CorreoPersonal,
                     CorreoPersonal = u.Persona.CorreoPersonal,
-                    CorreoEstudiantil = u.Persona.CorreoEstudiantil,
+                    CorreoInstitucional = u.Persona.CorreoInstitucional,
                     Telefono = u.Persona.Telefono,
                     Activo = u.Activo,
 
@@ -109,8 +109,8 @@ public class UsuariosRepository : IUsuariosRepository
         persona.Activo = true;
         persona.Apellidos = request.Apellidos;
         persona.CorreoPersonal = request.CorreoPersonal.Trim();
-        if (!string.IsNullOrWhiteSpace(request.CorreoEstudiantil))
-            persona.CorreoEstudiantil = request.CorreoEstudiantil.Trim();
+        if (!string.IsNullOrWhiteSpace(request.CorreoInstitucional))
+            persona.CorreoInstitucional = request.CorreoInstitucional.Trim();
         persona.Telefono = request.Telefono;
         persona.CarreraId = request.CarreraId;
 
@@ -146,7 +146,7 @@ public class UsuariosRepository : IUsuariosRepository
                 $"{persona.Nombres} {persona.Apellidos}",
             Correo = persona.CorreoPersonal,
             CorreoPersonal = persona.CorreoPersonal,
-            CorreoEstudiantil = persona.CorreoEstudiantil,
+            CorreoInstitucional = persona.CorreoInstitucional,
             Activo = usuario.Activo
         };
     }
@@ -170,9 +170,9 @@ public class UsuariosRepository : IUsuariosRepository
         persona.Nombres = request.Nombres;
         persona.Apellidos = request.Apellidos;
         persona.CorreoPersonal = request.CorreoPersonal.Trim();
-        if (persona.Estudiante is null || !string.IsNullOrWhiteSpace(request.CorreoEstudiantil))
-            persona.CorreoEstudiantil = string.IsNullOrWhiteSpace(request.CorreoEstudiantil)
-                ? null : request.CorreoEstudiantil.Trim();
+        if (persona.Estudiante is null || !string.IsNullOrWhiteSpace(request.CorreoInstitucional))
+            persona.CorreoInstitucional = string.IsNullOrWhiteSpace(request.CorreoInstitucional)
+                ? null : request.CorreoInstitucional.Trim();
         persona.Telefono = request.Telefono;
 
         // Carrera
@@ -222,9 +222,36 @@ public class UsuariosRepository : IUsuariosRepository
                 $"{persona.Nombres} {persona.Apellidos}",
             Correo = persona.CorreoPersonal,
             CorreoPersonal = persona.CorreoPersonal,
-            CorreoEstudiantil = persona.CorreoEstudiantil,
+            CorreoInstitucional = persona.CorreoInstitucional,
             Activo = usuario.Activo
         };
+    }
+
+    public async Task<bool> TienePerfilDocenteActivoAsync(int id)
+    {
+        return await _persistenceService.ExecuteAsync(async () =>
+            await _context.Usuarios.AsNoTracking().AnyAsync(u =>
+                u.Id == id && u.Persona.PerfilDocente != null &&
+                u.Persona.PerfilDocente.Activo));
+    }
+
+    public async Task<bool> TieneAsignacionesActivasAsync(int id)
+    {
+        return await _persistenceService.ExecuteAsync(async () =>
+            await _context.Asignaciones.AsNoTracking().AnyAsync(a =>
+                a.UsuarioId == id && a.FechaFinalizacion == null));
+    }
+
+    public async Task<bool> TieneRevisionesPendientesAsync(int id)
+    {
+        return await _persistenceService.ExecuteAsync(async () =>
+            await _context.Revisiones.AsNoTracking().AnyAsync(r =>
+                r.Asignacion.UsuarioId == id && !r.EstadoRevision.EsFinal &&
+                !_context.Revisiones.Any(posterior =>
+                    posterior.AsignacionId == r.AsignacionId &&
+                    posterior.VersionPropuestaId == r.VersionPropuestaId &&
+                    (posterior.FechaRevision > r.FechaRevision ||
+                     (posterior.FechaRevision == r.FechaRevision && posterior.Id > r.Id)))));
     }
 
     public async Task<bool> DeleteAsync(int id)
@@ -255,6 +282,20 @@ public class UsuariosRepository : IUsuariosRepository
         return await _persistenceService.ExecuteAsync(
             () => _context.Usuarios.IgnoreQueryFilters()
                 .AnyAsync(u => u.Persona.Cedula == cedula));
+    }
+
+    public async Task<bool> ExistsByCorreoPersonalEnOtraPersonaAsync(string correoPersonal, string cedula)
+    {
+        return await _persistenceService.ExecuteAsync(() =>
+            _context.Personas.IgnoreQueryFilters()
+                .AnyAsync(p => p.Cedula != cedula && p.CorreoPersonal == correoPersonal));
+    }
+
+    public async Task<bool> ExistsByCorreoInstitucionalEnOtraPersonaAsync(string correoInstitucional, string cedula)
+    {
+        return await _persistenceService.ExecuteAsync(() =>
+            _context.Personas.IgnoreQueryFilters()
+                .AnyAsync(p => p.Cedula != cedula && p.CorreoInstitucional == correoInstitucional));
     }
 
     public async Task<bool> ExistsActiveReviewerAsync(int id)

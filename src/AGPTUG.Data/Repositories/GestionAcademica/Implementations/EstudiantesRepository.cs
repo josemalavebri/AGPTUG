@@ -37,7 +37,7 @@ public class EstudiantesRepository : IEstudiantesRepository
                     e.Persona.Nombres.Contains(termino) ||
                     e.Persona.Apellidos.Contains(termino) ||
                     e.Persona.CorreoPersonal.Contains(termino) ||
-                    (e.Persona.CorreoEstudiantil != null && e.Persona.CorreoEstudiantil.Contains(termino)) ||
+                    (e.Persona.CorreoInstitucional != null && e.Persona.CorreoInstitucional.Contains(termino)) ||
                     e.Persona.Carrera.Nombre.Contains(termino));
             }
 
@@ -51,9 +51,9 @@ public class EstudiantesRepository : IEstudiantesRepository
                     Nombres = e.Persona.Nombres,
                     Apellidos = e.Persona.Apellidos,
                     Telefono = e.Persona.Telefono,
-                    Correo = e.Persona.CorreoEstudiantil ?? string.Empty,
+                    Correo = e.Persona.CorreoInstitucional ?? string.Empty,
                     CorreoPersonal = e.Persona.CorreoPersonal,
-                    CorreoEstudiantil = e.Persona.CorreoEstudiantil ?? string.Empty,
+                    CorreoInstitucional = e.Persona.CorreoInstitucional ?? string.Empty,
                     CarreraId = e.Persona.CarreraId,
                     Carrera = e.Persona.Carrera.Nombre,
                     Activo = e.Activo
@@ -74,9 +74,9 @@ public class EstudiantesRepository : IEstudiantesRepository
                     Cedula = e.Persona.Cedula,
                     Nombres = e.Persona.Nombres,
                     Apellidos = e.Persona.Apellidos,
-                    Correo = e.Persona.CorreoEstudiantil ?? string.Empty,
+                    Correo = e.Persona.CorreoInstitucional ?? string.Empty,
                     CorreoPersonal = e.Persona.CorreoPersonal,
-                    CorreoEstudiantil = e.Persona.CorreoEstudiantil ?? string.Empty,
+                    CorreoInstitucional = e.Persona.CorreoInstitucional ?? string.Empty,
                     Telefono = e.Persona.Telefono,
                     CarreraId = e.Persona.CarreraId,
                     Carrera = e.Persona.Carrera.Nombre,
@@ -98,9 +98,9 @@ public class EstudiantesRepository : IEstudiantesRepository
                     Cedula = e.Persona.Cedula,
                     Nombres = e.Persona.Nombres,
                     Apellidos = e.Persona.Apellidos,
-                    Correo = e.Persona.CorreoEstudiantil ?? string.Empty,
+                    Correo = e.Persona.CorreoInstitucional ?? string.Empty,
                     CorreoPersonal = e.Persona.CorreoPersonal,
-                    CorreoEstudiantil = e.Persona.CorreoEstudiantil ?? string.Empty,
+                    CorreoInstitucional = e.Persona.CorreoInstitucional ?? string.Empty,
                     CarreraId = e.Persona.CarreraId,
                     Carrera = e.Persona.Carrera.Nombre
                 })
@@ -119,7 +119,7 @@ public class EstudiantesRepository : IEstudiantesRepository
                 Nombres = request.Nombres,
                 Apellidos = request.Apellidos,
                 CorreoPersonal = request.CorreoPersonal.Trim(),
-                CorreoEstudiantil = request.CorreoEstudiantil.Trim(),
+                CorreoInstitucional = request.CorreoInstitucional.Trim(),
                 Telefono = request.Telefono,
                 CarreraId = request.CarreraId,
                 Activo = true
@@ -130,7 +130,7 @@ public class EstudiantesRepository : IEstudiantesRepository
             persona.Nombres = request.Nombres;
             persona.Apellidos = request.Apellidos;
             persona.CorreoPersonal = request.CorreoPersonal.Trim();
-            persona.CorreoEstudiantil = request.CorreoEstudiantil.Trim();
+            persona.CorreoInstitucional = request.CorreoInstitucional.Trim();
             persona.Telefono = request.Telefono;
             persona.CarreraId = request.CarreraId;
         }
@@ -150,9 +150,9 @@ public class EstudiantesRepository : IEstudiantesRepository
             Cedula = estudiante.Persona.Cedula,
             Nombres = estudiante.Persona.Nombres,
             Apellidos = estudiante.Persona.Apellidos,
-            Correo = persona.CorreoEstudiantil ?? string.Empty,
+            Correo = persona.CorreoInstitucional ?? string.Empty,
             CorreoPersonal = persona.CorreoPersonal,
-            CorreoEstudiantil = persona.CorreoEstudiantil ?? string.Empty,
+            CorreoInstitucional = persona.CorreoInstitucional ?? string.Empty,
             Telefono = estudiante.Persona.Telefono,
             CarreraId = estudiante.Persona.CarreraId
         };
@@ -170,7 +170,7 @@ public class EstudiantesRepository : IEstudiantesRepository
             return null;
 
         estudiante.Persona.CorreoPersonal = request.CorreoPersonal.Trim();
-        estudiante.Persona.CorreoEstudiantil = request.CorreoEstudiantil.Trim();
+        estudiante.Persona.CorreoInstitucional = request.CorreoInstitucional.Trim();
         estudiante.Persona.Nombres = request.Nombres;
         estudiante.Persona.Apellidos = request.Apellidos;
         estudiante.Persona.Cedula = request.Cedula;
@@ -185,9 +185,9 @@ public class EstudiantesRepository : IEstudiantesRepository
             Cedula = estudiante.Persona.Cedula,
             Nombres = estudiante.Persona.Nombres,
             Apellidos = estudiante.Persona.Apellidos,
-            Correo = estudiante.Persona.CorreoEstudiantil ?? string.Empty,
+            Correo = estudiante.Persona.CorreoInstitucional ?? string.Empty,
             CorreoPersonal = estudiante.Persona.CorreoPersonal,
-            CorreoEstudiantil = estudiante.Persona.CorreoEstudiantil ?? string.Empty,
+            CorreoInstitucional = estudiante.Persona.CorreoInstitucional ?? string.Empty,
             Telefono = estudiante.Persona.Telefono,
             CarreraId = estudiante.Persona.CarreraId
         };

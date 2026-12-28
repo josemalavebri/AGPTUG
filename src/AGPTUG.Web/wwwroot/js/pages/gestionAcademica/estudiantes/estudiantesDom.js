@@ -13,7 +13,7 @@ const initEstudianteFormComponentDom = (root) => {
     apellidos: root.querySelector("#estudianteApellidos"),
     carrera: root.querySelector("#estudianteCarrera"),
     correoPersonal: root.querySelector("#estudianteCorreoPersonal"),
-    correoEstudiantil: root.querySelector("#estudianteCorreoEstudiantil"),
+    correoInstitucional: root.querySelector("#estudianteCorreoInstitucional"),
     telefono: root.querySelector("#estudianteTelefono")
   };
   dom.title = root.querySelector("#estudianteModalTitle");

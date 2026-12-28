@@ -75,7 +75,8 @@ const handleSubmit = async (context, request) => {
 
 const initEvents = (context) => {
   usuarioFormulario.initEvents(context.components.usuarioFormulario, handleSubmit.bind(null, context), {
-    requirePassword: true
+    requirePassword: true,
+    validateWithServer: true
   });
   return true;
 };

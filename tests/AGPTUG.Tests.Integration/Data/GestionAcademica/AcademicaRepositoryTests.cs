@@ -6,6 +6,7 @@ using AGPTUG.Business.Services.GestionAcademica.Implementations;
 using AGPTUG.Business.Validations.GestionAcademica.Propuestas;
 using AGPTUG.Business.Common.Exceptions;
 using AGPTUG.Data.Repositories.GestionInvestigacion.Implementations;
+using AGPTUG.Data.Repositories.RevisionAcademica.Implementations;
 using AGPTUG.Data.Repositories.Dashboard.Implementations;
 using AGPTUG.Data.Repositories.GestionUsuarios.Implementations;
 using AGPTUG.Business.Services.GestionUsuarios.Implementations;
@@ -46,12 +47,12 @@ public sealed class AcademicaRepositoryTests(SqlServerFixture database)
         Assert.True(await repo.HasParticipationInCycleAsync(original.Id, data.Ciclo));
         Assert.False(await repo.HasParticipationInCycleAsync(original.Id, int.MaxValue));
         var cedula = RepositoryScenario.Cedula();
-        var created = await repo.CreateAsync(new() { Cedula = cedula, Nombres = "Ana", Apellidos = "Pérez", CorreoPersonal = cedula + "@example.test", CorreoEstudiantil = cedula + "@example.test", Telefono = "0912345678", CarreraId = original.Persona.CarreraId });
+        var created = await repo.CreateAsync(new() { Cedula = cedula, Nombres = "Ana", Apellidos = "Pérez", CorreoPersonal = cedula + "@example.test", CorreoInstitucional = cedula + "@example.test", Telefono = "0912345678", CarreraId = original.Persona.CarreraId });
         Assert.NotNull(created);
         Assert.True(await repo.ExistsAsync(created.Id));
         Assert.True(await repo.ExistsByCedulaAsync(cedula));
         Assert.Equal(created.Id, (await repo.GetByCedulaAsync(cedula))!.Id);
-        Assert.NotNull(await repo.UpdateAsync(created.Id, new() { Cedula = cedula, Nombres = "María", Apellidos = "Pérez", CorreoPersonal = cedula + "@example.test", CorreoEstudiantil = cedula + "@example.test", Telefono = "0912345678", CarreraId = original.Persona.CarreraId }));
+        Assert.NotNull(await repo.UpdateAsync(created.Id, new() { Cedula = cedula, Nombres = "María", Apellidos = "Pérez", CorreoPersonal = cedula + "@example.test", CorreoInstitucional = cedula + "@example.test", Telefono = "0912345678", CarreraId = original.Persona.CarreraId }));
         Assert.Equal("María", (await repo.GetByIdAsync(created.Id))!.Nombres);
         Assert.Contains(await repo.GetAllAsync(new()), x => x.Id == created.Id);
         Assert.Null(await repo.GetByIdAsync(int.MaxValue));
@@ -67,7 +68,7 @@ public sealed class AcademicaRepositoryTests(SqlServerFixture database)
         var creado = await repo.CreateAsync(new()
         {
             Cedula = cedula, Nombres = "Ana", Apellidos = "Pérez",
-            CorreoPersonal = correo, CorreoEstudiantil = correo,
+            CorreoPersonal = correo, CorreoInstitucional = correo,
             Telefono = "0912345678", CarreraId = 2
         });
 
@@ -93,7 +94,7 @@ public sealed class AcademicaRepositoryTests(SqlServerFixture database)
         var creado = await repo.CreateAsync(new()
         {
             Cedula = cedula, Nombres = "Ana", Apellidos = "Pérez",
-            CorreoPersonal = correo, CorreoEstudiantil = correo,
+            CorreoPersonal = correo, CorreoInstitucional = correo,
             Telefono = "0912345678", CarreraId = 2
         });
 
@@ -155,7 +156,7 @@ public sealed class AcademicaRepositoryTests(SqlServerFixture database)
         var estudiante = await db.Repository<EstudiantesRepository>().CreateAsync(new()
         {
             Cedula = cedula, Nombres = "Ana", Apellidos = "Pérez",
-            CorreoPersonal = personal, CorreoEstudiantil = estudiantil,
+            CorreoPersonal = personal, CorreoInstitucional = estudiantil,
             Telefono = "0912345678", CarreraId = 2
         });
         var servicio = new UsuariosService(db.Repository<UsuariosRepository>(),
@@ -163,7 +164,7 @@ public sealed class AcademicaRepositoryTests(SqlServerFixture database)
         var error = await Assert.ThrowsAsync<BusinessException>(() => servicio.CreateAsync(new()
         {
             Cedula = cedula, Nombres = "Ana", Apellidos = "Pérez",
-            CorreoPersonal = personal, CorreoEstudiantil = estudiantil,
+            CorreoPersonal = personal, CorreoInstitucional = estudiantil,
             Telefono = "0912345678", CarreraId = 2,
             Password = "Clave123", RolesIds = [1]
         }));
@@ -186,7 +187,7 @@ public sealed class AcademicaRepositoryTests(SqlServerFixture database)
         {
             Cedula = persona.Cedula, Nombres = persona.Nombres, Apellidos = persona.Apellidos,
             CorreoPersonal = persona.CorreoPersonal,
-            CorreoEstudiantil = RepositoryScenario.Nombre() + "@example.test",
+            CorreoInstitucional = RepositoryScenario.Nombre() + "@example.test",
             Telefono = persona.Telefono, CarreraId = persona.CarreraId
         }));
 
@@ -255,16 +256,45 @@ public sealed class AcademicaRepositoryTests(SqlServerFixture database)
         Assert.True(await db.Repository<PropuestasRepository>()
             .HasDerivedProposalsAsync(piloto.Propuesta));
 
-        var service = new PropuestasService(
+        var service = CrearServicioPropuestas(db);
+        await Assert.ThrowsAsync<BusinessException>(() => service.DeleteAsync(piloto.Propuesta));
+        Assert.True(await db.Propuestas.AsNoTracking().AnyAsync(p => p.Id == piloto.Propuesta && p.Activo));
+    }
+
+    [Fact]
+    public async Task DeleteAsync_ConAsignacion_DevuelveConflictoYSinAsignacionDesactiva()
+    {
+        await using var db = database.CrearContexto();
+        var asignada = await db.PropuestaAsync();
+        var sinAsignar = await db.PropuestaAsync();
+        var revisor = await db.UsuarioAsync();
+        var asignacion = await db.Repository<AsignacionesRepository>().CreateAsync(new()
+        {
+            PropuestaId = asignada.Propuesta,
+            UsuarioId = revisor.Id
+        });
+        Assert.NotNull(asignacion);
+        var service = CrearServicioPropuestas(db);
+
+        var error = await Assert.ThrowsAsync<BusinessException>(() => service.DeleteAsync(asignada.Propuesta));
+        Assert.Equal(AGPTUG.Shared.Enums.ErrorCode.Conflict, error.Code);
+        Assert.True(await service.DeleteAsync(sinAsignar.Propuesta));
+
+        Assert.True(await db.Propuestas.AsNoTracking().AnyAsync(p => p.Id == asignada.Propuesta && p.Activo));
+        Assert.True(await db.Propuestas.IgnoreQueryFilters().AsNoTracking()
+            .AnyAsync(p => p.Id == sinAsignar.Propuesta && !p.Activo));
+    }
+
+    private static PropuestasService CrearServicioPropuestas(
+        AGPTUG.Data.Persistence.Context.AGPTUGDbContext db) =>
+        new(
             db.Repository<PropuestasRepository>(),
             db.Repository<CiclosAcademicosRepository>(),
             db.Repository<EstudiantesRepository>(),
             db.Repository<LineasInvestigacionRepository>(),
             db.Repository<PilotosRepository>(),
+            db.Repository<AsignacionesRepository>(),
             new PropuestaBusinessValidator());
-        await Assert.ThrowsAsync<BusinessException>(() => service.DeleteAsync(piloto.Propuesta));
-        Assert.True(await db.Propuestas.AsNoTracking().AnyAsync(p => p.Id == piloto.Propuesta && p.Activo));
-    }
 
     [Fact]
     public async Task Piloto_ConDerivada_VigenteSigueDisponibleEnPanel()

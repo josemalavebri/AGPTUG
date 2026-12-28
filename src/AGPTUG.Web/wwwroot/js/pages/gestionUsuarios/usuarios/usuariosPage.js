@@ -109,6 +109,10 @@ const handleProfileDelete = async (context, id) => {
     return await loadUsuarios(context);
   }
   catch (error) {
+    if (error?.status === 409) {
+      await context.dependencies.alertUI.error("No se puede desactivar el perfil docente porque tiene asignaciones de revisión vigentes.");
+      return { success: false, reason: "conflict" };
+    }
     return context.onError(error);
   }
   finally {
@@ -123,9 +127,9 @@ const handleDelete = async (context, id) => {
   try {
     let reloaded = true;
     const confirmed = await context.dependencies.alertUI.confirm({
-      title: "Eliminar usuario",
-      message: "¿Está seguro de eliminar este usuario?",
-      confirmText: "Sí, eliminar",
+      title: "Desactivar usuario",
+      message: "¿Deseas desactivar este usuario?",
+      confirmText: "Sí, desactivar",
       cancelText: "Cancelar"
     });
     if (!confirmed)
@@ -136,6 +140,10 @@ const handleDelete = async (context, id) => {
       reloaded = (await loadUsuarios(context))?.success !== false;
     }
     catch (error) {
+      if (error?.status === 409) {
+        await context.dependencies.alertUI.error("No se puede desactivar el usuario mientras tenga un perfil docente activo, asignaciones activas o revisiones pendientes.");
+        return { success: false, reason: "conflict" };
+      }
       return context.onError(error);
     }
     return { success: true, reloaded };

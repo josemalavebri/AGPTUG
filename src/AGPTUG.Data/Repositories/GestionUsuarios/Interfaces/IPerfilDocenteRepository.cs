@@ -17,5 +17,7 @@ public interface IPerfilDocenteRepository
 
     Task<bool> DeleteAsync(int id);
 
+    Task<bool> TieneAsignacionesVigentesAsync(int id);
+
     Task<bool> ExistsAsync(int id);
 }
