@@ -27,6 +27,28 @@ test('todos los módulos de pages pueden importarse sin documento ni bootstrap g
     await loadJavaScript(path.relative(root, file));
 });
 
+test('usuarioFormValidation: reúne las reglas del alta sin depender del DOM', async () => {
+  const { default: validation } = await loadJavaScript('pages/gestionUsuarios/usuarios/usuarioFormValidation.js');
+  const errors = validation.validate({
+    cedula: '123', nombres: 'José7', apellidos: 'Pérez',
+    correoPersonal: 'correo-invalido', correoInstitucional: 'institucional-invalido',
+    telefono: '123', carreraId: 0, rolesIds: [1, 1], password: 'abc'
+  }, { requirePassword: true });
+  assert.deepEqual(Object.keys(errors).sort(), [
+    'cedula', 'nombres', 'correoPersonal', 'correoInstitucional',
+    'telefono', 'carreraId', 'rolesIds', 'password'
+  ].sort());
+});
+
+test('usuarioFormValidation: acepta nombres válidos y omite cédula y contraseña en edición', async () => {
+  const { default: validation } = await loadJavaScript('pages/gestionUsuarios/usuarios/usuarioFormValidation.js');
+  const errors = validation.validate({
+    nombres: "María José", apellidos: "Pérez-Gómez", correoPersonal: 'persona@example.test',
+    correoInstitucional: null, telefono: '0912345678', carreraId: 1, rolesIds: [1, 2]
+  });
+  assert.equal(Object.keys(errors).length, 0);
+});
+
 const formCases = [
   ['crearUsuarioPage', 'usuarioForm', 'usuarioService.js', 'create'],
   ['editarUsuarioPage', 'usuarioForm', 'usuarioService.js', 'update'],
@@ -340,12 +362,12 @@ test('crearUsuarioPage: muestra cédula y correos repetidos junto a cada campo',
   cedula.value = '0912345678';
   await cedula.emit('input');
   assert.equal(cedula.classList.contains('is-invalid'), false);
-  assert.equal(cedula.classList.contains('is-valid'), false);
+  assert.equal(cedula.classList.contains('is-valid'), true);
   assert.equal(fixture.errors.length, 0);
   assert.equal(fixture.successes.length, 0);
 });
 
-test('crearUsuarioPage: limpia errores al escribir sin mostrar un visto verde y filtra caracteres', async () => {
+test('crearUsuarioPage: muestra un visto verde al corregir el campo y filtra caracteres', async () => {
   const fixture = await createPageFixture(pageFile('crearUsuarioPage'), {
     responses: { 'services/gestionUsuarios/usuarioService.js:create': (request) => {
       if (!request.nombres)
@@ -369,7 +391,7 @@ test('crearUsuarioPage: limpia errores al escribir sin mostrar un visto verde y 
   await nombres.emit('input');
   assert.equal(nombres.value, 'José ');
   assert.equal(nombres.classList.contains('is-invalid'), false);
-  assert.equal(nombres.classList.contains('is-valid'), false);
+  assert.equal(nombres.classList.contains('is-valid'), true);
   apellidos.value = 'Pérez7';
   await apellidos.emit('input');
   assert.equal(apellidos.value, 'Pérez');
@@ -380,8 +402,38 @@ test('crearUsuarioPage: limpia errores al escribir sin mostrar un visto verde y 
   await telefono.emit('input');
   assert.equal(telefono.value, '0912345678');
   await form.emit('submit');
-  assert.equal(nombres.classList.contains('is-valid'), false);
+  assert.equal(nombres.classList.contains('is-valid'), true);
   assert.equal(fixture.calls.filter(call => call.method === 'create').length, 2);
+});
+
+test('crearUsuarioPage: valida cada campo mientras se edita y marca los valores correctos', async () => {
+  const fixture = await createPageFixture(pageFile('crearUsuarioPage'));
+  const document = fixture.document;
+  const form = document.getElementById('usuarioForm');
+  fillForm(form, document);
+
+  for (const [id, invalidValue, validValue, event] of [
+    ['correoInput', 'correo-invalido', 'persona@example.test', 'input'],
+    ['telefonoInput', '123', '0912345678', 'input'],
+    ['cedulaInput', '123', '0912345678', 'input'],
+    ['contrasenaInput', 'abc', 'Prueba2026!', 'input'],
+    ['carreraSelect', '0', '1', 'change']
+  ]) {
+    const input = document.getElementById(id);
+    input.value = invalidValue;
+    await input.emit(event);
+    assert.equal(input.classList.contains('is-invalid'), true, id);
+    input.value = validValue;
+    await input.emit(event);
+    assert.equal(input.classList.contains('is-invalid'), false, id);
+    assert.equal(input.classList.contains('is-valid'), true, id);
+  }
+  const optionalEmail = document.getElementById('correoInstitucionalInput');
+  optionalEmail.value = '';
+  await optionalEmail.emit('input');
+  assert.equal(optionalEmail.classList.contains('is-invalid'), false);
+  assert.equal(optionalEmail.classList.contains('is-valid'), false);
+  assert.equal(fixture.calls.filter(call => call.method === 'create').length, 0);
 });
 
 test('crearUsuarioPage: reúne errores obligatorios y duplicados en un envío', async () => {

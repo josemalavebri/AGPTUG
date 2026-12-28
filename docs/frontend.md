@@ -16,6 +16,8 @@ Los formularios y listados de estudiantes, usuarios y perfil de usuario usan `co
 
 Desde `wwwroot/js/`, usa nombres camelCase, importaciones relativas con extensión `.js` y la indentación local de dos espacios.
 
+Para formularios con varias reglas, ubica las reglas básicas reutilizables en `components/ui/forms/` y la composición de campos en un archivo `*FormValidation.js` del módulo. El componente del formulario conserva el DOM, los eventos y la presentación de errores. Las comprobaciones del cliente orientan al usuario; el backend valida el envío completo.
+
 | Archivo | Responsabilidad |
 | --- | --- |
 | `pages/<dominio>/<modulo>/*Page.js` | Coordinar estado, eventos, llamadas al servicio y actualización de la vista. |

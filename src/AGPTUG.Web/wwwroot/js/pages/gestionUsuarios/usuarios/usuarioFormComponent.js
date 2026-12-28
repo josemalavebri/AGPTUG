@@ -3,6 +3,7 @@
 // ======================================================
 
 import { renderOptions, getSelectedNumericValues, renderBusyButtonHtml, renderFieldError, clearFormValidation } from "../../../components/ui/forms/formControls.js";
+import usuarioFormValidation from "./usuarioFormValidation.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
@@ -15,73 +16,6 @@ const createContext = (dom, dependencies, onError) => {
 const initializeState = (context) => {
   context.state.defaultButtonHtml = context.dom.saveButton?.innerHTML;
   context.state.requirePassword = false;
-  context.state.validationRules = {
-    nombres: {
-      input: context.dom.nombresInput,
-      validate: (value) => {
-        if (!value)
-          return "Los nombres son obligatorios.";
-        if (!/^[\p{L}\p{M}]+(?:[ '-][\p{L}\p{M}]+)*$/u.test(value))
-          return "Los nombres contienen caracteres no válidos.";
-        return null;
-      }
-    },
-    apellidos: {
-      input: context.dom.apellidosInput,
-      validate: (value) => {
-        if (!value)
-          return "Los apellidos son obligatorios.";
-        if (!/^[\p{L}\p{M}]+(?:[ '-][\p{L}\p{M}]+)*$/u.test(value))
-          return "Los apellidos contienen caracteres no válidos.";
-        return null;
-      }
-    },
-    cedula: {
-      input: context.dom.cedulaInput,
-      validate: (value) => {
-        if (!value)
-          return "La cédula es obligatoria.";
-        if (!/^[0-9]{10}$/.test(value))
-          return "La cédula debe contener exactamente 10 dígitos.";
-        return null;
-      }
-    },
-    correo: {
-      input: context.dom.correoInput,
-      validate: (value) => {
-        if (!value)
-          return "El correo electrónico es obligatorio.";
-        return null;
-      }
-    },
-    correoInstitucional: {
-      input: context.dom.correoInstitucionalInput,
-      validate: (value) => value && !context.dom.correoInstitucionalInput.checkValidity()
-        ? "El correo institucional no es válido." : null
-    },
-    telefono: {
-      input: context.dom.telefonoInput,
-      validate: (value) => {
-        if (!value)
-          return "El teléfono es obligatorio.";
-        if (!/^[0-9]{10}$/.test(value))
-          return "El teléfono debe contener exactamente 10 dígitos.";
-        return null;
-      }
-    },
-    carrera: {
-      input: context.dom.carreraSelect,
-      validate: (value) => (value ? null : "Debe seleccionar una carrera.")
-    },
-    contrasena: {
-      input: context.dom.contrasenaInput,
-      validate: (value) => {
-        if (!value)
-          return "La contraseña es obligatoria.";
-        return null;
-      }
-    }
-  };
   return true;
 };
 // ======================================================
@@ -99,12 +33,17 @@ const getSelectedRoleIds = (context) => {
   return getSelectedNumericValues(context.dom.rolesSelect);
 };
 
-const validateRule = (rule) => {
-  const message = rule.validate(rule.input.value.trim());
-  rule.input.classList.remove("is-valid");
-  renderFieldError(rule.input, message);
-  return !message;
-};
+const getValidationFields = (context) => ({
+  cedula: context.dom.cedulaInput,
+  nombres: context.dom.nombresInput,
+  apellidos: context.dom.apellidosInput,
+  correoPersonal: context.dom.correoInput,
+  correoInstitucional: context.dom.correoInstitucionalInput,
+  telefono: context.dom.telefonoInput,
+  carreraId: context.dom.carreraSelect,
+  password: context.dom.contrasenaInput,
+  rolesIds: context.dom.rolesSelect
+});
 
 const sanitizeInput = (input, disallowed) => {
   const original = input.value;
@@ -119,36 +58,25 @@ const sanitizeInput = (input, disallowed) => {
   }
 };
 
-const validateRoles = (context) => {
-  const ids = getSelectedRoleIds(context);
-  let error = null;
-  if (ids.length === 0) {
-    error = "Debe asignar al menos un rol.";
-  }
-  else if (ids.some((id) => !Number.isInteger(id) || id <= 0)) {
-    error = "Los identificadores de roles no son válidos.";
-  }
-  else if (new Set(ids).size !== ids.length) {
-    error = "No se permiten roles duplicados.";
-  }
-  context.dom.rolesSelect.classList.remove("is-valid");
-  renderFieldError(context.dom.rolesSelect, error);
-  return !error;
+const validate = (context) => {
+  const validation = usuarioFormValidation.validate(getData(context), {
+    requirePassword: context.state.requirePassword
+  });
+  Object.entries(getValidationFields(context)).forEach(([field, input]) => {
+    if (!input || input.disabled || input.readOnly)
+      return;
+    renderValidatedField(context, field, input, validation[field]);
+  });
+  return Object.keys(validation).length === 0;
 };
 
-const validate = (context) => {
-  let isValid = true;
-  Object.entries(context.state.validationRules).forEach(([key, rule]) => {
-    if (key === "contrasena" && !context.state.requirePassword)
-      return;
-    if (!validateRule(rule)) {
-      isValid = false;
-    }
-  });
-  if (!validateRoles(context)) {
-    isValid = false;
-  }
-  return isValid;
+const renderValidatedField = (context, field, input, message) => {
+  renderFieldError(input, message ?? null);
+  const hasValue = field === "rolesIds"
+    ? getSelectedRoleIds(context).length > 0
+    : Boolean(input.value.trim());
+  input.classList.toggle("is-valid", !message && hasValue);
+  return !message;
 };
 
 const getData = (context) => {
@@ -233,17 +161,7 @@ const setData = (context, usuario) => {
 };
 
 const showServerErrors = (context, error) => {
-  const fields = {
-    cedula: context.dom.cedulaInput,
-    nombres: context.dom.nombresInput,
-    apellidos: context.dom.apellidosInput,
-    correoPersonal: context.dom.correoInput,
-    correoInstitucional: context.dom.correoInstitucionalInput,
-    telefono: context.dom.telefonoInput,
-    carreraId: context.dom.carreraSelect,
-    password: context.dom.contrasenaInput,
-    rolesIds: context.dom.rolesSelect
-  };
+  const fields = getValidationFields(context);
   const displayed = context.dependencies.showValidationErrors(context.dom.form, error, fields);
   if (!displayed)
     return false;
@@ -294,32 +212,26 @@ const setLoading = (context, loading) => {
 // ACCIONES Y MANEJADORES
 // ======================================================
 
-const handleInput = async (context, rule) => {
+const validateChangedField = (context, field, input) => {
+  const validation = usuarioFormValidation.validate(getData(context), {
+    requirePassword: context.state.requirePassword
+  });
+  return renderValidatedField(context, field, input, validation[field]);
+};
+
+const handleInput = async (context, field, input) => {
   try {
-    rule.input.classList.remove("is-valid");
-    renderFieldError(rule.input, null);
-    return true;
+    return validateChangedField(context, field, input);
   }
   catch (error) {
     return context.onError(errors.normalizeClientError(error));
   }
 };
 
-const handleRestrictedInput = async (context, input, disallowed) => {
+const handleRestrictedInput = async (context, field, input, disallowed) => {
   try {
     sanitizeInput(input, disallowed);
-    input.classList.remove("is-valid");
-    renderFieldError(input, null);
-    return true;
-  }
-  catch (error) {
-    return context.onError(errors.normalizeClientError(error));
-  }
-};
-
-const handleRolesSelectChange = async (context, ...args) => {
-  try {
-    return await validateRoles(context, ...args);
+    return validateChangedField(context, field, input);
   }
   catch (error) {
     return context.onError(errors.normalizeClientError(error));
@@ -350,23 +262,22 @@ const handleFormSubmit = async (context, onSubmit, validateWithServer, event) =>
 // ======================================================
 
 const initLiveValidationEvents = (context) => {
-  initRestrictedInputEvent(context, context.dom.nombresInput, /[^\p{L}\p{M} '-]/gu);
-  initRestrictedInputEvent(context, context.dom.apellidosInput, /[^\p{L}\p{M} '-]/gu);
-  initRestrictedInputEvent(context, context.dom.cedulaInput, /[^0-9]/g);
-  initRestrictedInputEvent(context, context.dom.telefonoInput, /[^0-9]/g);
-  Object.entries(context.state.validationRules).forEach(([key, rule]) => {
-    if (key === "contrasena" && !context.state.requirePassword)
+  initRestrictedInputEvent(context, "nombres", context.dom.nombresInput, /[^\p{L}\p{M} '-]/gu);
+  initRestrictedInputEvent(context, "apellidos", context.dom.apellidosInput, /[^\p{L}\p{M} '-]/gu);
+  initRestrictedInputEvent(context, "cedula", context.dom.cedulaInput, /[^0-9]/g);
+  initRestrictedInputEvent(context, "telefono", context.dom.telefonoInput, /[^0-9]/g);
+  Object.entries(getValidationFields(context)).forEach(([field, input]) => {
+    if (!input || input.disabled || input.readOnly)
       return;
-    if (!["nombres", "apellidos", "cedula", "telefono"].includes(key))
-      initInputEvent(context, rule);
-    initInputChangeEvent(context, rule);
+    if (!["nombres", "apellidos", "cedula", "telefono"].includes(field))
+      initInputEvent(context, field, input);
+    initInputChangeEvent(context, field, input);
   });
-  initRolesSelectChangeEvent(context);
   return true;
 };
 
-const initRestrictedInputEvent = (context, input, disallowed) => {
-  input?.addEventListener("input", handleRestrictedInput.bind(null, context, input, disallowed));
+const initRestrictedInputEvent = (context, field, input, disallowed) => {
+  input?.addEventListener("input", handleRestrictedInput.bind(null, context, field, input, disallowed));
   return true;
 };
 
@@ -379,18 +290,13 @@ const initEvents = (context, onSubmit, options = {}) => {
   return true;
 };
 
-const initInputEvent = (context, rule) => {
-  rule.input?.addEventListener("input", handleInput.bind(null, context, rule));
+const initInputEvent = (context, field, input) => {
+  input.addEventListener("input", handleInput.bind(null, context, field, input));
   return true;
 };
 
-const initInputChangeEvent = (context, rule) => {
-  rule.input?.addEventListener("change", handleInput.bind(null, context, rule));
-  return true;
-};
-
-const initRolesSelectChangeEvent = (context) => {
-  context.dom.rolesSelect?.addEventListener("change", handleRolesSelectChange.bind(null, context));
+const initInputChangeEvent = (context, field, input) => {
+  input.addEventListener("change", handleInput.bind(null, context, field, input));
   return true;
 };
 
