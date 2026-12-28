@@ -2,7 +2,6 @@
 global using System.Net.Http.Json;
 
 // Excel
-global using AGPTUG.Infrastructure.Excel;
 global using AGPTUG.Models.Herramientas.Excel;
 global using ClosedXML.Excel;
 

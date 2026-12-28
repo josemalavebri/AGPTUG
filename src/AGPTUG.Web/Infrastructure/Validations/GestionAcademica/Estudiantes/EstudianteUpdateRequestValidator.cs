@@ -1,5 +1,3 @@
-using AGPTUG.Web.Infrastructure.Validations;
-
 namespace AGPTUG.Web.Infrastructure.Validations.GestionAcademica.Estudiantes;
 
 public sealed class EstudianteUpdateRequestValidator : AbstractValidator<EstudianteUpdateRequestDto>

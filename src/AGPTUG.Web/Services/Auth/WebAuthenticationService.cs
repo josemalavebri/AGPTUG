@@ -1,9 +1,3 @@
-
-using AGPTUG.Web.Common.Exceptions;
-using AGPTUG.Models.Auth;
-using System.Security.Claims;
-using Microsoft.AspNetCore.Authentication.Cookies;
-
 namespace AGPTUG.Web.Services.Auth;
 
 public sealed class WebAuthenticationService(

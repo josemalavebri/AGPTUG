@@ -7,7 +7,6 @@ using AGPTUG.Models.GestionInvestigacion.AreasConocimiento.Request;
 using AGPTUG.Models.GestionInvestigacion.AreasConocimiento.Response;
 using AGPTUG.Models.RevisionAcademica.Revisiones.Request;
 using AGPTUG.Models.RevisionAcademica.Revisiones.Response;
-using AGPTUG.Shared.Security;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Mvc.Testing;

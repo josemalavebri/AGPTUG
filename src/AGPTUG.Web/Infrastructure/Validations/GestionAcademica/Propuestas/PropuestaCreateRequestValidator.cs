@@ -1,5 +1,3 @@
-using AGPTUG.Web.Infrastructure.Validations;
-
 namespace AGPTUG.Web.Infrastructure.Validations.GestionAcademica.Propuestas;
 
 public sealed class PropuestaCreateRequestValidator : AbstractValidator<PropuestaCreateRequestDto>

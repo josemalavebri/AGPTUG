@@ -1,5 +1,4 @@
 using AGPTUG.Data.Common.Exceptions;
-using AGPTUG.Data.Persistence.Entities.GestionInvestigacion;
 using AGPTUG.Data.Repositories.GestionInvestigacion.Implementations;
 using AGPTUG.Data.Services.Persistence.Implementations;
 using AGPTUG.Models.GestionInvestigacion.AreasConocimiento.Request;

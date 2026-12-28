@@ -1,5 +1,3 @@
-using AGPTUG.Web.Infrastructure.Validations;
-
 namespace AGPTUG.Web.Infrastructure.Validations.Auth;
 
 public sealed class AuthLoginRequestValidator : AbstractValidator<AuthLoginRequestDto>

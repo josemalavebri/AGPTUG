@@ -1,5 +1,3 @@
-using AGPTUG.Shared.Security;
-
 namespace AGPTUG.Web.Infrastructure.Authorization;
 
 public interface IAutorizadorOperaciones

@@ -1,5 +1,3 @@
-using AGPTUG.Web.Infrastructure.Validations;
-
 namespace AGPTUG.Web.Infrastructure.Validations.GestionUsuarios.Usuarios;
 
 public sealed class UsuarioUpdateRequestValidator : AbstractValidator<UsuarioUpdateRequestDto>

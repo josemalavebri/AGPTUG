@@ -1,9 +1,3 @@
-using AGPTUG.Business.Services.GestionAcademica.Interfaces;
-using AGPTUG.Models.GestionUsuarios.Usuarios;
-using AGPTUG.Web.Controllers.Base;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-
 namespace AGPTUG.Web.Controllers.Api.GestionUsuarios;
 
 [PermisoModulo(Modulo.PerfilesDocentes)]

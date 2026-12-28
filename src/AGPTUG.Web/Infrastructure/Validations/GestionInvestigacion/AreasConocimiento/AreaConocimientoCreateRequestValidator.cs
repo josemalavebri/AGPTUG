@@ -1,5 +1,3 @@
-using AGPTUG.Web.Infrastructure.Validations;
-
 namespace AGPTUG.Web.Infrastructure.Validations.GestionInvestigacion.AreasConocimiento;
 
 public sealed class AreaConocimientoCreateRequestValidator : AbstractValidator<AreaConocimientoCreateRequestDto>

@@ -1,5 +1,3 @@
-using Microsoft.AspNetCore.Mvc;
-
 namespace AGPTUG.Web.Infrastructure.Authorization;
 
 [AttributeUsage(AttributeTargets.Class)]

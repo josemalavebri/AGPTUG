@@ -1,5 +1,3 @@
-using AGPTUG.Business.Services.GestionUsuarios.Implementations;
-
 namespace AGPTUG.Business;
 
 public static class BusinessDependencyInjection

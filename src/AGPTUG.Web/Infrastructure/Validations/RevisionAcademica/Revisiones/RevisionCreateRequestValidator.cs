@@ -1,5 +1,3 @@
-using AGPTUG.Web.Infrastructure.Validations;
-
 namespace AGPTUG.Web.Infrastructure.Validations.RevisionAcademica.Revisiones;
 
 public sealed class RevisionCreateRequestValidator : AbstractValidator<RevisionCreateRequestDto>

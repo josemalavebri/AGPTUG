@@ -1,6 +1,3 @@
-using AGPTUG.Models.GestionInvestigacion.AreasConocimiento.Request;
-using AGPTUG.Models.GestionInvestigacion.AreasConocimiento.Response;
-
 namespace AGPTUG.Data.Repositories.GestionInvestigacion.Interfaces;
 
 public interface IAreasConocimientoRepository

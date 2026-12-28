@@ -1,5 +1,3 @@
-using AGPTUG.Data.Common.Exceptions;
-using AGPTUG.Data.Persistence.Entities.GestionInvestigacion;
 using AGPTUG.Data.Services.Persistence.Implementations;
 using AGPTUG.Tests.Integration.Data.Infrastructure;
 using Microsoft.EntityFrameworkCore;

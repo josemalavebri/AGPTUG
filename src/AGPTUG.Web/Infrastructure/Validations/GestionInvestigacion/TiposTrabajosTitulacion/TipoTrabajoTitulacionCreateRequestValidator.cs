@@ -1,5 +1,3 @@
-using AGPTUG.Web.Infrastructure.Validations;
-
 namespace AGPTUG.Web.Infrastructure.Validations.GestionInvestigacion.TiposTrabajosTitulacion;
 
 public sealed class TipoTrabajoTitulacionCreateRequestValidator : AbstractValidator<TipoTrabajoTitulacionCreateRequestDto>

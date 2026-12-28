@@ -1,6 +1,5 @@
 using AGPTUG.Data.Repositories.GestionInvestigacion.Implementations;
 using AGPTUG.Tests.Integration.Data.Infrastructure;
-using Microsoft.EntityFrameworkCore;
 
 namespace AGPTUG.Tests.Integration.Data.GestionInvestigacion;
 

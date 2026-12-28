@@ -1,4 +1,3 @@
-using AGPTUG.Data.Persistence.Context;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 
