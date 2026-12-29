@@ -206,6 +206,7 @@
   --revisor-avatar-size: 48px;
   --avatar-hover-scale: 1.04;
   --form-control-min-height: 42px;
+  --form-control-compact-min-height: 34px;
   --choices-column-min-width: 14rem;
   --choices-list-max-height: 12rem;
   --z-global-loader: 9999;

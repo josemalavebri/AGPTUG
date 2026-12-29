@@ -37,6 +37,10 @@
   letter-spacing: var(--tracking-table-heading);
 }
 
+.table-sm thead th {
+  font-size: var(--font-size-xs);
+}
+
 /* ==========================================
    FILAS ALTERNADAS
    ========================================== */

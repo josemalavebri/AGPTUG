@@ -1,21 +1,18 @@
 @{
   ViewData["Title"] = "Líneas de investigación";
+  ViewData["Description"] = "Administra las líneas y sus sublíneas asociadas.";
 }
 
 <div id="app" data-page="lineasInvestigacionPage">
 
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-      <h1 class="h3 mb-1">Líneas de investigación</h1>
-      <p class="text-muted mb-0">Administra las líneas y sus sublíneas asociadas.</p>
-    </div>
+  <div class="d-flex justify-content-end mb-3">
 
     <div class="d-flex gap-2">
-      <button type="button" id="createLineaButton" class="btn btn-primary">
+      <button type="button" id="createLineaButton" class="btn btn-primary btn-sm">
         <i class="bi bi-plus-lg me-1"></i>
         Nueva línea
       </button>
-      <button type="button" id="createSublineaButton" class="btn btn-outline-primary">
+      <button type="button" id="createSublineaButton" class="btn btn-outline-primary btn-sm">
         <i class="bi bi-plus-lg me-1"></i>
         Nueva sublínea
       </button>

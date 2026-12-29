@@ -38,6 +38,11 @@
 
 }
 
+.form-control-sm,
+.form-select-sm {
+  min-height: var(--form-control-compact-min-height);
+}
+
 /* Placeholder */
 
 .form-control::placeholder {

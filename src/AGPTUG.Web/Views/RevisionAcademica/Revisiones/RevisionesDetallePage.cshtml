@@ -1,25 +1,13 @@
 @{
   ViewData["Title"] = "Detalle de revisión";
+  ViewData["Description"] = "Consulta la propuesta y gestiona su revisión.";
 }
 
 <div id="app" data-page="revisionesDetallePage">
 
   <div id="detalle-revision" class="container-fluid py-4" data-asignacion-id="@ViewBag.AsignacionId">
 
-    <!-- ENCABEZADO -->
-
-    <header class="d-flex justify-content-between align-items-center mb-4">
-
-      <div>
-        <h4 class="fw-semibold mb-1">
-          Detalle de revisión
-        </h4>
-
-        <p class="text-muted small mb-0">
-          Consulta la propuesta y gestiona su revisión.
-        </p>
-      </div>
-
+    <div class="d-flex justify-content-end mb-4">
       <a asp-controller="Revision" asp-action="Index" class="btn btn-sm btn-outline-secondary">
 
         <i class="bi bi-arrow-left me-1"></i>
@@ -27,7 +15,7 @@
 
       </a>
 
-    </header>
+    </div>
 
     <!-- CARGA -->
 

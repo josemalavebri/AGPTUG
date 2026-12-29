@@ -89,3 +89,18 @@ Se eliminaron nueve hojas sin referencias de pages/tickets y pages/tecnico. La l
 - Se contrastaron las utilidades de color presentes en Razor y JavaScript con el Bootstrap local. Las clases `text-*`, `bg-*`, `text-bg-*` y `border-*-subtle` usadas por la aplicación están disponibles. El mapa ahora cubre sus colores semánticos.
 - Se eliminó `base/utilities.css` y sus clases sin consumidores. También se retiraron las utilidades tipográficas propias `text-xs`, `text-sm`, `text-md`, `text-lg`, `text-secondary-custom`, `text-tertiary-custom` y `text-accent`, que no aparecían en Razor ni JavaScript.
 - Los estilos BEM de componentes conservan su propia apariencia. Revisar en navegador contraste, estados y superficies de los temas antes de cerrar la documentación temporal.
+
+## Última pasada de verificación
+
+- Se revisaron el layout compartido, el mapa de colores, las clases usadas por JavaScript y las vistas Razor. No se encontraron estilos en línea. Los 26 imports de `site.css` existen y las variables CSS referenciadas están definidas.
+- `dotnet build AGPTUG.slnx --no-restore` terminó con cero errores y advertencias. Las 219 pruebas JavaScript pasaron y `git diff --check` no informó errores.
+- La herramienta de navegador no dispone de un navegador ni de acceso al equipo en esta sesión. La revisión visual de acceso, páginas públicas, sidebar, formularios, modal de aprobación y colores queda pendiente. Esta limitación impide afirmar que la fase visual esté verificada.
+- Se conserva esta carpeta temporal para continuar la comprobación y registrar cualquier ajuste visual posterior.
+
+## Propuesta visual aplicada desde `replica.html`
+
+- Los listados principales reúnen visualmente filtros y tabla en una sola superficie mediante utilidades Bootstrap de bordes y radios. Las búsquedas, selectores y botones de filtros usan la variante compacta; los formularios de los modales conservan su tamaño normal.
+- Las tablas Razor usan `table-sm` para reducir altura de filas sin disminuir el texto del cuerpo. También se ajustó la tabla generada por JavaScript para resultados de similitud. Los encabezados de tabla pequeños reutilizan `--font-size-xs` y los controles compactos usan una altura mínima con nombre en `variables.css`.
+- El layout autenticado usa menos espacio vertical en el encabezado y adapta el margen interior según el ancho de pantalla. No se añadieron cifras ni operaciones CRUD ficticias al sistema real.
+- Comprobar en navegador listados con filtros vacíos y activos, tablas largas y anchas, paginación, modales y ancho móvil antes de cerrar la fase visual.
+- Verificación de esta iteración: `dotnet build AGPTUG.slnx --no-restore` terminó sin errores ni advertencias; las 219 pruebas JavaScript pasaron. La inspección en navegador del sistema autenticado sigue pendiente.

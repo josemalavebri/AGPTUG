@@ -1,38 +1,39 @@
 @{
   ViewData["Title"] = "Comparación de propuestas";
+  ViewData["Description"] = "Compara propuestas y revisa sus resultados de similitud.";
 }
 
 <div id="app" data-page="similitudPage">
 
 
   <!-- BÚSQUEDA -->
-  <div class="card shadow-sm mb-4">
-    <div class="card-body">
+  <div class="card shadow-sm mb-0 rounded-bottom-0 border-bottom-0">
+    <div class="card-body px-3 py-3">
 
-      <div class="row g-3 align-items-end">
+      <div class="row g-2 align-items-end">
 
-        <div class="col-lg-8">
+        <div class="col-12 col-lg-8">
 
-          <label for="txtPropuestas" class="form-label small fw-semibold">
-            Nombre de la propuestas
+          <label for="txtPropuestas" class="form-label small fw-semibold mb-1">
+            Nombre de la propuesta
           </label>
 
-          <div class="input-group">
+          <div class="input-group input-group-sm">
 
             <span class="input-group-text">
               <i class="bi bi-search"></i>
             </span>
 
-            <input type="text" id="txtPropuestas" class="form-control"
-                   placeholder="Ingrese el título de la propuestas..." autocomplete="off" />
+            <input type="text" id="txtPropuestas" class="form-control form-control-sm"
+                   placeholder="Ingresa el título de la propuesta..." autocomplete="off" />
 
           </div>
 
         </div>
 
-        <div class="col-lg-2">
+        <div class="col-6 col-lg-2">
 
-          <button type="button" id="btnBuscar" class="btn btn-primary w-100">
+          <button type="button" id="btnBuscar" class="btn btn-primary btn-sm w-100">
 
             <i class="bi bi-search me-1"></i>
             Comparar
@@ -41,8 +42,8 @@
 
         </div>
 
-        <div class="col-lg-2">
-          <button type="button" id="btnCancelar" class="btn btn-outline-danger w-100" disabled>
+        <div class="col-6 col-lg-2">
+          <button type="button" id="btnCancelar" class="btn btn-outline-danger btn-sm w-100" disabled>
 
             <i class="bi bi-x-circle me-1"></i>
             Cancelar
@@ -55,9 +56,9 @@
   </div>
 
   <!-- RESULTADOS -->
-  <div class="card shadow-sm">
+  <div class="card shadow-sm rounded-top-0">
 
-    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+    <div class="card-header d-flex justify-content-between align-items-center py-2">
 
       <div>
         <h6 class="mb-0">Resultados de similitud</h6>
