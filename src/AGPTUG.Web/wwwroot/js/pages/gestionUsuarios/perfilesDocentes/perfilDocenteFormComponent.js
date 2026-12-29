@@ -2,7 +2,8 @@
 // IMPORTACIONES
 // ======================================================
 
-import { createOption, renderOptions, getSelectedNumericValues, renderBusyButtonHtml, validateField, renderFieldValidation, clearFormValidation } from "../../../components/ui/forms/formControls.js";
+import { createOption, renderOptions, getSelectedNumericValues, renderBusyButtonHtml, renderFieldError, clearFormValidation } from "../../../components/ui/forms/formControls.js";
+import perfilDocenteFormValidation from "./perfilDocenteFormValidation.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
@@ -15,27 +16,6 @@ const createContext = (dom, dependencies, onError) => {
 const initializeState = (context) => {
   context.state.defaultButtonHtml = context.dom.saveButton?.innerHTML;
   context.state.personasDisponibles = [];
-  context.state.validationRules = {
-    persona: {
-      input: context.dom.personaSelect,
-      validate: (value) => Number.isInteger(Number(value)) && Number(value) > 0 ? null : "Debe seleccionar una persona."
-    },
-    tituloTercerNivel: {
-      input: context.dom.tituloTercerNivelInput,
-      validate: (value) => {
-        if (!value)
-          return "El título de tercer nivel es obligatorio.";
-        if (value.length > 200) {
-          return "El título de tercer nivel no puede superar los 200 caracteres.";
-        }
-        return null;
-      }
-    },
-    tipoTrabajo: {
-      input: context.dom.tipoTrabajoSelect,
-      validate: (value) => Number.isInteger(Number(value)) && Number(value) > 0 ? null : "Debe seleccionar un tipo de trabajo de titulación."
-    }
-  };
   return true;
 };
 // ======================================================
@@ -54,32 +34,39 @@ const getSelectedAreaIds = (context) => {
 };
 
 const validateAreas = (context) => {
-  const ids = getSelectedAreaIds(context);
-  let error = null;
-  if (ids.length === 0) {
-    error = "Debe seleccionar al menos un área de conocimiento.";
-  }
-  else if (ids.some((id) => !Number.isInteger(id) || id <= 0)) {
-    error = "Los identificadores de las áreas no son válidos.";
-  }
-  else if (new Set(ids).size !== ids.length) {
-    error = "No se permiten áreas duplicadas.";
-  }
-  renderFieldValidation(context.dom.areasConocimientoSelect, error);
+  const error = getValidation(context).areasConocimientoIds;
+  renderFieldState(context, "areasConocimientoIds", error);
   return !error;
 };
 
 const validate = (context) => {
-  let isValid = true;
-  Object.values(context.state.validationRules).forEach((rule) => {
-    if (!validateField(rule.input, rule.validate)) {
-      isValid = false;
-    }
+  const validation = getValidation(context);
+  Object.keys(getValidationFields(context)).forEach((field) => {
+    renderFieldState(context, field, validation[field]);
   });
-  if (!validateAreas(context)) {
-    isValid = false;
-  }
-  return isValid;
+  return Object.keys(validation).length === 0;
+};
+
+const getValidation = (context) => perfilDocenteFormValidation.validate(getData(context), {
+  requirePersona: !context.dom.perfilDocenteIdInput.value
+});
+
+const getValidationFields = (context) => ({
+  personaId: context.dom.personaSelect,
+  tituloTercerNivel: context.dom.tituloTercerNivelInput,
+  tituloCuartoNivel: context.dom.tituloCuartoNivelInput,
+  tipoTrabajoTitulacionId: context.dom.tipoTrabajoSelect,
+  areasConocimientoIds: context.dom.areasConocimientoSelect
+});
+
+const renderFieldState = (context, field, message) => {
+  const input = getValidationFields(context)[field];
+  if (!input || input.disabled) return;
+  renderFieldError(input, message ?? null);
+  const hasValue = field === "areasConocimientoIds"
+    ? getSelectedAreaIds(context).length > 0
+    : Boolean(input.value.trim());
+  input.classList.toggle("is-valid", !message && hasValue);
 };
 
 const getData = (context) => {
@@ -113,7 +100,8 @@ const setData = (context, perfil) => {
     context.dom.perfilDocenteIdInput.value = perfil.id ?? "";
   }
   if (context.dom.tituloTercerNivelInput) {
-    context.dom.tituloTercerNivelInput.value = perfil.tituloTercerNivel ?? "";
+    context.dom.tituloTercerNivelInput.value = perfil.tituloTercerNivel?.trim().toLowerCase() === "pendiente de completar"
+      ? "" : perfil.tituloTercerNivel ?? "";
   }
   if (context.dom.tituloCuartoNivelInput) {
     context.dom.tituloCuartoNivelInput.value = perfil.tituloCuartoNivel ?? "";
@@ -203,10 +191,11 @@ const loadCatalogs = async (context, { personas = false } = {}) => {
   return { success: true };
 };
 
-const handleInput = async (context, rule) => {
+const handleInput = async (context, field) => {
   try {
-    validateField(rule.input, rule.validate);
-    return true;
+    const message = getValidation(context)[field];
+    renderFieldState(context, field, message);
+    return !message;
   }
   catch (error) {
     return context.onError(errors.normalizeClientError(error));
@@ -246,9 +235,10 @@ const handleFormSubmit = async (context, onSubmit, event) => {
 // ======================================================
 
 const initLiveValidationEvents = (context) => {
-  Object.values(context.state.validationRules).forEach((rule) => {
-    initInputEvent(context, rule);
-    initInputChangeEvent(context, rule);
+  Object.entries(getValidationFields(context)).forEach(([field, input]) => {
+    if (field === "areasConocimientoIds") return;
+    initInputEvent(context, field, input);
+    initInputChangeEvent(context, field, input);
   });
   initAreasConocimientoSelectChangeEvent(context);
   return true;
@@ -268,13 +258,13 @@ const initPersonaSelectChangeEvent = (context) => {
   return true;
 };
 
-const initInputEvent = (context, rule) => {
-  rule.input?.addEventListener("input", handleInput.bind(null, context, rule));
+const initInputEvent = (context, field, input) => {
+  input?.addEventListener("input", handleInput.bind(null, context, field));
   return true;
 };
 
-const initInputChangeEvent = (context, rule) => {
-  rule.input?.addEventListener("change", handleInput.bind(null, context, rule));
+const initInputChangeEvent = (context, field, input) => {
+  input?.addEventListener("change", handleInput.bind(null, context, field));
   return true;
 };
 

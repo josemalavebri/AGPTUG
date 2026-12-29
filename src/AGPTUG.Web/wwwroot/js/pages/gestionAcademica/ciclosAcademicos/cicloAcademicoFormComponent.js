@@ -2,7 +2,8 @@
 // IMPORTACIONES
 // ======================================================
 
-import { renderOptions, renderBusyButton, validateField } from "../../../components/ui/forms/formControls.js";
+import { renderOptions, renderBusyButton, renderFieldError, clearFormValidation } from "../../../components/ui/forms/formControls.js";
+import cicloAcademicoFormValidation from "./cicloAcademicoFormValidation.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
@@ -14,47 +15,6 @@ const createContext = (dom, dependencies, onError) => {
 
 const initializeState = (context) => {
   context.state.modal = context.dependencies.bootstrap.Modal.getOrCreateInstance(context.dom.modalElement);
-  context.state.validationRules = {
-    nombre: {
-      input: context.dom.nombreInput,
-      validate: (value) => {
-        if (!value)
-          return "El nombre del ciclo es obligatorio.";
-        if (value.length > 100) {
-          return "El nombre no puede superar los 100 caracteres.";
-        }
-        return null;
-      }
-    },
-    fechaInicio: {
-      input: context.dom.fechaInicioInput,
-      validate: (value) => {
-        if (!value)
-          return "La fecha de inicio es obligatoria.";
-        return null;
-      }
-    },
-    fechaFin: {
-      input: context.dom.fechaFinInput,
-      validate: (value) => {
-        if (!value)
-          return "La fecha de finalización es obligatoria.";
-        return null;
-      }
-    },
-    estadoCicloId: {
-      input: context.dom.estadoCicloSelect,
-      validate: (value) => {
-        if (!value)
-          return "Debe seleccionar un estado.";
-        const id = Number(value);
-        if (!Number.isInteger(id) || id <= 0) {
-          return "El estado seleccionado no es válido.";
-        }
-        return null;
-      }
-    }
-  };
   return true;
 };
 // ======================================================
@@ -69,25 +29,30 @@ const validateDom = (dom) => {
 // ======================================================
 
 const validateForm = (context) => {
-  let isValid = true;
-  Object.values(context.state.validationRules).forEach((rule) => {
-    if (!validateField(rule.input, rule.validate)) {
-      isValid = false;
-    }
+  const validation = cicloAcademicoFormValidation.validate(getFormData(context).request);
+  Object.entries(getValidationFields(context)).forEach(([field, input]) => {
+    renderFieldState(input, validation[field]);
   });
-  return isValid;
+  return Object.keys(validation).length === 0;
+};
+
+const getValidationFields = (context) => ({
+  nombre: context.dom.nombreInput,
+  fechaInicio: context.dom.fechaInicioInput,
+  fechaFin: context.dom.fechaFinInput,
+  estadoCicloId: context.dom.estadoCicloSelect
+});
+
+const renderFieldState = (input, message) => {
+  renderFieldError(input, message ?? null);
+  input.classList.toggle("is-valid", !message && Boolean(input.value.trim()));
 };
 
 const reset = (context) => {
   context.dom.form?.reset();
   if (context.dom.cicloIdInput)
     context.dom.cicloIdInput.value = "";
-  context.dom.form?.querySelectorAll(".is-valid, .is-invalid").forEach((input) => {
-    input.classList.remove("is-valid", "is-invalid");
-  });
-  context.dom.form?.querySelectorAll(".invalid-feedback").forEach((feedback) => {
-    feedback.textContent = "";
-  });
+  clearFormValidation(context.dom.form);
   return true;
 };
 
@@ -166,11 +131,12 @@ const close = (context) => {
   return true;
 };
 
-const handleInput = async (context, rule) => {
+const handleInput = async (context, field, input) => {
   try {
-    validateField(rule.input, rule.validate);
-    if (rule.input === context.dom.fechaInicioInput) {
-      validateField(context.state.validationRules.fechaFin.input, context.state.validationRules.fechaFin.validate);
+    const validation = cicloAcademicoFormValidation.validate(getFormData(context).request);
+    renderFieldState(input, validation[field]);
+    if (field === "fechaInicio" && context.dom.fechaFinInput.value) {
+      renderFieldState(context.dom.fechaFinInput, validation.fechaFin);
     }
     return true;
   }
@@ -204,9 +170,9 @@ const handleFormSubmit = async (context, onSubmit, event) => {
 // ======================================================
 
 const initLiveValidationEvents = (context) => {
-  Object.values(context.state.validationRules).forEach((rule) => {
-    initInputEvent(context, rule);
-    initInputChangeEvent(context, rule);
+  Object.entries(getValidationFields(context)).forEach(([field, input]) => {
+    initInputEvent(context, field, input);
+    initInputChangeEvent(context, field, input);
   });
   return true;
 };
@@ -219,13 +185,13 @@ const initEvents = (context, onSubmit) => {
   return true;
 };
 
-const initInputEvent = (context, rule) => {
-  rule.input?.addEventListener("input", handleInput.bind(null, context, rule));
+const initInputEvent = (context, field, input) => {
+  input?.addEventListener("input", handleInput.bind(null, context, field, input));
   return true;
 };
 
-const initInputChangeEvent = (context, rule) => {
-  rule.input?.addEventListener("change", handleInput.bind(null, context, rule));
+const initInputChangeEvent = (context, field, input) => {
+  input?.addEventListener("change", handleInput.bind(null, context, field, input));
   return true;
 };
 

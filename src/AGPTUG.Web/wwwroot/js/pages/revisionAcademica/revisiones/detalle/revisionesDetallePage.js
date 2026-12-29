@@ -3,7 +3,8 @@
 // ======================================================
 
 import { formatMediumDateTime } from "../../../../utils/presentation/date.js";
-import { renderOptions } from "../../../../components/ui/forms/formControls.js";
+import { renderOptions, renderFieldError, clearFormValidation } from "../../../../components/ui/forms/formControls.js";
+import revisionDetalleFormValidation from "./revisionDetalleFormValidation.js";
 import revisionAsignacionComponent from "./revisionAsignacionComponent.js";
 import revisionPropuestaComponent from "./revisionPropuestaComponent.js";
 import revisionParticipantesComponent from "./revisionParticipantesComponent.js";
@@ -114,15 +115,22 @@ const getApprovalFormData = (context) => {
 };
 
 const validateApprovalForm = (context) => {
-  const requiredFields = context.dom.approvalVersionStep.querySelectorAll("[required]");
-  for (const field of requiredFields) {
-    if (!field.value.trim()) {
-      field.focus();
-      field.reportValidity();
-      return false;
-    }
-  }
-  return true;
+  const validation = revisionDetalleFormValidation.validateVersion(getApprovalFormData(context));
+  Object.entries(getApprovalFields(context)).forEach(([field, input]) => renderFieldState(input, validation[field]));
+  return Object.keys(validation).length === 0;
+};
+
+const getApprovalFields = (context) => ({
+  sublineaInvestigacionId: context.dom.approvalFields.sublineaInvestigacion,
+  titulo: context.dom.approvalFields.titulo,
+  objetivoGeneral: context.dom.approvalFields.objetivoGeneral,
+  objetivosEspecificos: context.dom.approvalFields.objetivosEspecificos,
+  alcance: context.dom.approvalFields.alcance
+});
+
+const renderFieldState = (input, message) => {
+  renderFieldError(input, message ?? null);
+  input.classList.toggle("is-valid", !message && Boolean(input.value.trim()));
 };
 
 const appendLocalHistory = (context, action, observation) => {
@@ -164,6 +172,7 @@ const appendLocalHistory = (context, action, observation) => {
 
 const resetReviewModal = (context) => {
   context.dom.revisionForm.reset();
+  clearFormValidation(context.dom.revisionForm);
   context.state.selectedReview = null;
   context.dom.approvalVersionStep.classList.add("d-none");
   context.dom.approvalObservationStep.classList.add("d-none");
@@ -332,10 +341,14 @@ const handleReviewSubmit = async (context, event) => {
     return false;
   clearModalError(context);
   if (!observation) {
-    showModalError(context, "Debes ingresar una observación antes de continuar.");
+    renderFieldState(context.dom.revisionObservationInput,
+      revisionDetalleFormValidation.validateObservation(observation));
     context.dom.revisionObservationInput.focus();
     return false;
   }
+  const observationError = revisionDetalleFormValidation.validateObservation(observation);
+  renderFieldState(context.dom.revisionObservationInput, observationError);
+  if (observationError) return false;
   if (action === "Aprobado" && !context.state.selectedReview.versionData) {
     showModalError(context, "Primero debes completar el formulario de la versión 2.");
     return false;
@@ -444,6 +457,25 @@ const initEvents = (context) => {
   initApprovalContinueButtonClickEvent(context);
   initApprovalBackButtonClickEvent(context);
   initRevisionModalElementHiddenBsModalEvent(context);
+  Object.entries(getApprovalFields(context)).forEach(([field, input]) => {
+    for (const eventName of ["input", "change"]) {
+      input.addEventListener(eventName, async () => {
+        try {
+          const validation = revisionDetalleFormValidation.validateVersion(getApprovalFormData(context));
+          renderFieldState(input, validation[field]);
+          return !validation[field];
+        } catch (error) { return context.onError(errors.normalizeClientError(error)); }
+      });
+    }
+  });
+  context.dom.revisionObservationInput.addEventListener("input", async () => {
+    try {
+      const input = context.dom.revisionObservationInput;
+      const message = revisionDetalleFormValidation.validateObservation(input.value);
+      renderFieldState(input, message);
+      return !message;
+    } catch (error) { return context.onError(errors.normalizeClientError(error)); }
+  });
   return true;
 };
 // ======================================================

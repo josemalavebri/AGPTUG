@@ -3,6 +3,7 @@
 // ======================================================
 
 import { renderBusyButton, renderFieldError, clearFormValidation } from "../../../components/ui/forms/formControls.js";
+import lineaInvestigacionFormValidation from "./lineaInvestigacionFormValidation.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
@@ -28,28 +29,23 @@ const validateDom = (dom) => {
 // ======================================================
 
 const validateName = (context) => {
-  const value = context.dom.nombreInput.value.trim();
-  let message = "";
-  if (!value) {
-    message = "El nombre de la línea es obligatorio.";
-  }
-  else if (value.length > 150) {
-    message = "El nombre no puede superar los 150 caracteres.";
-  }
+  const message = lineaInvestigacionFormValidation.validate(getFormData(context).request).nombre;
   renderFieldError(context.dom.nombreInput, message);
+  context.dom.nombreInput.classList.toggle("is-valid", !message && Boolean(context.dom.nombreInput.value.trim()));
   return !message;
 };
 
 const validateDescription = (context) => {
-  const message = context.dom.descripcionInput.value.length > 500 ? "La descripción no puede superar los 500 caracteres." : "";
+  const message = lineaInvestigacionFormValidation.validate(getFormData(context).request).descripcion;
   renderFieldError(context.dom.descripcionInput, message);
+  context.dom.descripcionInput.classList.toggle("is-valid", !message && Boolean(context.dom.descripcionInput.value.trim()));
   return !message;
 };
 
 const reset = (context) => {
   context.dom.form.reset();
   context.dom.idInput.value = "";
-  clearFormValidation(context.dom.form, { clearValid: false });
+  clearFormValidation(context.dom.form);
   return true;
 };
 
@@ -127,7 +123,9 @@ const handleFormSubmit = async (context, onSubmit, event) => {
   context.state.pendingSubmissions.add("handleFormSubmit");
   try {
     event.preventDefault();
-    if (!validateName(context) || !validateDescription(context))
+    const validName = validateName(context);
+    const validDescription = validateDescription(context);
+    if (!validName || !validDescription)
       return false;
     return await onSubmit?.(getFormData(context));
   }

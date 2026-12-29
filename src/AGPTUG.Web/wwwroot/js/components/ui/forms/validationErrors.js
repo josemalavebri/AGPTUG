@@ -89,7 +89,9 @@ const showValidationErrors = (form, error, fields = {}) => {
 
   const summary = summaryMessages.length || !firstInvalid
     ? renderSummary(form, summaryMessages) : null;
-  (firstInvalid ?? summary)?.focus();
+  const focusTarget = firstInvalid?.classList.contains("multi-select-choices__native")
+    ? firstInvalid.previousElementSibling?.querySelector("input") : firstInvalid;
+  (focusTarget ?? firstInvalid ?? summary)?.focus();
   return true;
 };
 

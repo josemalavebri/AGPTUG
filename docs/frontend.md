@@ -14,9 +14,13 @@ Rutas relativas a `src/AGPTUG.Web`. La aplicación usa vistas MVC Razor, Bootstr
 
 Los formularios y listados de estudiantes, usuarios y perfil de usuario usan `correoInstitucional` en las peticiones y respuestas, con la etiqueta «Correo institucional».
 
+Los campos `<select multiple>` se presentan como casillas mediante `multiSelectChoices`. El componente conserva el select como fuente de los valores y sus eventos `change`, para que el formulario y sus validaciones sigan leyendo los identificadores seleccionados.
+
 Desde `wwwroot/js/`, usa nombres camelCase, importaciones relativas con extensión `.js` y la indentación local de dos espacios.
 
 Para formularios con varias reglas, ubica las reglas básicas reutilizables en `components/ui/forms/` y la composición de campos en un archivo `*FormValidation.js` del módulo. El componente del formulario conserva el DOM, los eventos y la presentación de errores. Las comprobaciones del cliente orientan al usuario; el backend valida el envío completo.
+
+En formularios con validación inmediata, los eventos `input` y `change` actualizan solo el campo editado: muestran su error local o `is-valid` cuando contiene un valor que cumple las reglas. Los campos opcionales vacíos permanecen neutros. Al enviar, representa todos los errores locales; después conserva la presentación de errores del servidor, incluidas las comprobaciones que requieren consultar datos persistidos.
 
 | Archivo | Responsabilidad |
 | --- | --- |

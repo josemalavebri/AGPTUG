@@ -5,6 +5,8 @@
 import authService from "../../services/auth/authService.js";
 import alertUI from "../../components/ui/feedback/alert.js";
 import showValidationErrors from "../../components/ui/forms/validationErrors.js";
+import { renderFieldError } from "../../components/ui/forms/formControls.js";
+import authFormValidation from "./authFormValidation.js";
 import pageDom from "./authDom.js";
 import errors from "../../infrastructure/errors.js";
 // ======================================================
@@ -34,6 +36,27 @@ const createContext = (dom, dependencies, onError) => {
 const validateDom = (dom) => {
   return Boolean(dom && dom.correoElement && dom.passwordElement && dom.appElement && dom.form && dom.appRoot);
 };
+
+const getFields = (context) => ({ identificador: context.dom.correoElement, password: context.dom.passwordElement });
+
+const renderFieldState = (input, message) => {
+  const feedback = input.parentElement?.nextElementSibling;
+  renderFieldError(input, message ?? null, feedback);
+  feedback?.classList.toggle("d-block", Boolean(message));
+  input.classList.toggle("is-valid", !message && Boolean(input.value.trim()));
+};
+
+const validate = (context, changedField = null) => {
+  const validation = authFormValidation.validate({
+    identificador: context.dom.correoElement.value,
+    password: context.dom.passwordElement.value
+  });
+  Object.entries(getFields(context)).forEach(([field, input]) => {
+    if (!changedField || changedField === field)
+      renderFieldState(input, validation[field]);
+  });
+  return Object.keys(validation).length === 0;
+};
 // ======================================================
 // ACCIONES Y MANEJADORES
 // ======================================================
@@ -53,6 +76,8 @@ const handleFormSubmit = async (context, event) => {
     if (context.dom.errorAlert) {
       context.dom.errorAlert.classList.add("d-none");
     }
+    if (!validate(context))
+      return { success: false, reason: "invalid" };
     const correo = context.dom.correoElement.value;
     const password = context.dom.passwordElement.value;
     await context.dependencies.authService.login({ correo, password });
@@ -62,7 +87,7 @@ const handleFormSubmit = async (context, event) => {
   catch (error) {
     return context.onError(error, {
       renderValidation: () => context.dependencies.showValidationErrors(context.dom.form, error, {
-        correo: context.dom.correoElement,
+        identificador: context.dom.correoElement,
         password: context.dom.passwordElement
       })
     });
@@ -82,6 +107,14 @@ const initFormSubmitEvent = (context) => {
 
 const initEvent = (context) => {
   initFormSubmitEvent(context);
+  Object.entries(getFields(context)).forEach(([field, input]) => {
+    for (const eventName of ["input", "change"]) {
+      input.addEventListener(eventName, async () => {
+        try { return validate(context, field); }
+        catch (error) { return context.onError(errors.normalizeClientError(error)); }
+      });
+    }
+  });
   return true;
 };
 // ======================================================

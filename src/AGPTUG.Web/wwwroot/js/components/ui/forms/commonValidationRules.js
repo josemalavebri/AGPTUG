@@ -1,8 +1,15 @@
-const personName = (value, field) => {
+const text = (value, field, maxLength, { required = true } = {}) => {
   if (!value)
-    return `El valor de «${field}» es obligatorio.`;
-  if (value.length > 100)
-    return `El valor de «${field}» no puede superar los 100 caracteres.`;
+    return required ? `El valor de «${field}» es obligatorio.` : null;
+  if (value.length > maxLength)
+    return `El valor de «${field}» no puede superar los ${maxLength} caracteres.`;
+  return null;
+};
+
+const personName = (value, field) => {
+  const message = text(value, field, 100);
+  if (message)
+    return message;
   if (!/^[\p{L}\p{M}]+(?:[ '-][\p{L}\p{M}]+)*$/u.test(value))
     return `El valor de «${field}» contiene caracteres no válidos.`;
   return null;
@@ -53,4 +60,4 @@ const positiveDistinctIds = (values, singular, plural) => {
   return null;
 };
 
-export default { personName, digits, email, positiveId, strongPassword, positiveDistinctIds };
+export default { text, personName, digits, email, positiveId, strongPassword, positiveDistinctIds };

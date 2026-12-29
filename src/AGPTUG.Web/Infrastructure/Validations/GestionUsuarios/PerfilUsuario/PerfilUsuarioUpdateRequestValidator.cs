@@ -13,6 +13,9 @@ public sealed class PerfilUsuarioUpdateRequestValidator : AbstractValidator<Perf
         RuleFor(x => x.Telefono).RequiredPhone();
         RuleFor(x => x.TituloTercerNivel).RequiredText("El título de tercer nivel", 200)
             .When(x => x.TienePerfilDocente);
+        RuleFor(x => x.TituloTercerNivel).Must(value => !string.Equals(value?.Trim(), "Pendiente de completar", StringComparison.OrdinalIgnoreCase))
+            .WithMessage("Debe ingresar el título de tercer nivel.")
+            .When(x => x.TienePerfilDocente);
         RuleFor(x => x.TituloCuartoNivel).OptionalText("El título de cuarto nivel", 200);
         RuleFor(x => x.TipoTrabajoTitulacionId).PositiveId("El tipo de trabajo de titulación")
             .When(x => x.TienePerfilDocente);

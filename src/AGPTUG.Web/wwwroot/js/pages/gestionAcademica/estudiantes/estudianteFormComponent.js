@@ -2,7 +2,8 @@
 // IMPORTACIONES
 // ======================================================
 
-import { renderOptions, renderBusyButtonHtml } from "../../../components/ui/forms/formControls.js";
+import { renderOptions, renderBusyButtonHtml, renderFieldError, clearFormValidation } from "../../../components/ui/forms/formControls.js";
+import estudianteFormValidation from "./estudianteFormValidation.js";
 import errors from "../../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
@@ -30,6 +31,7 @@ const validateDom = (dom) => {
 const reset = (context) => {
   context.dom.form.reset();
   context.dom.form.classList.remove("was-validated");
+  clearFormValidation(context.dom.form);
   context.dom.fields.id.value = "";
   setSubmitting(context, false);
   return true;
@@ -52,12 +54,45 @@ const getId = (context) => {
 };
 
 const validate = (context) => {
-  context.dom.form.classList.add("was-validated");
-  const isValid = context.dom.form.checkValidity();
-  [context.dom.fields.cedula, context.dom.fields.correoPersonal, context.dom.fields.correoInstitucional, context.dom.fields.telefono].forEach((field) => {
-    field.setCustomValidity("");
+  const validation = estudianteFormValidation.validate(getFormData(context));
+  Object.entries(getValidationFields(context)).forEach(([field, input]) => {
+    renderFieldState(input, validation[field]);
   });
-  return isValid;
+  return Object.keys(validation).length === 0;
+};
+
+const getValidationFields = (context) => ({
+  cedula: context.dom.fields.cedula,
+  nombres: context.dom.fields.nombres,
+  apellidos: context.dom.fields.apellidos,
+  correoPersonal: context.dom.fields.correoPersonal,
+  correoInstitucional: context.dom.fields.correoInstitucional,
+  telefono: context.dom.fields.telefono,
+  carreraId: context.dom.fields.carrera
+});
+
+const renderFieldState = (input, message) => {
+  renderFieldError(input, message ?? null);
+  input.classList.toggle("is-valid", !message && Boolean(input.value.trim()));
+};
+
+const sanitizeInput = (input, disallowed) => {
+  const original = input.value;
+  const sanitized = original.replace(disallowed, "");
+  if (sanitized === original) return;
+  const caret = input.selectionStart;
+  input.value = sanitized;
+  if (typeof caret === "number" && typeof input.setSelectionRange === "function") {
+    const newCaret = original.slice(0, caret).replace(disallowed, "").length;
+    input.setSelectionRange(newCaret, newCaret);
+  }
+};
+
+const validateChangedField = (context, field, input, disallowed) => {
+  if (disallowed) sanitizeInput(input, disallowed);
+  const validation = estudianteFormValidation.validate(getFormData(context));
+  renderFieldState(input, validation[field]);
+  return !validation[field];
 };
 
 const setCarreras = (context, carreras) => {
@@ -135,6 +170,20 @@ const initFormHiddenBsModalEvent = (context) => {
 
 const initEvent = (context) => {
   initFormHiddenBsModalEvent(context);
+  const restricted = {
+    cedula: /[^0-9]/g,
+    telefono: /[^0-9]/g
+  };
+  Object.entries(getValidationFields(context)).forEach(([field, input]) => {
+    input.addEventListener("input", async () => {
+      try { return validateChangedField(context, field, input, restricted[field]); }
+      catch (error) { return context.onError(errors.normalizeClientError(error)); }
+    });
+    input.addEventListener("change", async () => {
+      try { return validateChangedField(context, field, input); }
+      catch (error) { return context.onError(errors.normalizeClientError(error)); }
+    });
+  });
   return true;
 };
 // ======================================================

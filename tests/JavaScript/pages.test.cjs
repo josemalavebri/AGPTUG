@@ -49,6 +49,60 @@ test('usuarioFormValidation: acepta nombres válidos y omite cédula y contrase�
   assert.equal(Object.keys(errors).length, 0);
 });
 
+test('validadores de formularios: aplican reglas propias y comunes sin depender del DOM', async () => {
+  const cases = [
+    ['gestionAcademica/estudiantes/estudianteFormValidation.js', {
+      cedula: '123', nombres: '', apellidos: 'Pérez', correoPersonal: 'mal',
+      correoInstitucional: '', telefono: '123', carreraId: 0
+    }, ['cedula', 'nombres', 'correoPersonal', 'correoInstitucional', 'telefono', 'carreraId']],
+    ['gestionAcademica/ciclosAcademicos/cicloAcademicoFormValidation.js', {
+      nombre: 'Ciclo', fechaInicio: '2026-12-31', fechaFin: '2026-01-01', estadoCicloId: 1
+    }, ['fechaFin']],
+    ['gestionUsuarios/perfilesDocentes/perfilDocenteFormValidation.js', {
+      personaId: 0, tituloTercerNivel: '', tituloCuartoNivel: 'x'.repeat(201),
+      tipoTrabajoTitulacionId: 0, areasConocimientoIds: []
+    }, ['personaId', 'tituloTercerNivel', 'tituloCuartoNivel', 'tipoTrabajoTitulacionId', 'areasConocimientoIds']],
+    ['gestionInvestigacion/lineasInvestigacion/sublineaInvestigacionFormValidation.js', {
+      nombre: '', descripcion: 'x'.repeat(501), lineaInvestigacionId: 0
+    }, ['nombre', 'descripcion', 'lineaInvestigacionId']],
+    ['gestionAcademica/propuestas/propuestaFormValidation.js', {
+      estudiantesIds: [1, 1], propuestaPilotoAntecedenteId: null, sublineaInvestigacionId: 0,
+      tieneDocenteAuspiciante: true, docenteAuspicia: '', esProyectoFci: true,
+      nombreFci: '', titulo: '', objetivoGeneral: '', objetivosEspecificos: '', alcance: '', documento: null
+    }, ['estudiantesIds', 'sublineaInvestigacionId', 'docenteAuspicia', 'nombreFci', 'titulo', 'objetivoGeneral', 'objetivosEspecificos', 'alcance']]
+  ];
+  for (const [file, request, fields] of cases) {
+    const { default: validation } = await loadJavaScript('pages/' + file);
+    assert.deepEqual(Object.keys(validation.validate(request)).sort(), fields.sort(), file);
+  }
+});
+
+test('perfilUsuarioFormValidation: valida confirmación y campos académicos solo cuando corresponden', async () => {
+  const { default: validation } = await loadJavaScript('pages/gestionUsuarios/perfilUsuario/perfilUsuarioFormValidation.js');
+  assert.deepEqual(Object.keys(validation.validatePassword({
+    contrasenaActual: '', nuevaContrasena: 'abc', confirmarContrasena: 'distinta'
+  })).sort(), ['contrasenaActual', 'nuevaContrasena', 'confirmarContrasena'].sort());
+  const profile = {
+    tienePerfilDocente: false, cedula: '0912345678', nombres: 'Ana', apellidos: 'Pérez',
+    correoPersonal: 'ana@example.test', correoInstitucional: null, telefono: '0912345678',
+    tituloTercerNivel: '', tituloCuartoNivel: null, tipoTrabajoTitulacionId: 0, areasConocimientoIds: []
+  };
+  assert.equal(Object.keys(validation.validateProfile(profile)).length, 0);
+  assert.deepEqual(Object.keys(validation.validateProfile({ ...profile, tienePerfilDocente: true })).sort(),
+    ['tituloTercerNivel', 'tipoTrabajoTitulacionId', 'areasConocimientoIds'].sort());
+});
+
+test('acceso y revisión: validan sus campos antes de enviar', async () => {
+  const { default: auth } = await loadJavaScript('pages/auth/authFormValidation.js');
+  assert.deepEqual(Object.keys(auth.validate({ identificador: '', password: '' })).sort(), ['identificador', 'password']);
+  const { default: review } = await loadJavaScript('pages/revisionAcademica/revisiones/detalle/revisionDetalleFormValidation.js');
+  assert.deepEqual(Object.keys(review.validateVersion({
+    sublineaInvestigacionId: 0, titulo: '', objetivoGeneral: '', objetivosEspecificos: '', alcance: ''
+  })).sort(), ['sublineaInvestigacionId', 'titulo', 'objetivoGeneral', 'objetivosEspecificos', 'alcance'].sort());
+  assert.ok(review.validateObservation('x'.repeat(1001)));
+  assert.equal(review.validateObservation('Observación válida'), null);
+});
+
 const formCases = [
   ['crearUsuarioPage', 'usuarioForm', 'usuarioService.js', 'create'],
   ['editarUsuarioPage', 'usuarioForm', 'usuarioService.js', 'update'],
@@ -458,6 +512,108 @@ test('crearUsuarioPage: reúne errores obligatorios y duplicados en un envío', 
   assert.equal(fixture.errors.length, 0);
 });
 
+test('estudiantesPage: valida cédula y correo al editar y marca su corrección', async () => {
+  const fixture = await createPageFixture(pageFile('estudiantesPage'));
+  const document = fixture.document;
+  const cedula = document.getElementById('estudianteCedula');
+  const correo = document.getElementById('estudianteCorreoPersonal');
+  assert.ok(cedula && correo);
+  cedula.value = '12A';
+  await cedula.emit('input');
+  assert.equal(cedula.value, '12');
+  assert.equal(cedula.classList.contains('is-invalid'), true);
+  cedula.value = '0912345678';
+  await cedula.emit('input');
+  assert.equal(cedula.classList.contains('is-valid'), true);
+  correo.value = 'mal';
+  await correo.emit('input');
+  assert.equal(correo.classList.contains('is-invalid'), true);
+  correo.value = 'persona@example.test';
+  await correo.emit('input');
+  assert.equal(correo.classList.contains('is-valid'), true);
+});
+
+test('ciclos: valida fechas al editar y muestra el visto solo con datos correctos', async () => {
+  const ciclos = await createPageFixture(pageFile('ciclosAcademicosPage'));
+  const inicio = ciclos.document.getElementById('fechaInicioInput');
+  const fin = ciclos.document.getElementById('fechaFinInput');
+  inicio.value = '2026-12-31';
+  fin.value = '2026-01-01';
+  await fin.emit('change');
+  assert.equal(fin.classList.contains('is-invalid'), true);
+  fin.value = '2027-01-01';
+  await fin.emit('change');
+  assert.equal(fin.classList.contains('is-valid'), true);
+});
+
+test('líneas y sublíneas: muestran errores y vistos al editar sus campos', async () => {
+  const fixture = await createPageFixture(pageFile('lineasInvestigacionPage'));
+  const linea = fixture.document.getElementById('lineaNombre');
+  linea.value = '';
+  await linea.emit('input');
+  assert.equal(linea.classList.contains('is-invalid'), true);
+  linea.value = 'Investigación aplicada';
+  await linea.emit('input');
+  assert.equal(linea.classList.contains('is-valid'), true);
+
+  const sublinea = fixture.document.getElementById('sublineaNombre');
+  sublinea.value = '';
+  await sublinea.emit('input');
+  assert.equal(sublinea.classList.contains('is-invalid'), true);
+  sublinea.value = 'Sistemas';
+  await sublinea.emit('input');
+  assert.equal(sublinea.classList.contains('is-valid'), true);
+});
+
+test('perfil docente y propuesta: muestran errores condicionales mientras se edita', async () => {
+  const perfil = await createPageFixture(pageFile('crearPerfilDocentePage'));
+  const titulo = perfil.document.getElementById('tituloTercerNivelInput');
+  titulo.value = '';
+  await titulo.emit('input');
+  assert.equal(titulo.classList.contains('is-invalid'), true);
+  titulo.value = 'Licenciatura';
+  await titulo.emit('input');
+  assert.equal(titulo.classList.contains('is-valid'), true);
+
+  const propuesta = await createPageFixture(pageFile('crearPropuestaPage'));
+  const tituloPropuesta = propuesta.document.getElementById('propuestaTitulo');
+  tituloPropuesta.value = '';
+  await tituloPropuesta.emit('input');
+  assert.equal(tituloPropuesta.classList.contains('is-invalid'), true);
+  tituloPropuesta.value = 'Tema de investigación';
+  await tituloPropuesta.emit('input');
+  assert.equal(tituloPropuesta.classList.contains('is-valid'), true);
+  const esFci = propuesta.document.getElementById('esProyectoFci');
+  const nombreFci = propuesta.document.getElementById('nombreFci');
+  esFci.checked = true;
+  await esFci.emit('change');
+  assert.equal(nombreFci.classList.contains('is-invalid'), true);
+  nombreFci.value = 'Proyecto';
+  await nombreFci.emit('input');
+  assert.equal(nombreFci.classList.contains('is-valid'), true);
+});
+
+test('acceso y perfil de usuario: validan campos comunes mientras se escribe', async () => {
+  const auth = await createPageFixture(pageFile('authPage'));
+  const identificador = auth.document.getElementById('correo');
+  identificador.value = '';
+  await identificador.emit('input');
+  assert.equal(identificador.classList.contains('is-invalid'), true);
+  identificador.value = '0912345678';
+  await identificador.emit('input');
+  assert.equal(identificador.classList.contains('is-valid'), true);
+
+  const perfil = await createPageFixture(pageFile('perfilUsuarioPage'));
+  const nombres = perfil.document.getElementById('nombres');
+  nombres.value = '123';
+  await nombres.emit('input');
+  assert.equal(nombres.value, '');
+  assert.equal(nombres.classList.contains('is-invalid'), true);
+  nombres.value = 'María';
+  await nombres.emit('input');
+  assert.equal(nombres.classList.contains('is-valid'), true);
+});
+
 test('usuariosPage: permite asignar, editar y desactivar el perfil docente desde usuarios', async () => {
   const responses = { 'services/gestionUsuarios/usuarioService.js:getAll': [
     { ...sample, id: 1, personaId: 11, perfilDocenteId: null },
@@ -578,10 +734,12 @@ test('perfilUsuarioPage: una contraseña distinta se valida localmente y permite
   const confirmation = fixture.document.getElementById('confirmarContrasena');
   confirmation.value = 'Distinta';
   await form.emit('submit');
-  assert.ok(confirmation.validationMessage);
+  assert.equal(confirmation.classList.contains('is-invalid'), true);
   assert.equal(fixture.calls.filter(call => call.method === 'updatePassword').length, 0);
   assert.equal(fixture.errors.length, 0);
   confirmation.value = fixture.document.getElementById('nuevaContrasena').value;
+  await confirmation.emit('input');
+  assert.equal(confirmation.classList.contains('is-valid'), true);
   await form.emit('submit');
   assert.equal(fixture.calls.filter(call => call.method === 'updatePassword').length, 1);
   assert.equal(fixture.errors.length, 0);

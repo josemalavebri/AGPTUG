@@ -3,6 +3,7 @@
 // ======================================================
 
 import { renderBusyButton, renderFieldError, clearFormValidation } from "../../../components/ui/forms/formControls.js";
+import areaConocimientoFormValidation from "./areaConocimientoFormValidation.js";
 import errors from "../../../infrastructure/errors.js";
 
 // ======================================================
@@ -45,11 +46,7 @@ const createContext = (dom, dependencies, onSubmit, onError) => {
 // ======================================================
 
 const getNameError = (context) => {
-  const name = context.dom.nombreInput.value.trim();
-  if (!name) return "El nombre del área es obligatorio.";
-  if (name.length > 150)
-    return "El nombre no puede superar los 150 caracteres.";
-  return "";
+  return areaConocimientoFormValidation.validate(getFormData(context).request).nombre ?? null;
 };
 
 const getFormData = (context) => {
@@ -72,7 +69,8 @@ const renderResetForm = (context) => {
 const validateName = (context) => {
   const message = getNameError(context);
   renderFieldError(context.dom.nombreInput, message, context.dom.nombreFeedback);
-  return message.length === 0;
+  context.dom.nombreInput.classList.toggle("is-valid", !message && Boolean(context.dom.nombreInput.value.trim()));
+  return !message;
 };
 
 const renderServerErrors = (context, error) => {

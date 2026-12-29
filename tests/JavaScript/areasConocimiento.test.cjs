@@ -200,6 +200,19 @@ test('validación local y fallo de guardado conservan valores y restauran el bot
   assert.equal(fixture.nodes.get('button#saveAreaButton').disabled, false);
 });
 
+test('áreas: valida el nombre mientras se escribe y muestra el visto al corregirlo', async () => {
+  const page = await loadModule();
+  const fixture = await createFixture();
+  await page.init(fixture.dependencies);
+  const nombre = fixture.nodes.get('input#areaNombre');
+  nombre.value = '';
+  await nombre.emit('input');
+  assert.equal(nombre.classes.has('is-invalid'), true);
+  nombre.value = 'Ingeniería';
+  await nombre.emit('input');
+  assert.equal(nombre.classes.has('is-valid'), true);
+});
+
 test('alta y edición distinguen escritura correcta de recarga fallida', async () => {
   const page = await loadModule();
   const fixture = await createFixture();

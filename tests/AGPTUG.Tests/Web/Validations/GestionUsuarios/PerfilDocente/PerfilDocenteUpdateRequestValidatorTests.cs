@@ -21,6 +21,15 @@ public sealed class PerfilDocenteUpdateRequestValidatorTests
     }
 
     [Fact]
+    public void Validate_TituloPendienteDeCompletar_ErrorDeCampo()
+    {
+        var request = CrearSolicitudValida();
+        request.TituloTercerNivel = " pendiente de completar ";
+        var result = new PerfilDocenteUpdateRequestValidator().Validate(request);
+        Assert.Contains(result.Errors, error => error.PropertyName == "TituloTercerNivel");
+    }
+
+    [Fact]
     public void Validate_TituloTercerNivelNulo_ErrorDeCampo()
     {
         var request = CrearSolicitudValida();

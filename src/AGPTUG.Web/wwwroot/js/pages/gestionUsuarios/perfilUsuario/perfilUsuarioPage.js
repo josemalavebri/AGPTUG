@@ -2,7 +2,8 @@
 // IMPORTACIONES
 // ======================================================
 
-import { renderOptions, getSelectedNumericValues } from "../../../components/ui/forms/formControls.js";
+import { renderOptions, getSelectedNumericValues, renderFieldError, clearFormValidation } from "../../../components/ui/forms/formControls.js";
+import perfilUsuarioFormValidation from "./perfilUsuarioFormValidation.js";
 import perfilUsuarioService from "../../../services/gestionUsuarios/perfilUsuarioService.js";
 import alertUI from "../../../components/ui/feedback/alert.js";
 import showValidationErrors from "../../../components/ui/forms/validationErrors.js";
@@ -69,6 +70,51 @@ const getPasswordRequest = (context) => {
     confirmarContrasena: context.dom.elements.confirmarContrasena.value
   };
 };
+
+const getProfileFields = (context) => ({
+  cedula: context.dom.elements.cedula,
+  nombres: context.dom.elements.nombres,
+  apellidos: context.dom.elements.apellidos,
+  correoPersonal: context.dom.elements.correo,
+  correoInstitucional: context.dom.elements.correoInstitucional,
+  telefono: context.dom.elements.telefono,
+  tituloTercerNivel: context.dom.elements.tituloTercerNivel,
+  tituloCuartoNivel: context.dom.elements.tituloCuartoNivel,
+  tipoTrabajoTitulacionId: context.dom.elements.tipoTrabajoTitulacionId,
+  areasConocimientoIds: context.dom.elements.areasConocimientoIds
+});
+
+const getPasswordFields = (context) => ({
+  contrasenaActual: context.dom.elements.contrasenaActual,
+  nuevaContrasena: context.dom.elements.nuevaContrasena,
+  confirmarContrasena: context.dom.elements.confirmarContrasena
+});
+
+const renderFieldState = (context, field, input, message) => {
+  if (input.disabled || input.readOnly) return;
+  renderFieldError(input, message ?? null);
+  const hasValue = field === "areasConocimientoIds"
+    ? getSelectedNumericValues(input).length > 0
+    : Boolean(input.value.trim());
+  input.classList.toggle("is-valid", !message && hasValue);
+};
+
+const validateFields = (context, fields, validation) => {
+  Object.entries(fields).forEach(([field, input]) => renderFieldState(context, field, input, validation[field]));
+  return Object.keys(validation).length === 0;
+};
+
+const sanitizeInput = (input, disallowed) => {
+  const original = input.value;
+  const sanitized = original.replace(disallowed, "");
+  if (sanitized === original) return;
+  const caret = input.selectionStart;
+  input.value = sanitized;
+  if (typeof caret === "number" && typeof input.setSelectionRange === "function") {
+    const newCaret = original.slice(0, caret).replace(disallowed, "").length;
+    input.setSelectionRange(newCaret, newCaret);
+  }
+};
 // ======================================================
 // RENDERIZADO
 // ======================================================
@@ -84,10 +130,12 @@ const renderProfile = (context) => {
   context.dom.elements.correo.value = context.state.perfilUsuario.correoPersonal ?? context.state.perfilUsuario.correo ?? "";
   context.dom.elements.correoInstitucional.value = context.state.perfilUsuario.correoInstitucional ?? "";
   context.dom.elements.telefono.value = context.state.perfilUsuario.telefono ?? "";
-  context.dom.elements.tituloTercerNivel.value = context.state.perfilUsuario.tituloTercerNivel ?? "";
+  context.dom.elements.tituloTercerNivel.value = context.state.perfilUsuario.tituloTercerNivel?.trim().toLowerCase() === "pendiente de completar"
+    ? "" : context.state.perfilUsuario.tituloTercerNivel ?? "";
   context.dom.elements.tituloCuartoNivel.value = context.state.perfilUsuario.tituloCuartoNivel ?? "";
   renderTiposTrabajo(context);
   renderAreasConocimiento(context);
+  clearFormValidation(context.dom.elements.formPerfil);
 };
 
 const renderTiposTrabajo = (context) => {
@@ -131,8 +179,7 @@ const loadProfile = async (context) => {
 const handleUpdateProfile = async (context, event) => {
   let reloaded = true;
   event.preventDefault();
-  if (!context.dom.elements.formPerfil.checkValidity()) {
-    context.dom.elements.formPerfil.reportValidity();
+  if (!validateFields(context, getProfileFields(context), perfilUsuarioFormValidation.validateProfile(getProfileRequest(context)))) {
     return false;
   }
   try {
@@ -142,31 +189,25 @@ const handleUpdateProfile = async (context, event) => {
     reloaded = (await loadProfile(context))?.success !== false;
   }
   catch (error) {
-    return context.onError(error, { renderValidation: () => context.dependencies.showValidationErrors(context.dom.elements.formPerfil, error, context.dom.elements) });
+    return context.onError(error, { renderValidation: () => context.dependencies.showValidationErrors(context.dom.elements.formPerfil, error, getProfileFields(context)) });
   }
   return { success: true, reloaded };
 };
 
 const handleUpdatePassword = async (context, event) => {
   event.preventDefault();
-  context.dom.elements.confirmarContrasena.setCustomValidity("");
-  if (!context.dom.elements.formContrasena.checkValidity()) {
-    context.dom.elements.formContrasena.reportValidity();
-    return false;
-  }
   const request = getPasswordRequest(context);
-  if (request.nuevaContrasena !== request.confirmarContrasena) {
-    context.dom.elements.confirmarContrasena.setCustomValidity("Las contraseñas no coinciden.");
-    context.dom.elements.confirmarContrasena.reportValidity();
+  if (!validateFields(context, getPasswordFields(context), perfilUsuarioFormValidation.validatePassword(request))) {
     return { success: false, reason: "invalid" };
   }
   try {
     await context.dependencies.perfilUsuarioService.updatePassword(request);
     await context.dependencies.alertUI.success("Contraseña actualizada correctamente.");
     context.dom.elements.formContrasena.reset();
+    clearFormValidation(context.dom.elements.formContrasena);
   }
   catch (error) {
-    return context.onError(error, { renderValidation: () => context.dependencies.showValidationErrors(context.dom.elements.formContrasena, error, context.dom.elements) });
+    return context.onError(error, { renderValidation: () => context.dependencies.showValidationErrors(context.dom.elements.formContrasena, error, getPasswordFields(context)) });
   }
   return { success: true };
 };
@@ -211,6 +252,30 @@ const handleFormContrasenaSubmit = async (context, ...args) => {
 const initEvents = (context) => {
   initFormPerfilSubmitEvent(context);
   initFormContrasenaSubmitEvent(context);
+  const restricted = {
+    cedula: /[^0-9]/g,
+    nombres: /[^\p{L}\p{M} '-]/gu,
+    apellidos: /[^\p{L}\p{M} '-]/gu,
+    telefono: /[^0-9]/g
+  };
+  for (const [fields, getValidation] of [
+    [getProfileFields(context), () => perfilUsuarioFormValidation.validateProfile(getProfileRequest(context))],
+    [getPasswordFields(context), () => perfilUsuarioFormValidation.validatePassword(getPasswordRequest(context))]
+  ]) {
+    Object.entries(fields).forEach(([field, input]) => {
+      for (const eventName of ["input", "change"]) {
+        input.addEventListener(eventName, async () => {
+          try {
+            if (eventName === "input" && restricted[field]) sanitizeInput(input, restricted[field]);
+            renderFieldState(context, field, input, getValidation()[field]);
+            if (field === "nuevaContrasena" && context.dom.elements.confirmarContrasena.value)
+              renderFieldState(context, "confirmarContrasena", context.dom.elements.confirmarContrasena, getValidation().confirmarContrasena);
+            return true;
+          } catch (error) { return context.onError(errors.normalizeClientError(error)); }
+        });
+      }
+    });
+  }
   return true;
 };
 

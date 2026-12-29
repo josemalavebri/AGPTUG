@@ -6,7 +6,10 @@ import {
   createOption,
   renderOptions,
   renderBusyButtonHtml,
+  renderFieldError,
+  clearFormValidation,
 } from "../../../components/ui/forms/formControls.js";
+import propuestaFormValidation from "./propuestaFormValidation.js";
 import estudianteSelectorModal from "./estudianteSelectorModal.js";
 import pilotoSelectorModal from "./pilotoSelectorModal.js";
 import errors from "../../../infrastructure/errors.js";
@@ -73,13 +76,56 @@ const populateSelect = (select, items, placeholder) => {
 };
 
 const validate = (context) => {
-  context.dom.form.classList.add("was-validated");
   updateConditionalFields(context);
-  const student1Id = context.dom.estudiante1.value;
-  const student2Id = context.dom.estudiante2.value;
-  const validStudents =
-    Boolean(student1Id) && (!student2Id || student1Id !== student2Id);
-  return context.dom.form.checkValidity() && validStudents;
+  const validation = propuestaFormValidation.validate(getFormData(context));
+  Object.entries(getValidationFields(context)).forEach(([field, input]) => {
+    const message = field === "estudiante2" && input.value && input.value === context.dom.estudiante1.value
+      ? "No se permiten estudiantes duplicados."
+      : validation[field];
+    renderFieldState(context, field, input, message);
+  });
+  return Object.keys(validation).length === 0;
+};
+
+const getValidationFields = (context) => ({
+  estudiantesIds: context.dom.estudiante1,
+  estudiante2: context.dom.estudiante2,
+  propuestaPilotoAntecedenteId: context.dom.pilotoAnterior,
+  sublineaInvestigacionId: context.dom.sublineaInvestigacion,
+  docenteAuspicia: context.dom.docenteAuspicia,
+  nombreFci: context.dom.nombreFci,
+  titulo: context.dom.propuestaTitulo,
+  objetivoGeneral: context.dom.objetivoGeneral,
+  objetivosEspecificos: context.dom.objetivosEspecificos,
+  alcance: context.dom.alcance
+});
+
+const renderFieldState = (context, field, input, message) => {
+  if (!input || input.disabled) {
+    input?.classList.remove("is-valid", "is-invalid");
+    return;
+  }
+  const feedback = field === "estudiantesIds" || field === "estudiante2" || field === "propuestaPilotoAntecedenteId"
+    ? field === "propuestaPilotoAntecedenteId"
+      ? input.parentElement?.nextElementSibling?.nextElementSibling
+      : input.parentElement?.nextElementSibling
+    : input.nextElementSibling;
+  renderFieldError(input, message ?? null, feedback);
+  if (field === "estudiantesIds" || field === "estudiante2" || field === "propuestaPilotoAntecedenteId")
+    feedback?.classList.toggle("d-block", Boolean(message));
+  input.classList.toggle("is-valid", !message && Boolean(input.value.trim()));
+};
+
+const validateChangedField = (context, field) => {
+  const validation = propuestaFormValidation.validate(getFormData(context));
+  const fields = getValidationFields(context);
+  if (field === "estudiante2") {
+    renderFieldState(context, field, fields.estudiante2, validation.estudiantesIds && fields.estudiante2.value ? validation.estudiantesIds : null);
+    renderFieldState(context, "estudiantesIds", fields.estudiantesIds, validation.estudiantesIds);
+  } else {
+    renderFieldState(context, field, fields[field], validation[field]);
+  }
+  return !validation[field];
 };
 
 const getFormData = (context) => {
@@ -117,6 +163,8 @@ const reset = (context) => {
   context.state.documento = null;
   context.dom.form.reset();
   context.dom.form.classList.remove("was-validated");
+  clearFormValidation(context.dom.form);
+  context.dom.form.querySelectorAll(".invalid-feedback.d-block").forEach((feedback) => feedback.classList.remove("d-block"));
   setSubmitting(context, false);
   estudianteSelectorModal.reset(context.components.estudianteSelector);
   pilotoSelectorModal.reset(context.components.pilotoSelector);
@@ -262,15 +310,23 @@ const updateConditionalFields = (context) => {
   context.dom.docenteAuspicia.required = hasSponsor;
   if (!hasSponsor) {
     context.dom.docenteAuspicia.value = "";
+    context.dom.docenteAuspicia.classList.remove("is-valid", "is-invalid");
   }
   context.dom.nombreFciGroup?.classList.toggle("d-none", !isFciProject);
   context.dom.nombreFci.required = isFciProject;
   if (!isFciProject) {
     context.dom.nombreFci.value = "";
+    context.dom.nombreFci.classList.remove("is-valid", "is-invalid");
   }
   const isPilot = context.dom.esPiloto.checked;
   if (isPilot) context.dom.pilotoAnterior.value = "";
   context.dom.pilotoAnterior.disabled = isPilot || context.state.pilotReadonly;
+  if (context.dom.pilotoAnterior.disabled) {
+    context.dom.pilotoAnterior.classList.remove("is-valid", "is-invalid");
+    const feedback = context.dom.pilotoAnterior.parentElement?.nextElementSibling?.nextElementSibling;
+    feedback?.classList.remove("d-block");
+    if (feedback) feedback.textContent = "";
+  }
   context.dom.buscarPilotoButton.disabled =
     isPilot || context.state.pilotReadonly;
   context.dom.pilotoAntecedenteGroup.classList.toggle("opacity-50", isPilot);
@@ -326,7 +382,8 @@ const handlePilotoSelection = (context, piloto) => {
 
 const handleEstudiante1Change = async (context, ...args) => {
   try {
-    return await updateStudentOptions(context, ...args);
+    updateStudentOptions(context, ...args);
+    return validateChangedField(context, "estudiantesIds");
   } catch (error) {
     return context.onError(errors.normalizeClientError(error));
   }
@@ -334,7 +391,12 @@ const handleEstudiante1Change = async (context, ...args) => {
 
 const handleTieneDocenteAuspicianteChange = async (context, ...args) => {
   try {
-    return await updateConditionalFields(context, ...args);
+    updateConditionalFields(context, ...args);
+    if (context.dom.tieneDocenteAuspiciante.checked)
+      validateChangedField(context, "docenteAuspicia");
+    if (context.dom.esProyectoFci.checked)
+      validateChangedField(context, "nombreFci");
+    return true;
   } catch (error) {
     return context.onError(errors.normalizeClientError(error));
   }
@@ -347,6 +409,8 @@ const handleResetFormFields = async (context) => {
     updateConditionalFields(context);
     updateStudentOptions(context);
     context.dom.form.classList.remove("was-validated");
+    clearFormValidation(context.dom.form);
+    context.dom.form.querySelectorAll(".invalid-feedback.d-block").forEach((feedback) => feedback.classList.remove("d-block"));
     return true;
   } catch (error) {
     return context.onError(errors.normalizeClientError(error));
@@ -371,6 +435,14 @@ const initEvents = (context) => {
   initEsPilotoChangeEvent(context);
   initEsProyectoFciChangeEvent(context);
   initFormResetEvent(context);
+  Object.entries(getValidationFields(context)).forEach(([field, input]) => {
+    for (const eventName of ["input", "change"]) {
+      input.addEventListener(eventName, async () => {
+        try { return validateChangedField(context, field); }
+        catch (error) { return context.onError(errors.normalizeClientError(error)); }
+      });
+    }
+  });
   return true;
 };
 
