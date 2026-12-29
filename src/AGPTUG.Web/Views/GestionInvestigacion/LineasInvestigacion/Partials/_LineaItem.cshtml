@@ -1,9 +1,9 @@
 <template id="lineaRowTemplate">
   <tr class="linea-row">
     <td class="ps-4">
-      <div class="fw-semibold" data-field="nombre"></div>
-      <small class="text-muted" data-field="id"></small>
+      <span class="fw-semibold" data-field="nombre"></span>
     </td>
+    <td class="text-nowrap" data-field="id"></td>
     <td><span class="badge text-bg-secondary" data-field="totalSublineas"></span></td>
     <td class="text-end pe-4">
       <div class="btn-group">
@@ -23,7 +23,7 @@
     </td>
   </tr>
   <tr class="sublineas-row d-none">
-    <td colspan="3" class="p-0">
+    <td colspan="4" class="p-0">
       <div class="sublineas-host"></div>
     </td>
   </tr>

@@ -39,15 +39,13 @@ const render = (context, revisores) => {
   tbody.innerHTML = revisores.map((revisor) => `
 <tr>
 <td class="ps-3">
- <div class="fw-semibold">
+ <span class="fw-semibold">
  ${escapeHtml(revisor.nombreCompleto)}
- </div>
- <div class="small text-secondary">
- ${escapeHtml(revisor.cedula)}
- <span class="mx-1">·</span>
- ${escapeHtml(revisor.correo)}
- </div>
+ </span>
 </td>
+
+<td class="text-nowrap">${escapeHtml(revisor.cedula)}</td>
+<td class="text-nowrap">${escapeHtml(revisor.correo)}</td>
 
 <td>
  <span class="fw-semibold">
@@ -93,7 +91,7 @@ const renderLoading = (context) => {
   context.dom.revisoresErrorStateElement.classList.add("d-none");
   tbody.innerHTML = `
 <tr>
-<td colspan="6" class="text-center py-5">
+<td colspan="8" class="text-center py-5">
  <div class="spinner-border spinner-border-sm text-primary"
  role="status"></div>
  <span class="small text-secondary ms-2">

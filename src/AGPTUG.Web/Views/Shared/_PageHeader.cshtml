@@ -4,10 +4,10 @@
 
   <!-- Título y Subtítulo de la Página -->
   <div>
-    <h4 class="page-header__title mb-0 fw-semibold">
+    <h4 class="page-header__title mb-0">
       @ViewData["Title"]
     </h4>
-    <small class="page-header__subtitle text-body-secondary">
+    <small class="page-header__subtitle">
       @(string.IsNullOrWhiteSpace(ViewData["Description"]?.ToString())
           ? "Aplicación y gestión de proyectos de titulación de la Universidad de Guayaquil"
           : ViewData["Description"])

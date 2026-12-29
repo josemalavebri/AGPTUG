@@ -1,6 +1,7 @@
 .page-header {
-  background-color: var(--color-bg);
+  background: var(--gradient-header);
   border-bottom: var(--bs-border-width) solid var(--color-border);
+  box-shadow: var(--shadow-sm);
 }
 
 /* ==========================================
@@ -13,9 +14,9 @@
    ========================================== */
 
 .page-header__title {
-  color: var(--color-text);
+  color: var(--color-brand-active);
   font-family: var(--font-heading);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-bold);
   letter-spacing: var(--tracking-title);
 }
 
@@ -48,6 +49,7 @@
   height: var(--avatar-header-size);
 
   background-color: var(--color-brand);
+  background-image: var(--gradient-brand-button);
   color: var(--color-text-inverse);
 
   font-size: var(--font-size-sm);

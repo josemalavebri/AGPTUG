@@ -1,5 +1,6 @@
 import { reviewListStatuses } from "../../../constants/reviewStatus.js";
 import { formatLocalizedDate } from "../../../utils/presentation/date.js";
+import { escapeHtml } from "../../../utils/presentation/text.js";
 
 // ======================================================
 // DEPENDENCIAS Y ESTADO
@@ -45,9 +46,9 @@ const renderStudents = (context, estudiantes = []) => {
   return estudiantes
     .map((estudiante) => {
     const nombre = `${estudiante.nombres ?? ""} ${estudiante.apellidos ?? ""}`.trim();
-    return `<span class="d-block">${nombre}</span>`;
+    return `<span>${escapeHtml(nombre)}</span>`;
   })
-    .join("");
+    .join(", ");
 };
 
 const render = (context, revisiones = []) => {
@@ -75,7 +76,7 @@ const render = (context, revisiones = []) => {
       titulo.textContent = revision.titulo ?? "Sin título";
     }
     if (numeroVersion) {
-      numeroVersion.textContent = `V${revision.numeroVersion ?? "—"}`;
+      numeroVersion.textContent = String(revision.numeroVersion ?? "—");
     }
     if (estudiantes) {
       estudiantes.innerHTML = renderStudents(context, revision.estudiantes);

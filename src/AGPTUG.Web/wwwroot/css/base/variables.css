@@ -4,36 +4,52 @@
      ========================================== */
 
   --color-brand-rgb: 0, 86, 149;
-  --color-brand-hover-rgb: 0, 69, 117;
+  --color-brand-hover-rgb: 0, 72, 124;
   --color-brand: rgb(var(--color-brand-rgb));
   --color-brand-hover: rgb(var(--color-brand-hover-rgb));
-  --color-brand-active: #00365e;
-  --color-brand-light: #dcecf8;
+  --color-brand-active: #003f70;
+  --color-brand-light: #e6f3fb;
 
-  --color-brand-secondary: #86b9e2;
-  --color-brand-accent: #16b8dd;
+  --color-brand-secondary: #83c7e6;
+  --color-brand-accent: #57cce4;
+  --color-brand-outline: rgba(var(--color-brand-rgb), 0.12);
+  --shadow-brand-button: 0 4px 12px rgba(var(--color-brand-rgb), 0.16);
+  --shadow-sidebar-active: inset 3px 0 0 var(--color-brand-accent), 0 4px 12px rgba(0, 0, 0, 0.10);
+  --gradient-brand-button: linear-gradient(90deg, var(--color-brand), var(--color-brand-hover));
+  --gradient-brand-button-hover: linear-gradient(90deg, var(--color-brand-hover), var(--color-brand-active));
 
   /* ==========================================
      SUPERFICIES
      ========================================== */
 
-  --color-bg: #f8fbfe;
-  --color-bg-rgb: 248, 251, 254;
-  --color-bg-soft: #eef3f8;
-  --color-bg-subtle: #e2ebf3;
+  --color-bg: #ffffff;
+  --color-bg-rgb: 255, 255, 255;
+  --color-bg-soft: #f4f8fb;
+  --color-bg-subtle: #e9f1f7;
 
-  --color-page-background: var(--color-bg-soft);
+  --color-page-background: #f1f5f9;
+  --color-card-header: #fbfdff;
+  --color-table-head: #edf5fa;
+  --color-table-stripe: #f8fbfd;
+  --color-table-hover: #e8f4fb;
+  --gradient-page: radial-gradient(circle at top right, var(--color-brand-light), transparent 38%), var(--color-page-background);
+  --gradient-header: linear-gradient(90deg, var(--color-bg), var(--color-card-header));
 
   /* ==========================================
      SIDEBAR
      ========================================== */
 
-  --color-sidebar-bg: #123b5d;
-  --color-sidebar-text: #f4f8fc;
-  --color-sidebar-muted: #b5c9da;
-  --color-sidebar-hover: #1d4e73;
+  --color-sidebar-bg: #102f49;
+  --color-sidebar-bg-end: #174d70;
+  --color-sidebar-text: #f7fbfe;
+  --color-sidebar-muted: #c2d4e2;
+  --color-sidebar-hover: rgba(255, 255, 255, 0.10);
   --color-sidebar-active: var(--color-brand);
-  --color-sidebar-divider: rgba(220, 236, 248, 0.16);
+  --color-sidebar-divider: rgba(255, 255, 255, 0.16);
+  --color-sidebar-brand-surface: rgba(255, 255, 255, 0.10);
+  --color-sidebar-brand-border: rgba(255, 255, 255, 0.18);
+  --gradient-sidebar: linear-gradient(180deg, var(--color-sidebar-bg), var(--color-sidebar-bg-end));
+  --gradient-sidebar-active: linear-gradient(90deg, var(--color-brand), var(--color-brand-hover));
   --color-sidebar-danger-hover: #f87171;
   --color-sidebar-danger-bg: rgba(239, 68, 68, 0.12);
   --color-overlay: rgba(15, 23, 42, 0.5);
@@ -48,8 +64,8 @@
      BORDES
      ========================================== */
 
-  --color-border: #c7d7e5;
-  --color-border-strong: #9cb4c9;
+  --color-border: #d9e5ee;
+  --color-border-strong: #aebfce;
 
   /* ==========================================
      TEXTO
@@ -57,9 +73,9 @@
 
   --color-text: #17324a;
   --color-text-rgb: 23, 50, 74;
-  --color-text-secondary: #405a70;
-  --color-text-secondary-rgb: 64, 90, 112;
-  --color-text-tertiary: #71869a;
+  --color-text-secondary: #486276;
+  --color-text-secondary-rgb: 72, 98, 118;
+  --color-text-tertiary: #6b8294;
   --color-text-inverse: #ffffff;
   --color-text-accent: var(--color-brand);
 
@@ -155,14 +171,14 @@
      SOMBRAS
      ========================================== */
 
-  --shadow-sm: 0 1px 3px rgba(18, 59, 93, 0.08);
+  --shadow-sm: 0 1px 2px rgba(16, 47, 73, 0.04), 0 5px 16px rgba(16, 47, 73, 0.035);
 
   --shadow-md:
-    0 4px 8px -2px rgba(18, 59, 93, 0.12), 0 2px 4px -2px rgba(18, 59, 93, 0.06);
+    0 6px 20px -4px rgba(16, 47, 73, 0.14), 0 2px 6px -2px rgba(16, 47, 73, 0.07);
 
   --shadow-lg:
-    0 12px 20px -4px rgba(18, 59, 93, 0.14),
-    0 4px 8px -4px rgba(18, 59, 93, 0.08);
+    0 18px 36px -8px rgba(16, 47, 73, 0.20),
+    0 6px 14px -4px rgba(16, 47, 73, 0.10);
 
   /* ==========================================
      TRANSICIONES

@@ -104,3 +104,18 @@ Se eliminaron nueve hojas sin referencias de pages/tickets y pages/tecnico. La l
 - El layout autenticado usa menos espacio vertical en el encabezado y adapta el margen interior según el ancho de pantalla. No se añadieron cifras ni operaciones CRUD ficticias al sistema real.
 - Comprobar en navegador listados con filtros vacíos y activos, tablas largas y anchas, paginación, modales y ancho móvil antes de cerrar la fase visual.
 - Verificación de esta iteración: `dotnet build AGPTUG.slnx --no-restore` terminó sin errores ni advertencias; las 219 pruebas JavaScript pasaron. La inspección en navegador del sistema autenticado sigue pendiente.
+
+## Ajuste de altura de filas
+
+- En las tablas activas, los datos que aparecían bajo el valor principal tienen columnas con encabezado propio: ID en Usuarios, Ciclos, Áreas, Líneas y Propuestas; perfil docente y cada correo en Usuarios; cédula en Perfiles docentes y Revisores; versión en Revisiones; y ambos correos en Estudiantes.
+- Las colecciones de participantes y los botones de Revisiones se muestran en una misma línea cuando hay espacio. Las tablas conservan `table-responsive` para anchos menores. Se actualizaron los `colspan` de carga de Estudiantes, Revisores y la fila expandida de Líneas.
+- Se conservan las clases y atributos que consume JavaScript. La plantilla `_AsignacionItem.cshtml` no tiene consumidor en el sistema actual; la tabla de Asignaciones se genera desde `asignacionesListComponent.js`.
+- Verificación: 219 pruebas JavaScript aprobadas y compilación de la solución sin advertencias usando `BaseOutputPath=obj/verify-bin/`. La salida normal estaba bloqueada por una instancia de `AGPTUG.Web` en ejecución. El navegador no estuvo disponible para inspección visual.
+
+## Capa estética institucional
+
+- Se refinó la paleta UG sin cambiar la estructura de las páginas: navegación azul profundo con gradiente, superficie de contenido blanca sobre fondo azul grisáceo, acento cian y una jerarquía más clara en el encabezado.
+- Los tokens de `base/variables.css` concentran superficies, gradientes, bordes y sombras. Los componentes compartidos consumen esos tokens para tarjetas, tablas, formularios, botones, encabezado, barra lateral y modales. Bootstrap sigue gestionando el layout y los espacios.
+- La marca lateral presenta las iniciales UG y el nombre de la universidad; conserva el enlace y las anclas existentes. No se alteraron rutas, datos ni lógica de las páginas.
+- Pendiente para aprobación visual: contrastar la vista real del menú, tablas, formularios, estados de foco y modales en escritorio y móvil. Las variables y contrastes de texto principales se comprobaron estáticamente.
+- Comprobaciones: contraste estático de marca sobre blanco 7,59:1, texto secundario sobre blanco 6,39:1 y texto lateral sobre azul oscuro 9,06:1; variables CSS referenciadas definidas; compilación de la solución sin errores ni advertencias con salida separada. La instancia de `AGPTUG.Web` mantenía bloqueada la salida normal.

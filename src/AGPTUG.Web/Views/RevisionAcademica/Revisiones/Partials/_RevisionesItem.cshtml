@@ -1,11 +1,10 @@
 <template id="revisionItemTemplate">
   <tr>
     <td>
-      <div class="fw-semibold" data-field="titulo"></div>
-      <small class="text-muted">
-        Versión <span data-field="numeroVersion"></span>
-      </small>
+      <span class="fw-semibold" data-field="titulo"></span>
     </td>
+
+    <td class="text-nowrap" data-field="numeroVersion"></td>
 
     <td>
       <div data-field="estudiantes"></div>
@@ -24,8 +23,7 @@
     </td>
 
     <td>
-      <div class="d-flex flex-column gap-2 align-items-start">
-        <div class="d-flex flex-wrap gap-1">
+      <div class="d-flex flex-nowrap gap-1 align-items-center">
           <button type="button" class="btn btn-sm btn-outline-secondary" data-action="update-state" data-state-id="1"
                   title="Registrar revisión pendiente">
             <i class="bi bi-clock"></i>
@@ -45,8 +43,6 @@
                   title="Rechazar propuesta">
             <i class="bi bi-x-lg"></i>
           </button>
-        </div>
-
         <a data-field="detalleLink" class="btn btn-sm btn-outline-primary">
           <i class="bi bi-eye"></i>
           Ver detalle

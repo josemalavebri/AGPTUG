@@ -58,13 +58,10 @@ const renderParticipantes = (context, container, participantes = []) => {
     participantesContainer.appendChild(empty);
     return;
   }
-  participantes.forEach((participante) => {
-    const nombre = context.dependencies.root.createElement("div");
-    nombre.className = "small";
-    nombre.textContent =
-      `${participante.nombres ?? ""} ${participante.apellidos ?? ""}`.trim();
-    participantesContainer.appendChild(nombre);
-  });
+  participantesContainer.textContent = participantes
+    .map((participante) => `${participante.nombres ?? ""} ${participante.apellidos ?? ""}`.trim())
+    .filter(Boolean)
+    .join(", ") || "Sin participantes";
 };
 
 const renderPilotoAntecedente = (
@@ -144,7 +141,7 @@ const createPropuestaElement = (context, propuesta) => {
   if (!propuestaElement) return null;
   propuestaElement.dataset.propuestaId = propuesta.id;
   setTextIn(clone, ".propuesta-title", propuesta.titulo);
-  setTextIn(clone, ".propuesta-id", `ID: ${propuesta.id}`);
+  setTextIn(clone, ".propuesta-id", String(propuesta.id));
   setTextIn(clone, ".propuesta-ciclo", propuesta.cicloAcademico);
   renderParticipantes(context, clone, propuesta.participantes);
   renderPilotoAntecedente(context, clone, propuesta.tieneAntecedentePiloto);

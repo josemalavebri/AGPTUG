@@ -3,7 +3,7 @@
    ========================================== */
 
 .app-sidebar {
-  background-color: var(--color-sidebar-bg);
+  background: var(--gradient-sidebar);
   color: var(--color-sidebar-text);
 }
 .app-sidebar__content {
@@ -24,9 +24,20 @@
 
 }
 
-.app-sidebar__brand .app-sidebar__brand-icon {
-  color: var(--color-brand-light);
-  font-size: var(--font-size-h4);
+.app-sidebar__brand-mark {
+  color: var(--color-sidebar-text);
+  background-color: var(--color-sidebar-brand-surface);
+  border: var(--bs-border-width) solid var(--color-sidebar-brand-border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.app-sidebar__brand-caption {
+  color: var(--color-sidebar-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
 }
 
 /* ==========================================
@@ -82,8 +93,9 @@
 
 .app-sidebar__navigation .app-sidebar__link.active {
   color: var(--color-text-inverse);
-  background-color: var(--color-sidebar-active);
+  background: var(--gradient-sidebar-active);
   font-weight: var(--font-weight-semibold);
+  box-shadow: var(--shadow-sidebar-active);
 }
 
 /* ==========================================

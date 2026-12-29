@@ -27,7 +27,7 @@ const createAreaRow = (context, area) => {
   const rowDom = initAreaRowDom(context.dom.rowTemplate);
   rowDom.row.dataset.areaId = String(area.id);
   rowDom.nombreElement.textContent = area.nombre;
-  rowDom.idElement.textContent = `ID: ${area.id}`;
+  rowDom.idElement.textContent = String(area.id);
   return rowDom.row;
 };
 

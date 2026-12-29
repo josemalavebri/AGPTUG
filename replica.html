@@ -3,379 +3,323 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Áreas de conocimiento · Propuesta visual UG</title>
+  <title>Usuarios · Propuesta visual UG</title>
   <link rel="stylesheet" href="src/AGPTUG.Web/wwwroot/lib/bootstrap/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="src/AGPTUG.Web/wwwroot/vendor/bootstrap-icons/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="src/AGPTUG.Web/wwwroot/css/site.css">
   <style>
-    /* Propuesta visual aislada: los espacios y la distribución usan Bootstrap. */
-    .replica { background: var(--color-page-background); color: var(--color-text); min-height: 100vh; }
-    .replica__masthead { background: var(--color-sidebar-bg); color: var(--color-text-inverse); border-bottom: var(--bs-border-width) solid var(--color-brand-accent); }
-    .replica__brand { background: var(--color-brand); color: var(--color-text-inverse); border-radius: var(--radius-md); font-family: var(--font-heading); font-weight: var(--font-weight-bold); letter-spacing: var(--tracking-table-heading); }
-    .replica__institution { font-family: var(--font-heading); font-weight: var(--font-weight-bold); line-height: var(--line-height-tight); }
-    .replica__institution-detail { color: var(--color-sidebar-muted); font-size: var(--font-size-xs); }
-    .replica__section { color: var(--color-brand); font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); letter-spacing: var(--tracking-table-heading); text-transform: uppercase; }
-    .replica__title { color: var(--color-text); font-family: var(--font-heading); font-weight: var(--font-weight-bold); }
-    .replica__subtitle { color: var(--color-text-secondary); }
-    .replica__summary { background: var(--color-bg); border: var(--bs-border-width) solid var(--color-border); border-radius: var(--radius-md); }
-    .replica__summary-icon { color: var(--color-brand); background: var(--color-brand-light); border-radius: var(--radius-md); }
-    .replica__summary-label { color: var(--color-text-secondary); font-size: var(--font-size-xs); }
-    .replica__summary-value { font-family: var(--font-heading); font-size: var(--font-size-h4); font-weight: var(--font-weight-bold); line-height: var(--line-height-tight); }
-    .replica__table thead th { white-space: nowrap; }
-    .replica__table tbody td { vertical-align: middle; }
-    .replica__area-name { font-weight: var(--font-weight-semibold); }
-    .replica__area-code { color: var(--color-text-tertiary); font-family: var(--font-code); font-size: var(--font-size-xs); }
-    .replica__muted { color: var(--color-text-secondary); }
-    .replica__status { font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); }
-    .replica__status--active { color: var(--color-success); background: var(--color-success-bg); }
-    .replica__status--inactive { color: var(--color-warning); background: var(--color-warning-bg); }
-    .replica__row-action { color: var(--color-text-secondary); }
-    .replica__row-action:hover { color: var(--color-brand); background: var(--color-brand-light); }
-    .replica__row-action--danger:hover { color: var(--color-danger); background: var(--color-danger-bg); }
-    .replica__note { color: var(--color-text-tertiary); font-size: var(--font-size-xs); }
+    /* Prototipo aislado: Bootstrap controla la estructura y los espacios. */
+    .preview {
+      --preview-charcoal: #242424;
+      --preview-charcoal-deep: #1a1a1a;
+      --preview-blue: #0067b8;
+      --preview-blue-dark: #005a9e;
+      --preview-accent: var(--preview-blue);
+      --preview-neutral-soft: #f2f2f2;
+      --preview-sidebar-caption: #dce7ef;
+      --preview-sidebar-label: #bfd4e4;
+      --preview-sidebar-link: #f2f7fb;
+      --preview-sidebar-foot: #dce7ef;
+      --preview-sidebar-divider: #356585;
+      --preview-sidebar-start: #002f57;
+      --preview-sidebar-end: #004b82;
+      --preview-nav-hover: #0d5489;
+      --preview-nav-active: var(--preview-blue-dark);
+      --preview-nav-active-hover: var(--preview-sidebar-end);
+      --preview-nav-active-shadow: inset 3px 0 0 var(--preview-surface);
+      --preview-sidebar-gradient: linear-gradient(180deg, var(--preview-sidebar-start), var(--preview-sidebar-end));
+      --preview-hero-background: var(--preview-surface);
+      --preview-hero-art-color: #c8c8c8;
+      --preview-canvas: #f7f7f7;
+      --preview-surface: #ffffff;
+      --preview-surface-soft: #f7f7f7;
+      --preview-line: #e1e1e1;
+      --preview-line-strong: #c8c8c8;
+      --preview-ink: #1a1a1a;
+      --preview-muted: #505050;
+      --preview-success: #107c10;
+      --preview-danger: #d13438;
+      --preview-danger-dark: #b92c30;
+      --preview-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+      --preview-shadow-soft: 0 1px 2px rgba(0, 0, 0, .06);
+      --preview-radius-sm: 2px;
+      --preview-radius-md: 4px;
+      --preview-radius-lg: 8px;
+      --preview-title-size: clamp(1.8rem, 2.8vw, 2.55rem);
+      background: var(--preview-canvas);
+      color: var(--preview-ink);
+      font-family: var(--font-body);
+    }
+    .preview__sidebar { background: var(--preview-sidebar-gradient); color: var(--color-text-inverse); }
+    .preview__monogram { background: var(--preview-accent); color: var(--preview-surface); border-radius: var(--preview-radius-md); font-family: var(--font-heading); font-weight: var(--font-weight-bold); letter-spacing: var(--tracking-label); }
+    .preview__sidebar .preview__monogram { background: var(--preview-surface); color: var(--preview-blue-dark); }
+    .preview__brand-name { color: var(--color-text-inverse); font-family: var(--font-heading); font-weight: var(--font-weight-bold); line-height: var(--line-height-tight); }
+    .preview__brand-caption { color: var(--preview-sidebar-caption); font-size: var(--font-size-xs); }
+    .preview__nav-label { color: var(--preview-sidebar-label); font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); letter-spacing: var(--tracking-table-heading); text-transform: uppercase; }
+    .preview__nav-link { color: var(--preview-sidebar-link); border-radius: var(--preview-radius-md); font-weight: var(--font-weight-medium); text-decoration: none; }
+    .preview__nav-link:hover, .preview__nav-link:focus-visible { color: var(--color-text-inverse); background: var(--preview-nav-hover); }
+    .preview__nav-link--active { color: var(--color-text-inverse); background: var(--preview-nav-active); box-shadow: var(--preview-nav-active-shadow); }
+    .preview__nav-link--active:hover { background: var(--preview-nav-active-hover); }
+    .preview__sidebar-foot { color: var(--preview-sidebar-foot); border-top: var(--bs-border-width) solid var(--preview-sidebar-divider); font-size: var(--font-size-xs); }
+    .preview__topbar { background: var(--preview-surface); border-bottom: var(--bs-border-width) solid var(--preview-line); }
+    .preview__topbar-title { color: var(--preview-ink); font-family: var(--font-heading); font-size: var(--font-size-lg); font-weight: var(--font-weight-bold); }
+    .preview__topbar-context { color: var(--preview-muted); font-size: var(--font-size-xs); }
+    .preview__avatar { background: var(--preview-neutral-soft); color: var(--preview-ink); border: var(--bs-border-width) solid var(--preview-line); border-radius: var(--radius-circle); font-weight: var(--font-weight-bold); }
+    .preview__eyebrow { color: var(--preview-blue); font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); letter-spacing: var(--tracking-table-heading); text-transform: uppercase; }
+    .preview__hero { background: var(--preview-hero-background); border: var(--bs-border-width) solid var(--preview-line); border-radius: var(--preview-radius-lg); box-shadow: var(--preview-shadow-soft); }
+    .preview__hero-mark { background: var(--preview-accent); border-radius: var(--preview-radius-sm); }
+    .preview__title { color: var(--preview-charcoal); font-family: var(--font-heading); font-size: var(--preview-title-size); font-weight: var(--font-weight-bold); letter-spacing: var(--tracking-heading); line-height: var(--line-height-tight); }
+    .preview__description { color: var(--preview-muted); }
+    .preview__hero-art { color: var(--preview-hero-art-color); font-size: var(--font-size-h1); }
+    .preview__primary { background: var(--preview-blue); border-color: var(--preview-blue); border-radius: var(--preview-radius-md); color: var(--preview-surface); box-shadow: var(--preview-shadow-soft); }
+    .preview__primary:hover, .preview__primary:focus-visible { background: var(--preview-blue-dark); border-color: var(--preview-blue-dark); color: var(--preview-surface); }
+    .preview__metric { background: var(--preview-surface); border: var(--bs-border-width) solid var(--preview-line); border-radius: var(--preview-radius-lg); box-shadow: var(--preview-shadow-soft); }
+    .preview__metric-icon { background: var(--preview-neutral-soft); color: var(--preview-blue); border-radius: var(--preview-radius-md); }
+    .preview__metric-icon--success { color: var(--preview-success); }
+    .preview__metric-icon--neutral { color: var(--preview-ink); }
+    .preview__metric-label { color: var(--preview-muted); font-size: var(--font-size-xs); }
+    .preview__metric-value { color: var(--preview-charcoal); font-family: var(--font-heading); font-size: var(--font-size-h4); font-weight: var(--font-weight-bold); line-height: var(--line-height-tight); }
+    .preview__panel { background: var(--preview-surface); border: var(--bs-border-width) solid var(--preview-line); border-radius: var(--preview-radius-lg); box-shadow: var(--preview-shadow); }
+    .preview__panel-heading { border-bottom: var(--bs-border-width) solid var(--preview-line); }
+    .preview__panel-title { color: var(--preview-ink); font-family: var(--font-heading); font-weight: var(--font-weight-bold); }
+    .preview__count { color: var(--preview-surface); background: var(--preview-blue); border-radius: var(--preview-radius-sm); font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); }
+    .preview__filters { background: var(--preview-surface-soft); border-bottom: var(--bs-border-width) solid var(--preview-line); }
+    .preview__filters .form-label { color: var(--preview-muted); font-size: var(--font-size-xs); }
+    .preview__filters .form-control, .preview__filters .form-select, .preview__filters .input-group-text { background-color: var(--preview-surface); border-color: var(--preview-line-strong); border-radius: var(--preview-radius-md); }
+    .preview__filters .form-control:focus, .preview__filters .form-select:focus { border-color: var(--preview-blue); }
+    .preview__table { color: var(--preview-ink); }
+    .preview__table thead th { color: var(--preview-muted); background: var(--preview-surface-soft); border-bottom-color: var(--preview-line-strong); font-size: var(--font-size-xs); letter-spacing: var(--tracking-table-heading); white-space: nowrap; }
+    .preview__table tbody td { border-bottom-color: var(--preview-line); vertical-align: middle; }
+    .preview__table tbody tr:hover td { background: var(--preview-surface-soft); color: var(--preview-ink); }
+    .preview__person-mark { background: var(--preview-neutral-soft); color: var(--preview-blue); border: var(--bs-border-width) solid var(--preview-line); border-radius: var(--radius-circle); font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); }
+    .preview__person-mark--neutral { color: var(--preview-ink); }
+    .preview__person-name { font-weight: var(--font-weight-semibold); white-space: nowrap; }
+    .preview__mono { color: var(--preview-muted); font-family: var(--font-code); font-size: var(--font-size-xs); }
+    .preview__email { color: var(--preview-muted); white-space: nowrap; }
+    .preview__pill { background: var(--preview-surface); color: var(--preview-blue); border: var(--bs-border-width) solid var(--preview-line-strong); border-radius: var(--preview-radius-sm); font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); white-space: nowrap; }
+    .preview__pill--neutral { background: var(--preview-neutral-soft); color: var(--preview-muted); }
+    .preview__pill--strong { background: var(--preview-charcoal-deep); color: var(--preview-surface); border-color: var(--preview-charcoal-deep); }
+    .preview__status { color: var(--preview-success); font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); white-space: nowrap; }
+    .preview__status--inactive { color: var(--preview-muted); }
+    .preview__status-dot { background: var(--preview-success); border-radius: var(--radius-circle); }
+    .preview__status--inactive .preview__status-dot { background: var(--preview-muted); }
+    .preview__action { color: var(--preview-muted); border-color: transparent; }
+    .preview__action:hover, .preview__action:focus-visible { color: var(--preview-blue); background: var(--preview-neutral-soft); border-color: transparent; }
+    .preview__action--danger:hover, .preview__action--danger:focus-visible { color: var(--preview-danger); background: var(--preview-neutral-soft); }
+    .preview__panel-foot { background: var(--preview-surface); border-top: var(--bs-border-width) solid var(--preview-line); }
+    .preview__panel-foot .page-link { color: var(--preview-muted); background: var(--preview-surface); border-color: var(--preview-line); }
+    .preview__panel-foot .page-link:hover { color: var(--preview-blue); background: var(--preview-neutral-soft); }
+    .preview .modal-content { background: var(--preview-surface); border-color: var(--preview-line); border-radius: var(--preview-radius-lg); box-shadow: var(--preview-shadow); }
+    .preview .modal-header { background: var(--preview-surface-soft); border-bottom-color: var(--preview-line); }
+    .preview .modal-footer { background: var(--preview-surface-soft); border-top-color: var(--preview-line); }
+    .preview .modal-title { color: var(--preview-ink); }
+    .preview .modal-body .form-control, .preview .modal-body .form-select { color: var(--preview-ink); background: var(--preview-surface); border-color: var(--preview-line-strong); border-radius: var(--preview-radius-md); }
+    .preview .modal-body .form-control:focus, .preview .modal-body .form-select:focus { border-color: var(--preview-blue); }
+    .preview .btn-outline-secondary { color: var(--preview-muted); background: var(--preview-surface); border-color: var(--preview-line-strong); border-radius: var(--preview-radius-md); }
+    .preview .btn-outline-secondary:hover { color: var(--preview-ink); background: var(--preview-neutral-soft); border-color: var(--preview-line-strong); }
+    .preview .btn-danger { color: var(--preview-surface); background: var(--preview-danger); border-color: var(--preview-danger); border-radius: var(--preview-radius-md); }
+    .preview .btn-danger:hover { background: var(--preview-danger-dark); border-color: var(--preview-danger-dark); }
+    .preview__success-icon { color: var(--preview-success); }
+    .preview .toast { background: var(--preview-surface); border-color: var(--preview-line); border-radius: var(--preview-radius-md); }
+    .preview__note { color: var(--preview-muted); font-size: var(--font-size-xs); }
   </style>
 </head>
-<body class="replica">
-  <header class="replica__masthead">
-    <div class="container-fluid px-3 px-lg-4 py-2 d-flex align-items-center justify-content-between gap-3">
-      <div class="d-flex align-items-center gap-3">
-        <span class="replica__brand px-2 py-2" aria-hidden="true">UG</span>
-        <div>
-          <div class="replica__institution">Universidad de Guayaquil</div>
-          <div class="replica__institution-detail">Sistema de gestión académica</div>
+<body class="preview">
+  <div class="container-fluid">
+    <div class="row g-0 min-vh-100">
+      <aside class="preview__sidebar d-none d-lg-flex flex-column col-lg-3 col-xl-2 px-3 py-4" aria-label="Navegación de demostración">
+        <div class="d-flex align-items-center gap-3 px-2 mb-5">
+          <span class="preview__monogram px-2 py-2" aria-hidden="true">UG</span>
+          <div><div class="preview__brand-name">AGPTUG</div><div class="preview__brand-caption">Universidad de Guayaquil</div></div>
         </div>
-      </div>
-      <div class="d-none d-sm-flex align-items-center gap-2 small">
-        <i class="bi bi-person-circle" aria-hidden="true"></i>
-        <span>Vista de demostración</span>
-      </div>
-    </div>
-  </header>
-
-  <main class="container-fluid px-3 px-lg-4 py-3 py-lg-4">
-    <nav aria-label="Ruta de navegación" class="mb-3">
-      <ol class="breadcrumb small mb-0">
-        <li class="breadcrumb-item">Gestión de investigación</li>
-        <li class="breadcrumb-item active" aria-current="page">Áreas de conocimiento</li>
-      </ol>
-    </nav>
-
-    <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-3">
-      <div>
-        <div class="replica__section mb-1">Catálogos académicos</div>
-        <h1 class="replica__title h3 mb-1">Áreas de conocimiento</h1>
-        <p class="replica__subtitle mb-0">Organiza las áreas asociadas a los perfiles docentes.</p>
-      </div>
-      <button type="button" id="createAreaButton" class="btn btn-primary btn-sm align-self-center">
-        <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Nueva área
-      </button>
-    </div>
-
-    <div class="row g-2 mb-3" aria-label="Resumen de áreas">
-      <div class="col-sm-4">
-        <div class="replica__summary d-flex align-items-center gap-3 px-3 py-2 h-100">
-          <span class="replica__summary-icon px-2 py-1"><i class="bi bi-collection" aria-hidden="true"></i></span>
-          <div><div class="replica__summary-label">Total de áreas</div><div class="replica__summary-value" id="totalCount">0</div></div>
-        </div>
-      </div>
-      <div class="col-sm-4">
-        <div class="replica__summary d-flex align-items-center gap-3 px-3 py-2 h-100">
-          <span class="replica__summary-icon px-2 py-1"><i class="bi bi-check-circle" aria-hidden="true"></i></span>
-          <div><div class="replica__summary-label">Activas</div><div class="replica__summary-value" id="activeCount">0</div></div>
-        </div>
-      </div>
-      <div class="col-sm-4">
-        <div class="replica__summary d-flex align-items-center gap-3 px-3 py-2 h-100">
-          <span class="replica__summary-icon px-2 py-1"><i class="bi bi-funnel" aria-hidden="true"></i></span>
-          <div><div class="replica__summary-label">Resultados visibles</div><div class="replica__summary-value" id="filteredCount">0</div></div>
-        </div>
-      </div>
-    </div>
-
-    <section class="card" aria-labelledby="areasListTitle">
-      <div class="card-header px-3 py-2 d-flex flex-wrap align-items-center justify-content-between gap-2">
-        <div class="d-flex align-items-center gap-2">
-          <h2 id="areasListTitle" class="h6 mb-0">Áreas registradas</h2>
-          <span class="badge text-bg-primary" id="areasCount">0</span>
-        </div>
-        <span class="replica__note">Datos ficticios · cambios locales a esta página</span>
-      </div>
-      <div class="card-body px-3 py-3">
-        <div class="row g-2 align-items-end">
-          <div class="col-12 col-lg-6 col-xl-7">
-            <label for="areaSearchInput" class="form-label small fw-semibold mb-1">Buscar área</label>
-            <div class="input-group input-group-sm">
-              <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
-              <input id="areaSearchInput" type="search" class="form-control" placeholder="Nombre, código o responsable" autocomplete="off">
-            </div>
-          </div>
-          <div class="col-7 col-sm-5 col-lg-3 col-xl-2">
-            <label for="statusFilter" class="form-label small fw-semibold mb-1">Estado</label>
-            <select id="statusFilter" class="form-select form-select-sm">
-              <option value="all">Todos los estados</option>
-              <option value="active">Activa</option>
-              <option value="inactive">Inactiva</option>
-            </select>
-          </div>
-          <div class="col-5 col-sm-3 col-lg-2 col-xl-2">
-            <label for="pageSize" class="form-label small fw-semibold mb-1">Mostrar</label>
-            <select id="pageSize" class="form-select form-select-sm">
-              <option value="6">6 filas</option>
-              <option value="10">10 filas</option>
-              <option value="20">20 filas</option>
-            </select>
-          </div>
-          <div class="col-12 col-sm-4 col-lg-1 col-xl-1 text-sm-end">
-            <button id="resetAreasFiltersButton" type="button" class="btn btn-outline-secondary btn-sm w-100" title="Limpiar filtros" aria-label="Limpiar filtros">
-              <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i><span class="d-sm-none ms-1">Limpiar</span>
-            </button>
-          </div>
-        </div>
-      </div>
-      <div class="table-responsive">
-        <table class="table table-hover table-sm align-middle replica__table mb-0">
-          <thead>
-            <tr>
-              <th scope="col" class="ps-3">Área de conocimiento</th>
-              <th scope="col">Responsable</th>
-              <th scope="col">Actualización</th>
-              <th scope="col">Estado</th>
-              <th scope="col" class="text-end pe-3">Acciones</th>
-            </tr>
-          </thead>
-          <tbody id="areasTableBody"></tbody>
-        </table>
-      </div>
-      <div id="areasEmptyState" class="d-none text-center px-3 py-4">
-        <i class="bi bi-inbox fs-3 replica__muted" aria-hidden="true"></i>
-        <p class="fw-semibold mb-1">No se encontraron áreas</p>
-        <p class="replica__muted small mb-0">Prueba con otro nombre o cambia el estado seleccionado.</p>
-      </div>
-      <div class="card-footer px-3 py-2 d-flex flex-wrap align-items-center justify-content-between gap-2">
-        <span id="rangeLabel" class="small replica__muted" aria-live="polite"></span>
-        <nav aria-label="Páginas de áreas">
-          <ul class="pagination pagination-sm mb-0">
-            <li class="page-item"><button id="previousPage" type="button" class="page-link" aria-label="Página anterior"><i class="bi bi-chevron-left" aria-hidden="true"></i></button></li>
-            <li class="page-item"><span id="pageLabel" class="page-link" aria-current="page">1</span></li>
-            <li class="page-item"><button id="nextPage" type="button" class="page-link" aria-label="Página siguiente"><i class="bi bi-chevron-right" aria-hidden="true"></i></button></li>
-          </ul>
+        <nav class="d-flex flex-column gap-1" aria-label="Secciones">
+          <div class="preview__nav-label px-3 mb-2">Espacio de trabajo</div>
+          <span class="preview__nav-link d-flex align-items-center gap-2 px-3 py-2"><i class="bi bi-grid-1x2" aria-hidden="true"></i>Resumen</span>
+          <span class="preview__nav-link d-flex align-items-center gap-2 px-3 py-2"><i class="bi bi-mortarboard" aria-hidden="true"></i>Gestión académica</span>
+          <span class="preview__nav-link preview__nav-link--active d-flex align-items-center gap-2 px-3 py-2" aria-current="page"><i class="bi bi-people" aria-hidden="true"></i>Usuarios</span>
+          <span class="preview__nav-link d-flex align-items-center gap-2 px-3 py-2"><i class="bi bi-journal-bookmark" aria-hidden="true"></i>Investigación</span>
+          <span class="preview__nav-link d-flex align-items-center gap-2 px-3 py-2"><i class="bi bi-clipboard-check" aria-hidden="true"></i>Revisión académica</span>
         </nav>
-      </div>
-    </section>
-    <p class="replica__note mt-3 mb-0">Propuesta de una sola página. Las altas, ediciones y eliminaciones se reinician al recargar el archivo.</p>
-  </main>
+        <div class="preview__sidebar-foot mt-auto pt-3 px-2">Vista visual de una sola página<br>Datos de demostración</div>
+      </aside>
 
-  <div class="modal fade" id="areaModal" tabindex="-1" aria-labelledby="areaModalTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content">
-        <form id="areaForm">
-          <div class="modal-header"><h2 class="modal-title fs-5" id="areaModalTitle">Nueva área</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
-          <div class="modal-body">
-            <input type="hidden" id="areaId">
-            <div class="mb-3"><label for="areaName" class="form-label">Nombre del área</label><input id="areaName" class="form-control" maxlength="80" required><div class="invalid-feedback">Ingresa un nombre que no esté registrado.</div></div>
-            <div class="row g-3">
-              <div class="col-sm-5"><label for="areaCode" class="form-label">Código</label><input id="areaCode" class="form-control" maxlength="12" required><div class="invalid-feedback">Ingresa un código único.</div></div>
-              <div class="col-sm-7"><label for="areaStatus" class="form-label">Estado</label><select id="areaStatus" class="form-select"><option value="active">Activa</option><option value="inactive">Inactiva</option></select></div>
-            </div>
-            <div class="mt-3"><label for="areaOwner" class="form-label">Responsable</label><input id="areaOwner" class="form-control" maxlength="70" required><div class="invalid-feedback">Ingresa un responsable.</div></div>
+      <div class="col-12 col-lg-9 col-xl-10 d-flex flex-column">
+        <header class="preview__topbar px-3 px-lg-4 py-3 d-flex align-items-center justify-content-between gap-3">
+          <div class="d-flex align-items-center gap-2">
+            <span class="preview__monogram d-lg-none px-2 py-1" aria-hidden="true">UG</span>
+            <div><h1 class="preview__topbar-title mb-0">Usuarios</h1><div class="preview__topbar-context">Consulta y administra las cuentas de usuario.</div></div>
           </div>
-          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button><button type="submit" class="btn btn-primary">Guardar área</button></div>
-        </form>
+          <div class="d-flex align-items-center gap-2">
+            <span class="d-none d-md-block text-end"><span class="d-block small fw-semibold">Administrador</span><span class="preview__topbar-context">Demostración local</span></span>
+            <span class="preview__avatar d-inline-flex align-items-center justify-content-center px-2 py-1" aria-label="Administrador">AD</span>
+          </div>
+        </header>
+
+        <main class="container-fluid p-3 p-lg-4 flex-grow-1">
+          <section class="preview__hero d-flex justify-content-between align-items-center gap-3 px-3 px-lg-4 py-4 mb-3" aria-labelledby="heroTitle">
+            <div class="d-flex align-items-stretch gap-3">
+              <span class="preview__hero-mark px-1" aria-hidden="true"></span>
+              <div>
+                <div class="preview__eyebrow mb-1">Administración · Personas</div>
+                <h2 id="heroTitle" class="preview__title mb-1">Directorio institucional</h2>
+                <p class="preview__description mb-0">Cuentas, roles y perfiles docentes organizados en una sola vista.</p>
+              </div>
+            </div>
+            <i class="preview__hero-art bi bi-people d-none d-xl-block me-3" aria-hidden="true"></i>
+          </section>
+
+          <div class="d-flex justify-content-end mb-3">
+            <button type="button" id="createUserButton" class="btn btn-primary preview__primary"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Nuevo usuario</button>
+          </div>
+
+          <div class="row g-2 mb-3" aria-label="Resumen de usuarios">
+            <div class="col-12 col-sm-4"><div class="preview__metric d-flex align-items-center gap-3 px-3 py-3 h-100"><span class="preview__metric-icon px-2 py-2"><i class="bi bi-people" aria-hidden="true"></i></span><div><div class="preview__metric-label">Usuarios registrados</div><div class="preview__metric-value" id="totalUsers">0</div></div></div></div>
+            <div class="col-12 col-sm-4"><div class="preview__metric d-flex align-items-center gap-3 px-3 py-3 h-100"><span class="preview__metric-icon preview__metric-icon--success px-2 py-2"><i class="bi bi-check2-circle" aria-hidden="true"></i></span><div><div class="preview__metric-label">Cuentas activas</div><div class="preview__metric-value" id="activeUsers">0</div></div></div></div>
+            <div class="col-12 col-sm-4"><div class="preview__metric d-flex align-items-center gap-3 px-3 py-3 h-100"><span class="preview__metric-icon preview__metric-icon--neutral px-2 py-2"><i class="bi bi-person-badge" aria-hidden="true"></i></span><div><div class="preview__metric-label">Con perfil docente</div><div class="preview__metric-value" id="profileUsers">0</div></div></div></div>
+          </div>
+
+          <section class="preview__panel overflow-hidden" aria-labelledby="usersListTitle">
+            <div class="preview__panel-heading d-flex flex-wrap justify-content-between align-items-center gap-2 px-3 px-lg-4 py-3">
+              <div class="d-flex align-items-center gap-2"><h2 id="usersListTitle" class="preview__panel-title h6 mb-0">Directorio de usuarios</h2><span class="preview__count px-2 py-1" id="filteredCount">0</span></div>
+              <span class="preview__note">Datos ficticios para evaluar el diseño</span>
+            </div>
+            <div class="preview__filters px-3 px-lg-4 py-3">
+              <div class="row g-2 align-items-end">
+                <div class="col-12 col-xl-5"><label for="searchInput" class="form-label fw-semibold mb-1">Buscar usuario</label><div class="input-group input-group-sm"><span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span><input type="search" id="searchInput" class="form-control form-control-sm" placeholder="Nombre, correo o ID" autocomplete="off"></div></div>
+                <div class="col-6 col-md-4 col-xl-2"><label for="profileFilter" class="form-label fw-semibold mb-1">Perfil docente</label><select id="profileFilter" class="form-select form-select-sm"><option value="all">Todos</option><option value="yes">Con perfil</option><option value="no">Sin perfil</option></select></div>
+                <div class="col-6 col-md-4 col-xl-2"><label for="statusFilter" class="form-label fw-semibold mb-1">Estado</label><select id="statusFilter" class="form-select form-select-sm"><option value="all">Todos</option><option value="active">Activa</option><option value="inactive">Inactiva</option></select></div>
+                <div class="col-8 col-md-3 col-xl-2"><label for="roleFilter" class="form-label fw-semibold mb-1">Rol</label><select id="roleFilter" class="form-select form-select-sm"><option value="all">Todos</option><option value="Administrador">Administrador</option><option value="Coordinador">Coordinador</option><option value="Revisor">Revisor</option><option value="Docente">Docente</option></select></div>
+                <div class="col-4 col-md-1 col-xl-1"><button type="button" id="clearFilters" class="btn btn-outline-secondary btn-sm w-100" title="Limpiar filtros" aria-label="Limpiar filtros"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button></div>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-sm table-hover align-middle preview__table mb-0">
+                <thead><tr><th scope="col" class="ps-3">Usuario</th><th scope="col">ID</th><th scope="col">Perfil docente</th><th scope="col">Correo personal</th><th scope="col">Correo institucional</th><th scope="col">Rol</th><th scope="col">Estado</th><th scope="col" class="text-end pe-3">Acciones</th></tr></thead>
+                <tbody id="usersBody"></tbody>
+              </table>
+            </div>
+            <div id="emptyState" class="d-none text-center px-3 py-4"><i class="bi bi-search fs-3 preview__note" aria-hidden="true"></i><p class="fw-semibold mb-1">Sin resultados</p><p class="preview__note mb-0">Prueba con otros filtros o registra un usuario.</p></div>
+            <div class="preview__panel-foot d-flex flex-wrap align-items-center justify-content-between gap-2 px-3 px-lg-4 py-2"><span class="preview__note" id="rangeLabel" aria-live="polite"></span><nav aria-label="Páginas de usuarios"><ul class="pagination pagination-sm mb-0"><li class="page-item"><button type="button" id="previousPage" class="page-link" aria-label="Página anterior"><i class="bi bi-chevron-left" aria-hidden="true"></i></button></li><li class="page-item"><span class="page-link" id="pageLabel" aria-current="page">1 / 1</span></li><li class="page-item"><button type="button" id="nextPage" class="page-link" aria-label="Página siguiente"><i class="bi bi-chevron-right" aria-hidden="true"></i></button></li></ul></nav></div>
+          </section>
+          <p class="preview__note mt-3 mb-0">Esta es una propuesta visual. Los cambios hechos aquí se reinician al recargar el archivo.</p>
+        </main>
       </div>
     </div>
   </div>
 
-  <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
-      <div class="modal-header"><h2 class="modal-title fs-5" id="deleteModalTitle">Eliminar área</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
-      <div class="modal-body">¿Eliminar <strong id="deleteAreaName"></strong>? Esta acción solo afecta los datos de demostración.</div>
-      <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button><button type="button" class="btn btn-danger" id="confirmDeleteButton">Eliminar</button></div>
-    </div></div>
-  </div>
-
-  <div class="toast-container position-fixed bottom-0 end-0 p-3">
-    <div id="feedbackToast" class="toast" role="status" aria-live="polite" aria-atomic="true">
-      <div class="toast-header"><i class="bi bi-check-circle-fill text-success me-2" aria-hidden="true"></i><strong class="me-auto">Áreas de conocimiento</strong><button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Cerrar"></button></div>
-      <div class="toast-body" id="feedbackMessage"></div>
-    </div>
-  </div>
+  <div class="modal fade" id="userModal" tabindex="-1" aria-labelledby="userModalTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><form id="userForm"><div class="modal-header"><h2 class="modal-title fs-5" id="userModalTitle">Nuevo usuario</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div><div class="modal-body"><input type="hidden" id="userId"><div class="mb-3"><label for="userName" class="form-label">Nombre completo</label><input id="userName" class="form-control" maxlength="80" required></div><div class="mb-3"><label for="personalEmail" class="form-label">Correo personal</label><input id="personalEmail" class="form-control" type="email" maxlength="100" required><div class="invalid-feedback">Este correo ya está registrado.</div></div><div class="mb-3"><label for="institutionalEmail" class="form-label">Correo institucional</label><input id="institutionalEmail" class="form-control" type="email" maxlength="100" required><div class="invalid-feedback">Este correo ya está registrado.</div></div><div class="row g-3"><div class="col-sm-6"><label for="userRole" class="form-label">Rol</label><select id="userRole" class="form-select"><option>Administrador</option><option>Coordinador</option><option>Revisor</option><option>Docente</option></select></div><div class="col-sm-6"><label for="userProfile" class="form-label">Perfil docente</label><select id="userProfile" class="form-select"><option value="yes">Con perfil</option><option value="no">Sin perfil</option></select></div></div><div class="mt-3"><label for="userStatus" class="form-label">Estado</label><select id="userStatus" class="form-select"><option value="active">Activa</option><option value="inactive">Inactiva</option></select></div></div><div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button><button type="submit" class="btn btn-primary preview__primary">Guardar usuario</button></div></form></div></div></div>
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="deleteModalTitle">Eliminar usuario</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div><div class="modal-body">¿Eliminar a <strong id="deleteName"></strong> de esta demostración?</div><div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button><button type="button" class="btn btn-danger" id="confirmDelete">Eliminar</button></div></div></div></div>
+  <div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="feedbackToast" class="toast" role="status" aria-live="polite" aria-atomic="true"><div class="toast-header"><i class="bi bi-check-circle-fill preview__success-icon me-2" aria-hidden="true"></i><strong class="me-auto">Usuarios</strong><button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Cerrar"></button></div><div class="toast-body" id="feedbackMessage"></div></div></div>
 
   <script src="src/AGPTUG.Web/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     (() => {
-      const areas = [
-        { id: 1, code: 'AC-001', name: 'Ciencias de la Salud', owner: 'Facultad de Ciencias Médicas', updated: '12 dic 2026', status: 'active' },
-        { id: 2, code: 'AC-002', name: 'Ingeniería y Tecnología', owner: 'Facultad de Ingeniería', updated: '10 dic 2026', status: 'active' },
-        { id: 3, code: 'AC-003', name: 'Ciencias Sociales', owner: 'Facultad de Jurisprudencia', updated: '08 dic 2026', status: 'active' },
-        { id: 4, code: 'AC-004', name: 'Educación y Humanidades', owner: 'Facultad de Filosofía', updated: '02 dic 2026', status: 'active' },
-        { id: 5, code: 'AC-005', name: 'Ciencias Económicas', owner: 'Facultad de Ciencias Económicas', updated: '28 nov 2026', status: 'active' },
-        { id: 6, code: 'AC-006', name: 'Ciencias Ambientales', owner: 'Facultad de Ciencias Naturales', updated: '24 nov 2026', status: 'inactive' },
-        { id: 7, code: 'AC-007', name: 'Arte y Cultura', owner: 'Facultad de Arquitectura', updated: '19 nov 2026', status: 'active' },
-        { id: 8, code: 'AC-008', name: 'Ciencias Agropecuarias', owner: 'Facultad de Ciencias Agrarias', updated: '12 nov 2026', status: 'inactive' }
+      const users = [
+        { id: 2, name: 'María Fernanda Zambrano', personal: 'mzambrano@example.com', institutional: 'maria.zambrano@ug.edu.ec', role: 'Docente', profile: true, active: true },
+        { id: 7, name: 'Carlos Andrés Vera', personal: 'cvera@example.com', institutional: 'carlos.vera@ug.edu.ec', role: 'Administrador', profile: false, active: true },
+        { id: 11, name: 'Paola Alejandra Cedeño', personal: 'pcedeno@example.com', institutional: 'paola.cedeno@ug.edu.ec', role: 'Revisor', profile: true, active: true },
+        { id: 14, name: 'José Miguel Paredes', personal: 'jparedes@example.com', institutional: 'jose.paredes@ug.edu.ec', role: 'Coordinador', profile: false, active: true },
+        { id: 19, name: 'Ana Lucía Rosales', personal: 'arosales@example.com', institutional: 'ana.rosales@ug.edu.ec', role: 'Docente', profile: true, active: false },
+        { id: 23, name: 'Diego Alejandro Moreira', personal: 'dmoreira@example.com', institutional: 'diego.moreira@ug.edu.ec', role: 'Revisor', profile: true, active: true },
+        { id: 28, name: 'Sofía Isabel Guerrero', personal: 'sguerrero@example.com', institutional: 'sofia.guerrero@ug.edu.ec', role: 'Docente', profile: false, active: true },
+        { id: 31, name: 'Ricardo Daniel Molina', personal: 'rmolina@example.com', institutional: 'ricardo.molina@ug.edu.ec', role: 'Coordinador', profile: true, active: false }
       ];
-      const byId = id => document.getElementById(id);
-      const form = byId('areaForm');
-      const areaModal = new bootstrap.Modal(byId('areaModal'));
-      const deleteModal = new bootstrap.Modal(byId('deleteModal'));
-      const toast = new bootstrap.Toast(byId('feedbackToast'));
+      const $ = id => document.getElementById(id);
+      const form = $('userForm');
+      const userModal = new bootstrap.Modal($('userModal'));
+      const deleteModal = new bootstrap.Modal($('deleteModal'));
+      const toast = new bootstrap.Toast($('feedbackToast'));
       let page = 1;
-      let pendingDeleteId = null;
+      let deleteId = null;
+      const pageSize = 6;
 
-      function normalized(value) {
-        return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es').trim();
-      }
-
-      function filteredAreas() {
-        const query = normalized(byId('areaSearchInput').value);
-        const status = byId('statusFilter').value;
-        return areas.filter(area =>
-          (status === 'all' || area.status === status) &&
-          (!query || normalized(`${area.name} ${area.code} ${area.owner}`).includes(query))
+      function normalize(value) { return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es').trim(); }
+      function filtered() {
+        const query = normalize($('searchInput').value);
+        const profile = $('profileFilter').value;
+        const status = $('statusFilter').value;
+        const role = $('roleFilter').value;
+        return users.filter(user =>
+          (!query || normalize(`${user.name} ${user.personal} ${user.institutional} ${user.id}`).includes(query)) &&
+          (profile === 'all' || user.profile === (profile === 'yes')) &&
+          (status === 'all' || user.active === (status === 'active')) &&
+          (role === 'all' || user.role === role)
         );
       }
-
-      function cell(className, content) {
-        const element = document.createElement('td');
-        element.className = className;
-        if (typeof content === 'string') element.textContent = content;
-        else element.append(content);
-        return element;
-      }
-
-      function renderRow(area) {
+      function textNode(tag, value, className = '') { const node = document.createElement(tag); node.textContent = String(value); node.className = className; return node; }
+      function td(value, className = '') { const cell = document.createElement('td'); cell.className = className; cell.append(value instanceof Node ? value : document.createTextNode(String(value))); return cell; }
+      function renderRow(user) {
         const row = document.createElement('tr');
-        const name = document.createElement('div');
-        name.className = 'replica__area-name';
-        name.textContent = area.name;
-        const code = document.createElement('div');
-        code.className = 'replica__area-code';
-        code.textContent = area.code;
-        const identity = document.createElement('div');
-        identity.append(name, code);
-        row.append(cell('ps-3', identity));
-        row.append(cell('replica__muted', area.owner));
-        row.append(cell('replica__muted text-nowrap', area.updated));
-
-        const badge = document.createElement('span');
-        badge.className = `badge rounded-pill replica__status replica__status--${area.status}`;
-        badge.textContent = area.status === 'active' ? 'Activa' : 'Inactiva';
-        row.append(cell('', badge));
-
-        const actions = document.createElement('div');
-        actions.className = 'd-flex justify-content-end gap-1';
-        for (const [action, icon, label, danger] of [
-          ['edit', 'pencil', 'Editar', false],
-          ['delete', 'trash', 'Eliminar', true]
-        ]) {
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.className = `btn btn-sm replica__row-action${danger ? ' replica__row-action--danger' : ''}`;
-          button.dataset.action = action;
-          button.dataset.id = String(area.id);
-          button.setAttribute('aria-label', `${label} ${area.name}`);
-          button.title = label;
-          const iconElement = document.createElement('i');
-          iconElement.className = `bi bi-${icon}`;
-          iconElement.setAttribute('aria-hidden', 'true');
-          button.append(iconElement);
-          actions.append(button);
+        const identity = document.createElement('div'); identity.className = 'd-flex align-items-center gap-2';
+        const initials = user.name.split(' ').slice(0, 2).map(part => part[0]).join('').toUpperCase();
+        const mark = textNode('span', initials, `preview__person-mark d-inline-flex align-items-center justify-content-center px-2 py-1 ${user.profile ? '' : 'preview__person-mark--neutral'}`);
+        identity.append(mark, textNode('span', user.name, 'preview__person-name'));
+        row.append(td(identity, 'ps-3'), td(user.id, 'preview__mono text-nowrap'));
+        row.append(td(textNode('span', user.profile ? 'Con perfil' : 'Sin perfil', `preview__pill px-2 py-1 ${user.profile ? '' : 'preview__pill--neutral'}`)));
+        row.append(td(user.personal, 'preview__email'), td(user.institutional, 'preview__email'));
+        row.append(td(textNode('span', user.role, `preview__pill px-2 py-1 ${user.role === 'Administrador' ? 'preview__pill--strong' : ''}`)));
+        const status = document.createElement('span'); status.className = `preview__status d-inline-flex align-items-center gap-1 ${user.active ? '' : 'preview__status--inactive'}`;
+        status.append(textNode('span', '', 'preview__status-dot px-1 py-1'), document.createTextNode(user.active ? 'Activa' : 'Inactiva'));
+        row.append(td(status));
+        const actions = document.createElement('div'); actions.className = 'd-flex justify-content-end gap-1';
+        for (const [action, icon, label] of [['edit', 'pencil', 'Editar'], ['delete', 'trash', 'Eliminar']]) {
+          const button = document.createElement('button'); button.type = 'button'; button.className = `btn btn-sm preview__action ${action === 'delete' ? 'preview__action--danger' : ''}`;
+          button.dataset.action = action; button.dataset.id = String(user.id); button.title = label; button.setAttribute('aria-label', `${label} a ${user.name}`);
+          const symbol = document.createElement('i'); symbol.className = `bi bi-${icon}`; symbol.setAttribute('aria-hidden', 'true'); button.append(symbol); actions.append(button);
         }
-        row.append(cell('text-end pe-3', actions));
-        return row;
+        row.append(td(actions, 'text-end pe-3')); return row;
       }
-
       function render() {
-        const filtered = filteredAreas();
-        const size = Number(byId('pageSize').value);
-        const pages = Math.max(1, Math.ceil(filtered.length / size));
-        page = Math.min(page, pages);
-        const start = (page - 1) * size;
-        byId('areasTableBody').replaceChildren(...filtered.slice(start, start + size).map(renderRow));
-        byId('areasEmptyState').classList.toggle('d-none', filtered.length !== 0);
-        byId('totalCount').textContent = String(areas.length);
-        byId('activeCount').textContent = String(areas.filter(area => area.status === 'active').length);
-        byId('filteredCount').textContent = String(filtered.length);
-        byId('areasCount').textContent = String(filtered.length);
-        byId('rangeLabel').textContent = filtered.length
-          ? `Mostrando ${start + 1}–${Math.min(start + size, filtered.length)} de ${filtered.length} áreas`
-          : 'Mostrando 0 áreas';
-        byId('pageLabel').textContent = `${page} / ${pages}`;
-        byId('previousPage').disabled = page === 1;
-        byId('nextPage').disabled = page === pages;
+        const data = filtered(); const totalPages = Math.max(1, Math.ceil(data.length / pageSize)); page = Math.min(page, totalPages);
+        const start = (page - 1) * pageSize;
+        $('usersBody').replaceChildren(...data.slice(start, start + pageSize).map(renderRow));
+        $('emptyState').classList.toggle('d-none', data.length !== 0);
+        $('totalUsers').textContent = String(users.length);
+        $('activeUsers').textContent = String(users.filter(user => user.active).length);
+        $('profileUsers').textContent = String(users.filter(user => user.profile).length);
+        $('filteredCount').textContent = String(data.length);
+        $('rangeLabel').textContent = data.length ? `Mostrando ${start + 1}–${Math.min(start + pageSize, data.length)} de ${data.length} usuarios` : 'Mostrando 0 usuarios';
+        $('pageLabel').textContent = `${page} / ${totalPages}`;
+        $('previousPage').disabled = page === 1; $('nextPage').disabled = page === totalPages;
       }
-
-      function notify(message) {
-        byId('feedbackMessage').textContent = message;
-        toast.show();
+      function feedback(message) { $('feedbackMessage').textContent = message; toast.show(); }
+      function openForm(user) {
+        form.reset(); $('personalEmail').setCustomValidity(''); $('institutionalEmail').setCustomValidity('');
+        for (const id of ['personalEmail', 'institutionalEmail']) $(id).classList.remove('is-invalid');
+        $('userId').value = user?.id ?? ''; $('userName').value = user?.name ?? '';
+        $('personalEmail').value = user?.personal ?? ''; $('institutionalEmail').value = user?.institutional ?? '';
+        $('userRole').value = user?.role ?? 'Administrador'; $('userProfile').value = user?.profile ? 'yes' : 'no'; $('userStatus').value = user?.active === false ? 'inactive' : 'active';
+        $('userModalTitle').textContent = user ? 'Editar usuario' : 'Nuevo usuario'; userModal.show();
       }
-
-      function openForm(area) {
-        form.reset();
-        form.querySelectorAll('.is-invalid').forEach(field => field.classList.remove('is-invalid'));
-        byId('areaId').value = area?.id ?? '';
-        byId('areaName').value = area?.name ?? '';
-        byId('areaCode').value = area?.code ?? '';
-        byId('areaOwner').value = area?.owner ?? '';
-        byId('areaStatus').value = area?.status ?? 'active';
-        byId('areaModalTitle').textContent = area ? 'Editar área' : 'Nueva área';
-        areaModal.show();
-      }
-
-      byId('createAreaButton').addEventListener('click', () => openForm(null));
-      byId('areaSearchInput').addEventListener('input', () => { page = 1; render(); });
-      byId('statusFilter').addEventListener('change', () => { page = 1; render(); });
-      byId('pageSize').addEventListener('change', () => { page = 1; render(); });
-      byId('resetAreasFiltersButton').addEventListener('click', () => {
-        byId('areaSearchInput').value = '';
-        byId('statusFilter').value = 'all';
-        byId('pageSize').value = '6';
-        page = 1;
-        render();
+      $('createUserButton').addEventListener('click', () => openForm(null));
+      for (const id of ['searchInput', 'profileFilter', 'statusFilter', 'roleFilter']) $(id).addEventListener(id === 'searchInput' ? 'input' : 'change', () => { page = 1; render(); });
+      $('clearFilters').addEventListener('click', () => { $('searchInput').value = ''; $('profileFilter').value = 'all'; $('statusFilter').value = 'all'; $('roleFilter').value = 'all'; page = 1; render(); });
+      $('previousPage').addEventListener('click', () => { if (page > 1) { page--; render(); } });
+      $('nextPage').addEventListener('click', () => { page++; render(); });
+      $('usersBody').addEventListener('click', event => {
+        const button = event.target.closest('button[data-action]'); if (!button) return;
+        const user = users.find(item => item.id === Number(button.dataset.id)); if (!user) return;
+        if (button.dataset.action === 'edit') openForm(user);
+        else { deleteId = user.id; $('deleteName').textContent = user.name; deleteModal.show(); }
       });
-      byId('previousPage').addEventListener('click', () => { if (page > 1) { page--; render(); } });
-      byId('nextPage').addEventListener('click', () => { page++; render(); });
-      byId('areasTableBody').addEventListener('click', event => {
-        const button = event.target.closest('button[data-action]');
-        if (!button) return;
-        const area = areas.find(item => item.id === Number(button.dataset.id));
-        if (!area) return;
-        if (button.dataset.action === 'edit') openForm(area);
-        if (button.dataset.action === 'delete') {
-          pendingDeleteId = area.id;
-          byId('deleteAreaName').textContent = area.name;
-          deleteModal.show();
-        }
-      });
+      for (const id of ['personalEmail', 'institutionalEmail']) $(id).addEventListener('input', () => { $(id).setCustomValidity(''); $(id).classList.remove('is-invalid'); });
       form.addEventListener('submit', event => {
-        event.preventDefault();
-        const id = Number(byId('areaId').value);
-        const name = byId('areaName').value.trim();
-        const code = byId('areaCode').value.trim().toUpperCase();
-        const owner = byId('areaOwner').value.trim();
-        const nameDuplicate = areas.some(area => area.id !== id && normalized(area.name) === normalized(name));
-        const codeDuplicate = areas.some(area => area.id !== id && normalized(area.code) === normalized(code));
-        for (const [field, invalid] of [
-          ['areaName', !name || nameDuplicate],
-          ['areaCode', !code || codeDuplicate],
-          ['areaOwner', !owner]
-        ]) byId(field).classList.toggle('is-invalid', invalid);
-        if (!name || !code || !owner || nameDuplicate || codeDuplicate) return;
-        const record = { id: id || Math.max(0, ...areas.map(area => area.id)) + 1, name, code, owner, status: byId('areaStatus').value, updated: 'Hoy' };
-        if (id) Object.assign(areas.find(area => area.id === id), record);
-        else areas.unshift(record);
-        page = 1;
-        render();
-        areaModal.hide();
-        notify(id ? 'Área actualizada en esta demostración.' : 'Área creada en esta demostración.');
+        event.preventDefault(); const id = Number($('userId').value);
+        const personal = $('personalEmail').value.trim(); const institutional = $('institutionalEmail').value.trim();
+        for (const [field, value, key] of [['personalEmail', personal, 'personal'], ['institutionalEmail', institutional, 'institutional']]) {
+          const duplicate = users.some(user => user.id !== id && normalize(user[key]) === normalize(value));
+          $(field).setCustomValidity(duplicate ? 'Correo duplicado' : ''); $(field).classList.toggle('is-invalid', duplicate);
+        }
+        if (!form.reportValidity()) return;
+        const record = { id: id || Math.max(0, ...users.map(user => user.id)) + 1, name: $('userName').value.trim(), personal, institutional, role: $('userRole').value, profile: $('userProfile').value === 'yes', active: $('userStatus').value === 'active' };
+        if (!record.name) { $('userName').focus(); return; }
+        if (id) Object.assign(users.find(user => user.id === id), record); else users.unshift(record);
+        page = 1; render(); userModal.hide(); feedback(id ? 'Usuario actualizado en esta demostración.' : 'Usuario creado en esta demostración.');
       });
-      byId('confirmDeleteButton').addEventListener('click', () => {
-        const index = areas.findIndex(area => area.id === pendingDeleteId);
-        if (index < 0) return;
-        areas.splice(index, 1);
-        pendingDeleteId = null;
-        render();
-        deleteModal.hide();
-        notify('Área eliminada de esta demostración.');
+      $('confirmDelete').addEventListener('click', () => {
+        const index = users.findIndex(user => user.id === deleteId); if (index < 0) return;
+        users.splice(index, 1); deleteId = null; render(); deleteModal.hide(); feedback('Usuario eliminado de esta demostración.');
       });
       render();
     })();

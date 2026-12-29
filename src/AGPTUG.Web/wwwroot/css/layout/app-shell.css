@@ -1,10 +1,10 @@
 .app-shell {
-  background-color: var(--color-page-background);
+  background: var(--gradient-page);
 }
 
 .app-shell__content {
   min-width: 0;
-  background-color: var(--color-page-background);
+  background: var(--gradient-page);
 }
 
 .app-sidebar {
@@ -20,6 +20,18 @@
   width: var(--sidebar-toggle-size);
   height: var(--sidebar-toggle-size);
   border-radius: var(--radius-md);
+}
+
+.app-shell__toggle.btn-outline-secondary {
+  color: var(--color-brand);
+  background-color: var(--color-brand-light);
+  border-color: var(--color-brand-outline);
+}
+
+.app-shell__toggle.btn-outline-secondary:hover {
+  color: var(--color-brand-active);
+  background-color: var(--color-table-hover);
+  border-color: var(--color-brand-secondary);
 }
 
 .app-shell__toggle i {

@@ -38,8 +38,8 @@ const render = (context, estudiantes = []) => {
     element.dataset.id = estudiante.id;
     element.querySelector("[data-field=\"nombre\"]").textContent = `${estudiante.nombres} ${estudiante.apellidos}`;
     element.querySelector("[data-field=\"cedula\"]").textContent = estudiante.cedula ?? "";
-    element.querySelector("[data-field=\"correo\"]").textContent =
-      `Personal: ${estudiante.correoPersonal ?? ""} · Institucional: ${estudiante.correoInstitucional ?? ""}`;
+    element.querySelector("[data-field=\"correoPersonal\"]").textContent = estudiante.correoPersonal ?? "—";
+    element.querySelector("[data-field=\"correoInstitucional\"]").textContent = estudiante.correoInstitucional ?? "—";
     element.querySelector("[data-field=\"telefono\"]").textContent = estudiante.telefono ?? "";
     fragment.appendChild(row);
   });
@@ -54,7 +54,7 @@ const setCount = (context, count) => {
 const renderLoading = (context) => {
   context.dom.tableBody.innerHTML = `
 <tr>
-<td colspan="5" class="text-center text-muted py-4">
+<td colspan="6" class="text-center text-muted py-4">
 Cargando estudiantes...
 </td>
 </tr>

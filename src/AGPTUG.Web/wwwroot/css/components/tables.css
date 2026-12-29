@@ -25,9 +25,9 @@
 
 .table thead th {
   color: var(--color-text-secondary);
-  background-color: var(--color-bg-soft);
+  background-color: var(--color-table-head);
 
-  border-bottom: var(--border-width-strong) solid var(--color-border-strong);
+  border-bottom: var(--border-width-strong) solid var(--color-brand-secondary);
 
   font-family: var(--font-heading);
   font-size: var(--font-size-sm);
@@ -46,7 +46,7 @@
    ========================================== */
 
 .table-striped > tbody > tr:nth-of-type(odd) > * {
-  background-color: var(--color-bg-soft);
+  background-color: var(--color-table-stripe);
 }
 
 /* ==========================================
@@ -55,7 +55,7 @@
 
 .table-hover > tbody > tr:hover > * {
   color: var(--color-brand-active);
-  background-color: var(--color-brand-light);
+  background-color: var(--color-table-hover);
 }
 
 /* ==========================================

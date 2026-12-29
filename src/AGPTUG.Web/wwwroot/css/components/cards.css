@@ -5,7 +5,7 @@
 .card {
   background-color: var(--color-bg);
   border: var(--bs-border-width) solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
 
   box-shadow: var(--shadow-sm);
 
@@ -19,7 +19,7 @@
    ========================================== */
 
 .card-header {
-  background-color: var(--color-bg);
+  background-color: var(--color-card-header);
   border-bottom: var(--bs-border-width) solid var(--color-border);
 
   font-family: var(--font-heading);
@@ -32,7 +32,7 @@
    ========================================== */
 
 .card-footer {
-  background-color: var(--color-bg-soft);
+  background-color: var(--color-card-header);
   border-top: var(--bs-border-width) solid var(--color-border);
 }
 
@@ -45,7 +45,7 @@
 }
 
 .card-interactive:hover {
-  border-color: var(--color-border-strong);
+  border-color: var(--color-brand-secondary);
   box-shadow: var(--shadow-md);
 }
 

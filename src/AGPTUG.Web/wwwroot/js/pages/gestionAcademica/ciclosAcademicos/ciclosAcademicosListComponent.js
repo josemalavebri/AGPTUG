@@ -80,7 +80,7 @@ const createCicloElement = (context, ciclo) => {
     cicloElement.dataset.cicloId = ciclo.id;
   }
   setTextIn(clone, ".ciclo-name", ciclo.nombre);
-  setTextIn(clone, ".ciclo-id", `ID: ${ciclo.id}`);
+  setTextIn(clone, ".ciclo-id", String(ciclo.id));
   setTextIn(clone, ".ciclo-fecha-inicio", formatCalendarDate(ciclo.fechaInicio, "—"));
   setTextIn(clone, ".ciclo-fecha-fin", formatCalendarDate(ciclo.fechaFin, "—"));
   const estadoElement = clone.querySelector(".ciclo-estado");

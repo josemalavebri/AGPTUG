@@ -92,10 +92,11 @@ const createUsuarioElement = (context, usuario) => {
   clone.querySelector(".usuario-perfil-delete")?.classList.toggle("d-none", !usuario.perfilDocenteId);
   const nombreCompleto = `${usuario.nombres ?? ""} ${usuario.apellidos ?? ""}`.trim();
   setTextIn(clone, ".usuario-name", nombreCompleto);
-  setTextIn(clone, ".usuario-id", `ID: ${usuario.id}`);
+  setTextIn(clone, ".usuario-id", String(usuario.id));
   setTextIn(clone, ".usuario-perfil-estado", usuario.perfilDocenteId
     ? "Con perfil docente" : "Sin perfil docente");
-  setTextIn(clone, ".usuario-email", `Personal: ${usuario.correoPersonal ?? ""}${usuario.correoInstitucional ? ` · Institucional: ${usuario.correoInstitucional}` : ""}`);
+  setTextIn(clone, ".usuario-correo-personal", usuario.correoPersonal ?? "—");
+  setTextIn(clone, ".usuario-correo-institucional", usuario.correoInstitucional ?? "—");
   setTextIn(clone, ".usuario-status", usuario.activo ? "Activo" : "Inactivo");
   renderRoles(context, clone, usuario.roles);
   return clone;
