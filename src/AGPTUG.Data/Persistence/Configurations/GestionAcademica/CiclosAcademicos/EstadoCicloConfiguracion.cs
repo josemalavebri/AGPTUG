@@ -16,11 +16,6 @@ public class EstadoCicloConfiguracion
         builder.HasIndex(e => e.Nombre)
             .IsUnique();
 
-        builder.HasMany(e => e.CiclosAcademicos)
-            .WithOne(e => e.EstadoCiclo)
-            .HasForeignKey(e => e.EstadoCicloId)
-            .OnDelete(DeleteBehavior.Restrict);
-
         builder.HasData(
             new EstadoCiclo
             {

@@ -20,4 +20,6 @@ public interface IAsignacionesRepository
     Task<bool> ExistsAsync(int id);
 
     Task<bool> ExistsByPropuestaAsync(int propuestaId);
+
+    Task<bool> HasRevisionsByPropuestaAsync(int propuestaId);
 }

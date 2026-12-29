@@ -17,5 +17,4 @@ public interface IAreasConocimientoRepository
 
     Task<bool> ExistsByNombreAsync(string nombre, int? excludedId = null);
 
-    Task<bool> HasPerfilesDocentesAsync(int areaId);
 }

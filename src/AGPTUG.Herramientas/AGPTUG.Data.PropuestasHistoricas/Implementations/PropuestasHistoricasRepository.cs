@@ -47,12 +47,12 @@ public class PropuestasHistoricasRepository : IPropuestasHistoricasRepository
             .Select(p => new PropuestaHistoricaDto
             {
                 Id = p.Id,
-                Carrera = p.Carrera,
+                Carrera = string.IsNullOrWhiteSpace(p.Carrera) ? "Sin Carrera" : p.Carrera,
                 Numero = p.Numero,
                 CodigoInventario = p.CodigoInventario,
                 FechaIngresoBiblioteca = p.FechaIngresoBiblioteca,
                 Ejemplares = p.Ejemplares,
-                Titulo = p.Titulo,
+                Titulo = string.IsNullOrWhiteSpace(p.Titulo) ? "Sin titulo" : p.Titulo,
                 Autores = p.Autores,
                 Tutor = p.Tutor,
                 AnioPublicacion = p.AnioPublicacion,
@@ -84,12 +84,12 @@ public class PropuestasHistoricasRepository : IPropuestasHistoricasRepository
             .Select(p => new PropuestaHistoricaDto
             {
                 Id = p.Id,
-                Carrera = p.Carrera,
+                Carrera = string.IsNullOrWhiteSpace(p.Carrera) ? "Sin Carrera" : p.Carrera,
                 Numero = p.Numero,
                 CodigoInventario = p.CodigoInventario,
                 FechaIngresoBiblioteca = p.FechaIngresoBiblioteca,
                 Ejemplares = p.Ejemplares,
-                Titulo = p.Titulo,
+                Titulo = string.IsNullOrWhiteSpace(p.Titulo) ? "Sin titulo" : p.Titulo,
                 Autores = p.Autores,
                 Tutor = p.Tutor,
                 AnioPublicacion = p.AnioPublicacion,

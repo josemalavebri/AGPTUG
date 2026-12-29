@@ -103,6 +103,7 @@ public sealed class RevisionesAuthorizationTests
         public Task<AsignacionDetailResponseDto?> CreateAsync(AsignacionCreateRequestDto request) => throw new NotImplementedException();
         public Task<bool> ExistsAsync(int id) => throw new NotImplementedException();
         public Task<bool> ExistsByPropuestaAsync(int propuestaId) => throw new NotImplementedException();
+        public Task<bool> HasRevisionsByPropuestaAsync(int propuestaId) => throw new NotImplementedException();
     }
 
     private sealed class VersionesRepositoryDouble(bool versionPertenece)

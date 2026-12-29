@@ -32,6 +32,31 @@ public sealed class PropuestasHistoricasRepositoryTests(SqlServerFixture databas
     }
 
     [Theory]
+    [InlineData(null, null)]
+    [InlineData(" ", " ")]
+    public async Task Consulta_CamposVacios_MuestraTextosAlternativos(string? carrera, string? titulo)
+    {
+        await using var db = database.CrearContextoHistorico();
+        var term = RepositoryScenario.Nombre();
+        var propuesta = new PropuestaHistorica
+        {
+            Carrera = carrera,
+            Titulo = titulo,
+            Numero = term
+        };
+        db.PropuestasHistoricas.Add(propuesta);
+        await db.SaveChangesAsync();
+
+        var repo = new PropuestasHistoricasRepository(db);
+        var item = Assert.Single((await repo.GetAllAsync(1, 10, term)).Items);
+        Assert.Equal("Sin Carrera", item.Carrera);
+        Assert.Equal("Sin titulo", item.Titulo);
+        var detalle = await repo.GetByIdAsync(propuesta.Id);
+        Assert.Equal("Sin Carrera", detalle!.Carrera);
+        Assert.Equal("Sin titulo", detalle.Titulo);
+    }
+
+    [Theory]
     [InlineData("Titulo")]
     [InlineData("Autores")]
     [InlineData("Tutor")]

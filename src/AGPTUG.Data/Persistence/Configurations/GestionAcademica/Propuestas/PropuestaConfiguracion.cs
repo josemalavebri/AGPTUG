@@ -41,10 +41,5 @@ public class PropuestaConfiguracion
             .WithMany(e => e.PropuestasDerivadas)
             .HasForeignKey(e => e.PropuestaPilotoAntecedenteId)
             .OnDelete(DeleteBehavior.Restrict);
-
-        builder.HasMany(e => e.Asignaciones)
-            .WithOne(e => e.Propuesta)
-            .HasForeignKey(e => e.PropuestaId)
-            .OnDelete(DeleteBehavior.Restrict);
     }
 }

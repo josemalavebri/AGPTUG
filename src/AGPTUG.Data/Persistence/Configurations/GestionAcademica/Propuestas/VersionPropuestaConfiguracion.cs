@@ -85,6 +85,10 @@ public class VersionPropuestaConfiguracion
             .HasDefaultValue(false)
             .IsRequired();
 
+        builder.Property(e => e.Activo)
+            .HasDefaultValue(true)
+            .IsRequired();
+
         builder.HasIndex(e => new
         {
             e.PropuestaId,

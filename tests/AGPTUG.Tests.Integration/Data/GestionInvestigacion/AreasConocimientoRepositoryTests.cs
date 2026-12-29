@@ -1,5 +1,8 @@
 using AGPTUG.Data.Common.Exceptions;
 using AGPTUG.Data.Repositories.GestionInvestigacion.Implementations;
+using AGPTUG.Data.Repositories.GestionUsuarios.Implementations;
+using AGPTUG.Business.Services.GestionInvestigacion.Implementations;
+using AGPTUG.Business.Validations.GestionInvestigacion;
 using AGPTUG.Data.Services.Persistence.Implementations;
 using AGPTUG.Models.GestionInvestigacion.AreasConocimiento.Request;
 using AGPTUG.Tests.Integration.Data.Infrastructure;
@@ -59,6 +62,36 @@ public sealed class AreasConocimientoRepositoryTests(SqlServerFixture database)
     }
 
     [Fact]
+    public async Task Deactivate_ConPerfilDocente_DesactivaRelacion()
+    {
+        await using var context = database.CrearContexto();
+        var usuario = await context.UsuarioAsync();
+        var repository = new AreasConocimientoRepository(context,
+            new PersistenceService(context, NullLogger<PersistenceService>.Instance));
+        var area = await repository.CreateAsync(new() { Nombre = $"Área {Guid.NewGuid():N}" });
+        var tipoId = await context.TiposTrabajosTitulacion.Select(t => t.Id).FirstAsync();
+        var perfil = await context.Repository<PerfilDocenteRepository>().CreateAsync(new()
+        {
+            PersonaId = usuario.PersonaId,
+            TituloTercerNivel = "Ingeniería",
+            TipoTrabajoTitulacionId = tipoId,
+            AreasConocimientoIds = [area.Id]
+        });
+        Assert.NotNull(perfil);
+
+        var service = new AreasConocimientoService(repository,
+            new AreasConocimientoBusinessValidator());
+        Assert.True(await service.DeleteAsync(area.Id));
+
+        await using var lectura = database.CrearContexto();
+        Assert.Empty(await lectura.PerfilesDocentesAreasConocimiento
+            .Where(x => x.AreaConocimientoId == area.Id).ToListAsync());
+        var relacion = await lectura.PerfilesDocentesAreasConocimiento.IgnoreQueryFilters()
+            .SingleAsync(x => x.AreaConocimientoId == area.Id);
+        Assert.False(relacion.Activo);
+    }
+
+    [Fact]
     public async Task GetAll_OrdenaPorNombreSinRastrearEntidades()
     {
         await using var context = database.CrearContexto();
@@ -69,7 +102,6 @@ public sealed class AreasConocimientoRepositoryTests(SqlServerFixture database)
         Assert.Equal(orderedIds, areas.Select(x => x.Id));
         Assert.Empty(context.ChangeTracker.Entries());
         Assert.Null(await repository.GetByIdAsync(int.MaxValue));
-        Assert.False(await repository.HasPerfilesDocentesAsync(int.MaxValue));
     }
 
     [Theory]

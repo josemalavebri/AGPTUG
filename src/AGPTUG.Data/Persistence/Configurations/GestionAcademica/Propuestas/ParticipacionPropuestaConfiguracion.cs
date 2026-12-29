@@ -5,6 +5,7 @@ public class ParticipacionPropuestaConfiguracion
 {
     public void Configure(EntityTypeBuilder<ParticipacionPropuesta> builder)
     {
+        builder.Property(e => e.Activo).HasDefaultValue(true).IsRequired();
         builder.ToTable("ParticipacionesPropuestas");
 
         builder.HasKey(e => e.Id);

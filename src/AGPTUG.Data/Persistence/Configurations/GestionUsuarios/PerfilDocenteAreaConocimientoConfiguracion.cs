@@ -6,6 +6,7 @@ public class PerfilDocenteAreaConocimientoConfiguracion
 {
     public void Configure(EntityTypeBuilder<PerfilDocenteAreaConocimiento> builder)
     {
+        builder.Property(x => x.Activo).HasDefaultValue(true).IsRequired();
         builder.ToTable("PerfilesDocentesAreasConocimiento");
 
         builder.HasKey(x => new

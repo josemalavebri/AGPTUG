@@ -62,5 +62,29 @@ public class AGPTUGDbContext : DbContext
         // Si es activo = true, se incluye en la consulta, de lo contrario se excluye.
         modelBuilder.ApplyGlobalQueryFilters();
 
+        modelBuilder.Entity<VersionPropuesta>()
+            .HasQueryFilter(v => v.Activo && v.Propuesta.Activo);
+
+        modelBuilder.Entity<ParticipacionPropuesta>()
+            .HasQueryFilter(p => p.Activo && p.Estudiante.Activo && p.Propuesta.Activo);
+
+        modelBuilder.Entity<PerfilDocenteAreaConocimiento>()
+            .HasQueryFilter(p => p.Activo && p.AreaConocimiento.Activo);
+
+        modelBuilder.Entity<Asignacion>()
+            .HasQueryFilter(a => a.Activo && a.Propuesta.Activo);
+
+        modelBuilder.Entity<Revision>()
+            .HasQueryFilter(r => r.Activo && r.VersionPropuesta.Activo &&
+                r.VersionPropuesta.Propuesta.Activo && r.Asignacion.Activo &&
+                r.Asignacion.Propuesta.Activo);
+
+        modelBuilder.Entity<Observacion>()
+            .HasQueryFilter(o => o.Revision.Activo &&
+                o.Revision.VersionPropuesta.Activo &&
+                o.Revision.VersionPropuesta.Propuesta.Activo &&
+                o.Revision.Asignacion.Activo &&
+                o.Revision.Asignacion.Propuesta.Activo);
+
     }
 }

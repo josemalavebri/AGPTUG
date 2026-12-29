@@ -11,6 +11,8 @@ public class Revision
 
     public int EstadoRevisionId { get; set; }
 
+    public bool Activo { get; set; } = true;
+
     public DateTime FechaRevision { get; set; }
 
     public VersionPropuesta VersionPropuesta { get; set; } = null!;

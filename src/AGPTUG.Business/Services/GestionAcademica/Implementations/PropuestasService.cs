@@ -121,7 +121,8 @@ public class PropuestasService : IPropuestasService
                 await _propuestaRepository.HasDerivedProposalsAsync(id));
 
         _validator.ValidateNoReviewerAssignment(
-            await _asignacionRepository.ExistsByPropuestaAsync(id));
+            await _asignacionRepository.ExistsByPropuestaAsync(id) ||
+            await _asignacionRepository.HasRevisionsByPropuestaAsync(id));
 
         var deleted = await _propuestaRepository.DeleteAsync(id);
 

@@ -56,9 +56,6 @@ public class AreasConocimientoService : IAreasConocimientoService
     {
         var area = await _repository.GetByIdAsync(id);
         _validator.ValidateExists(area);
-        _validator.ValidateCanDeactivate(
-            await _repository.HasPerfilesDocentesAsync(id));
-
         var deactivated = await _repository.DeactivateAsync(id);
         _validator.ValidateOperationResult(deactivated);
         return deactivated;

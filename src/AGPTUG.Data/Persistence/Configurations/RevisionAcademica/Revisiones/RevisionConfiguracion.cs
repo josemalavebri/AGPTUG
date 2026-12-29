@@ -6,6 +6,7 @@ public class RevisionConfiguracion
 {
     public void Configure(EntityTypeBuilder<Revision> builder)
     {
+        builder.Property(e => e.Activo).HasDefaultValue(true).IsRequired();
         builder.ToTable("Revisiones");
 
         builder.HasKey(e => e.Id);

@@ -24,11 +24,6 @@ public class LineaInvestigacionConfiguracion
         builder.HasIndex(e => e.Nombre)
             .IsUnique();
 
-        builder.HasMany(e => e.Sublineas)
-            .WithOne(e => e.LineaInvestigacion)
-            .HasForeignKey(e => e.LineaInvestigacionId)
-            .OnDelete(DeleteBehavior.Restrict);
-
         builder.HasData(
             new LineaInvestigacion
             {

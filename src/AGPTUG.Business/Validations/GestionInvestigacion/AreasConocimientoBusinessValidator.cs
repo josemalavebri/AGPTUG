@@ -32,16 +32,6 @@ public class AreasConocimientoBusinessValidator : IAreasConocimientoBusinessVali
         }
     }
 
-    public void ValidateCanDeactivate(bool hasPerfilesDocentes)
-    {
-        if (hasPerfilesDocentes)
-        {
-            throw new BusinessException(
-                ErrorCode.Conflict,
-                "No se puede desactivar el área mientras esté asociada a perfiles docentes.");
-        }
-    }
-
     public void ValidateOperationResult(bool succeeded)
     {
         if (!succeeded)

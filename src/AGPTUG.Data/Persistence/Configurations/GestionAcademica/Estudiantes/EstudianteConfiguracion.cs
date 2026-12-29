@@ -20,10 +20,5 @@ public class EstudianteConfiguracion
         builder.Property(e => e.Activo)
             .HasDefaultValue(true)
             .IsRequired();
-
-        builder.HasMany(e => e.Participaciones)
-            .WithOne(e => e.Estudiante)
-            .HasForeignKey(e => e.EstudianteId)
-            .OnDelete(DeleteBehavior.Restrict);
     }
 }

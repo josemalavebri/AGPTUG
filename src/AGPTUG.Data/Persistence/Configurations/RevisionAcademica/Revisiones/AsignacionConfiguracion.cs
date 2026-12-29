@@ -5,6 +5,7 @@ public class AsignacionConfiguracion
 {
     public void Configure(EntityTypeBuilder<Asignacion> builder)
     {
+        builder.Property(e => e.Activo).HasDefaultValue(true).IsRequired();
         builder.ToTable("Asignaciones", table =>
         {
             table.HasCheckConstraint(

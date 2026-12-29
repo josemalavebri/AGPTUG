@@ -205,9 +205,57 @@ public sealed class AcademicaRepositoryTests(SqlServerFixture database)
         Assert.NotNull(await repo.GetByIdAsync(data.Propuesta));
         Assert.Contains(await repo.GetAllAsync(new()), x => x.Id == data.Propuesta);
         Assert.True(await db.ParticipacionesPropuestas.AnyAsync(x => x.EstudianteId == data.Estudiante && x.CicloAcademicoId == data.Ciclo));
+        Assert.True(await repo.UpdateAsync(data.Propuesta, new()
+        {
+            EstudiantesIds = [data.Estudiante],
+            SublineaInvestigacionId = 1,
+            Titulo = "Segunda versión",
+            ObjetivoGeneral = "Objetivo",
+            ObjetivosEspecificos = "Específicos",
+            Alcance = "Alcance"
+        }));
         Assert.True(await repo.DeleteAsync(data.Propuesta));
         Assert.False(await repo.ExistsAsync(data.Propuesta));
         Assert.Null(await repo.GetByIdAsync(data.Propuesta));
+
+        await using var lectura = database.CrearContexto();
+        Assert.Empty(await lectura.VersionesPropuestas
+            .Where(v => v.PropuestaId == data.Propuesta).ToListAsync());
+        Assert.Empty(await lectura.VersionesPropuestas
+            .Include(v => v.Propuesta)
+            .Where(v => v.PropuestaId == data.Propuesta).ToListAsync());
+        var versiones = await lectura.VersionesPropuestas.IgnoreQueryFilters()
+            .Where(v => v.PropuestaId == data.Propuesta).ToListAsync();
+        Assert.Equal(2, versiones.Count);
+        Assert.All(versiones, version => Assert.False(version.Activo));
+        Assert.Empty(await lectura.ParticipacionesPropuestas
+            .Where(p => p.PropuestaId == data.Propuesta).ToListAsync());
+        Assert.All(await lectura.ParticipacionesPropuestas.IgnoreQueryFilters()
+            .Where(p => p.PropuestaId == data.Propuesta).ToListAsync(),
+            participacion => Assert.False(participacion.Activo));
+        Assert.False((await lectura.Propuestas.IgnoreQueryFilters()
+            .SingleAsync(p => p.Id == data.Propuesta)).Activo);
+        Assert.False(await repo.DeleteAsync(data.Propuesta));
+    }
+
+    [Fact]
+    public async Task Versiones_CuandoPropuestaInactiva_OcultaVersionActiva()
+    {
+        await using var db = database.CrearContexto();
+        var data = await db.PropuestaAsync();
+        Assert.True(await db.VersionesPropuestas.AnyAsync(v => v.Id == data.Version));
+
+        await db.Propuestas.Where(p => p.Id == data.Propuesta)
+            .ExecuteUpdateAsync(setters => setters.SetProperty(p => p.Activo, false));
+
+        await using var lectura = database.CrearContexto();
+        Assert.Empty(await lectura.VersionesPropuestas
+            .Where(v => v.PropuestaId == data.Propuesta).ToListAsync());
+        Assert.Empty(await lectura.VersionesPropuestas
+            .Include(v => v.Propuesta)
+            .Where(v => v.PropuestaId == data.Propuesta).ToListAsync());
+        Assert.True((await lectura.VersionesPropuestas.IgnoreQueryFilters()
+            .SingleAsync(v => v.Id == data.Version)).Activo);
     }
 
     [Fact]
@@ -283,6 +331,28 @@ public sealed class AcademicaRepositoryTests(SqlServerFixture database)
         Assert.True(await db.Propuestas.AsNoTracking().AnyAsync(p => p.Id == asignada.Propuesta && p.Activo));
         Assert.True(await db.Propuestas.IgnoreQueryFilters().AsNoTracking()
             .AnyAsync(p => p.Id == sinAsignar.Propuesta && !p.Activo));
+    }
+
+    [Fact]
+    public async Task DeleteAsync_ConRevisionDeAsignacionInactiva_ConservaPropuesta()
+    {
+        await using var db = database.CrearContexto();
+        var propuesta = await db.PropuestaAsync();
+        var revisor = await db.UsuarioAsync();
+        var asignacion = await db.Repository<AsignacionesRepository>().CreateAsync(new()
+        {
+            PropuestaId = propuesta.Propuesta,
+            UsuarioId = revisor.Id
+        });
+        Assert.NotNull(asignacion);
+        await db.Asignaciones.Where(a => a.Id == asignacion.Id)
+            .ExecuteUpdateAsync(setters => setters.SetProperty(a => a.Activo, false));
+
+        var error = await Assert.ThrowsAsync<BusinessException>(() =>
+            CrearServicioPropuestas(db).DeleteAsync(propuesta.Propuesta));
+        Assert.Equal(AGPTUG.Shared.Enums.ErrorCode.Conflict, error.Code);
+        Assert.True(await db.Propuestas.AsNoTracking()
+            .AnyAsync(p => p.Id == propuesta.Propuesta && p.Activo));
     }
 
     private static PropuestasService CrearServicioPropuestas(

@@ -235,7 +235,7 @@ public class EstudiantesRepository : IEstudiantesRepository
     public async Task<bool> HasProposalsAsync(int estudianteId)
     {
         return await _persistenceService.ExecuteAsync(
-            () => _context.ParticipacionesPropuestas.IgnoreQueryFilters()
+            () => _context.ParticipacionesPropuestas
                 .AnyAsync(p => p.EstudianteId == estudianteId));
     }
 }

@@ -78,16 +78,28 @@ public class AreasConocimientoRepository : IAreasConocimientoRepository
 
     public async Task<bool> DeactivateAsync(int id)
     {
-        var area = await _context.AreasConocimiento
-            .FirstOrDefaultAsync(item => item.Id == id);
+        await using var transaction = await _context.Database.BeginTransactionAsync();
+        try
+        {
+            var area = await _context.AreasConocimiento
+                .Include(item => item.PerfilesDocentes)
+                .FirstOrDefaultAsync(item => item.Id == id);
 
-        if (area is null)
-            return false;
+            if (area is null)
+                return false;
 
-        area.Activo = false;
-        await _persistenceService.SaveChangesAsync();
-
-        return true;
+            foreach (var relacion in area.PerfilesDocentes)
+                relacion.Activo = false;
+            area.Activo = false;
+            await _persistenceService.SaveChangesAsync();
+            await transaction.CommitAsync();
+            return true;
+        }
+        catch
+        {
+            await transaction.RollbackAsync();
+            throw;
+        }
     }
 
     public async Task<bool> ExistsByNombreAsync(
@@ -107,11 +119,4 @@ public class AreasConocimientoRepository : IAreasConocimientoRepository
                 area.Nombre.ToUpper() == nombreNormalizado));
     }
 
-    public async Task<bool> HasPerfilesDocentesAsync(int areaId)
-    {
-        return await _persistenceService.ExecuteAsync(
-            () => _context.PerfilesDocentesAreasConocimiento
-                .AnyAsync(relationship =>
-                    relationship.AreaConocimientoId == areaId));
-    }
 }

@@ -10,6 +10,8 @@ public class Asignacion
 
     public int EstadoAsignacionId { get; set; }
 
+    public bool Activo { get; set; } = true;
+
     public DateTime FechaAsignacion { get; set; }
 
     public DateTime? FechaFinalizacion { get; set; }

@@ -27,6 +27,34 @@ public sealed class RevisionRepositoryTests(SqlServerFixture database)
     }
 
     [Fact]
+    public async Task Observaciones_CuandoRevisionInactiva_ConsultaCoherente()
+    {
+        await using var db = database.CrearContexto();
+        var propuesta = await db.PropuestaAsync();
+        var usuario = await db.UsuarioAsync();
+        var asignacion = await db.Repository<AsignacionesRepository>().CreateAsync(new()
+        {
+            PropuestaId = propuesta.Propuesta,
+            UsuarioId = usuario.Id
+        });
+        Assert.NotNull(asignacion);
+        var revisionId = await db.Revisiones.Where(r => r.AsignacionId == asignacion.Id)
+            .Select(r => r.Id).SingleAsync();
+        Assert.True(await db.Observaciones.AnyAsync(o => o.RevisionId == revisionId));
+
+        await db.Revisiones.Where(r => r.Id == revisionId)
+            .ExecuteUpdateAsync(setters => setters.SetProperty(r => r.Activo, false));
+
+        await using var lectura = database.CrearContexto();
+        Assert.Empty(await lectura.Observaciones
+            .Where(o => o.RevisionId == revisionId).ToListAsync());
+        Assert.Empty(await lectura.Observaciones.Include(o => o.Revision)
+            .Where(o => o.RevisionId == revisionId).ToListAsync());
+        Assert.True(await lectura.Observaciones.IgnoreQueryFilters()
+            .AnyAsync(o => o.RevisionId == revisionId));
+    }
+
+    [Fact]
     public async Task Revisiones_ConsultaActualizaYAgregaObservaciones()
     {
         await using var db = database.CrearContexto();

@@ -33,6 +33,8 @@ public class VersionPropuesta
 
     public bool EsActual { get; set; } = false;
 
+    public bool Activo { get; set; } = true;
+
     public Propuesta Propuesta { get; set; } = null!;
 
     public VersionPropuesta? VersionAnterior { get; set; }

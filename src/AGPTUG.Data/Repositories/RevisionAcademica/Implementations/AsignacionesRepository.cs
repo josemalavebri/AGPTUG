@@ -242,6 +242,11 @@ public class AsignacionesRepository : IAsignacionesRepository
         });
     }
 
+    public Task<bool> HasRevisionsByPropuestaAsync(int propuestaId) =>
+        _persistenceService.ExecuteAsync(() => _context.Revisiones
+            .IgnoreQueryFilters()
+            .AnyAsync(r => r.Asignacion.PropuestaId == propuestaId));
+
     public Task<bool> ExistsAsync(int id)
     {
         return _persistenceService.ExecuteAsync(async () =>

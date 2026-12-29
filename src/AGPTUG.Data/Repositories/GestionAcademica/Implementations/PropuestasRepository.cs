@@ -406,20 +406,32 @@ public class PropuestasRepository : IPropuestasRepository
 
     public async Task<bool> DeleteAsync(int id)
     {
-        return await _persistenceService.ExecuteAsync(async () =>
+        await using var transaction = await _context.Database.BeginTransactionAsync();
+        try
         {
             var propuesta = await _context.Propuestas
+                .Include(p => p.Versiones)
+                .Include(p => p.Participaciones)
                 .FirstOrDefaultAsync(p => p.Id == id);
 
             if (propuesta is null)
                 return false;
 
+            foreach (var version in propuesta.Versiones)
+                version.Activo = false;
+            foreach (var participacion in propuesta.Participaciones)
+                participacion.Activo = false;
             propuesta.Activo = false;
 
             await _persistenceService.SaveChangesAsync();
-
+            await transaction.CommitAsync();
             return true;
-        });
+        }
+        catch
+        {
+            await transaction.RollbackAsync();
+            throw;
+        }
     }
 
     public async Task<bool> ExistsAsync(int id)
