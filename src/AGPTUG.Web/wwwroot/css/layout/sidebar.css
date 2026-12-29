@@ -38,8 +38,6 @@
 .app-sidebar__navigation {
   min-width: 0;
 
-
-
   scrollbar-width: thin;
   scrollbar-color: var(--color-sidebar-muted) transparent;
 }
@@ -50,7 +48,6 @@
 
   min-width: 0;
   min-height: 38px;
-
 
   border: 0;
   border-radius: var(--radius-md);
@@ -135,7 +132,6 @@
 
 .app-sidebar__link--toggle .app-sidebar__chevron {
 
-
   font-size: 0.75rem;
 
   transition: transform 0.2s ease;
@@ -152,8 +148,6 @@
 .app-sidebar__submenu {
   min-width: 0;
 
-
-
   border-left: 1px solid var(--color-sidebar-divider);
 }
 
@@ -162,7 +156,6 @@
 .app-sidebar__submenu .app-sidebar__link {
   min-width: 0;
   min-height: 34px;
-
 
   font-size: 0.83rem;
 }
@@ -173,7 +166,6 @@
 
 .app-sidebar__footer {
   min-width: 0;
-
 
   border-color: var(--color-sidebar-divider) !important;
 }

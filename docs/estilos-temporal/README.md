@@ -51,6 +51,14 @@ Se eliminaron nueve hojas sin referencias de pages/tickets y pages/tecnico. La l
 - La aplicación arrancó en localhost. El entorno bloqueó las solicitudes al puerto local y la herramienta de uso del equipo no encontró un navegador disponible. No se validó visualmente la aplicación.
 - Antes del cierre, comprobar en navegador acceso y vistas públicas en móvil y escritorio, menú lateral con Escape y scroll, foco de formularios, indicador de carga, multiselect y modal de aprobación. Usar datos de prueba para el flujo autenticado.
 
+## Auditoría de cobertura Razor
+
+- Alcance: los 95 archivos .cshtml del proyecto. Incluye Auth (2), Dashboard (1), General (4), Gestión Académica (17), Gestión de Investigación (13), Gestión de Usuarios (13), Herramientas (5), Revisión Académica (29), Shared (9) y los dos archivos de configuración Razor.
+- Se cruzaron clases literales con Bootstrap local, CSS propio y consumidores JavaScript. Se retiraron clases de página y de acciones sin consumidores, conservando data-page, data-action y los selectores que sí se usan. Se cambió fw-extrabold por fw-bold en las tres páginas de error.
+- Los tres layouts aportan main. Se corrigieron los main anidados de Asignaciones, Revisiones, Usuarios y Perfiles. La barra lateral y el encabezado usan nombres BEM propios. Bootstrap maneja alineación y espaciado de navegación y avatar. Las dimensiones y estados específicos siguen en sus hojas de layout.
+- Build correcto sin advertencias y 219 de 219 pruebas JavaScript. La auditoría estática no detectó atributos style o bloques style en las vistas. Se mantiene pendiente la revisión en navegador, incluida la comprobación de textos largos y foco en la barra lateral.
+- El inventario cubre Razor e identifica sus dependencias en JavaScript. El HTML generado exclusivamente en JavaScript queda fuera de esta auditoría.
+
 ## Fase siguiente
 
 6. Cierre: extraer solo las convenciones vigentes a la documentación permanente y eliminar esta carpeta temporal después de verificar.
