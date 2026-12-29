@@ -38,6 +38,12 @@ public class PerfilDocenteController : BaseApiController
         return Success(personas);
     }
 
+    [HttpGet("tipos-trabajo-titulacion")]
+    public async Task<IActionResult> GetTiposTrabajoTitulacion()
+    {
+        return Success(await _service.GetTiposTrabajoTitulacionAsync());
+    }
+
     [HttpPost]
     [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> Create(

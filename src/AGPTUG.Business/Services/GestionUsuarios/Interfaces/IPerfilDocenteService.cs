@@ -9,6 +9,8 @@ public interface IPerfilDocenteService
 
     Task<List<PersonaDisponibleResponseDto>> GetPersonasDisponiblesAsync();
 
+    Task<List<TipoTrabajoTitulacionOptionDto>> GetTiposTrabajoTitulacionAsync();
+
     Task<PerfilDocenteResponseDto?> CreateAsync(PerfilDocenteCreateRequestDto request);
 
     Task<PerfilDocenteResponseDto?> UpdateAsync(int id,

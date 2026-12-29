@@ -12,7 +12,6 @@ public enum Modulo
     VersionesPropuestas,
     AreasConocimiento,
     LineasInvestigacion,
-    TiposTrabajosTitulacion,
     Pilotos,
     Dashboard,
     Revisores,

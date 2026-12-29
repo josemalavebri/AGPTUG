@@ -8,6 +8,8 @@ public interface IPerfilDocenteRepository
 
     Task<List<PersonaDisponibleResponseDto>> GetPersonasDisponiblesAsync();
 
+    Task<List<TipoTrabajoTitulacionOptionDto>> GetTiposTrabajoTitulacionAsync();
+
     Task<PerfilDocenteResponseDto?> CreateAsync(
         PerfilDocenteCreateRequestDto request);
 

@@ -26,6 +26,11 @@ public class PerfilDocenteService : IPerfilDocenteService
         return await _repository.GetPersonasDisponiblesAsync();
     }
 
+    public async Task<List<TipoTrabajoTitulacionOptionDto>> GetTiposTrabajoTitulacionAsync()
+    {
+        return await _repository.GetTiposTrabajoTitulacionAsync();
+    }
+
     public async Task<PerfilDocenteResponseDto?> CreateAsync(
         PerfilDocenteCreateRequestDto request)
     {

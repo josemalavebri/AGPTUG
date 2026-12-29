@@ -33,6 +33,7 @@ export const API_ROUTES = {
     getAll: "/PerfilDocente",
     getById: (id) => `/PerfilDocente/${id}`,
     getPersonasDisponibles: "/PerfilDocente/personas-disponibles",
+    getTiposTrabajoTitulacion: "/PerfilDocente/tipos-trabajo-titulacion",
     create: "/PerfilDocente",
     update: (id) => `/PerfilDocente/${id}`,
     delete: (id) => `/PerfilDocente/${id}`,
@@ -83,9 +84,6 @@ export const API_ROUTES = {
   },
 
   // Gestión de investigación
-  tipoTrabajoTitulacion: {
-    getAll: "/TiposTrabajoTitulacion",
-  },
   areaConocimiento: {
     getAll: "/AreasConocimiento",
     getById: (id) => `/AreasConocimiento/${id}`,

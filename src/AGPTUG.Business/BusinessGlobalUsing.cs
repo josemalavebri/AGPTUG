@@ -28,7 +28,6 @@ global using AGPTUG.Business.Validations.GestionAcademica.CiclosAcademicos;
 global using AGPTUG.Business.Validations.GestionAcademica.Estudiantes;
 global using AGPTUG.Business.Validations.GestionInvestigacion;
 global using AGPTUG.Business.Validations.GestionAcademica.Propuestas;
-global using AGPTUG.Business.Validations.GestionInvestigacion.TiposTrabajosTitulacion;
 global using AGPTUG.Business.Validations.GestionUsuarios;
 
 global using AGPTUG.Business.Validations.RevisionAcademica.Asignaciones;
@@ -64,8 +63,7 @@ global using AGPTUG.Models.GestionInvestigacion.AreasConocimiento.Response;
 global using AGPTUG.Models.GestionAcademica.Pilotos;
 global using AGPTUG.Models.GestionAcademica.Propuestas.Request;
 global using AGPTUG.Models.GestionAcademica.Propuestas.Response;
-global using AGPTUG.Models.GestionInvestigacion.TiposTrabajosTitulacion.Request;
-global using AGPTUG.Models.GestionInvestigacion.TiposTrabajosTitulacion.Response;
+global using AGPTUG.Models.GestionUsuarios.PerfilUsuario.Response.Options;
 global using AGPTUG.Models.GestionUsuarios.PerfilDocente.Request;
 global using AGPTUG.Models.GestionUsuarios.PerfilDocente.Response;
 global using AGPTUG.Models.GestionUsuarios.Usuarios.Request;

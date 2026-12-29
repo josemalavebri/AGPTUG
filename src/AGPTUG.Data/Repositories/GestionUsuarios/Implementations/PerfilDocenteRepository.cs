@@ -13,6 +13,19 @@ public class PerfilDocenteRepository : IPerfilDocenteRepository
         _persistenceService = persistenceService;
     }
 
+    public async Task<List<TipoTrabajoTitulacionOptionDto>> GetTiposTrabajoTitulacionAsync()
+    {
+        return await _context.TiposTrabajosTitulacion
+            .AsNoTracking()
+            .OrderBy(tipo => tipo.Nombre)
+            .Select(tipo => new TipoTrabajoTitulacionOptionDto
+            {
+                Id = tipo.Id,
+                Nombre = tipo.Nombre
+            })
+            .ToListAsync();
+    }
+
     public async Task<List<PerfilDocenteListResponseDto>> GetAllAsync()
     {
         return await _persistenceService.ExecuteAsync(async () =>

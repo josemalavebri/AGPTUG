@@ -48,7 +48,7 @@ public sealed class AutorizadorOperaciones : IAutorizadorOperaciones
             Modulo.Usuarios, Modulo.Roles, Modulo.PerfilesDocentes,
             Modulo.CiclosAcademicos, Modulo.Estudiantes,
             Modulo.Propuestas, Modulo.VersionesPropuestas, Modulo.AreasConocimiento,
-            Modulo.LineasInvestigacion, Modulo.TiposTrabajosTitulacion
+            Modulo.LineasInvestigacion
         })
             permisos[modulo] = Acciones(Accion.Consultar, Accion.Crear,
                 Accion.Editar, Accion.Eliminar);

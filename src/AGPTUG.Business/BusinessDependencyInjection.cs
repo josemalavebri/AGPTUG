@@ -28,7 +28,6 @@ public static class BusinessDependencyInjection
         services.AddScoped<IEstudiantesService, EstudiantesService>();
         services.AddScoped<IPerfilDocenteService, PerfilDocenteService>();
         services.AddScoped<ICiclosAcademicosService, CiclosAcademicosService>();
-        services.AddScoped<ITiposTrabajosTitulacionService, TiposTrabajosTitulacionService>();
         services.AddScoped<IAreasConocimientoService, AreasConocimientoService>();
         services.AddScoped<ILineaInvestigacionService, LineaInvestigacionService>();
         services.AddScoped<IPropuestasService, PropuestasService>();
@@ -56,7 +55,6 @@ public static class BusinessDependencyInjection
         services.AddScoped<IAuthBusinessValidator, AuthBusinessValidator>();
         services.AddScoped<IRolesBusinessValidator, RolesBusinessValidator>();
         services.AddScoped<ICiclosAcademicosBusinessValidator, CiclosAcademicosBusinessValidator>();
-        services.AddScoped<ITiposTrabajosTitulacionBusinessValidator, TiposTrabajosTitulacionBusinessValidator>();
         services.AddScoped<IAreasConocimientoBusinessValidator, AreasConocimientoBusinessValidator>();
         services.AddScoped<ILineasInvestigacionesBusinessValidator, LineasInvestigacionesBusinessValidator>();
         services.AddScoped<IPropuestaBusinessValidator, PropuestaBusinessValidator>();

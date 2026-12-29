@@ -54,7 +54,6 @@ public static class DependencyInjection
         services.AddScoped<ILineasInvestigacionRepository, LineasInvestigacionRepository>();
         services.AddScoped<ICiclosAcademicosRepository, CiclosAcademicosRepository>();
         services.AddScoped<IPilotosRepository, PilotosRepository>();
-        services.AddScoped<ITiposTrabajosTitulacionRepository, TiposTrabajosTitulacionRepository>();
         // ==========================================
         // REVISIÓN ACADÉMICA
         // ==========================================

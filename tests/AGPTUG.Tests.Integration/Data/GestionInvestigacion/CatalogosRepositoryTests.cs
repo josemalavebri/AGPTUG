@@ -1,4 +1,5 @@
 using AGPTUG.Data.Repositories.GestionInvestigacion.Implementations;
+using AGPTUG.Data.Repositories.GestionUsuarios.Implementations;
 using AGPTUG.Tests.Integration.Data.Infrastructure;
 
 namespace AGPTUG.Tests.Integration.Data.GestionInvestigacion;
@@ -7,19 +8,12 @@ namespace AGPTUG.Tests.Integration.Data.GestionInvestigacion;
 public sealed class CatalogosRepositoryTests(SqlServerFixture database)
 {
     [Fact]
-    public async Task Tipos_CreaConsultaYActualiza()
+    public async Task PerfilDocente_ConsultaTiposDeTrabajoExistentes()
     {
         await using var db = database.CrearContexto();
-        var repo = db.Repository<TiposTrabajosTitulacionRepository>();
-        var nombre = RepositoryScenario.Nombre();
-        await repo.CreateAsync(new() { Nombre = nombre });
-        var item = Assert.Single(await repo.GetAllAsync(), x => x.Nombre == nombre);
-        Assert.NotNull(await repo.GetByIdAsync(item.Id));
-        Assert.True(await repo.UpdateAsync(item.Id, new() { Nombre = nombre + " editado" }));
-        db.ChangeTracker.Clear();
-        Assert.Equal(nombre + " editado", (await repo.GetByIdAsync(item.Id))!.Nombre);
-        Assert.False(await repo.UpdateAsync(int.MaxValue, new() { Nombre = nombre }));
-        Assert.Null(await repo.GetByIdAsync(int.MaxValue));
+        var tipos = await db.Repository<PerfilDocenteRepository>().GetTiposTrabajoTitulacionAsync();
+        Assert.Contains(tipos, tipo => tipo.Nombre == "Desarrollo");
+        Assert.Contains(tipos, tipo => tipo.Nombre == "Investigación");
     }
 
     [Fact]
