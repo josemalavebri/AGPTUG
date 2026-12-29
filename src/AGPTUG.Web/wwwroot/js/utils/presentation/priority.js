@@ -1,17 +1,17 @@
 const PRIORITY_MAP = {
   baja: {
     label: "Baja",
-    className: "priority-low",
+    className: "priority-indicator--low",
   },
 
   media: {
     label: "Media",
-    className: "priority-medium",
+    className: "priority-indicator--medium",
   },
 
   alta: {
     label: "Alta",
-    className: "priority-high",
+    className: "priority-indicator--high",
   },
 };
 
@@ -38,7 +38,7 @@ const renderPriority = (element, prioridad, showIcon = false) => {
   const config = getPriorityConfig(prioridad);
 
   element.textContent = "";
-  element.className = "priority";
+  element.className = "priority-indicator";
 
   if (showIcon) {
     const icon = document.createElement("i");

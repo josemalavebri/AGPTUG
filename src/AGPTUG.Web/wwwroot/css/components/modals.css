@@ -6,7 +6,7 @@
 .modal-content {
   background-color: var(--color-bg);
 
-  border: 1px solid var(--color-border);
+  border: var(--bs-border-width) solid var(--color-border);
   border-radius: var(--radius-lg);
 
   box-shadow: var(--shadow-lg);
@@ -18,7 +18,7 @@
 
 .modal-header {
   background-color: var(--color-bg);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: var(--bs-border-width) solid var(--color-border);
 }
 
 .modal-title {
@@ -35,7 +35,7 @@
 
 .modal-footer {
   background-color: var(--color-bg-soft);
-  border-top: 1px solid var(--color-border);
+  border-top: var(--bs-border-width) solid var(--color-border);
 }
 
 /* ==========================================
@@ -43,9 +43,9 @@
    ========================================== */
 
 .modal-backdrop {
-  background-color: #000000;
+  background-color: var(--color-modal-backdrop);
 }
 
 .modal-backdrop.show {
-  opacity: 0.4;
+  opacity: var(--opacity-modal-backdrop);
 }

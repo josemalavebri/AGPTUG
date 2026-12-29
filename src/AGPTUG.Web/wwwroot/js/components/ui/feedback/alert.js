@@ -1,11 +1,11 @@
 const swalClasses = {
-  popup: "agptug-swal-popup",
-  title: "agptug-swal-title",
-  htmlContainer: "agptug-swal-message",
-  confirmButton: "agptug-swal-confirm",
-  cancelButton: "agptug-swal-cancel",
-  icon: "agptug-swal-icon",
-  timerProgressBar: "agptug-swal-progress",
+  popup: "agptug-swal__popup p-4",
+  title: "agptug-swal__title",
+  htmlContainer: "agptug-swal__message",
+  confirmButton: "agptug-swal__confirm px-4 py-2",
+  cancelButton: "agptug-swal__cancel px-4 py-2",
+  icon: "agptug-swal__icon",
+  timerProgressBar: "agptug-swal__progress",
 };
 
 const showSuccess = (message, title = "Éxito") => {
@@ -40,11 +40,11 @@ const showToast = (message, icon = "success") => {
     timer: 2500,
     timerProgressBar: true,
     customClass: {
-      popup: "agptug-swal-toast",
-      title: "agptug-swal-title",
-      htmlContainer: "agptug-swal-message",
-      icon: "agptug-swal-icon",
-      timerProgressBar: "agptug-swal-progress",
+      popup: "agptug-swal__toast p-3",
+      title: "agptug-swal__title",
+      htmlContainer: "agptug-swal__message",
+      icon: "agptug-swal__icon",
+      timerProgressBar: "agptug-swal__progress",
     },
   });
 };

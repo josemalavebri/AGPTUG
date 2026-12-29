@@ -5,7 +5,7 @@
 .dropdown-menu {
   background-color: var(--color-bg);
 
-  border: 1px solid var(--color-border);
+  border: var(--bs-border-width) solid var(--color-border);
   border-radius: var(--radius-md);
 
   box-shadow: var(--shadow-md);

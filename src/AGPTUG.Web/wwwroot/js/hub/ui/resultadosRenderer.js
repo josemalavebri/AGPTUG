@@ -184,10 +184,10 @@ const renderResultados = (context) => {
 
   <thead class="table-light">
    <tr>
-   <th style="width: 60px;">#</th>
+   <th scope="col">#</th>
    <th>Nombre de la tesis</th>
    <th>Documento</th>
-   <th style="width: 140px;">Similitud</th>
+   <th scope="col">Similitud</th>
    </tr>
   </thead>
 

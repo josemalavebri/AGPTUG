@@ -21,7 +21,7 @@ h6,
 .h6 {
   font-family: var(--font-heading);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: -0.02em;
+  letter-spacing: var(--tracking-heading);
   line-height: var(--line-height-tight);
 
   color: var(--color-text);
@@ -45,42 +45,6 @@ h3,
 h4,
 .h4 {
   font-size: var(--font-size-h4);
-}
-
-/* ==========================================
-   UTILIDADES TIPOGRÁFICAS
-   ========================================== */
-
-.text-xs {
-  font-size: var(--font-size-xs);
-}
-
-.text-sm {
-  font-size: var(--font-size-sm);
-}
-
-.text-md {
-  font-size: var(--font-size-md);
-}
-
-.text-lg {
-  font-size: var(--font-size-lg);
-}
-
-/* ==========================================
-   COLORES DE TEXTO
-   ========================================== */
-
-.text-secondary-custom {
-  color: var(--color-text-secondary);
-}
-
-.text-tertiary-custom {
-  color: var(--color-text-tertiary);
-}
-
-.text-accent {
-  color: var(--color-text-accent);
 }
 
 /* ==========================================

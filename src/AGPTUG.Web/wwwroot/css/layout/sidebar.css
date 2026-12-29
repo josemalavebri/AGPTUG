@@ -19,16 +19,14 @@
   color: var(--color-sidebar-text);
 
   font-family: var(--font-heading);
-  font-size: 1.15rem;
+  font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
-  letter-spacing: 0.3px;
 
-  text-decoration: none;
 }
 
 .app-sidebar__brand .app-sidebar__brand-icon {
   color: var(--color-brand-light);
-  font-size: 1.35rem;
+  font-size: var(--font-size-h4);
 }
 
 /* ==========================================
@@ -47,7 +45,6 @@
 .app-sidebar__navigation .app-sidebar__link {
 
   min-width: 0;
-  min-height: 38px;
 
   border: 0;
   border-radius: var(--radius-md);
@@ -58,9 +55,7 @@
   font-family: inherit;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
-  line-height: 1.35;
-
-  text-decoration: none;
+  line-height: var(--line-height-tight);
 
   cursor: pointer;
 
@@ -72,25 +67,8 @@
 /* Iconos principales */
 
 .app-sidebar__navigation .app-sidebar__link > i:first-child {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
 
-  width: 1.2rem;
-  flex-shrink: 0;
-
-  font-size: 1.05rem;
-}
-
-/* Textos */
-
-.app-sidebar__navigation .app-sidebar__link span {
-  flex: 1 1 0;
-  min-width: 0;
-
-  overflow: visible;
-  text-overflow: clip;
-  white-space: nowrap;
+  font-size: var(--font-size-md);
 }
 
 /* Hover */
@@ -132,9 +110,9 @@
 
 .app-sidebar__link--toggle .app-sidebar__chevron {
 
-  font-size: 0.75rem;
+  font-size: var(--font-size-xs);
 
-  transition: transform 0.2s ease;
+  transition: transform var(--transition-fast);
 }
 
 .app-sidebar__link--toggle[aria-expanded="true"] .app-sidebar__chevron {
@@ -148,16 +126,14 @@
 .app-sidebar__submenu {
   min-width: 0;
 
-  border-left: 1px solid var(--color-sidebar-divider);
+  --bs-border-color: var(--color-sidebar-divider);
 }
 
 /* Enlaces secundarios */
 
 .app-sidebar__submenu .app-sidebar__link {
-  min-width: 0;
-  min-height: 34px;
 
-  font-size: 0.83rem;
+  font-size: var(--font-size-xs);
 }
 
 /* ==========================================
@@ -167,20 +143,20 @@
 .app-sidebar__footer {
   min-width: 0;
 
-  border-color: var(--color-sidebar-divider) !important;
+  --bs-border-color: var(--color-sidebar-divider);
 }
 
 /* Cerrar sesión */
 
 .app-sidebar__footer .app-sidebar__link--danger:hover {
-  color: #f87171;
-  background-color: rgba(239, 68, 68, 0.12);
+  color: var(--color-sidebar-danger-hover);
+  background-color: var(--color-sidebar-danger-bg);
 }
 
 /* ==========================================
    SEPARADORES
    ========================================== */
 
-.app-sidebar .border-secondary {
-  border-color: var(--color-sidebar-divider) !important;
+.app-sidebar__brand {
+  --bs-border-color: var(--color-sidebar-divider);
 }

@@ -6,7 +6,6 @@
 @import "base/reset.css";
 @import "base/bootstrap-overrides.css";
 @import "base/typography.css";
-@import "base/utilities.css";
 
 /* ==========================================
     LAYOUT
@@ -29,7 +28,6 @@
 @import "components/chats.css";
 @import "components/dropdowns.css";
 @import "components/empty-state.css";
-@import "components/file-preview.css";
 @import "components/forms.css";
 @import "components/loader.css";
 @import "components/modals.css";

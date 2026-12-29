@@ -18,10 +18,11 @@
      ========================================== */
 
   --color-bg: #f8fbfe;
+  --color-bg-rgb: 248, 251, 254;
   --color-bg-soft: #eef3f8;
   --color-bg-subtle: #e2ebf3;
 
-  --color-page-background: #eef3f8;
+  --color-page-background: var(--color-bg-soft);
 
   /* ==========================================
      SIDEBAR
@@ -31,8 +32,17 @@
   --color-sidebar-text: #f4f8fc;
   --color-sidebar-muted: #b5c9da;
   --color-sidebar-hover: #1d4e73;
-  --color-sidebar-active: #005695;
+  --color-sidebar-active: var(--color-brand);
   --color-sidebar-divider: rgba(220, 236, 248, 0.16);
+  --color-sidebar-danger-hover: #f87171;
+  --color-sidebar-danger-bg: rgba(239, 68, 68, 0.12);
+  --color-overlay: rgba(15, 23, 42, 0.5);
+
+  --sidebar-width: 280px;
+  --sidebar-toggle-size: 38px;
+  --sidebar-overlay-blur: 2px;
+  --z-sidebar: 1045;
+  --z-sidebar-overlay: 1040;
 
   /* ==========================================
      BORDES
@@ -46,7 +56,9 @@
      ========================================== */
 
   --color-text: #17324a;
+  --color-text-rgb: 23, 50, 74;
   --color-text-secondary: #405a70;
+  --color-text-secondary-rgb: 64, 90, 112;
   --color-text-tertiary: #71869a;
   --color-text-inverse: #ffffff;
   --color-text-accent: var(--color-brand);
@@ -56,15 +68,19 @@
      ========================================== */
 
   --color-success: #15803d;
+  --color-success-rgb: 21, 128, 61;
   --color-success-bg: #dcfce7;
 
   --color-warning: #a16207;
+  --color-warning-rgb: 161, 98, 7;
   --color-warning-bg: #fef3c7;
 
   --color-danger: #b91c1c;
+  --color-danger-rgb: 185, 28, 28;
   --color-danger-bg: #fee2e2;
 
   --color-info: #0369a1;
+  --color-info-rgb: 3, 105, 161;
   --color-info-bg: #e0f2fe;
 
   /* ==========================================
@@ -163,4 +179,45 @@
 
   --focus-ring-shadow:
     0 0 0 2px var(--color-bg), 0 0 0 4px var(--focus-ring-color);
+  /* Medidas y estados compartidos */
+  --radius-xl: 16px;
+  --radius-circle: 50%;
+  --border-width-strong: 2px;
+  --visually-hidden-size: 1px;
+  --border-width-accent: 4px;
+  --border-width-priority: 3px;
+  --focus-outline-width: 2px;
+  --focus-outline-offset: 2px;
+  --focus-control-shadow: 0 0 0 3px rgba(var(--color-brand-rgb), 0.15);
+  --focus-ring-tint: rgba(var(--color-brand-rgb), 0.25);
+  --opacity-disabled: 0.65;
+  --opacity-muted: 0.75;
+  --opacity-alert-dismiss: 0.6;
+  --opacity-modal-backdrop: 0.4;
+  --color-modal-backdrop: #000000;
+  --tint-border-weight: 20%;
+  --tracking-heading: -0.02em;
+  --tracking-title: -0.01em;
+  --tracking-avatar: 0.5px;
+  --tracking-label: 0.01em;
+  --tracking-table-heading: 0.03em;
+  --hover-lift: -2px;
+  --avatar-header-size: 40px;
+  --revisor-avatar-size: 48px;
+  --avatar-hover-scale: 1.04;
+  --form-control-min-height: 42px;
+  --choices-column-min-width: 14rem;
+  --choices-list-max-height: 12rem;
+  --z-global-loader: 9999;
+  --skeleton-animation: 1.4s ease infinite;
+
+  /* Identidad de la pantalla de acceso */
+  --login-background: #eef4fb;
+  --login-background-image:
+    radial-gradient(ellipse at 10% 15%, rgba(37, 99, 235, 0.16), transparent 40%),
+    radial-gradient(ellipse at 90% 85%, rgba(14, 116, 144, 0.13), transparent 40%),
+    linear-gradient(135deg, #f8fafc 0%, #eaf1fb 50%, #edf5f8 100%);
+  --login-brand-image: linear-gradient(135deg, var(--color-brand), var(--color-brand-hover));
+  --login-brand-size: 68px;
+  --login-brand-shadow: 0 8px 20px rgba(var(--color-brand-rgb), 0.22);
 }

@@ -5,7 +5,7 @@
 .app-footer {
   background-color: var(--color-bg);
 
-  border-top: 1px solid var(--color-border);
+  border-top: var(--bs-border-width) solid var(--color-border);
 
   color: var(--color-text-tertiary);
   font-size: var(--font-size-sm);

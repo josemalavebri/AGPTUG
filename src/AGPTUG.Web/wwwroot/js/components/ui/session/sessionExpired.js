@@ -27,11 +27,11 @@ const show = async (dependencies = {}) => {
         allowEscapeKey: false,
         showCancelButton: false,
         customClass: {
-          popup: "agptug-swal-popup",
-          title: "agptug-swal-title",
-          htmlContainer: "agptug-swal-message",
-          confirmButton: "agptug-swal-confirm",
-          icon: "agptug-swal-icon",
+          popup: "agptug-swal__popup p-4",
+          title: "agptug-swal__title",
+          htmlContainer: "agptug-swal__message",
+          confirmButton: "agptug-swal__confirm px-4 py-2",
+          icon: "agptug-swal__icon",
         },
         buttonsStyling: false,
       });

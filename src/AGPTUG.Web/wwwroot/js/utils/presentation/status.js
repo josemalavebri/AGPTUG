@@ -1,22 +1,22 @@
 const STATUS_MAP = {
   abierto: {
     label: "Abierto",
-    className: "status-open",
+    className: "badge-success",
   },
 
   "en-progreso": {
     label: "En proceso",
-    className: "status-progress",
+    className: "badge-warning",
   },
 
   resuelto: {
     label: "Resuelto",
-    className: "status-closed",
+    className: "badge-secondary",
   },
 
   cerrado: {
     label: "Cerrado",
-    className: "status-closed",
+    className: "badge-secondary",
   },
 };
 
@@ -43,7 +43,7 @@ const renderStatus = (element, estado) => {
   const config = getStatusConfig(estado);
 
   element.textContent = config.label;
-  element.className = "status";
+  element.className = "badge";
 
   if (config.className) {
     element.classList.add(config.className);

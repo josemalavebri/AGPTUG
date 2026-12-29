@@ -11,6 +11,48 @@
   --bs-primary-bg-subtle: var(--color-brand-light);
   --bs-primary-border-subtle: var(--color-brand-secondary);
 
+  /* Estados y superficies usados por las utilidades de Bootstrap */
+  --bs-secondary: var(--color-text-secondary);
+  --bs-secondary-rgb: var(--color-text-secondary-rgb);
+  --bs-secondary-text-emphasis: var(--color-text);
+  --bs-secondary-bg-subtle: var(--color-bg-subtle);
+  --bs-secondary-border-subtle: var(--color-border-strong);
+
+  --bs-success: var(--color-success);
+  --bs-success-rgb: var(--color-success-rgb);
+  --bs-success-text-emphasis: var(--color-success);
+  --bs-success-bg-subtle: var(--color-success-bg);
+  --bs-success-border-subtle: color-mix(in srgb, var(--color-success) var(--tint-border-weight), transparent);
+
+  --bs-warning: var(--color-warning);
+  --bs-warning-rgb: var(--color-warning-rgb);
+  --bs-warning-text-emphasis: var(--color-warning);
+  --bs-warning-bg-subtle: var(--color-warning-bg);
+  --bs-warning-border-subtle: color-mix(in srgb, var(--color-warning) var(--tint-border-weight), transparent);
+
+  --bs-danger: var(--color-danger);
+  --bs-danger-rgb: var(--color-danger-rgb);
+  --bs-danger-text-emphasis: var(--color-danger);
+  --bs-danger-bg-subtle: var(--color-danger-bg);
+  --bs-danger-border-subtle: color-mix(in srgb, var(--color-danger) var(--tint-border-weight), transparent);
+
+  --bs-info: var(--color-info);
+  --bs-info-rgb: var(--color-info-rgb);
+  --bs-info-text-emphasis: var(--color-info);
+  --bs-info-bg-subtle: var(--color-info-bg);
+  --bs-info-border-subtle: color-mix(in srgb, var(--color-info) var(--tint-border-weight), transparent);
+
+  --bs-light: var(--color-bg);
+  --bs-light-rgb: var(--color-bg-rgb);
+  --bs-light-text-emphasis: var(--color-text-secondary);
+  --bs-light-bg-subtle: var(--color-bg-soft);
+  --bs-light-border-subtle: var(--color-border);
+  --bs-dark: var(--color-text);
+  --bs-dark-rgb: var(--color-text-rgb);
+  --bs-dark-text-emphasis: var(--color-text);
+  --bs-dark-bg-subtle: var(--color-bg-subtle);
+  --bs-dark-border-subtle: var(--color-border-strong);
+
   /* Tipografía */
 
   --bs-body-font-family: var(--font-body);
@@ -19,6 +61,11 @@
   --bs-body-line-height: var(--line-height-normal);
   --bs-body-color: var(--color-text);
   --bs-body-bg: var(--color-bg-soft);
+  --bs-secondary-color: var(--color-text-secondary);
+  --bs-secondary-color-rgb: var(--color-text-secondary-rgb);
+  --bs-tertiary-color: var(--color-text-tertiary);
+  --bs-tertiary-bg: var(--color-bg-subtle);
+  --bs-emphasis-color: var(--color-text);
 
   /* Bordes */
 
@@ -36,7 +83,7 @@
 
   /* Focus */
 
-  --bs-focus-ring-color: rgba(var(--color-brand-rgb), 0.25);
+  --bs-focus-ring-color: var(--focus-ring-tint);
 }
 
 /* ==========================================

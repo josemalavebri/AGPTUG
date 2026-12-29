@@ -74,7 +74,7 @@ const renderPilotoAntecedente = (
 ) => {
   const element = container.querySelector(".propuesta-piloto-antecedente");
   if (!element) return;
-  element.className = "propuesta-piloto-antecedente badge";
+  element.className = "badge";
   if (tieneAntecedentePiloto) {
     element.classList.add("text-bg-info");
     element.textContent = "Con piloto";
@@ -87,7 +87,7 @@ const renderPilotoAntecedente = (
 const renderVigencia = (context, container, vigente) => {
   const element = container.querySelector(".propuesta-vigencia");
   if (!element) return;
-  element.className = "propuesta-vigencia badge";
+  element.className = "badge";
   if (vigente) {
     element.classList.add("text-bg-success");
     element.textContent = "Vigente";

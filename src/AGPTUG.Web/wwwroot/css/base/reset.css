@@ -23,8 +23,8 @@ textarea {
    ========================================== */
 
 :focus-visible {
-  outline: 2px solid var(--focus-ring-color);
-  outline-offset: 2px;
+  outline: var(--focus-outline-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-outline-offset);
 }
 /* Los elementos que ya tienen un anillo personalizado
    pueden definir su propio indicador de foco. */
@@ -32,5 +32,5 @@ textarea {
 .form-control:focus-visible,
 .form-select:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(var(--color-brand-rgb), 0.15);
+  box-shadow: var(--focus-control-shadow);
 }

@@ -5,7 +5,7 @@
 .empty-state {
   background-color: var(--color-bg);
 
-  border: 1px dashed var(--color-border-strong);
+  border: var(--bs-border-width) dashed var(--color-border-strong);
   border-radius: var(--radius-lg);
 }
 
@@ -13,8 +13,7 @@
    ICONO
    ========================================== */
 
-.empty-state-icon {
-  border-radius: 50%;
+.empty-state__icon {
 
   background-color: var(--color-brand-light);
   color: var(--color-brand);
@@ -26,7 +25,7 @@
    CONTENIDO
    ========================================== */
 
-.empty-state-title {
+.empty-state__title {
   color: var(--color-text);
 
   font-family: var(--font-heading);
@@ -34,7 +33,7 @@
   font-weight: var(--font-weight-semibold);
 }
 
-.empty-state-description {
+.empty-state__description {
   color: var(--color-text-secondary);
   font-size: var(--font-size-sm);
 }

@@ -3,23 +3,22 @@
    SWEETALERT2 - VENTANAS
    ========================================== */
 
-.agptug-swal-popup {
+.agptug-swal__popup {
     background: var(--color-bg) !important;
     color: var(--color-text) !important;
-    border: 1px solid var(--color-border);
-    border-radius: 16px;
+    border: var(--bs-border-width) solid var(--color-border);
+    border-radius: var(--radius-xl);
     box-shadow: var(--shadow-lg);
-    padding: 1.75rem;
 }
 
-.agptug-swal-title {
+.agptug-swal__title {
     color: var(--color-brand);
     font-family: var(--font-heading);
-    font-size: 1.4rem;
+    font-size: var(--font-size-h4);
     font-weight: var(--font-weight-bold);
 }
 
-.agptug-swal-message {
+.agptug-swal__message {
     color: var(--color-text-secondary);
     font-family: var(--font-body);
     font-size: var(--font-size-md);
@@ -30,37 +29,36 @@
    BOTONES
    ========================================== */
 
-.agptug-swal-confirm,
-.agptug-swal-cancel {
+.agptug-swal__confirm,
+.agptug-swal__cancel {
     border: none;
     border-radius: var(--radius-md);
-    padding: 0.65rem 1.4rem;
     font-family: var(--font-body);
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-semibold);
     transition: var(--transition-fast);
 }
 
-.agptug-swal-confirm {
+.agptug-swal__confirm {
     background: var(--color-brand);
     color: var(--color-text-inverse);
 }
 
-.agptug-swal-confirm:hover {
+.agptug-swal__confirm:hover {
     background: var(--color-brand-hover);
 }
 
-.agptug-swal-cancel {
+.agptug-swal__cancel {
     background: var(--color-bg-subtle);
     color: var(--color-text-secondary);
 }
 
-.agptug-swal-cancel:hover {
+.agptug-swal__cancel:hover {
     background: var(--color-border);
 }
 
-.agptug-swal-confirm:focus-visible,
-.agptug-swal-cancel:focus-visible {
+.agptug-swal__confirm:focus-visible,
+.agptug-swal__cancel:focus-visible {
     outline: none;
     box-shadow: var(--focus-ring-shadow);
 }
@@ -69,17 +67,17 @@
    ICONOS
    ========================================== */
 
-.agptug-swal-icon.swal2-success {
+.agptug-swal__icon.swal2-success {
     border-color: var(--color-success);
     color: var(--color-success);
 }
 
-.agptug-swal-icon.swal2-error {
+.agptug-swal__icon.swal2-error {
     border-color: var(--color-danger);
     color: var(--color-danger);
 }
 
-.agptug-swal-icon.swal2-warning {
+.agptug-swal__icon.swal2-warning {
     border-color: var(--color-warning);
     color: var(--color-warning);
 }
@@ -88,16 +86,16 @@
    TOASTS
    ========================================== */
 
-.agptug-swal-toast {
+.agptug-swal__toast {
     background: var(--color-bg) !important;
     color: var(--color-text) !important;
-    border: 1px solid var(--color-border);
-    border-left: 4px solid var(--color-brand);
+    border: var(--bs-border-width) solid var(--color-border);
+    border-left: var(--border-width-accent) solid var(--color-brand);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-lg);
 }
 
-.agptug-swal-toast .agptug-swal-message {
+.agptug-swal__toast .agptug-swal__message {
     color: var(--color-text);
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-medium);
@@ -107,6 +105,6 @@
    BARRA DE TIEMPO
    ========================================== */
 
-.agptug-swal-progress {
+.agptug-swal__progress {
     background: var(--color-brand-accent) !important;
 }

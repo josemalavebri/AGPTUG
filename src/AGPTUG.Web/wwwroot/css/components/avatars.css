@@ -4,8 +4,8 @@
 
 .avatar {
 
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
+  border: var(--bs-border-width) solid var(--color-border);
+  border-radius: var(--radius-circle);
 
   background-color: var(--color-brand-light);
   color: var(--color-brand-active);
@@ -33,5 +33,10 @@
    ========================================== */
 
 .avatar-group .avatar {
-  border: 2px solid var(--color-bg);
+  border: var(--border-width-strong) solid var(--color-bg);
+}
+
+.revisor-detail__avatar {
+  width: var(--revisor-avatar-size);
+  height: var(--revisor-avatar-size);
 }

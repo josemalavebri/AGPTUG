@@ -95,9 +95,9 @@ const render = (context, revisor) => {
   context.dom.revisorDetailContentElement.innerHTML = `
 <div class="mb-4">
 <div class="d-flex align-items-center gap-3">
- <div class="rounded-circle bg-primary-subtle text-primary
+ <div class="revisor-detail__avatar rounded-circle bg-primary-subtle text-primary
  d-flex align-items-center justify-content-center"
- style="width: 48px; height: 48px;">
+>
  <i class="bi bi-person fs-4"></i>
  </div>
 

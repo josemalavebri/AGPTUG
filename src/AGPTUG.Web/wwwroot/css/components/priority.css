@@ -3,14 +3,14 @@
    ========================================== */
 
 .priority-indicator {
-  border-left: 3px solid transparent;
+  border-left: var(--border-width-priority) solid transparent;
 }
 
 /* ==========================================
    LOW
    ========================================== */
 
-.priority-low {
+.priority-indicator--low {
   border-left-color: var(--color-priority-low);
   color: var(--color-priority-low);
 }
@@ -19,7 +19,7 @@
    MEDIUM
    ========================================== */
 
-.priority-medium {
+.priority-indicator--medium {
   border-left-color: var(--color-priority-medium);
   color: var(--color-priority-medium);
 }
@@ -28,7 +28,7 @@
    HIGH
    ========================================== */
 
-.priority-high {
+.priority-indicator--high {
   border-left-color: var(--color-priority-high);
   color: var(--color-priority-high);
 }
@@ -37,7 +37,7 @@
    URGENT
    ========================================== */
 
-.priority-urgent {
+.priority-indicator--urgent {
   border-left-color: var(--color-priority-urgent);
   color: var(--color-priority-urgent);
 

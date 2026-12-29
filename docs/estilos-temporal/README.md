@@ -59,6 +59,33 @@ Se eliminaron nueve hojas sin referencias de pages/tickets y pages/tecnico. La l
 - Build correcto sin advertencias y 219 de 219 pruebas JavaScript. La auditoría estática no detectó atributos style o bloques style en las vistas. Se mantiene pendiente la revisión en navegador, incluida la comprobación de textos largos y foco en la barra lateral.
 - El inventario cubre Razor e identifica sus dependencias en JavaScript. El HTML generado exclusivamente en JavaScript queda fuera de esta auditoría.
 
+## Ajuste de tokens y espaciados del sidebar
+
+- El espaciado, la alineación y los separadores del menú se componen con utilidades Bootstrap en Razor. Las alturas fijas de los enlaces se eliminaron. Los textos pueden envolver dentro del espacio disponible.
+- La tipografía y las transiciones consumen tokens existentes. El ancho del panel, el tamaño del botón, las capas y el efecto del fondo están en variables.css. Son medidas del comportamiento del panel, no una escala paralela de espaciado.
+- La posición móvil y el desplazamiento animado al plegar el panel se conservan en CSS. El media query usa el límite de md de Bootstrap y coincide con el de sidebar.js. Las variables CSS no pueden sustituir ese literal dentro del media query.
+- Para las siguientes pasadas, usar primero las utilidades de Bootstrap para estructura y espaciado. Reutilizar tokens visuales. Añadir un token a variables.css solo si la medida o el color tiene una función concreta. Queda pendiente revisar en navegador textos largos, foco y plegado del menú.
+
+## Auditoría de valores del CSS propio
+
+- Se recorrió todo wwwroot/css. Los valores de color, tipografía, bordes, opacidad, foco, capas, animación y medidas de componentes se concentran en base/variables.css o consumen variables existentes del Bootstrap local. Se definió radius-xl, que el acceso ya usaba.
+- SweetAlert recibe el padding mediante utilidades Bootstrap en sus integraciones de alertas y sesión. El texto auxiliar vuelve a usar el espaciado de Bootstrap. Se retiró file-preview.css y su import tras comprobar que no había consumidores.
+- Se conservan literales que describen estructura o comportamiento CSS, como el breakpoint de md, la geometría y las posiciones de una animación, y los extremos de opacidad. Los estados visuales con valores intermedios usan tokens.
+- Se comprobaron los 27 imports, las referencias a variables propias y de Bootstrap, git diff --check y las 219 pruebas JavaScript. Pendiente revisión visual de los diálogos SweetAlert y del contraste y el foco de los componentes.
+
+## CSS consumido por JavaScript
+
+- Se cruzaron las clases creadas y modificadas desde wwwroot/js con el CSS propio, Bootstrap y las clases usadas como anclas de DOM. Los indicadores de prioridad, estados, vacíos y SweetAlert usan nombres BEM o variantes visuales existentes. Las anclas de propuestas permanecen porque sus consultas dependen de ellas.
+- El HTML generado desde Revisores y Similitud dejó de emitir estilos en línea. El avatar de revisor usa una medida con nombre en variables.css y las columnas de la tabla usan su reparto natural. El multiselect conserva sus clases BEM y las utilidades Bootstrap que se añadieron antes.
+- No quedan atributos style ni asignaciones style en el JavaScript propio. La suite JavaScript pasó 219 de 219. Pendiente revisar visualmente el tamaño del avatar, las tablas de similitud y los diálogos SweetAlert.
+
 ## Fase siguiente
 
 6. Cierre: extraer solo las convenciones vigentes a la documentación permanente y eliminar esta carpeta temporal después de verificar.
+
+## Mapa de utilidades visuales de Bootstrap
+
+- `bootstrap-overrides.css` conecta primary, secondary, success, warning, danger, info, light y dark con los tokens de `variables.css`. Cada estado incluye color base, canales RGB, texto destacado, fondo y borde suaves. `text-muted` y `text-body-secondary` comparten el token de texto secundario.
+- Se contrastaron las utilidades de color presentes en Razor y JavaScript con el Bootstrap local. Las clases `text-*`, `bg-*`, `text-bg-*` y `border-*-subtle` usadas por la aplicación están disponibles. El mapa ahora cubre sus colores semánticos.
+- Se eliminó `base/utilities.css` y sus clases sin consumidores. También se retiraron las utilidades tipográficas propias `text-xs`, `text-sm`, `text-md`, `text-lg`, `text-secondary-custom`, `text-tertiary-custom` y `text-accent`, que no aparecían en Razor ni JavaScript.
+- Los estilos BEM de componentes conservan su propia apariencia. Revisar en navegador contraste, estados y superficies de los temas antes de cerrar la documentación temporal.
