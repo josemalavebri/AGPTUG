@@ -6,9 +6,9 @@ const enhance = (select) => {
   panel.setAttribute("role", "group");
   panel.setAttribute("aria-label", label?.textContent.trim() || "Opciones");
   const summary = root.createElement("div");
-  summary.className = "multi-select-choices__summary";
+  summary.className = "multi-select-choices__summary px-3 py-2";
   const list = root.createElement("div");
-  list.className = "multi-select-choices__list";
+  list.className = "multi-select-choices__list overflow-y-auto p-1 gap-1";
   panel.append(summary, list);
   select.before(panel);
   select.classList.add("multi-select-choices__native");
@@ -25,7 +25,7 @@ const enhance = (select) => {
     list.replaceChildren();
     options.forEach((option) => {
       const item = root.createElement("label");
-      item.className = "multi-select-choices__item";
+      item.className = "multi-select-choices__item d-flex align-items-center gap-2 px-2 py-1";
       const checkbox = root.createElement("input");
       checkbox.type = "checkbox";
       checkbox.className = "form-check-input";

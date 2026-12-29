@@ -30,22 +30,22 @@
     }.Contains(controlador);
 }
 
-<div class="sidebar-content d-flex flex-column h-100">
+<div class="app-sidebar__content d-flex flex-column h-100">
 
-  <header class="sidebar-brand pb-3 mb-3 border-bottom border-secondary border-opacity-25 flex-shrink-0">
+  <header class="app-sidebar__brand pb-3 mb-3 border-bottom border-secondary border-opacity-25 flex-shrink-0">
     <a asp-controller="Home" asp-action="Index"
-       class="brand-title text-decoration-none d-flex align-items-center gap-2">
-      <i class="bi bi-building brand-icon"></i>
+       class="app-sidebar__brand-title text-decoration-none d-flex align-items-center gap-2">
+      <i class="bi bi-building app-sidebar__brand-icon"></i>
       <span>AGPTUG</span>
     </a>
   </header>
 
-  <nav class="sidebar-navigation flex-grow-1 overflow-y-auto" aria-label="Navegación principal">
+  <nav class="app-sidebar__navigation flex-grow-1 overflow-y-auto overflow-x-hidden" aria-label="Navegación principal">
 
     @* Dashboard *@
     @if (puedeCoordinador)
     {
-      <a asp-controller="Dashboard" asp-action="Index" class="nav-link @Model.ActiveClass("Dashboard", "Index")">
+      <a asp-controller="Dashboard" asp-action="Index" class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("Dashboard", "Index")">
         <i class="bi bi-grid-1x2"></i>
         <span>Dashboard</span>
       </a>
@@ -54,39 +54,39 @@
     @* Gestión académica *@
     @if (puedeAdministrador || puedeCoordinador)
     {
-      <button class="nav-link sidebar-menu-toggle @(gestionActiva ? "active" : "")" type="button"
+      <button class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start app-sidebar__link--toggle @(gestionActiva ? "active" : "")" type="button"
               data-bs-toggle="collapse" data-bs-target="#menuGestion" aria-expanded="@gestionActiva.ToString().ToLower()"
               aria-controls="menuGestion">
 
         <i class="bi bi-mortarboard"></i>
         <span>Gestión académica</span>
-        <i class="bi bi-chevron-down menu-chevron"></i>
+        <i class="bi bi-chevron-down app-sidebar__chevron ms-1 flex-shrink-0"></i>
       </button>
 
       <div class="collapse @(gestionActiva ? "show" : "")" id="menuGestion">
-        <div class="sidebar-submenu">
+        <div class="app-sidebar__submenu ms-2 ps-2 mb-1 overflow-hidden">
 
           @if (puedeAdministrador)
           {
 
-            <a asp-controller="Usuario" asp-action="Index" class="nav-link @Model.ActiveClass("Usuario", "Index")">
+            <a asp-controller="Usuario" asp-action="Index" class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("Usuario", "Index")">
               <span>Usuarios</span>
             </a>
             <a asp-controller="PerfilDocente" asp-action="Index"
-               class="nav-link @Model.ActiveClass("PerfilDocente", "Index")">
+               class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("PerfilDocente", "Index")">
               <span>Perfiles</span>
             </a>
             
             <a asp-controller="CicloAcademico" asp-action="Index"
-               class="nav-link @Model.ActiveClass("CicloAcademico", "Index")">
+               class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("CicloAcademico", "Index")">
               <span>Ciclos académicos</span>
             </a>
 
-            <a asp-controller="Estudiante" asp-action="Index" class="nav-link @Model.ActiveClass("Estudiante", "Index")">
+            <a asp-controller="Estudiante" asp-action="Index" class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("Estudiante", "Index")">
               <span>Estudiantes</span>
             </a>
 
-            <a asp-controller="Propuesta" asp-action="Index" class="nav-link @Model.ActiveClass("Propuesta", "Index")">
+            <a asp-controller="Propuesta" asp-action="Index" class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("Propuesta", "Index")">
               <span>Propuestas</span>
             </a>
 
@@ -95,7 +95,7 @@
 
           @if (puedeCoordinador)
           {
-            <a asp-controller="Piloto" asp-action="Index" class="nav-link @Model.ActiveClass("Piloto", "Index")">
+            <a asp-controller="Piloto" asp-action="Index" class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("Piloto", "Index")">
               <span>Pilotos</span>
             </a>
           }
@@ -107,24 +107,24 @@
     @* Gestión de investigación *@
     @if (puedeAdministrador)
     {
-      <button class="nav-link sidebar-menu-toggle @(investigacionActiva ? "active" : "")" type="button"
+      <button class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start app-sidebar__link--toggle @(investigacionActiva ? "active" : "")" type="button"
               data-bs-toggle="collapse" data-bs-target="#menuInvestigacion"
               aria-expanded="@investigacionActiva.ToString().ToLower()"
               aria-controls="menuInvestigacion">
 
         <i class="bi bi-lightbulb"></i>
         <span>Gestión de investigación</span>
-        <i class="bi bi-chevron-down menu-chevron"></i>
+        <i class="bi bi-chevron-down app-sidebar__chevron ms-1 flex-shrink-0"></i>
       </button>
 
       <div class="collapse @(investigacionActiva ? "show" : "")" id="menuInvestigacion">
-        <div class="sidebar-submenu">
+        <div class="app-sidebar__submenu ms-2 ps-2 mb-1 overflow-hidden">
           <a asp-controller="LineaInvestigacion" asp-action="Index"
-             class="nav-link @Model.ActiveClass("LineaInvestigacion", "Index")">
+             class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("LineaInvestigacion", "Index")">
             <span>Líneas de investigación</span>
           </a>
           <a asp-controller="AreaConocimiento" asp-action="Index"
-             class="nav-link @Model.ActiveClass("AreaConocimiento", "Index")">
+             class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("AreaConocimiento", "Index")">
             <span>Áreas de conocimiento</span>
           </a>
         </div>
@@ -134,36 +134,36 @@
     @* Revisión académica *@
     @if (puedeCoordinador || puedeRevisor)
     {
-      <button class="nav-link sidebar-menu-toggle @(revisionActiva ? "active" : "")" type="button"
+      <button class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start app-sidebar__link--toggle @(revisionActiva ? "active" : "")" type="button"
               data-bs-toggle="collapse" data-bs-target="#menuRevision" aria-expanded="@revisionActiva.ToString().ToLower()"
               aria-controls="menuRevision">
 
         <i class="bi bi-clipboard2-check"></i>
         <span>Revisión académica</span>
-        <i class="bi bi-chevron-down menu-chevron"></i>
+        <i class="bi bi-chevron-down app-sidebar__chevron ms-1 flex-shrink-0"></i>
       </button>
 
       <div class="collapse @(revisionActiva ? "show" : "")" id="menuRevision">
-        <div class="sidebar-submenu">
+        <div class="app-sidebar__submenu ms-2 ps-2 mb-1 overflow-hidden">
 
           @if (puedeCoordinador)
           {
-            <a asp-controller="Revisor" asp-action="Index" class="nav-link @Model.ActiveClass("Revisor", "Index")">
+            <a asp-controller="Revisor" asp-action="Index" class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("Revisor", "Index")">
               <span>Revisores</span>
             </a>
 
-            <a asp-controller="Asignacion" asp-action="Index" class="nav-link @Model.ActiveClass("Asignacion", "Index")">
+            <a asp-controller="Asignacion" asp-action="Index" class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("Asignacion", "Index")">
               <span>Asignaciones</span>
             </a>
 
-            <a asp-controller="Seguimiento" asp-action="Index" class="nav-link @Model.ActiveClass("Seguimiento", "Index")">
+            <a asp-controller="Seguimiento" asp-action="Index" class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("Seguimiento", "Index")">
               <span>Seguimiento</span>
             </a>
           }
 
           @if (puedeRevisor)
           {
-            <a asp-controller="Revision" asp-action="Index" class="nav-link @Model.ActiveClass("Revision", "Index")">
+            <a asp-controller="Revision" asp-action="Index" class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("Revision", "Index")">
               <span>Mis revisiones</span>
             </a>
           }
@@ -173,25 +173,25 @@
     }
 
     @* Herramientas *@
-    <button class="nav-link sidebar-menu-toggle @(herramientasActiva ? "active" : "")" type="button"
+    <button class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start app-sidebar__link--toggle @(herramientasActiva ? "active" : "")" type="button"
             data-bs-toggle="collapse" data-bs-target="#menuHerramientas"
             aria-expanded="@herramientasActiva.ToString().ToLower()" aria-controls="menuHerramientas">
 
       <i class="bi bi-tools"></i>
       <span>Herramientas</span>
-      <i class="bi bi-chevron-down menu-chevron"></i>
+      <i class="bi bi-chevron-down app-sidebar__chevron ms-1 flex-shrink-0"></i>
     </button>
 
     <div class="collapse @(herramientasActiva ? "show" : "")" id="menuHerramientas">
 
-      <div class="sidebar-submenu">
+      <div class="app-sidebar__submenu ms-2 ps-2 mb-1 overflow-hidden">
 
         <a asp-controller="PropuestasHistoricas" asp-action="Index"
-           class="nav-link @Model.ActiveClass("PropuestasHistoricas", "Index")">
+           class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("PropuestasHistoricas", "Index")">
           <span>Propuestas históricas</span>
         </a>
 
-        <a asp-controller="Similitud" asp-action="Index" class="nav-link @Model.ActiveClass("Similitud", "Index")">
+        <a asp-controller="Similitud" asp-action="Index" class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("Similitud", "Index")">
           <span>Similitud</span>
         </a>
 
@@ -201,8 +201,8 @@
 
   </nav>
 
-  <footer class="sidebar-footer mt-auto pt-3 border-top border-secondary border-opacity-25 flex-shrink-0">
-    <a id="logoutButton" href="#" class="nav-link nav-link-danger">
+  <footer class="app-sidebar__footer mt-auto pt-3 border-top border-secondary border-opacity-25 flex-shrink-0">
+    <a id="logoutButton" href="#" class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start app-sidebar__link--danger">
       <i class="bi bi-box-arrow-right"></i>
       <span>Cerrar sesión</span>
     </a>

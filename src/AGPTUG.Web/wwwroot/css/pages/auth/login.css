@@ -7,7 +7,6 @@
    ========================================== */
 
 .login-page {
-  min-height: 100vh;
 
   background-color: #eef4fb;
 
@@ -29,7 +28,7 @@
    LOGIN CARD
    ========================================== */
 
-.login-card {
+.login-page__card {
   background-color: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
@@ -40,7 +39,7 @@
    BRAND
    ========================================== */
 
-.brand-icon {
+.login-page__brand-icon {
   width: 68px;
   height: 68px;
 
@@ -52,17 +51,17 @@
   );
 
   border-radius: var(--radius-lg);
-  box-shadow: 0 8px 20px rgba(29, 78, 216, 0.22);
+  box-shadow: 0 8px 20px rgba(var(--color-brand-rgb), 0.22);
 }
 
-.brand-title {
+.login-page__title {
   color: var(--color-text);
   font-family: var(--font-heading);
   font-size: var(--font-size-h2);
   font-weight: var(--font-weight-bold);
 }
 
-.brand-subtitle {
+.login-page__subtitle {
   color: var(--color-text-secondary);
   font-size: var(--font-size-sm);
 }
@@ -71,22 +70,22 @@
    FORM
    ========================================== */
 
-.login-card .form-label {
+.login-page__card .form-label {
   color: var(--color-text-secondary);
 }
 
-.login-card .input-group-text {
+.login-page__card .input-group-text {
   color: var(--color-text-tertiary);
   background-color: var(--color-bg-soft);
   border-color: var(--color-border-strong);
 }
 
-.login-card .form-control {
+.login-page__card .form-control {
   background-color: var(--color-bg);
   color: var(--color-text);
 }
 
-.login-card .form-control::placeholder {
+.login-page__card .form-control::placeholder {
   color: var(--color-text-tertiary);
   opacity: 0.75;
 }
@@ -95,7 +94,7 @@
    PASSWORD TOGGLE
    ========================================== */
 
-.password-toggle {
+.login-page__password-toggle {
   color: var(--color-text-secondary);
   cursor: pointer;
   transition:
@@ -103,7 +102,7 @@
     background-color var(--transition-fast);
 }
 
-.password-toggle:hover {
+.login-page__password-toggle:hover {
   color: var(--color-brand);
   background-color: var(--color-bg-subtle);
 }
@@ -112,7 +111,7 @@
    FORGOT PASSWORD
    ========================================== */
 
-.forgot-link {
+.login-page__forgot-link {
   color: var(--color-brand);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-medium);
@@ -120,7 +119,7 @@
   transition: color var(--transition-fast);
 }
 
-.forgot-link:hover {
+.login-page__forgot-link:hover {
   color: var(--color-brand-hover);
   text-decoration: underline;
 }
@@ -129,7 +128,7 @@
    LOGIN BUTTON
    ========================================== */
 
-.btn-login {
+.login-page__submit {
   font-weight: var(--font-weight-semibold);
 }
 
@@ -137,7 +136,7 @@
    FOOTER
    ========================================== */
 
-.system-name {
+.login-page__system-name {
   color: var(--color-text-tertiary);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-medium);
@@ -147,35 +146,29 @@
    TEST ACCESS PANEL
    ========================================== */
 
-.test-access-panel {
+.test-access {
   background-color: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
 }
 
-.test-access-panel .card-body {
-  padding: 0.75rem !important;
-}
-
 /* ==========================================
    TEST ACCESS HEADER
    ========================================== */
 
-.test-access-header {
-  margin-bottom: 0.65rem !important;
-  padding-bottom: 0.55rem !important;
+.test-access__header {
 
   border-bottom: 1px solid var(--color-border);
 }
 
-.test-access-title {
+.test-access__title {
   color: var(--color-text);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
 }
 
-.test-access-subtitle {
+.test-access__subtitle {
   color: var(--color-text-tertiary);
   font-size: 0.7rem;
 }
@@ -184,12 +177,7 @@
    TEST ACCESS ITEMS
    ========================================== */
 
-.test-access-panel .card-body > .d-flex {
-  gap: 0.45rem !important;
-}
-
-.test-access-item {
-  padding: 0.5rem 0.6rem !important;
+.test-access__item {
 
   background-color: var(--color-bg-soft);
   border: 1px solid var(--color-border);
@@ -200,29 +188,24 @@
     border-color var(--transition-fast);
 }
 
-.test-access-item:hover {
+.test-access__item:hover {
   background-color: var(--color-bg-subtle);
   border-color: var(--color-border-strong);
 }
 
-.test-access-name {
+.test-access__name {
   color: var(--color-text);
   font-size: 0.72rem;
   font-weight: var(--font-weight-semibold);
-  margin-bottom: 0.3rem !important;
 }
 
-.test-access-item > div {
-  gap: 0.4rem !important;
-}
-
-.test-access-value {
+.test-access__value {
   color: var(--color-text-secondary);
   font-size: 0.7rem;
   line-height: 1.25;
 }
 
-.test-access-item > div > i {
+.test-access__item > div > i {
   color: var(--color-text-tertiary);
   font-size: 0.7rem;
 }
@@ -231,15 +214,13 @@
    TEST ACCESS BUTTON
    ========================================== */
 
-.test-access-item button {
+.test-access__item button {
   font-size: 0.7rem;
   font-weight: var(--font-weight-medium);
-  padding: 0.25rem 0.5rem;
-  margin-top: 0.4rem !important;
   line-height: 1.3;
 }
 
-.test-access-item button i {
+.test-access__item button i {
   font-size: 0.7rem;
 }
 
@@ -247,13 +228,13 @@
    COPY BUTTON
    ========================================== */
 
-.test-access-item .copy-credential {
+.test-access__item .copy-credential {
   color: var(--color-text-secondary);
   background-color: var(--color-bg);
   border-color: var(--color-border-strong);
 }
 
-.test-access-item .copy-credential:hover {
+.test-access__item .copy-credential:hover {
   color: var(--color-brand);
   background-color: var(--color-brand-light);
   border-color: var(--color-brand);

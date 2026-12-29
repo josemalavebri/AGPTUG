@@ -63,37 +63,3 @@
   color: var(--color-text-tertiary);
   border-color: var(--color-border-strong);
 }
-
-/* ==========================================
-   TARJETAS DE TICKETS
-   ========================================== */
-
-.ticket-card {
-  background-color: var(--color-bg);
-  border-radius: var(--radius-md);
-
-  transition:
-    transform var(--transition-fast),
-    box-shadow var(--transition-fast);
-}
-
-.ticket-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-}
-
-/* ==========================================
-   TÍTULO DEL TICKET
-   ========================================== */
-
-.ticket-card .ticket-title {
-  color: var(--color-text);
-  font-weight: var(--font-weight-semibold);
-  text-decoration: none;
-
-  transition: color var(--transition-fast);
-}
-
-.ticket-card .ticket-title:hover {
-  color: var(--color-brand);
-}

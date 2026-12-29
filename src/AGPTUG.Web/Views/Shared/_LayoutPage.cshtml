@@ -1,4 +1,4 @@
-﻿@using AGPTUG.Web.Models.View
+@using AGPTUG.Web.Models.View
 @using AGPTUG.Web.Services.Layout
 
 @inject ILayoutPageViewModelFactory LayoutFactory
@@ -13,26 +13,26 @@
 }
 
 <!-- Layout Shell con utilidades Bootstrap -->
-<div id="appShell" class="d-flex min-vh-100 position-relative overflow-x-hidden">
+<div id="appShell" class="app-shell d-flex vh-100 position-relative overflow-hidden">
 
   <!-- Sidebar Lateral -->
-  <aside id="appSidebar" class="app-sidebar p-3 d-flex flex-column z-3">
+  <aside id="appSidebar" class="app-sidebar p-3 d-flex flex-column flex-shrink-0 h-100 overflow-hidden">
     <partial name="~/Views/Shared/_Sidebar.cshtml" model="layoutModel" />
   </aside>
 
   <!-- Overlay Responsive para Móviles -->
-  <div id="sidebarOverlay" class="sidebar-overlay position-fixed top-0 start-0 w-100 h-100 d-md-none z-2">
+  <div id="sidebarOverlay" class="app-shell__overlay position-fixed top-0 start-0 w-100 h-100 d-md-none">
   </div>
 
   <!-- Área de Contenido Principal -->
-  <main class="content flex-grow-1 min-vw-0 d-flex flex-column">
+  <main class="app-shell__content flex-grow-1 d-flex flex-column overflow-y-auto overflow-x-hidden">
 
     <!-- Encabezado Superior -->
-    <header class="page-header px-4 py-3 bg-white border-bottom">
+    <header class="page-header flex-shrink-0 px-4 py-3">
       <div class="d-flex align-items-center gap-3">
 
         <button id="sidebarToggle" type="button"
-                class="btn btn-outline-secondary d-inline-flex align-items-center justify-content-center p-0"
+                class="app-shell__toggle btn btn-outline-secondary d-inline-flex align-items-center justify-content-center p-0"
                 aria-label="Mostrar menú" aria-expanded="false">
           <i class="bi bi-layout-sidebar"></i>
         </button>
@@ -45,8 +45,8 @@
     </header>
 
     <!-- Área Variable del Sistema -->
-    <section class="app-content flex-grow-1 p-4">
-      <div class="app-content-container container-fluid p-0">
+    <section class="flex-grow-1 p-4">
+      <div class="container-fluid p-0">
         @RenderBody()
       </div>
     </section>

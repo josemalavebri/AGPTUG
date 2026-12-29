@@ -3,8 +3,10 @@
      MARCA INSTITUCIONAL - UG
      ========================================== */
 
-  --color-brand: #005695;
-  --color-brand-hover: #004575;
+  --color-brand-rgb: 0, 86, 149;
+  --color-brand-hover-rgb: 0, 69, 117;
+  --color-brand: rgb(var(--color-brand-rgb));
+  --color-brand-hover: rgb(var(--color-brand-hover-rgb));
   --color-brand-active: #00365e;
   --color-brand-light: #dcecf8;
 

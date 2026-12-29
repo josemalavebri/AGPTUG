@@ -19,8 +19,6 @@ h6,
 .h4,
 .h5,
 .h6 {
-  margin-top: 0;
-
   font-family: var(--font-heading);
   font-weight: var(--font-weight-semibold);
   letter-spacing: -0.02em;

@@ -26,7 +26,7 @@
 
 .chat-bubble-outgoing {
   background-color: var(--color-brand-light);
-  border: 1px solid rgba(29, 78, 216, 0.2);
+  border: 1px solid rgba(var(--color-brand-rgb), 0.2);
   color: var(--color-text);
 
   border-bottom-right-radius: var(--radius-sm);

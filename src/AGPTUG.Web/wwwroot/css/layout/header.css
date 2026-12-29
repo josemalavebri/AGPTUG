@@ -1,3 +1,8 @@
+.page-header {
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
 /* ==========================================
    PAGE HEADER
    ENCABEZADOS DE VISTAS
@@ -7,18 +12,14 @@
    TÍTULOS
    ========================================== */
 
-.page-title {
-  margin: 0;
-
+.page-header__title {
   color: var(--color-text);
   font-family: var(--font-heading);
   font-weight: var(--font-weight-semibold);
   letter-spacing: -0.01em;
 }
 
-.page-subtitle {
-  margin: 0;
-
+.page-header__subtitle {
   color: var(--color-text-secondary);
   font-size: var(--font-size-sm);
 }
@@ -27,13 +28,13 @@
    IDENTIDAD DEL USUARIO
    ========================================== */
 
-.user-name {
+.page-header__user-name {
   color: var(--color-text);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
 }
 
-.user-role {
+.page-header__user-role {
   color: var(--color-text-secondary);
   font-size: var(--font-size-xs);
 }
@@ -42,13 +43,7 @@
    AVATAR
    ========================================== */
 
-.user-avatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  flex: 0 0 40px;
-
+.page-header__avatar {
   width: 40px;
   height: 40px;
 
@@ -66,7 +61,7 @@
     box-shadow var(--transition-fast);
 }
 
-.user-avatar:hover {
+.page-header__avatar:hover {
   transform: scale(1.04);
   box-shadow: var(--shadow-md);
 }

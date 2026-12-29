@@ -3,9 +3,6 @@
    ========================================== */
 
 .alert {
-  display: flex;
-  align-items: flex-start;
-
   background-color: var(--color-bg);
   color: var(--color-text);
 

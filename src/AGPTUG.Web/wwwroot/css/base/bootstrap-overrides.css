@@ -6,7 +6,10 @@
   /* Marca */
 
   --bs-primary: var(--color-brand);
-  --bs-primary-rgb: 29, 78, 216;
+  --bs-primary-rgb: var(--color-brand-rgb);
+  --bs-primary-text-emphasis: var(--color-brand-active);
+  --bs-primary-bg-subtle: var(--color-brand-light);
+  --bs-primary-border-subtle: var(--color-brand-secondary);
 
   /* Tipografía */
 
@@ -27,11 +30,13 @@
   /* Enlaces */
 
   --bs-link-color: var(--color-brand);
+  --bs-link-color-rgb: var(--color-brand-rgb);
   --bs-link-hover-color: var(--color-brand-hover);
+  --bs-link-hover-color-rgb: var(--color-brand-hover-rgb);
 
   /* Focus */
 
-  --bs-focus-ring-color: rgba(29, 78, 216, 0.25);
+  --bs-focus-ring-color: rgba(var(--color-brand-rgb), 0.25);
 }
 
 /* ==========================================

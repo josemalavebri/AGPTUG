@@ -4,10 +4,10 @@
 
   <!-- Título y Subtítulo de la Página -->
   <div>
-    <h4 class="page-title mb-0 fw-semibold">
+    <h4 class="page-header__title mb-0 fw-semibold">
       @ViewData["Title"]
     </h4>
-    <small class="page-subtitle text-body-secondary">
+    <small class="page-header__subtitle text-body-secondary">
       @(string.IsNullOrWhiteSpace(ViewData["Description"]?.ToString())
           ? "Aplicación y gestión de proyectos de titulación de la Universidad de Guayaquil"
           : ViewData["Description"])
@@ -18,10 +18,10 @@
   <div class="d-flex align-items-center gap-3">
 
     <div class="text-end d-none d-sm-block">
-      <div id="currentUserName" class="user-name fw-semibold lh-sm">
+      <div id="currentUserName" class="page-header__user-name fw-semibold lh-sm">
         @Model.UserName
       </div>
-      <small id="currentUserRole" class="user-role text-body-secondary">
+      <small id="currentUserRole" class="page-header__user-role text-body-secondary">
         @Model.UserRole
       </small>
     </div>
@@ -30,7 +30,7 @@
     <a href="/PerfilUsuario" class="text-decoration-none" title="Mi perfil" aria-label="Ir a mi perfil">
 
       <div id="currentUserAvatar"
-           class="user-avatar rounded-circle d-flex align-items-center justify-content-center fw-bold text-white shadow-sm"
+           class="page-header__avatar rounded-circle d-flex align-items-center justify-content-center fw-bold text-white shadow-sm"
            aria-hidden="true">
         @Model.UserInitials
       </div>

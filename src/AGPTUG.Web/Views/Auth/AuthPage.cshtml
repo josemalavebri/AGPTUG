@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="~/css/pages/auth/login.css" asp-append-version="true" />
 }
 
-<main id="app" class="login-page container-fluid min-vh-100 d-flex align-items-center justify-content-center py-4 px-3"
+<div id="app" class="login-page container-fluid min-vh-100 d-flex align-items-center justify-content-center py-4 px-3"
       data-page="authPage" data-redirect-url="@Url.Action("Index", "Usuario")">
       
 
@@ -16,18 +16,18 @@
     <!-- LOGIN -->
     <section class="col-12 col-md-8 col-lg-6 col-xl-4">
 
-      <div class="card login-card">
+      <div class="card login-page__card">
         <div class="card-body p-4 p-md-5">
 
           <!-- BRAND -->
           <header class="text-center mb-4">
-            <div class="brand-icon d-flex align-items-center justify-content-center mx-auto mb-3">
+            <div class="login-page__brand-icon d-flex align-items-center justify-content-center mx-auto mb-3">
               <i class="bi bi-headset fs-1" aria-hidden="true"></i>
             </div>
 
-            <h1 class="brand-title mb-2">Bienvenido</h1>
+            <h1 class="login-page__title mb-2">Bienvenido</h1>
 
-            <p class="brand-subtitle mb-0">
+            <p class="login-page__subtitle mb-0">
               Inicia sesión para acceder al sistema
             </p>
           </header>
@@ -64,7 +64,7 @@
                   Contraseña
                 </label>
 
-                <a href="#" class="forgot-link mb-2">
+                <a href="#" class="login-page__forgot-link mb-2">
                   ¿Olvidaste tu contraseña?
                 </a>
               </div>
@@ -77,7 +77,7 @@
                 <input type="password" id="password" name="password" class="form-control"
                        placeholder="Ingresa tu contraseña" autocomplete="current-password" required />
 
-                <button type="button" id="togglePassword" class="input-group-text password-toggle"
+                <button type="button" id="togglePassword" class="input-group-text login-page__password-toggle"
                         title="Mostrar contraseña" aria-label="Mostrar contraseña" aria-controls="password"
                         aria-pressed="false">
 
@@ -89,7 +89,7 @@
             </div>
 
             <!-- SUBMIT -->
-            <button type="submit" id="loginButton" class="btn btn-primary btn-login w-100">
+            <button type="submit" id="loginButton" class="btn btn-primary login-page__submit w-100">
 
               <i class="bi bi-box-arrow-in-right me-2" aria-hidden="true"></i>
 
@@ -100,7 +100,7 @@
 
           <!-- FOOTER -->
           <footer class="text-center mt-4">
-            <span class="system-name">
+            <span class="login-page__system-name">
               Sistema de Propuestas de Integración Curricular
             </span>
           </footer>
@@ -113,17 +113,17 @@
     <!-- TEST ACCESS -->
     <aside class="col-12 col-xl-4 col-xxl-3 d-none d-xl-block">
 
-      <div class="card test-access-panel">
+      <div class="card test-access">
         <div class="card-body p-3">
 
           <!-- HEADER -->
-          <header class="test-access-header mb-3 pb-2">
-            <h2 class="test-access-title mb-1">
+          <header class="test-access__header mb-3 pb-2">
+            <h2 class="test-access__title mb-1">
               <i class="bi bi-key me-1" aria-hidden="true"></i>
               Accesos de prueba
             </h2>
 
-            <p class="test-access-subtitle mb-0">
+            <p class="test-access__subtitle mb-0">
               Utiliza cualquiera de estas cuentas
             </p>
           </header>
@@ -131,16 +131,16 @@
           <div class="d-flex flex-column gap-2">
 
             <!-- DEVELOPER -->
-            <div class="test-access-item p-2">
+            <div class="test-access__item p-2">
 
-              <h3 class="test-access-name mb-2">
+              <h3 class="test-access__name mb-2">
                 José Malavé · Developer
               </h3>
 
               <div class="d-flex align-items-center gap-2">
                 <i class="bi bi-envelope" aria-hidden="true"></i>
 
-                <span class="test-access-value text-truncate flex-grow-1">
+                <span class="test-access__value text-truncate flex-grow-1">
                   dev@correo.com
                 </span>
               </div>
@@ -148,12 +148,12 @@
               <div class="d-flex align-items-center gap-2 mt-1">
                 <i class="bi bi-lock" aria-hidden="true"></i>
 
-                <code class="test-access-value flex-grow-1">
+                <code class="test-access__value flex-grow-1">
                   1234
                 </code>
               </div>
 
-              <button type="button" class="btn btn-sm btn-outline-primary w-100 mt-2" data-email="dev@correo.com"
+              <button type="button" class="btn btn-sm btn-outline-primary w-100 mt-2" data-copy-login data-email="dev@correo.com"
                       data-password="1234">
 
                 <i class="bi bi-box-arrow-in-right me-1" aria-hidden="true"></i>
@@ -173,11 +173,11 @@
 
   </div>
 
-</main>
+</div>
 
 <!-- TEST ACCESS SCRIPT -->
 <script>
-  document.querySelectorAll('.test-access-item button[data-email]').forEach(button => {
+  document.querySelectorAll('[data-copy-login]').forEach(button => {
     button.addEventListener('click', () => {
 
       const { email, password } = button.dataset;

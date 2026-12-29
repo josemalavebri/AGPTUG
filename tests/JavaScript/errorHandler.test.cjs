@@ -80,6 +80,7 @@ async function runMain({ init, importError, globalError, pageName = 'examplePage
   await loadJavaScript('app/main.js', {
     globals: { document: {
       getElementById: () => ({ dataset: { page: pageName } }),
+      querySelectorAll: () => [],
       addEventListener: (type, listener) => listeners.set(type, listener),
     } },
     stubs: {
