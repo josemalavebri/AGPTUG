@@ -6,11 +6,11 @@
 <div id="app" data-page="dashboardPage">
 
   <!-- ENCABEZADO -->
-  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div class="card card--feature d-flex flex-row flex-wrap justify-content-between align-items-center gap-3 p-3 p-lg-4 mb-4">
 
     <div>
       <div class="d-flex flex-wrap align-items-center gap-2">
-        <span id="cicloNombre" class="fw-semibold text-dark">
+        <span id="cicloNombre" class="fs-4 fw-semibold">
           Cargando ciclo...
         </span>
 
@@ -19,7 +19,7 @@
         </span>
       </div>
 
-      <small class="text-muted">
+      <small class="card__feature-caption">
         <i class="bi bi-calendar3 me-1"></i>
         <span id="cicloFechas">--/--/---- - --/--/----</span>
         <span class="mx-1">·</span>
@@ -27,7 +27,7 @@
       </small>
     </div>
 
-    <div class="text-muted small">
+    <div class="card__feature-caption small">
       <i class="bi bi-mortarboard me-1"></i>
       Resumen académico
     </div>
@@ -35,7 +35,7 @@
   </div>
 
   <!-- ESTADO SIN CICLO -->
-  <div id="sinCicloEmptyState" class="bg-white border rounded-3 text-center py-5 d-none">
+  <div id="sinCicloEmptyState" class="card text-center py-5 d-none">
 
     <i class="bi bi-calendar-x fs-1 text-muted d-block mb-2"></i>
     <h6 class="fw-semibold">No hay un ciclo académico vigente</h6>
@@ -57,34 +57,34 @@
           Seguimiento de pilotos
         </h6>
 
-        <small class="text-muted">Estado de conversión</small>
+        <small class="card__feature-caption">Estado de conversión</small>
       </div>
 
       <div class="row g-2">
 
         <div class="col-6 col-xl-3">
-          <div class="bg-white border rounded-3 p-3 h-100">
+          <div class="card p-3 h-100">
             <small class="text-muted d-block">Disponibles para conversión</small>
             <div id="pilotosDisponibles" class="fs-3 fw-bold text-primary">0</div>
           </div>
         </div>
 
         <div class="col-6 col-xl-3">
-          <div class="bg-white border rounded-3 p-3 h-100">
+          <div class="card p-3 h-100">
             <small class="text-muted d-block">Por vencer</small>
             <div id="pilotosPorVencer" class="fs-3 fw-bold text-warning">0</div>
           </div>
         </div>
 
         <div class="col-6 col-xl-3">
-          <div class="bg-white border rounded-3 p-3 h-100">
+          <div class="card p-3 h-100">
             <small class="text-muted d-block">Convertidos en el ciclo</small>
             <div id="pilotosConvertidos" class="fs-3 fw-bold text-success">0</div>
           </div>
         </div>
 
         <div class="col-6 col-xl-3">
-          <div class="bg-white border rounded-3 p-3 h-100">
+          <div class="card p-3 h-100">
             <small class="text-muted d-block">Vencidos</small>
             <div id="pilotosVencidos" class="fs-3 fw-bold text-secondary">0</div>
           </div>
@@ -105,14 +105,14 @@
       <div class="row g-2">
 
         <div class="col-6 col-md-6">
-          <div class="bg-white border rounded-3 p-3 h-100">
+          <div class="card p-3 h-100">
             <small class="text-muted d-block">Total registradas</small>
             <div id="totalPropuestas" class="fs-3 fw-bold">0</div>
           </div>
         </div>
 
         <div class="col-6 col-md-6">
-          <div class="bg-white border rounded-3 p-3 h-100">
+          <div class="card p-3 h-100">
             <small class="text-muted d-block">Sin revisor</small>
             <div id="propuestasSinRevisor" class="fs-3 fw-bold text-warning">0</div>
           </div>
@@ -133,14 +133,14 @@
       <div class="row g-2">
 
         <div class="col-6 col-md-6">
-          <div class="bg-white border rounded-3 p-3 h-100">
+          <div class="card p-3 h-100">
             <small class="text-muted d-block">Pendientes</small>
             <div id="asignacionesPendientes" class="fs-3 fw-bold text-warning">0</div>
           </div>
         </div>
 
         <div class="col-6 col-md-6">
-          <div class="bg-white border rounded-3 p-3 h-100">
+          <div class="card p-3 h-100">
             <small class="text-muted d-block">Cambio solicitado</small>
             <div id="asignacionesCambio" class="fs-3 fw-bold text-danger">0</div>
           </div>
@@ -161,28 +161,28 @@
       <div class="row g-2">
 
         <div class="col-6 col-xl-3">
-          <div class="bg-white border rounded-3 p-3 h-100">
+          <div class="card p-3 h-100">
             <small class="text-muted d-block">Pendientes</small>
             <div id="revisionesPendientes" class="fs-3 fw-bold text-secondary">0</div>
           </div>
         </div>
 
         <div class="col-6 col-xl-3">
-          <div class="bg-white border rounded-3 p-3 h-100">
+          <div class="card p-3 h-100">
             <small class="text-muted d-block">En proceso</small>
             <div id="revisionesEnProceso" class="fs-3 fw-bold text-primary">0</div>
           </div>
         </div>
 
         <div class="col-6 col-xl-3">
-          <div class="bg-white border rounded-3 p-3 h-100">
+          <div class="card p-3 h-100">
             <small class="text-muted d-block">Pendientes del estudiante</small>
             <div id="revisionesEstudiante" class="fs-3 fw-bold text-warning">0</div>
           </div>
         </div>
 
         <div class="col-6 col-xl-3">
-          <div class="bg-white border rounded-3 p-3 h-100">
+          <div class="card p-3 h-100">
             <small class="text-muted d-block">Finalizadas</small>
             <div id="revisionesFinalizadas" class="fs-3 fw-bold text-success">0</div>
           </div>

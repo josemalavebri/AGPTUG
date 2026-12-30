@@ -109,7 +109,6 @@ const initPropuestasListComponentDom = (root) => {
   dom.propuestasContainer = root.querySelector("#propuestasContainer");
   dom.propuestaTemplate = root.querySelector("#propuestaTemplate");
   dom.emptyStateContainer = root.querySelector("#propuestasEmptyState");
-  dom.propuestasCount = root.querySelector("#propuestasCount");
   return dom;
 };
 

@@ -16,7 +16,7 @@ const createContext = (dom, dependencies, onError) => {
 // ======================================================
 
 const validateDom = (dom) => {
-  return Boolean(dom && dom.tableBody && dom.rowTemplate && dom.countElement && dom.emptyState) &&
+  return Boolean(dom && dom.tableBody && dom.rowTemplate && dom.emptyState) &&
     sublineasList.validateDom(dom.components.sublineasList) &&
     Boolean(dom.rowTemplate?.content?.firstElementChild);
 };
@@ -46,7 +46,6 @@ const renderLineas = (context, lineas = [], sublineasCache = new Map()) => {
   if (!context.dom.tableBody || !context.dom.rowTemplate)
     return;
   context.dom.tableBody.replaceChildren();
-  context.dom.countElement.textContent = `${lineas.length} ${lineas.length === 1 ? "línea" : "líneas"}`;
   if (lineas.length === 0) {
     renderEmptyState(context);
     return;

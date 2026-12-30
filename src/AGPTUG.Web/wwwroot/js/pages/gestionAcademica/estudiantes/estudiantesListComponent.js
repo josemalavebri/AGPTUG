@@ -15,7 +15,7 @@ const createContext = (dom, dependencies, onError) => {
 // ======================================================
 
 const validateDom = (dom) => {
-  return Boolean(dom && dom.tableBody && dom.rowTemplate && dom.countElement && dom.emptyState) &&
+  return Boolean(dom && dom.tableBody && dom.rowTemplate && dom.emptyState) &&
     Boolean(dom.rowTemplate?.content?.firstElementChild);
 };
 // ======================================================
@@ -24,7 +24,6 @@ const validateDom = (dom) => {
 
 const render = (context, estudiantes = []) => {
   context.dom.tableBody.replaceChildren();
-  setCount(context, estudiantes.length);
   if (estudiantes.length === 0) {
     context.dom.emptyState.classList.remove("d-none");
     context.dom.emptyState.textContent = "No se encontraron estudiantes.";
@@ -46,11 +45,6 @@ const render = (context, estudiantes = []) => {
   context.dom.tableBody.appendChild(fragment);
 };
 
-const setCount = (context, count) => {
-  context.dom.countElement.textContent = count;
-  return true;
-};
-
 const renderLoading = (context) => {
   context.dom.tableBody.innerHTML = `
 <tr>
@@ -60,7 +54,6 @@ Cargando estudiantes...
 </tr>
 `;
   context.dom.emptyState.classList.add("d-none");
-  setCount(context, 0);
 };
 // ======================================================
 // ACCIONES Y MANEJADORES
@@ -104,7 +97,7 @@ const initTableBodyClickEvent = (context, onEdit, onDelete) => {
 // ======================================================
 
 const initializeComponent = (context) => {
-  if (!context.dom.tableBody || !context.dom.rowTemplate || !context.dom.countElement || !context.dom.emptyState) {
+  if (!context.dom.tableBody || !context.dom.rowTemplate || !context.dom.emptyState) {
     throw new Error("No se encontraron todos los elementos necesarios para el listado de estudiantes.");
   }
   return true;
@@ -124,4 +117,4 @@ const init = (dom, dependencies, onError) => {
   return context;
 };
 
-export default { init, render, setCount, initEvent, renderLoading, validateDom };
+export default { init, render, initEvent, renderLoading, validateDom };

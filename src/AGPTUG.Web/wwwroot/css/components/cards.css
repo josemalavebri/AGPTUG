@@ -4,7 +4,7 @@
 
 .card {
   background-color: var(--color-bg);
-  border: var(--bs-border-width) solid var(--color-border);
+  border: var(--bs-border-width) solid transparent;
   border-radius: var(--radius-lg);
 
   box-shadow: var(--shadow-sm);
@@ -54,7 +54,7 @@
    ========================================== */
 
 .card-filter {
-  background-color: var(--color-bg);
+  background-color: var(--color-bg-soft);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
 }
@@ -62,4 +62,13 @@
 .card-filter .input-group-text {
   color: var(--color-text-tertiary);
   border-color: var(--color-border-strong);
+}
+
+.card--feature {
+  background: var(--background-feature);
+  color: var(--color-text-inverse);
+}
+
+.card__feature-caption {
+  color: var(--color-sidebar-muted);
 }

@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Guía visual propuesta · AGPTUG</title>
-  <link rel="stylesheet" href="src/AGPTUG.Web/wwwroot/lib/bootstrap/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="src/AGPTUG.Web/wwwroot/vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <title>Guía visual · AGPTUG</title>
+  <link rel="stylesheet" href="../../src/AGPTUG.Web/wwwroot/lib/bootstrap/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../../src/AGPTUG.Web/wwwroot/vendor/bootstrap-icons/font/bootstrap-icons.min.css">
   <style>
     /* Guía aislada. Bootstrap resuelve la cuadrícula, el espaciado y la disposición. */
     .guide {
@@ -13,16 +13,16 @@
       --g-brand-hover: #004b82;
       --g-brand-active: #003f70;
       --g-sidebar-start: #002f57;
-      --g-sidebar-end: #004b82;
       --g-sidebar-hover: #0d5489;
+      --g-sidebar-active: #ffffff;
       --g-sidebar-text: #f2f7fb;
       --g-sidebar-muted: #c6d9e8;
       --g-sidebar-divider: #356585;
-      --g-canvas: #f5f6f8;
+      --g-canvas: #f4f6f8;
       --g-surface: #ffffff;
-      --g-surface-soft: #f7f8fa;
-      --g-surface-strong: #eceff3;
-      --g-border: #d8dde4;
+      --g-surface-soft: #f8f9fb;
+      --g-surface-strong: #e9edf2;
+      --g-border: #e1e5ea;
       --g-border-strong: #aab4bf;
       --g-ink: #1a2633;
       --g-muted: #526170;
@@ -36,13 +36,15 @@
       --g-info: #005a9e;
       --g-info-soft: #e7f0f7;
       --g-focus: #005a9e;
-      --g-scrim: rgba(26, 38, 51, .45);
-      --g-shadow: 0 2px 10px rgba(26, 38, 51, .06);
-      --g-shadow-raised: 0 12px 30px rgba(26, 38, 51, .13);
+      --g-shadow: 0 6px 22px rgba(26, 38, 51, .045);
+      --g-shadow-raised: 0 20px 48px rgba(26, 38, 51, .16);
       --g-focus-shadow: 0 0 0 3px rgba(0, 90, 158, .18);
-      --g-radius-sm: 4px;
-      --g-radius-md: 8px;
-      --g-radius-lg: 12px;
+      --g-hero-glow: rgba(99, 177, 227, .18);
+      --g-hero-rule: rgba(255, 255, 255, .2);
+      --g-radius-sm: 8px;
+      --g-radius-md: 12px;
+      --g-radius-lg: 20px;
+      --g-radius-pill: 999px;
       --g-font-xs: .875rem;
       --g-font-sm: .9375rem;
       --g-font-base: 1rem;
@@ -51,38 +53,41 @@
       --g-font-h3: 1.75rem;
       --g-font-h2: 2.25rem;
       --g-font-h1: 2.75rem;
-      --g-font-display: 3.25rem;
+      --g-font-display: 3.5rem;
       --g-weight-medium: 500;
       --g-weight-semibold: 600;
       --g-weight-bold: 700;
       --g-line-tight: 1.2;
       --g-line-body: 1.5;
       --g-tracking-heading: -.025em;
-      --g-tracking-label: .06em;
+      --g-tracking-label: .035em;
       --g-transition: 150ms ease;
+      --g-hover-lift: -1px;
+      --g-hero-opacity: .86;
       --g-progress-example: 60%;
       background: var(--g-canvas);
       color: var(--g-ink);
-      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      font-family: "Segoe UI Variable", "Segoe UI", Arial, sans-serif;
       line-height: var(--g-line-body);
     }
     .guide *, .guide *::before, .guide *::after { box-sizing: border-box; }
     .guide :focus-visible { outline: 2px solid var(--g-focus); outline-offset: 2px; }
     .guide a { color: var(--g-brand); }
     .guide a:hover { color: var(--g-brand-hover); }
-    .guide__sidebar { background: linear-gradient(180deg, var(--g-sidebar-start), var(--g-sidebar-end)); color: var(--g-sidebar-text); }
+    .guide__sidebar { background: var(--g-sidebar-start); color: var(--g-sidebar-text); }
     .guide__brand-mark { background: var(--g-surface); color: var(--g-sidebar-start); border-radius: var(--g-radius-md); font-weight: var(--g-weight-bold); }
     .guide__brand-name { color: var(--g-sidebar-text); font-weight: var(--g-weight-bold); }
     .guide__brand-caption, .guide__sidebar-label, .guide__sidebar-foot { color: var(--g-sidebar-muted); }
     .guide__sidebar-label { font-size: var(--g-font-xs); font-weight: var(--g-weight-bold); letter-spacing: var(--g-tracking-label); text-transform: uppercase; }
     .guide__sidebar-link { color: var(--g-sidebar-text) !important; border-radius: var(--g-radius-md); text-decoration: none; transition: background var(--g-transition); }
     .guide__sidebar-link:hover, .guide__sidebar-link:focus-visible { background: var(--g-sidebar-hover); }
-    .guide__sidebar-link--active { background: var(--g-brand); box-shadow: inset 3px 0 0 var(--g-surface); }
+    .guide__sidebar-link--active { background: var(--g-sidebar-active); color: var(--g-sidebar-start) !important; font-weight: var(--g-weight-semibold); }
+    .guide__sidebar-link--active:hover, .guide__sidebar-link--active:focus-visible { background: var(--g-sidebar-active); color: var(--g-sidebar-start) !important; }
     .guide__sidebar-foot { border-top: 1px solid var(--g-sidebar-divider); font-size: var(--g-font-xs); }
-    .guide__topbar { background: var(--g-surface); border-bottom: 1px solid var(--g-border); }
+    .guide__topbar { background: var(--g-canvas); border-bottom: 1px solid var(--g-border); }
     .guide__topbar-title { font-weight: var(--g-weight-bold); }
-    .guide__eyebrow { color: var(--g-brand); font-size: var(--g-font-xs); font-weight: var(--g-weight-bold); letter-spacing: var(--g-tracking-label); text-transform: uppercase; }
-    .guide__h1, .guide__h2, .guide__h3, .guide__h4, .guide__display { color: var(--g-ink); font-family: "Plus Jakarta Sans", Inter, "Segoe UI", sans-serif; font-weight: var(--g-weight-bold); letter-spacing: var(--g-tracking-heading); line-height: var(--g-line-tight); }
+    .guide__eyebrow { color: var(--g-brand); font-size: var(--g-font-xs); font-weight: var(--g-weight-bold); letter-spacing: var(--g-tracking-label); }
+    .guide__h1, .guide__h2, .guide__h3, .guide__h4, .guide__display { color: var(--g-ink); font-family: "Segoe UI Variable", "Segoe UI", Arial, sans-serif; font-weight: var(--g-weight-bold); letter-spacing: var(--g-tracking-heading); line-height: var(--g-line-tight); }
     .guide__display { font-size: var(--g-font-display); }
     .guide__h1 { font-size: var(--g-font-h1); }
     .guide__h2 { font-size: var(--g-font-h2); }
@@ -93,15 +98,20 @@
     .guide__secondary { color: var(--g-muted); font-size: var(--g-font-sm); }
     .guide__caption { color: var(--g-subtle); font-size: var(--g-font-xs); }
     .guide__code { color: var(--g-muted); font-family: Consolas, "Courier New", monospace; font-size: var(--g-font-xs); }
-    .guide__section-title { border-bottom: 1px solid var(--g-border); }
-    .guide__surface { background: var(--g-surface); border: 1px solid var(--g-border); border-radius: var(--g-radius-lg); box-shadow: var(--g-shadow); }
+    .guide__surface { background: var(--g-surface); border: 1px solid transparent; border-radius: var(--g-radius-lg); box-shadow: var(--g-shadow); }
     .guide__surface--flat { box-shadow: none; }
     .guide__surface--soft { background: var(--g-surface-soft); box-shadow: none; }
     .guide__surface--strong { background: var(--g-surface-strong); box-shadow: none; }
     .guide__surface--brand { background: var(--g-brand-active); border-color: var(--g-brand-active); color: var(--g-surface); }
+    .guide__hero { background: radial-gradient(circle at 88% 15%, var(--g-hero-glow), transparent 38%), var(--g-sidebar-start); border-color: transparent; color: var(--g-surface); box-shadow: var(--g-shadow-raised); }
+    .guide__hero .guide__h1, .guide__hero .guide__lead, .guide__hero .guide__eyebrow { color: var(--g-surface); }
+    .guide__hero .guide__lead { opacity: var(--g-hero-opacity); }
+    .guide__hero-metric { border-left: 1px solid var(--g-hero-rule); }
+    .guide__hero-number { color: var(--g-surface); font-size: var(--g-font-display); font-weight: var(--g-weight-bold); letter-spacing: var(--g-tracking-heading); line-height: var(--g-line-tight); }
+    .guide__hero-caption { color: var(--g-sidebar-muted); font-size: var(--g-font-sm); }
     .guide__surface-header { border-bottom: 1px solid var(--g-border); }
     .guide__surface-footer { border-top: 1px solid var(--g-border); background: var(--g-surface-soft); border-radius: 0 0 var(--g-radius-lg) var(--g-radius-lg); }
-    .guide__swatch { border: 1px solid var(--g-border); border-radius: var(--g-radius-md); }
+    .guide__swatch { background: var(--g-surface); border: 1px solid var(--g-border); border-radius: var(--g-radius-md); }
     .guide__swatch-color { border-radius: var(--g-radius-md) var(--g-radius-md) 0 0; }
     .guide__swatch-color--brand { background: var(--g-brand); }
     .guide__swatch-color--sidebar { background: var(--g-sidebar-start); }
@@ -114,17 +124,17 @@
     .guide__swatch-color--success { background: var(--g-success); }
     .guide__swatch-color--warning { background: var(--g-warning); }
     .guide__swatch-color--danger { background: var(--g-danger); }
-    .guide__btn { border-radius: var(--g-radius-md); font-weight: var(--g-weight-semibold); transition: background var(--g-transition), border-color var(--g-transition), color var(--g-transition); }
+    .guide__btn { border-radius: var(--g-radius-md); font-weight: var(--g-weight-semibold); transition: background var(--g-transition), border-color var(--g-transition), color var(--g-transition), transform var(--g-transition); }
     .guide__btn--primary { background: var(--g-brand); color: var(--g-surface); border: 1px solid var(--g-brand); }
-    .guide__btn--primary:hover { background: var(--g-brand-hover); color: var(--g-surface); border-color: var(--g-brand-hover); }
+    .guide__btn--primary:hover { background: var(--g-brand-hover); color: var(--g-surface); border-color: var(--g-brand-hover); transform: translateY(var(--g-hover-lift)); }
     .guide__btn--secondary { background: var(--g-surface); color: var(--g-ink); border: 1px solid var(--g-border-strong); }
     .guide__btn--secondary:hover { background: var(--g-surface-soft); color: var(--g-ink); border-color: var(--g-ink); }
     .guide__btn--quiet { background: transparent; color: var(--g-brand); border: 1px solid transparent; }
     .guide__btn--quiet:hover { background: var(--g-info-soft); color: var(--g-brand-hover); }
     .guide__btn--danger { background: var(--g-danger); color: var(--g-surface); border: 1px solid var(--g-danger); }
     .guide__btn--danger:hover { background: var(--g-ink); color: var(--g-surface); border-color: var(--g-ink); }
-    .guide__btn--icon { color: var(--g-muted); border: 1px solid transparent; border-radius: var(--g-radius-sm); }
-    .guide__btn--icon:hover { background: var(--g-surface-strong); color: var(--g-brand); }
+    .guide__btn--icon { color: var(--g-brand-active); background: var(--g-info-soft); border: 1px solid var(--g-info-soft); border-radius: var(--g-radius-sm); }
+    .guide__btn--icon:hover { background: var(--g-surface-strong); color: var(--g-brand); border-color: var(--g-surface-strong); }
     .guide__btn:disabled { opacity: .55; }
     .guide__field-label { color: var(--g-ink); font-size: var(--g-font-sm); font-weight: var(--g-weight-semibold); }
     .guide__field-help { color: var(--g-subtle); font-size: var(--g-font-xs); }
@@ -136,19 +146,30 @@
     .guide .form-check-input:focus { box-shadow: var(--g-focus-shadow); }
     .guide .is-invalid { border-color: var(--g-danger); }
     .guide .invalid-feedback { color: var(--g-danger); }
-    .guide__filter-bar { background: var(--g-surface-soft); border: 1px solid var(--g-border); border-radius: var(--g-radius-md); }
+    .guide__filter-bar { background: var(--g-surface-soft); border: 1px solid transparent; border-radius: var(--g-radius-md); }
     .guide__table { --bs-table-bg: var(--g-surface); --bs-table-color: var(--g-ink); --bs-table-border-color: var(--g-border); }
-    .guide__table thead th { background: var(--g-surface-soft); color: var(--g-muted); font-size: var(--g-font-xs); font-weight: var(--g-weight-bold); letter-spacing: var(--g-tracking-label); text-transform: uppercase; white-space: nowrap; }
+    .guide__table thead th { background: var(--g-surface-soft); color: var(--g-muted); font-size: var(--g-font-xs); font-weight: var(--g-weight-semibold); letter-spacing: var(--g-tracking-label); white-space: nowrap; }
     .guide__table tbody td { vertical-align: middle; }
     .guide__table tbody tr:hover td { background: var(--g-surface-soft); }
     .guide__person-mark { background: var(--g-surface-strong); border-radius: 50%; color: var(--g-brand); font-size: var(--g-font-xs); font-weight: var(--g-weight-bold); }
-    .guide__badge { border: 1px solid var(--g-border); border-radius: var(--g-radius-sm); font-size: var(--g-font-xs); font-weight: var(--g-weight-semibold); }
+    .guide__badge { border: 1px solid var(--g-border); border-radius: var(--g-radius-pill); font-size: var(--g-font-xs); font-weight: var(--g-weight-semibold); }
     .guide__badge--neutral { background: var(--g-surface-strong); border-color: var(--g-surface-strong); color: var(--g-muted); }
     .guide__badge--brand { background: var(--g-info-soft); border-color: var(--g-info-soft); color: var(--g-brand-active); }
     .guide__badge--success { background: var(--g-success-soft); border-color: var(--g-success-soft); color: var(--g-success); }
     .guide__badge--warning { background: var(--g-warning-soft); border-color: var(--g-warning-soft); color: var(--g-warning); }
     .guide__badge--danger { background: var(--g-danger-soft); border-color: var(--g-danger-soft); color: var(--g-danger); }
     .guide__badge--solid { background: var(--g-ink); border-color: var(--g-ink); color: var(--g-surface); }
+    .guide__role--revisor { background: var(--g-info-soft); border-color: var(--g-info-soft); color: var(--g-brand-active); }
+    .guide__role--coordinador { background: var(--g-warning-soft); border-color: var(--g-warning-soft); color: var(--g-warning); }
+    .guide__role--administrador { background: var(--g-ink); border-color: var(--g-ink); color: var(--g-surface); }
+    .guide__role--dev { background: var(--g-success-soft); border-color: var(--g-success-soft); color: var(--g-success); }
+    .guide__role--otro { background: var(--g-surface-strong); border-color: var(--g-surface-strong); color: var(--g-muted); }
+    .guide__detail-identity { background: var(--g-surface-soft); border: 1px solid var(--g-border); border-radius: var(--g-radius-lg); }
+    .guide__detail-icon { background: var(--g-info-soft); color: var(--g-brand-active); border-radius: var(--g-radius-md); }
+    .guide__detail-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; }
+    .guide__detail-field { min-width: 0; border-bottom: 1px solid var(--g-border); overflow-wrap: anywhere; }
+    .guide__detail-field--wide { grid-column: 1 / -1; }
+    @media (max-width: 575.98px) { .guide__detail-fields { grid-template-columns: minmax(0, 1fr); } }
     .guide__alert { border: 1px solid; border-radius: var(--g-radius-md); }
     .guide__alert--info { color: var(--g-brand-active); background: var(--g-info-soft); border-color: var(--g-info-soft); }
     .guide__alert--success { color: var(--g-success); background: var(--g-success-soft); border-color: var(--g-success-soft); }
@@ -175,8 +196,29 @@
     .guide__empty-icon { color: var(--g-brand); background: var(--g-info-soft); border-radius: 50%; }
     .guide__toast { background: var(--g-surface); border: 1px solid var(--g-border); border-radius: var(--g-radius-md); box-shadow: var(--g-shadow); }
     .guide__rule { color: var(--g-muted); font-size: var(--g-font-sm); }
-    .guide__chip { background: var(--g-surface-soft); border: 1px solid var(--g-border); border-radius: var(--g-radius-sm); color: var(--g-muted); }
+    .guide__chip { background: var(--g-surface-soft); border: 1px solid var(--g-border); border-radius: var(--g-radius-pill); color: var(--g-muted); }
     .guide__avatar { background: var(--g-brand-active); color: var(--g-surface); border-radius: 50%; font-weight: var(--g-weight-bold); }
+    .guide__message { background: var(--g-surface-soft); border: 1px solid var(--g-border); border-radius: var(--g-radius-lg); }
+    .guide__message--own { background: var(--g-info-soft); border-color: var(--g-info-soft); }
+    .guide__priority { border-left: 3px solid var(--g-border-strong); border-radius: var(--g-radius-sm); background: var(--g-surface-soft); }
+    .guide__priority--low { border-left-color: var(--g-info); }
+    .guide__priority--medium { border-left-color: var(--g-warning); }
+    .guide__priority--high { border-left-color: var(--g-danger); }
+    .guide__tooltip-example { background: var(--g-ink); color: var(--g-surface); border-radius: var(--g-radius-sm); font-size: var(--g-font-xs); }
+    .guide .accordion-button { background: var(--g-surface); color: var(--g-ink); font-weight: var(--g-weight-semibold); }
+    .guide .accordion-button:not(.collapsed) { background: var(--g-surface-soft); color: var(--g-brand-active); box-shadow: inset 0 -1px 0 var(--g-border); }
+    .guide .accordion-button:focus { box-shadow: var(--g-focus-shadow); }
+    .guide .accordion-item { border-color: var(--g-border); }
+    @media (min-width: 992px) {
+      .guide__sidebar {
+        position: sticky;
+        top: 0;
+        align-self: flex-start;
+        height: 100vh;
+        height: 100dvh;
+        overflow-y: auto;
+      }
+    }
     @media (max-width: 991.98px) {
       .guide__display { font-size: var(--g-font-h1); }
       .guide__h1 { font-size: var(--g-font-h2); }
@@ -202,37 +244,43 @@
           <a class="guide__sidebar-link px-3 py-2" href="#estados"><i class="bi bi-info-circle me-2" aria-hidden="true"></i>Estados</a>
           <a class="guide__sidebar-link px-3 py-2" href="#navegacion"><i class="bi bi-layout-sidebar me-2" aria-hidden="true"></i>Navegación</a>
           <a class="guide__sidebar-link px-3 py-2" href="#superposiciones"><i class="bi bi-window me-2" aria-hidden="true"></i>Superposiciones</a>
+          <a class="guide__sidebar-link px-3 py-2" href="#especiales"><i class="bi bi-chat-square-text me-2" aria-hidden="true"></i>Componentes de módulo</a>
         </nav>
-        <div class="guide__sidebar-foot mt-5 pt-3">Propuesta para la siguiente corrección visual. Los ejemplos usan datos ficticios.</div>
+        <div class="guide__sidebar-foot mt-5 pt-3">Referencia de la interfaz. Los ejemplos usan datos ficticios.</div>
       </aside>
       <div class="col-lg-9 col-xl-10">
         <header class="guide__topbar d-flex flex-wrap justify-content-between align-items-center gap-2 px-3 px-lg-4 py-3">
           <div><span class="guide__topbar-title">Biblioteca visual</span><span class="guide__secondary ms-2">Universidad de Guayaquil</span></div>
-          <div class="d-flex align-items-center gap-2"><span class="guide__badge guide__badge--brand px-2 py-1">Propuesta</span><span class="guide__avatar px-2 py-1" aria-label="Usuario de ejemplo">UG</span></div>
+          <div class="d-flex align-items-center gap-2"><span class="guide__badge guide__badge--brand px-2 py-1">Guía visual</span><span class="guide__avatar px-2 py-1" aria-label="Usuario de ejemplo">UG</span></div>
         </header>
         <main class="container-fluid px-3 px-lg-4 py-4">
           <section id="principios" class="mb-5" aria-labelledby="principios-title">
-            <div class="guide__surface p-4 mb-4">
-              <div class="guide__eyebrow mb-2">Sistema visual · versión de referencia</div>
-              <h1 id="principios-title" class="guide__h1 mb-2">Una interfaz institucional clara y sobria</h1>
-              <p class="guide__lead mb-0">Azul profundo para identidad y acciones, superficies neutras para el contenido y color semántico únicamente cuando comunica un estado.</p>
+            <div class="guide__surface guide__hero p-4 p-xl-5 mb-4">
+              <div class="row g-4 align-items-end">
+                <div class="col-xl-8">
+                  <div class="guide__eyebrow mb-3">Sistema visual / AGPTUG</div>
+                  <h1 id="principios-title" class="guide__h1 mb-3">Una experiencia académica más clara y actual.</h1>
+                  <p class="guide__lead mb-0">Azul profundo para identidad y acciones. Superficies neutras para leer con comodidad. Estados visibles cuando importan.</p>
+                </div>
+                <div class="col-xl-4"><div class="guide__hero-metric ps-3 ps-xl-4"><div class="guide__hero-number">01</div><div class="guide__hero-caption">Un lenguaje visual para todo el sistema</div></div></div>
+              </div>
             </div>
             <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3 guide__section-title pb-2"><div><div class="guide__eyebrow">01 / Fundamentos</div><h2 class="guide__h3 mb-0">Color y superficies</h2></div><span class="guide__caption">El fondo de página es distinto de la tarjeta y del panel de filtro.</span></div>
             <div class="row row-cols-2 row-cols-md-4 row-cols-xl-6 g-3 mb-3">
               <div class="col"><div class="guide__swatch h-100"><div class="guide__swatch-color guide__swatch-color--brand py-4"></div><div class="p-2"><strong>Marca</strong><div class="guide__code">#005a9e</div></div></div></div>
               <div class="col"><div class="guide__swatch h-100"><div class="guide__swatch-color guide__swatch-color--sidebar py-4"></div><div class="p-2"><strong>Sidebar</strong><div class="guide__code">#002f57</div></div></div></div>
-              <div class="col"><div class="guide__swatch h-100"><div class="guide__swatch-color guide__swatch-color--canvas py-4"></div><div class="p-2"><strong>Lienzo</strong><div class="guide__code">#f5f6f8</div></div></div></div>
+              <div class="col"><div class="guide__swatch h-100"><div class="guide__swatch-color guide__swatch-color--canvas py-4"></div><div class="p-2"><strong>Lienzo</strong><div class="guide__code">#f4f6f8</div></div></div></div>
               <div class="col"><div class="guide__swatch h-100"><div class="guide__swatch-color guide__swatch-color--surface py-4"></div><div class="p-2"><strong>Superficie</strong><div class="guide__code">#ffffff</div></div></div></div>
-              <div class="col"><div class="guide__swatch h-100"><div class="guide__swatch-color guide__swatch-color--soft py-4"></div><div class="p-2"><strong>Suave</strong><div class="guide__code">#f7f8fa</div></div></div></div>
-              <div class="col"><div class="guide__swatch h-100"><div class="guide__swatch-color guide__swatch-color--strong py-4"></div><div class="p-2"><strong>Elevada</strong><div class="guide__code">#eceff3</div></div></div></div>
+              <div class="col"><div class="guide__swatch h-100"><div class="guide__swatch-color guide__swatch-color--soft py-4"></div><div class="p-2"><strong>Suave</strong><div class="guide__code">#f8f9fb</div></div></div></div>
+              <div class="col"><div class="guide__swatch h-100"><div class="guide__swatch-color guide__swatch-color--strong py-4"></div><div class="p-2"><strong>Elevada</strong><div class="guide__code">#e9edf2</div></div></div></div>
               <div class="col"><div class="guide__swatch h-100"><div class="guide__swatch-color guide__swatch-color--ink py-4"></div><div class="p-2"><strong>Texto</strong><div class="guide__code">#1a2633</div></div></div></div>
-              <div class="col"><div class="guide__swatch h-100"><div class="guide__swatch-color guide__swatch-color--border py-4"></div><div class="p-2"><strong>Borde</strong><div class="guide__code">#d8dde4</div></div></div></div>
+              <div class="col"><div class="guide__swatch h-100"><div class="guide__swatch-color guide__swatch-color--border py-4"></div><div class="p-2"><strong>Borde</strong><div class="guide__code">#e1e5ea</div></div></div></div>
               <div class="col"><div class="guide__swatch h-100"><div class="guide__swatch-color guide__swatch-color--success py-4"></div><div class="p-2"><strong>Éxito</strong><div class="guide__code">#146c43</div></div></div></div>
               <div class="col"><div class="guide__swatch h-100"><div class="guide__swatch-color guide__swatch-color--warning py-4"></div><div class="p-2"><strong>Atención</strong><div class="guide__code">#805700</div></div></div></div>
               <div class="col"><div class="guide__swatch h-100"><div class="guide__swatch-color guide__swatch-color--danger py-4"></div><div class="p-2"><strong>Error</strong><div class="guide__code">#b02a37</div></div></div></div>
             </div>
             <div class="row g-3">
-              <div class="col-md-4"><div class="guide__surface p-3 h-100"><strong>Tarjeta estándar</strong><p class="guide__secondary mb-0">Blanco, borde fino y sombra discreta. Sin barras de color superior.</p></div></div>
+              <div class="col-md-4"><div class="guide__surface p-3 h-100"><strong>Tarjeta estándar</strong><p class="guide__secondary mb-0">Blanco, elevación sutil y contorno limpio. Sin barras de color superior.</p></div></div>
               <div class="col-md-4"><div class="guide__surface guide__surface--soft p-3 h-100"><strong>Zona secundaria</strong><p class="guide__secondary mb-0">Para filtros, cabeceras y agrupaciones dentro de una tarjeta.</p></div></div>
               <div class="col-md-4"><div class="guide__surface guide__surface--brand p-3 h-100"><strong>Superficie institucional</strong><p class="mb-0">Reservada para navegación y mensajes de identidad.</p></div></div>
             </div>
@@ -283,7 +331,7 @@
               <div class="row g-3">
                 <div class="col-md-6"><label class="guide__field-label form-label" for="fieldName">Nombre completo <span aria-hidden="true">*</span></label><input class="form-control" id="fieldName" value="María Torres" required><div class="guide__field-help mt-1">Como aparece en los registros institucionales.</div></div>
                 <div class="col-md-6"><label class="guide__field-label form-label" for="fieldEmail">Correo institucional</label><input class="form-control is-invalid" id="fieldEmail" type="email" value="correo-invalido" aria-invalid="true" aria-describedby="emailError"><div class="invalid-feedback d-block" id="emailError">Ingresa un correo válido.</div></div>
-                <div class="col-md-4"><label class="guide__field-label form-label" for="fieldRole">Rol</label><select class="form-select" id="fieldRole"><option>Docente</option><option>Administrador</option></select></div>
+                <div class="col-md-4"><label class="guide__field-label form-label" for="fieldRole">Rol</label><select class="form-select" id="fieldRole"><option>Revisor</option><option>Administrador</option></select></div>
                 <div class="col-md-4"><label class="guide__field-label form-label" for="fieldDate">Fecha de inicio</label><input class="form-control" id="fieldDate" type="date" value="2026-12-29"></div>
                 <div class="col-md-4"><label class="guide__field-label form-label" for="fieldDisabled">Campo deshabilitado</label><input class="form-control" id="fieldDisabled" value="No editable" disabled></div>
                 <div class="col-md-6"><label class="guide__field-label form-label" for="fieldNote">Observación</label><textarea class="form-control" id="fieldNote" rows="2" placeholder="Escribe una observación"></textarea></div>
@@ -293,18 +341,20 @@
           </section>
 
           <section id="datos" class="mb-5" aria-labelledby="datos-title">
-            <div class="guide__section-title pb-2 mb-3"><div class="guide__eyebrow">05 / Datos</div><h2 id="datos-title" class="guide__h3 mb-0">Tarjetas, tabla y detalle</h2></div>
-            <div class="row g-3 mb-3"><div class="col-md-4"><div class="guide__surface p-3 h-100"><div class="guide__secondary">Usuarios registrados</div><div class="guide__h2 mb-0">248</div><div class="guide__caption">Total institucional</div></div></div><div class="col-md-4"><div class="guide__surface p-3 h-100"><div class="guide__secondary">Activos</div><div class="guide__h2 mb-0">231</div><span class="guide__badge guide__badge--success px-2 py-1">Estado correcto</span></div></div><div class="col-md-4"><div class="guide__surface p-3 h-100"><div class="guide__secondary">Pendientes</div><div class="guide__h2 mb-0">17</div><span class="guide__badge guide__badge--warning px-2 py-1">Requiere revisión</span></div></div></div>
+            <div class="guide__section-title pb-2 mb-3"><div class="guide__eyebrow">05 / Datos</div><h2 id="datos-title" class="guide__h3 mb-0">Tabla y detalle</h2></div>
+            <p class="guide__secondary mb-3">En los listados, filtros y tabla forman una sola superficie; no se añade una fila de contadores si no aporta una decisión distinta. La tabla mantiene ID y cédula en columnas propias.</p>
             <div class="guide__surface overflow-hidden">
-              <div class="guide__surface-header d-flex flex-wrap justify-content-between align-items-center gap-2 px-3 py-3"><div><h3 class="guide__h4 mb-0">Directorio institucional</h3><div class="guide__secondary">Listado de ejemplo con columnas compactas.</div></div><button class="btn guide__btn guide__btn--secondary btn-sm" type="button"><i class="bi bi-download me-1" aria-hidden="true"></i>Exportar</button></div>
-              <div class="table-responsive"><table class="table guide__table mb-0"><caption class="visually-hidden">Ejemplo de usuarios con rol, estado y acciones</caption><thead><tr><th scope="col" class="ps-3">Usuario</th><th scope="col">Correo</th><th scope="col">Rol</th><th scope="col">Estado</th><th scope="col" class="text-end pe-3">Acciones</th></tr></thead><tbody><tr><td class="ps-3"><div class="d-flex align-items-center gap-2"><span class="guide__person-mark px-2 py-2" aria-hidden="true">MT</span><div><strong>María Torres</strong><div class="guide__caption">ID: 104</div></div></div></td><td>maria.torres@ug.edu.ec</td><td><span class="guide__badge guide__badge--solid px-2 py-1">Administrador</span></td><td><span class="guide__badge guide__badge--success px-2 py-1">Activo</span></td><td class="text-end pe-3"><button class="btn btn-sm guide__btn--icon" type="button" aria-label="Editar María Torres"><i class="bi bi-pencil" aria-hidden="true"></i></button><button class="btn btn-sm guide__btn--icon" type="button" aria-label="Más acciones para María Torres"><i class="bi bi-three-dots" aria-hidden="true"></i></button></td></tr><tr><td class="ps-3"><div class="d-flex align-items-center gap-2"><span class="guide__person-mark px-2 py-2" aria-hidden="true">JP</span><div><strong>Jorge Pérez</strong><div class="guide__caption">ID: 105</div></div></div></td><td>jorge.perez@ug.edu.ec</td><td><span class="guide__badge guide__badge--brand px-2 py-1">Docente</span></td><td><span class="guide__badge guide__badge--warning px-2 py-1">Pendiente</span></td><td class="text-end pe-3"><button class="btn btn-sm guide__btn--icon" type="button" aria-label="Editar Jorge Pérez"><i class="bi bi-pencil" aria-hidden="true"></i></button><button class="btn btn-sm guide__btn--icon" type="button" aria-label="Más acciones para Jorge Pérez"><i class="bi bi-three-dots" aria-hidden="true"></i></button></td></tr></tbody></table></div>
-              <div class="guide__surface-footer d-flex flex-wrap justify-content-between align-items-center gap-2 px-3 py-2"><span class="guide__caption">Mostrando 1–2 de 248</span><nav aria-label="Páginas de ejemplo"><ul class="pagination pagination-sm mb-0"><li class="page-item disabled"><span class="page-link guide__page-link">Anterior</span></li><li class="page-item active"><span class="page-link guide__page-link guide__page-link--active" aria-current="page">1</span></li><li class="page-item"><a class="page-link guide__page-link" href="#datos">2</a></li><li class="page-item"><a class="page-link guide__page-link" href="#datos">Siguiente</a></li></ul></nav></div>
+              <div class="guide__surface-header d-flex flex-wrap align-items-center gap-2 px-3 py-3"><button class="btn guide__btn guide__btn--primary btn-sm" type="button"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Nuevo usuario</button><span class="guide__secondary">Acción de creación alineada a la izquierda.</span></div>
+              <div class="guide__filter-bar p-3"><div class="row g-2 align-items-end"><div class="col-md-10"><label class="guide__field-label form-label" for="guideUserSearch">Buscar usuario</label><input class="form-control form-control-sm" id="guideUserSearch" placeholder="Buscar por cédula, nombres, correo o rol"></div><div class="col-md-2"><button class="btn guide__btn guide__btn--secondary btn-sm w-100" type="button">Limpiar</button></div></div></div>
+              <div class="table-responsive"><table class="table table-sm guide__table mb-0"><caption class="visually-hidden">Ejemplo de listado de usuarios con roles y acciones</caption><thead><tr><th scope="col" class="ps-3">ID</th><th scope="col">Cédula</th><th scope="col">Nombres</th><th scope="col">Perfil docente</th><th scope="col">Correo personal</th><th scope="col">Roles</th><th scope="col" class="text-end">Acciones usuario</th><th scope="col" class="text-end">Acciones perfil docente</th><th scope="col" class="text-end pe-3">Acciones</th></tr></thead><tbody><tr><td class="ps-3">104</td><td>0900000001</td><td class="fw-semibold">María Torres</td><td><span class="guide__badge guide__badge--success px-2 py-1">Sí</span></td><td>maria.torres@example.test</td><td><div class="d-flex flex-wrap gap-1"><span class="guide__badge guide__role--administrador px-2 py-1">Administrador</span><span class="guide__badge guide__role--coordinador px-2 py-1">Coordinador</span></div></td><td class="text-end text-nowrap"><button class="btn btn-sm guide__btn--icon" type="button" aria-label="Editar usuario"><i class="bi bi-pencil" aria-hidden="true"></i></button></td><td class="text-end text-nowrap"><button class="btn btn-sm guide__btn--icon" type="button" aria-label="Editar perfil docente"><i class="bi bi-pencil" aria-hidden="true"></i></button></td><td class="text-end pe-3"><button class="btn btn-sm guide__btn--icon" type="button" data-bs-toggle="modal" data-bs-target="#guideDetailModal">Detalle</button></td></tr><tr><td class="ps-3">105</td><td>0900000002</td><td class="fw-semibold">Jorge Pérez</td><td><span class="guide__badge guide__badge--neutral px-2 py-1">No</span></td><td>jorge.perez@example.test</td><td><div class="d-flex flex-wrap gap-1"><span class="guide__badge guide__role--revisor px-2 py-1">Revisor</span><span class="guide__badge guide__role--dev px-2 py-1">Dev</span></div></td><td class="text-end text-nowrap"><button class="btn btn-sm guide__btn--icon" type="button" aria-label="Editar usuario"><i class="bi bi-pencil" aria-hidden="true"></i></button></td><td class="text-end text-nowrap"><button class="btn btn-sm guide__btn--icon" type="button" disabled aria-label="Editar perfil docente no disponible"><i class="bi bi-pencil" aria-hidden="true"></i></button></td><td class="text-end pe-3"><button class="btn btn-sm guide__btn--icon" type="button" data-bs-toggle="modal" data-bs-target="#guideDetailModal">Detalle</button></td></tr></tbody></table></div>
+              <div class="guide__surface-footer d-flex flex-wrap justify-content-between align-items-center gap-2 px-3 py-2"><span class="guide__caption">2 usuarios de ejemplo</span><span class="guide__caption">Los datos extensos permanecen dentro de una tabla desplazable.</span></div>
             </div>
           </section>
 
           <section id="estados" class="mb-5" aria-labelledby="estados-title">
             <div class="guide__section-title pb-2 mb-3"><div class="guide__eyebrow">06 / Estados</div><h2 id="estados-title" class="guide__h3 mb-0">Señales claras, color contenido</h2></div>
             <div class="guide__surface p-4 mb-3"><h3 class="guide__h4 mb-3">Etiquetas</h3><div class="d-flex flex-wrap gap-2"><span class="guide__badge guide__badge--neutral px-2 py-1">Neutro</span><span class="guide__badge guide__badge--brand px-2 py-1">Información</span><span class="guide__badge guide__badge--success px-2 py-1">Aprobado</span><span class="guide__badge guide__badge--warning px-2 py-1">En revisión</span><span class="guide__badge guide__badge--danger px-2 py-1">Rechazado</span><span class="guide__badge guide__badge--solid px-2 py-1">Destacado</span></div></div>
+            <div class="guide__surface p-4 mb-3"><h3 class="guide__h4 mb-2">Roles de usuario</h3><p class="guide__secondary">Usa un color fijo por nombre de rol en la tabla y el detalle; un rol desconocido queda neutro. El texto siempre acompaña al color.</p><div class="d-flex flex-wrap gap-2"><span class="guide__badge guide__role--revisor px-2 py-1">Revisor</span><span class="guide__badge guide__role--coordinador px-2 py-1">Coordinador</span><span class="guide__badge guide__role--administrador px-2 py-1">Administrador</span><span class="guide__badge guide__role--dev px-2 py-1">Dev</span><span class="guide__badge guide__role--otro px-2 py-1">Otro rol</span></div></div>
             <div class="row g-3 mb-3"><div class="col-md-6"><div class="guide__alert guide__alert--info p-3 h-100" role="status"><strong><i class="bi bi-info-circle me-2" aria-hidden="true"></i>Información</strong><div>El ciclo académico estará disponible desde enero.</div></div></div><div class="col-md-6"><div class="guide__alert guide__alert--success p-3 h-100" role="status"><strong><i class="bi bi-check-circle me-2" aria-hidden="true"></i>Operación completada</strong><div>El usuario se guardó correctamente.</div></div></div><div class="col-md-6"><div class="guide__alert guide__alert--warning p-3 h-100" role="status"><strong><i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i>Atención</strong><div>Hay datos pendientes de revisión.</div></div></div><div class="col-md-6"><div class="guide__alert guide__alert--danger p-3 h-100" role="alert"><strong><i class="bi bi-x-circle me-2" aria-hidden="true"></i>Error</strong><div>No se pudo completar la operación.</div></div></div></div>
             <div class="row g-3"><div class="col-lg-4"><div class="guide__surface p-4 h-100 text-center"><span class="guide__empty-icon d-inline-block px-3 py-2 mb-3"><i class="bi bi-inbox fs-3" aria-hidden="true"></i></span><h3 class="guide__h4">Sin resultados</h3><p class="guide__secondary">Prueba con otros filtros o crea un nuevo registro.</p><button class="btn guide__btn guide__btn--secondary btn-sm" type="button">Limpiar filtros</button></div></div><div class="col-lg-4"><div class="guide__surface p-4 h-100"><h3 class="guide__h4">Cargando datos</h3><p class="guide__secondary">Reserva el lugar del contenido para evitar saltos visuales.</p><div class="guide__skeleton py-2 mb-2"></div><div class="guide__skeleton py-2 mb-2"></div><div class="guide__skeleton py-2"></div></div></div><div class="col-lg-4"><div class="guide__surface p-4 h-100"><h3 class="guide__h4">Progreso</h3><p class="guide__secondary">Carga de documentos: 60 %</p><div class="progress guide__progress mb-3" role="progressbar" aria-label="Carga de documentos" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar"></div></div><div class="d-flex align-items-center gap-2"><div class="spinner-border spinner-border-sm text-primary" role="status"><span class="visually-hidden">Cargando</span></div><span class="guide__caption">Procesando solicitud</span></div></div></div></div></div>
           </section>
@@ -317,16 +367,39 @@
 
           <section id="superposiciones" class="mb-5" aria-labelledby="superposiciones-title">
             <div class="guide__section-title pb-2 mb-3"><div class="guide__eyebrow">08 / Superposiciones</div><h2 id="superposiciones-title" class="guide__h3 mb-0">Modal, menú y notificación</h2></div>
-            <div class="row g-3"><div class="col-lg-6"><div class="guide__surface p-4 h-100"><h3 class="guide__h4">Diálogo</h3><p class="guide__secondary">Cabecera gris neutra, borde simple y acción primaria en el pie. Sin franja decorativa superior.</p><button class="btn guide__btn guide__btn--primary" type="button" data-bs-toggle="modal" data-bs-target="#guideModal">Abrir ejemplo</button></div></div><div class="col-lg-6"><div class="guide__surface p-4 h-100"><h3 class="guide__h4">Menú contextual</h3><p class="guide__secondary">Agrupa acciones secundarias de una fila o sección.</p><div class="dropdown"><button class="btn guide__btn guide__btn--secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Opciones</button><ul class="dropdown-menu guide__menu"><li><a class="dropdown-item" href="#datos">Ver detalle</a></li><li><a class="dropdown-item" href="#formularios">Editar</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="#estados">Desactivar</a></li></ul></div></div></div><div class="col-lg-6"><div class="guide__toast p-3 h-100" role="status"><div class="d-flex align-items-start gap-2"><i class="bi bi-check-circle text-success" aria-hidden="true"></i><div><strong>Notificación breve</strong><div class="guide__secondary">Los cambios se guardaron correctamente.</div></div></div></div></div><div class="col-lg-6"><div class="guide__surface guide__surface--flat p-3 h-100"><h3 class="guide__h4">Ayuda contextual</h3><p class="guide__secondary mb-0">Usa un texto de ayuda junto al campo antes que ocultar información necesaria en un tooltip. Los tooltips quedan para aclaraciones breves.</p></div></div></div>
+            <div class="row g-3"><div class="col-lg-6"><div class="guide__surface p-4 h-100"><h3 class="guide__h4">Diálogo</h3><p class="guide__secondary">Cabecera neutra y borde simple, sin franja decorativa. En un detalle de solo lectura, la acción del pie es Cerrar.</p><button class="btn guide__btn guide__btn--primary" type="button" data-bs-toggle="modal" data-bs-target="#guideModal">Abrir formulario</button><button class="btn guide__btn guide__btn--secondary ms-2" type="button" data-bs-toggle="modal" data-bs-target="#guideDetailModal">Abrir detalle</button></div></div><div class="col-lg-6"><div class="guide__surface p-4 h-100"><h3 class="guide__h4">Menú contextual</h3><p class="guide__secondary">Agrupa acciones secundarias de una fila o sección.</p><div class="dropdown"><button class="btn guide__btn guide__btn--secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Opciones</button><ul class="dropdown-menu guide__menu"><li><a class="dropdown-item" href="#datos">Ver detalle</a></li><li><a class="dropdown-item" href="#formularios">Editar</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="#estados">Desactivar</a></li></ul></div></div></div><div class="col-lg-6"><div class="guide__toast p-3 h-100" role="status"><div class="d-flex align-items-start gap-2"><i class="bi bi-check-circle text-success" aria-hidden="true"></i><div><strong>Notificación breve</strong><div class="guide__secondary">Los cambios se guardaron correctamente.</div></div></div></div></div><div class="col-lg-6"><div class="guide__surface guide__surface--flat p-3 h-100"><h3 class="guide__h4">Ayuda contextual</h3><p class="guide__secondary mb-0">Usa un texto de ayuda junto al campo antes que ocultar información necesaria en un tooltip. Los tooltips quedan para aclaraciones breves.</p></div></div></div>
           </section>
 
-          <footer class="guide__caption border-top pt-3">Guía visual de propuesta · Archivo independiente. La aplicación actual aún no incorpora estos estilos.</footer>
+          <section id="especiales" class="mb-5" aria-labelledby="especiales-title">
+            <div class="guide__section-title pb-2 mb-3"><div class="guide__eyebrow">09 / Componentes de módulo</div><h2 id="especiales-title" class="guide__h3 mb-0">Prioridades, conversación y contenido expandible</h2></div>
+            <div class="row g-3">
+              <div class="col-lg-6"><div class="guide__surface p-4 h-100"><h3 class="guide__h4 mb-3">Prioridad de tareas</h3><div class="guide__priority guide__priority--low p-2 mb-2"><strong>Baja</strong><span class="guide__secondary ms-2">Consulta ordinaria</span></div><div class="guide__priority guide__priority--medium p-2 mb-2"><strong>Media</strong><span class="guide__secondary ms-2">Revisar esta semana</span></div><div class="guide__priority guide__priority--high p-2"><strong>Alta</strong><span class="guide__secondary ms-2">Requiere atención próxima</span></div></div></div>
+              <div class="col-lg-6"><div class="guide__surface p-4 h-100"><h3 class="guide__h4 mb-3">Conversación</h3><div class="guide__message p-3 mb-2"><strong>Coordinación</strong><div>La propuesta ya está lista para revisión.</div><span class="guide__caption">09:15</span></div><div class="guide__message guide__message--own p-3"><strong>Docente</strong><div>Gracias, revisaré los documentos.</div><span class="guide__caption">09:18</span></div></div></div>
+              <div class="col-lg-6"><div class="guide__surface p-4 h-100"><h3 class="guide__h4 mb-3">Contenido expandible</h3><div class="accordion" id="guideAccordion"><div class="accordion-item"><h4 class="accordion-header" id="guideAccordionHeading"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#guideAccordionBody" aria-expanded="true" aria-controls="guideAccordionBody">Requisitos del proceso</button></h4><div id="guideAccordionBody" class="accordion-collapse collapse show" aria-labelledby="guideAccordionHeading" data-bs-parent="#guideAccordion"><div class="accordion-body">Agrupa información complementaria sin ocultar la acción principal.</div></div></div></div></div></div>
+              <div class="col-lg-6"><div class="guide__surface p-4 h-100"><h3 class="guide__h4 mb-3">Ayuda y archivos</h3><div class="guide__tooltip-example d-inline-block px-2 py-1 mb-3" role="note">Formato PDF, hasta 10 MB</div><div><label class="guide__field-label form-label" for="guideFile">Documento de respaldo</label><input class="form-control" id="guideFile" type="file" accept=".pdf,application/pdf"><div class="guide__field-help mt-1">La ayuda necesaria permanece visible junto al campo.</div></div></div></div>
+            </div>
+          </section>
+
+          <footer class="guide__caption border-top pt-3">Guía visual de AGPTUG · Ejemplos con datos ficticios. Los componentes de módulo conservan la misma paleta y jerarquía.</footer>
         </main>
       </div>
     </div>
   </div>
 
   <div class="modal fade guide__modal" id="guideModal" tabindex="-1" aria-labelledby="guideModalTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="guide__h4 modal-title" id="guideModalTitle">Nuevo usuario</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div><div class="modal-body"><label class="guide__field-label form-label" for="modalName">Nombre completo</label><input class="form-control" id="modalName" placeholder="Nombre y apellido"><p class="guide__field-help mt-2 mb-0">Ejemplo visual; este formulario no guarda datos.</p></div><div class="modal-footer"><button class="btn guide__btn guide__btn--secondary" type="button" data-bs-dismiss="modal">Cancelar</button><button class="btn guide__btn guide__btn--primary" type="button" data-bs-dismiss="modal">Guardar</button></div></div></div></div>
-  <script src="src/AGPTUG.Web/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <div class="modal fade guide__modal" id="guideDetailModal" tabindex="-1" aria-labelledby="guideDetailTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header"><h2 class="guide__h4 modal-title" id="guideDetailTitle">Detalle del usuario</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+        <div class="modal-body p-4">
+          <div class="guide__detail-identity d-flex align-items-center gap-3 p-3 mb-4"><span class="guide__detail-icon p-3" aria-hidden="true"><i class="bi bi-person fs-4"></i></span><div><strong class="guide__h4 d-block">María Torres</strong><span class="guide__secondary">Cédula 0900000001</span></div></div>
+          <section aria-labelledby="guideDetailGeneral"><h3 class="guide__h4 border-bottom pb-2" id="guideDetailGeneral">Información general</h3><dl class="guide__detail-fields mb-0"><div class="guide__detail-field py-2"><dt class="guide__caption">ID de usuario</dt><dd class="mb-0 fw-semibold">104</dd></div><div class="guide__detail-field py-2"><dt class="guide__caption">Fecha de creación</dt><dd class="mb-0 fw-semibold">29 de diciembre de 2026</dd></div><div class="guide__detail-field guide__detail-field--wide py-2"><dt class="guide__caption">Roles</dt><dd class="d-flex flex-wrap gap-2 mb-0"><span class="guide__badge guide__role--administrador px-2 py-1">Administrador</span><span class="guide__badge guide__role--coordinador px-2 py-1">Coordinador</span></dd></div><div class="guide__detail-field py-2"><dt class="guide__caption">Correo personal</dt><dd class="mb-0 fw-semibold">maria@example.test</dd></div><div class="guide__detail-field py-2"><dt class="guide__caption">Teléfono</dt><dd class="mb-0"><span class="guide__badge guide__badge--neutral px-2 py-1">No</span></dd></div></dl></section>
+          <section class="mt-4" aria-labelledby="guideDetailProfile"><h3 class="guide__h4 border-bottom pb-2" id="guideDetailProfile">Perfil docente</h3><dl class="guide__detail-fields mb-0"><div class="guide__detail-field guide__detail-field--wide py-2"><dt class="guide__caption">Tipo de trabajo de titulación</dt><dd class="mb-0 fw-semibold">Proyecto</dd></div><div class="guide__detail-field guide__detail-field--wide py-2"><dt class="guide__caption">Áreas de conocimiento</dt><dd class="d-flex flex-wrap gap-2 mb-0"><span class="guide__chip px-2 py-1">Sistemas</span><span class="guide__chip px-2 py-1">Matemática</span></dd></div></dl><p class="guide__secondary mt-3 mb-0">Si no hay perfil, sustituye estos campos por «No posee un perfil docente».</p></section>
+        </div>
+        <div class="modal-footer"><button class="btn guide__btn guide__btn--secondary" type="button" data-bs-dismiss="modal">Cerrar</button></div>
+      </div>
+    </div>
+  </div>
+  <script src="../../src/AGPTUG.Web/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

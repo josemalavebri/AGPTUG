@@ -3,7 +3,7 @@
    ========================================== */
 
 .badge {
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
 
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
@@ -51,4 +51,38 @@
 .badge-dot {
   border-radius: var(--radius-circle);
   background-color: currentColor;
+}
+
+/* Roles de gestión de usuarios */
+.usuario-rol {
+  --rol-bg: var(--color-bg-soft);
+  --rol-text: var(--color-text-secondary);
+  --rol-border: var(--color-border);
+  background-color: var(--rol-bg);
+  color: var(--rol-text);
+  border: 1px solid var(--rol-border);
+}
+
+.usuario-rol--revisor {
+  --rol-bg: var(--color-info-bg);
+  --rol-text: var(--color-brand-active);
+  --rol-border: var(--color-info-bg);
+}
+
+.usuario-rol--coordinador {
+  --rol-bg: var(--color-warning-bg);
+  --rol-text: var(--color-warning);
+  --rol-border: var(--color-warning-bg);
+}
+
+.usuario-rol--administrador {
+  --rol-bg: var(--color-text);
+  --rol-text: var(--color-text-inverse);
+  --rol-border: var(--color-text);
+}
+
+.usuario-rol--dev {
+  --rol-bg: var(--color-success-bg);
+  --rol-text: var(--color-success);
+  --rol-border: var(--color-success-bg);
 }

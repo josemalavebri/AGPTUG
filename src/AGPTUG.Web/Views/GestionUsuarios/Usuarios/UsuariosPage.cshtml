@@ -6,12 +6,15 @@
 <div id="app" data-page="usuariosPage">
 
   <!-- ENCABEZADO Y ACCIONES -->
-  <div class="d-flex justify-content-end mb-3">
+  <div class="d-flex justify-content-start flex-wrap gap-2 mb-3">
     <a asp-controller="Usuario" asp-action="CrearUsuario" class="btn btn-primary">
       <i class="bi bi-plus-lg me-1"></i>
       Nuevo usuario
     </a>
-
+    <a asp-controller="PerfilDocente" asp-action="Crear" class="btn btn-outline-primary">
+      <i class="bi bi-plus-lg me-1"></i>
+      Nuevo perfil
+    </a>
   </div>
 
   <!-- FILTROS -->
@@ -32,7 +35,7 @@
               <i class="bi bi-search"></i>
             </span>
 
-            <input type="text" id="searchInput" class="form-control form-control-sm" placeholder="Buscar por nombre, correo o rol..." />
+            <input type="text" id="searchInput" class="form-control form-control-sm" placeholder="Buscar por cédula, nombres, correo o rol..." />
 
           </div>
 
@@ -65,12 +68,14 @@
 
           <thead class="table-light">
             <tr>
-              <th scope="col" class="ps-4">Usuario</th>
-              <th scope="col">ID</th>
+              <th scope="col" class="ps-4">ID</th>
+              <th scope="col">Cédula</th>
+              <th scope="col">Nombres</th>
               <th scope="col">Perfil docente</th>
               <th scope="col">Correo personal</th>
-              <th scope="col">Correo institucional</th>
               <th scope="col">Roles</th>
+              <th scope="col" class="text-end">Acciones usuario</th>
+              <th scope="col" class="text-end">Acciones perfil docente</th>
               <th scope="col" class="text-end pe-4">Acciones</th>
             </tr>
           </thead>
@@ -99,3 +104,4 @@
 </div>
 
 <partial name="~/Views/GestionUsuarios/Usuarios/Partials/_UsuarioItem.cshtml" />
+<partial name="~/Views/GestionUsuarios/Usuarios/Partials/_UsuarioDetalleModal.cshtml" />

@@ -14,7 +14,6 @@ const initRevisionesListComponentDom = (root) => {
   const dom = {};
   dom.revisionTableBody = root.querySelector("#revisionTableBody");
   dom.emptyState = root.querySelector("#emptyState");
-  dom.revisionCount = root.querySelector("#revisionCount");
   dom.revisionItemTemplate = root.querySelector("#revisionItemTemplate");
   return dom;
 };

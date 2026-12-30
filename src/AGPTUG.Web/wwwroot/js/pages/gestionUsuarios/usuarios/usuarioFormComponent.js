@@ -160,8 +160,8 @@ const setData = (context, usuario) => {
   clearFormValidation(context.dom.form);
 };
 
-const showServerErrors = (context, error) => {
-  const fields = getValidationFields(context);
+const showServerErrors = (context, error, additionalFields = {}) => {
+  const fields = { ...getValidationFields(context), ...additionalFields };
   const displayed = context.dependencies.showValidationErrors(context.dom.form, error, fields);
   if (!displayed)
     return false;
@@ -170,11 +170,13 @@ const showServerErrors = (context, error) => {
   if (!validationErrors || typeof validationErrors !== "object" || Array.isArray(validationErrors))
     return true;
   const invalidFields = new Set(Object.keys(validationErrors).map((field) =>
-    field.replace(/^\$\./, "").split(/[.\[]/)[0]));
-  if (invalidFields.size === 0 || [...invalidFields].some((field) => !Object.hasOwn(fields, field)))
+    field.replace(/^\$\./, "")));
+  if (invalidFields.size === 0 || [...invalidFields].some((field) =>
+    !Object.hasOwn(fields, field) && !Object.hasOwn(fields, field.split(/[.\[]/)[0])))
     return true;
   Object.entries(fields).forEach(([name, input]) => {
-    if (!input || input.disabled || input.readOnly || invalidFields.has(name))
+    if (!input || input.disabled || input.readOnly ||
+        [...invalidFields].some((field) => field === name || field.startsWith(`${name}.`) || field.startsWith(`${name}[`)))
       return;
     const hasValue = input.multiple
       ? input.selectedOptions.length > 0

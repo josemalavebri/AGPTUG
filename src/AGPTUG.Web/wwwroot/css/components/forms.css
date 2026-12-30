@@ -8,7 +8,7 @@
 
 .form-label {
 
-  color: var(--color-text-secondary);
+  color: var(--color-text);
 
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
@@ -30,7 +30,7 @@
   color: var(--color-text);
   background-color: var(--color-bg);
 
-  border: var(--bs-border-width) solid var(--color-border);
+  border: var(--bs-border-width) solid var(--color-border-strong);
   border-radius: var(--radius-md);
 
   font-family: var(--font-body);
@@ -119,7 +119,7 @@
 .input-group .input-group-text,
 .input-group .form-control,
 .input-group .form-select {
-  border-color: var(--color-border);
+  border-color: var(--color-border-strong);
   box-shadow: none;
 }
 
@@ -150,6 +150,11 @@
 .input-group:focus-within .form-select {
   border-color: var(--color-brand);
   background-color: var(--color-bg);
+}
+
+.input-group:focus-within .form-control,
+.input-group:focus-within .form-select {
+  box-shadow: var(--focus-control-shadow);
 }
 
 /* Icono activo */

@@ -5,7 +5,6 @@
 .chat-bubble {
   border-radius: var(--radius-lg);
   font-size: var(--font-size-md);
-  box-shadow: var(--shadow-sm);
 }
 
 /* ==========================================
@@ -13,7 +12,7 @@
    ========================================== */
 
 .chat-bubble-incoming {
-  background-color: var(--color-bg);
+  background-color: var(--color-bg-soft);
   border: var(--bs-border-width) solid var(--color-border);
   color: var(--color-text);
 
@@ -26,7 +25,7 @@
 
 .chat-bubble-outgoing {
   background-color: var(--color-brand-light);
-  border: var(--bs-border-width) solid color-mix(in srgb, var(--color-brand) var(--tint-border-weight), transparent);
+  border: var(--bs-border-width) solid var(--color-brand-light);
   color: var(--color-text);
 
   border-bottom-right-radius: var(--radius-sm);

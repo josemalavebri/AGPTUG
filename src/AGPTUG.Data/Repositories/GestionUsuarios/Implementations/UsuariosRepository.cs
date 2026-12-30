@@ -59,6 +59,8 @@ public class UsuariosRepository : IUsuariosRepository
                 .Select(u => new UsuarioDetailResponseDto
                 {
                     Id = u.Id,
+                    PersonaId = u.PersonaId,
+                    FechaCreacion = u.FechaCreacion,
                     Cedula = u.Persona.Cedula,
                     Nombres = u.Persona.Nombres,
                     Apellidos = u.Persona.Apellidos,
@@ -69,6 +71,7 @@ public class UsuariosRepository : IUsuariosRepository
                     Activo = u.Activo,
 
                     CarreraId = u.Persona.CarreraId,
+                    Carrera = u.Persona.Carrera.Nombre,
 
                     TipoTrabajoTitulacionId =
                         u.Persona.PerfilDocente != null
@@ -101,6 +104,17 @@ public class UsuariosRepository : IUsuariosRepository
         var persona = await _context.Personas.IgnoreQueryFilters()
             .Include(p => p.Estudiante)
             .FirstOrDefaultAsync(p => p.Cedula == request.Cedula);
+
+        PerfilDocente? perfilExistente = null;
+        if (request.PerfilDocente is not null && persona is not null)
+        {
+            perfilExistente = await _context.PerfilesDocentes.IgnoreQueryFilters()
+                .Include(p => p.AreasConocimiento)
+                .FirstOrDefaultAsync(p => p.PersonaId == persona.Id);
+            if (perfilExistente?.Activo == true)
+                return null;
+        }
+
         if (persona is null)
         {
             persona = new Persona { Cedula = request.Cedula, Activo = true };
@@ -137,6 +151,25 @@ public class UsuariosRepository : IUsuariosRepository
 
         _context.Usuarios.Add(usuario);
 
+        if (request.PerfilDocente is not null)
+        {
+            var datosPerfil = request.PerfilDocente;
+            var perfil = perfilExistente ?? new PerfilDocente { Persona = persona };
+            perfil.TituloTercerNivel = datosPerfil.TituloTercerNivel.Trim();
+            perfil.TituloCuartoNivel = string.IsNullOrWhiteSpace(datosPerfil.TituloCuartoNivel)
+                ? null : datosPerfil.TituloCuartoNivel.Trim();
+            perfil.TipoTrabajoTitulacionId = datosPerfil.TipoTrabajoTitulacionId;
+            perfil.Activo = true;
+            perfil.AreasConocimiento.Clear();
+            foreach (var areaId in datosPerfil.AreasConocimientoIds.Distinct())
+                perfil.AreasConocimiento.Add(new PerfilDocenteAreaConocimiento
+                {
+                    AreaConocimientoId = areaId
+                });
+            if (perfilExistente is null)
+                _context.PerfilesDocentes.Add(perfil);
+        }
+
         await _persistenceService.SaveChangesAsync();
 
         return new UsuarioResponseDto
@@ -149,6 +182,30 @@ public class UsuariosRepository : IUsuariosRepository
             CorreoInstitucional = persona.CorreoInstitucional,
             Activo = usuario.Activo
         };
+    }
+
+    public async Task<IReadOnlyDictionary<string, string[]>> GetCreateProfileErrorsAsync(
+        string cedula, UsuarioPerfilDocenteCreateRequestDto perfil)
+    {
+        var errors = new Dictionary<string, string[]>();
+        var persona = await _context.Personas.IgnoreQueryFilters()
+            .AsNoTracking()
+            .FirstOrDefaultAsync(p => p.Cedula == cedula);
+        if (persona is not null && await _context.PerfilesDocentes.IgnoreQueryFilters()
+            .AnyAsync(p => p.PersonaId == persona.Id && p.Activo))
+            errors["perfilDocente"] = ["La persona ya tiene un perfil docente activo."];
+
+        if (!await _context.TiposTrabajosTitulacion
+            .AnyAsync(t => t.Id == perfil.TipoTrabajoTitulacionId))
+            errors["perfilDocente.tipoTrabajoTitulacionId"] = ["El tipo de trabajo de titulación no existe."];
+
+        var areasIds = perfil.AreasConocimientoIds?.Distinct().ToList() ?? [];
+        var validas = await _context.AreasConocimiento
+            .CountAsync(a => areasIds.Contains(a.Id));
+        if (validas != areasIds.Count)
+            errors["perfilDocente.areasConocimientoIds"] = ["Una o más áreas de conocimiento no existen."];
+
+        return errors;
     }
     public async Task<UsuarioResponseDto?> UpdateAsync(
         int id,

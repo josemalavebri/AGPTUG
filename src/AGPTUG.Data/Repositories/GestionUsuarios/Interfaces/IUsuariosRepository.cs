@@ -10,6 +10,9 @@ public interface IUsuariosRepository
     Task<UsuarioResponseDto?> CreateAsync(
         UsuarioCreateRequestDto request);
 
+    Task<IReadOnlyDictionary<string, string[]>> GetCreateProfileErrorsAsync(
+        string cedula, UsuarioPerfilDocenteCreateRequestDto perfil);
+
     Task<UsuarioResponseDto?> UpdateAsync(
         int id,
         UsuarioUpdateRequestDto request);

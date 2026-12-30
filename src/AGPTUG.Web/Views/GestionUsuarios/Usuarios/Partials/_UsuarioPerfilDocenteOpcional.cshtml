@@ -1,0 +1,37 @@
+<div class="border rounded p-3 mt-4">
+  <div class="form-check form-switch mb-0">
+    <input class="form-check-input" type="checkbox" role="switch" id="crearPerfilDocenteToggle"
+           aria-controls="usuarioPerfilDocenteFields" aria-expanded="false" />
+    <label class="form-check-label fw-semibold" for="crearPerfilDocenteToggle">Crear perfil docente</label>
+  </div>
+  <p class="text-muted small mb-0 mt-1">Opcional. Puedes añadir el perfil ahora o crearlo después desde el listado de usuarios.</p>
+
+  <div id="usuarioPerfilDocenteFields" class="row g-3 mt-1 d-none">
+    <div class="col-md-6">
+      <label for="usuarioTituloTercerNivelInput" class="form-label">Título académico de 3er nivel</label>
+      <input type="text" id="usuarioTituloTercerNivelInput" class="form-control" maxlength="200" disabled />
+      <div class="invalid-feedback"></div>
+    </div>
+
+    <div class="col-md-6">
+      <label for="usuarioTituloCuartoNivelInput" class="form-label">Título académico de 4to nivel (opcional)</label>
+      <input type="text" id="usuarioTituloCuartoNivelInput" class="form-control" maxlength="200" disabled />
+      <div class="invalid-feedback"></div>
+    </div>
+
+    <div class="col-md-6">
+      <label for="usuarioTipoTrabajoSelect" class="form-label">Tipo de trabajo de titulación</label>
+      <select id="usuarioTipoTrabajoSelect" class="form-select" disabled>
+        <option value="">Seleccione un tipo</option>
+      </select>
+      <div class="invalid-feedback"></div>
+    </div>
+
+    <div class="col-12">
+      <label for="usuarioAreasConocimientoSelect" class="form-label">Áreas de conocimiento</label>
+      <select id="usuarioAreasConocimientoSelect" class="form-select" multiple disabled></select>
+      <div class="form-text">Puedes seleccionar varias áreas de conocimiento.</div>
+      <div class="invalid-feedback"></div>
+    </div>
+  </div>
+</div>

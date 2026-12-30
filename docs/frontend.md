@@ -2,6 +2,8 @@
 
 Rutas relativas a `src/AGPTUG.Web`. La aplicación usa vistas MVC Razor, Bootstrap 5, Bootstrap Icons y módulos JavaScript nativos.
 
+Para paleta, jerarquía y ejemplos de componentes, consulta la [guía visual](visual/guia-visual.html). Implementa las variantes con tokens de `wwwroot/css/base/variables.css` y verifica que la guía refleje los componentes nuevos o modificados.
+
 ## Cómo añadir una página
 
 1. Localiza el controlador MVC por dominio y módulo en `Controllers/View/<Dominio>/` o `Controllers/View/<Dominio>/<Modulo>/`, según la estructura existente. Sigue `BaseViewController` y usa el nombre del módulo para identificar el controlador. La acción indica la vista con una ruta explícita `~/Views/…`. Revisa `Infrastructure/Routes/RouteConfig.cs` cuando cambie la navegación. Los endpoints de datos se ubican en `Controllers/Api/`.
@@ -53,6 +55,7 @@ Las páginas de `pages` y la página de similitud de `hub` usan inicialización 
 - `main.js` prepara `errorHandlerComponent` y pasa `handleError` a `page.init`. Atiende fallos de importación, arranque y resultados fallidos sin `handled`. Una clave `data-page` desconocida se considera fallo de inicialización; las vistas públicas de error registradas en `publicPages` pueden no tener módulo.
 - Cada página delega los fallos en `handleError(error, opciones)` mediante su callback `onError` y devuelve el resultado atendido. El gestor indica `handled` para evitar una segunda alerta desde `main`. La página conserva las decisiones del flujo y las confirmaciones y mensajes de éxito; los componentes reciben `onError` desde su página.
 - Para guardar un formulario, pasa `renderValidation` al gestor. Solo los errores `Validation` con estado 400 o sin estado HTTP se representan como validación. `validationErrors.js` muestra los campos reconocidos y un resumen dentro del formulario para los demás; una validación atendida no genera alerta. Un estado incompatible, como 401 o 403, conserva su categoría HTTP.
+- En formularios con objetos anidados, asocia la ruta JSON completa (por ejemplo, `perfilDocente.tituloTercerNivel`) al campo correspondiente para presentar el error junto al control.
 - `errorMessages.js` selecciona exclusivamente mensajes de `MESSAGES` según código o estado HTTP. No muestra directamente `message` ni `userMessage`. Los detalles de errores internos, persistencia e infraestructura se sustituyen por mensajes de su categoría; un error desconocido usa `MESSAGES.ERROR.GENERIC`.
 - `apiClient` conserva el error original en `cause` y añade un `userMessage` seguro para los consumidores existentes. También normaliza errores nulos, primitivos u objetos no modificables.
 - Concentra los `try/catch` en llamadas al servicio, entradas de eventos e inicialización de la página. Los helpers, renders e inicializadores de componentes dejan propagar los errores; no captures únicamente para volver a lanzar. Usa retornos tempranos para validación, cancelación, acciones bloqueadas y resultados fallidos.
@@ -70,6 +73,10 @@ Consulta [Pruebas](pruebas.md#javascript-navegador-y-python) para ejecutar la su
 
 ## Estilos y comprobación
 
+Usa `btn-primary` para la acción principal, botones de borde neutro para acciones secundarias y `btn-ghost btn-ghost--row` con fondo azul suave para las acciones compactas de tabla. Añade `btn-ghost--danger` con fondo rojo suave a las acciones destructivas de fila y reserva `btn-danger` para la confirmación explícita.
+
 Reutiliza utilidades Bootstrap y variables de `wwwroot/css/base/variables.css`. Ubica estilos por alcance en `base`, `layout`, `components` o `pages`. Comprueba los imports de `site.css` y la sección `Styles` del layout para cargar cada hoja una sola vez. Limita los selectores específicos al módulo.
+
+La navegación usa azul oscuro y una superficie clara para la opción activa. Usa superficies neutras para el contenido, azul para la acción principal y colores semánticos para comunicar estados. La cabecera autenticada aporta el H1 de la página. Para los paneles de resumen destacados, reutiliza `card card--feature`, como en el Dashboard académico.
 
 En una página modificada revisa consola y red, carga inicial, lista vacía, filtros y errores. Si hay edición, valida alta, cambio, cancelación y recuperación tras fallo. Comprueba etiquetas, foco con teclado y ancho móvil. Para cambios de permisos prueba también el acceso directo a la URL.

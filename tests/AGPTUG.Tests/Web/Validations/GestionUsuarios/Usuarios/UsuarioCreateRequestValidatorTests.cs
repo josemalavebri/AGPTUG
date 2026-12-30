@@ -25,6 +25,35 @@ public sealed class UsuarioCreateRequestValidatorTests
     }
 
     [Fact]
+    public void Validate_PerfilDocenteValido_SinErrores()
+    {
+        var request = CrearSolicitudValida();
+        request.PerfilDocente = new()
+        {
+            TituloTercerNivel = "Ingeniería",
+            TipoTrabajoTitulacionId = 1,
+            AreasConocimientoIds = [1]
+        };
+
+        var result = new UsuarioCreateRequestValidator().Validate(request);
+
+        Assert.True(result.IsValid, string.Join("; ", result.Errors));
+    }
+
+    [Fact]
+    public void Validate_PerfilDocenteIncompleto_IndicaCamposAnidados()
+    {
+        var request = CrearSolicitudValida();
+        request.PerfilDocente = new();
+
+        var result = new UsuarioCreateRequestValidator().Validate(request);
+
+        Assert.Contains(result.Errors, error => error.PropertyName == "PerfilDocente.TituloTercerNivel");
+        Assert.Contains(result.Errors, error => error.PropertyName == "PerfilDocente.TipoTrabajoTitulacionId");
+        Assert.Contains(result.Errors, error => error.PropertyName == "PerfilDocente.AreasConocimientoIds");
+    }
+
+    [Fact]
     public void Validate_CedulaNulo_ErrorDeCampo()
     {
         var request = CrearSolicitudValida();

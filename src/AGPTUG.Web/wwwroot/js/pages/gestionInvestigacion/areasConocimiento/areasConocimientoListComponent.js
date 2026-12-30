@@ -12,7 +12,7 @@ import errors from "../../../infrastructure/errors.js";
 const validateDom = (dom) => {
   const row = dom.rowTemplate?.content.firstElementChild;
   return Boolean(
-    dom.tableBody && dom.countElement && dom.emptyState &&
+    dom.tableBody && dom.emptyState &&
     row?.matches("tr.area-row") &&
     row.querySelector('[data-field="nombre"]') &&
     row.querySelector('[data-field="id"]'),
@@ -41,7 +41,6 @@ const renderEmptyState = (context) => {
 
 const renderAreas = (context, areas) => {
   context.dom.tableBody.replaceChildren(...areas.map(createAreaRow.bind(null, context)));
-  context.dom.countElement.textContent = `${areas.length} ${areas.length === 1 ? "área" : "áreas"}`;
   context.dom.emptyState.classList.toggle("d-none", areas.length > 0);
   if (areas.length === 0) renderEmptyState(context);
 };

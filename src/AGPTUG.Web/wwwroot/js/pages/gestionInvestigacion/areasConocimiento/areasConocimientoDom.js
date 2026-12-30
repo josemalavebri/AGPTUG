@@ -11,7 +11,6 @@ export const initDom = (root) => {
     resetFiltersButton: root.querySelector('button#resetAreasFiltersButton'),
     tableBody: root.querySelector('tbody#areasTableBody'),
     rowTemplate: root.querySelector('template#areaRowTemplate'),
-    countElement: root.querySelector('#areasCount'),
     emptyState: root.querySelector('#areasEmptyState'),
     form: root.querySelector('form#areaForm'),
     modalElement: root.querySelector('#areaFormModal'),

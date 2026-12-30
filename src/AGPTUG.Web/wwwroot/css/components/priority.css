@@ -4,6 +4,8 @@
 
 .priority-indicator {
   border-left: var(--border-width-priority) solid transparent;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-soft);
 }
 
 /* ==========================================

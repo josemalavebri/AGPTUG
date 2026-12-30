@@ -54,59 +54,6 @@
       </a>
     }
 
-    @* Gestión académica *@
-    @if (puedeAdministrador || puedeCoordinador)
-    {
-      <button class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start app-sidebar__link--toggle @(gestionActiva ? "active" : "")" type="button"
-              data-bs-toggle="collapse" data-bs-target="#menuGestion" aria-expanded="@gestionActiva.ToString().ToLower()"
-              aria-controls="menuGestion">
-
-        <i class="bi bi-mortarboard flex-shrink-0"></i>
-        <span class="flex-grow-1 text-wrap">Gestión académica</span>
-        <i class="bi bi-chevron-down app-sidebar__chevron ms-1 flex-shrink-0"></i>
-      </button>
-
-      <div class="collapse @(gestionActiva ? "show" : "")" id="menuGestion">
-        <div class="app-sidebar__submenu border-start ms-2 ps-2 mb-1 overflow-hidden">
-
-          @if (puedeAdministrador)
-          {
-
-            <a asp-controller="Usuario" asp-action="Index" class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("Usuario", "Index")">
-              <span class="flex-grow-1 text-wrap">Usuarios</span>
-            </a>
-            <a asp-controller="PerfilDocente" asp-action="Index"
-               class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("PerfilDocente", "Index")">
-              <span class="flex-grow-1 text-wrap">Perfiles</span>
-            </a>
-            
-            <a asp-controller="CicloAcademico" asp-action="Index"
-               class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("CicloAcademico", "Index")">
-              <span class="flex-grow-1 text-wrap">Ciclos académicos</span>
-            </a>
-
-            <a asp-controller="Estudiante" asp-action="Index" class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("Estudiante", "Index")">
-              <span class="flex-grow-1 text-wrap">Estudiantes</span>
-            </a>
-
-            <a asp-controller="Propuesta" asp-action="Index" class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("Propuesta", "Index")">
-              <span class="flex-grow-1 text-wrap">Propuestas</span>
-            </a>
-
-           
-          }
-
-          @if (puedeCoordinador)
-          {
-            <a asp-controller="Piloto" asp-action="Index" class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("Piloto", "Index")">
-              <span class="flex-grow-1 text-wrap">Pilotos</span>
-            </a>
-          }
-
-        </div>
-      </div>
-    }
-
     @* Gestión de investigación *@
     @if (puedeAdministrador)
     {
@@ -130,6 +77,54 @@
              class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("AreaConocimiento", "Index")">
             <span class="flex-grow-1 text-wrap">Áreas de conocimiento</span>
           </a>
+        </div>
+      </div>
+    }
+
+    @* Gestión académica *@
+    @if (puedeAdministrador || puedeCoordinador)
+    {
+      <button class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start app-sidebar__link--toggle @(gestionActiva ? "active" : "")" type="button"
+              data-bs-toggle="collapse" data-bs-target="#menuGestion" aria-expanded="@gestionActiva.ToString().ToLower()"
+              aria-controls="menuGestion">
+
+        <i class="bi bi-mortarboard flex-shrink-0"></i>
+        <span class="flex-grow-1 text-wrap">Gestión académica</span>
+        <i class="bi bi-chevron-down app-sidebar__chevron ms-1 flex-shrink-0"></i>
+      </button>
+
+      <div class="collapse @(gestionActiva ? "show" : "")" id="menuGestion">
+        <div class="app-sidebar__submenu border-start ms-2 ps-2 mb-1 overflow-hidden">
+
+          @if (puedeAdministrador)
+          {
+
+            <a asp-controller="Usuario" asp-action="Index" class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("Usuario", "Index")">
+              <span class="flex-grow-1 text-wrap">Usuarios</span>
+            </a>
+            <a asp-controller="CicloAcademico" asp-action="Index"
+               class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("CicloAcademico", "Index")">
+              <span class="flex-grow-1 text-wrap">Ciclos académicos</span>
+            </a>
+
+            <a asp-controller="Estudiante" asp-action="Index" class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("Estudiante", "Index")">
+              <span class="flex-grow-1 text-wrap">Estudiantes</span>
+            </a>
+
+            <a asp-controller="Propuesta" asp-action="Index" class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("Propuesta", "Index")">
+              <span class="flex-grow-1 text-wrap">Propuestas</span>
+            </a>
+
+           
+          }
+
+          @if (puedeCoordinador)
+          {
+            <a asp-controller="Piloto" asp-action="Index" class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("Piloto", "Index")">
+              <span class="flex-grow-1 text-wrap">Pilotos</span>
+            </a>
+          }
+
         </div>
       </div>
     }

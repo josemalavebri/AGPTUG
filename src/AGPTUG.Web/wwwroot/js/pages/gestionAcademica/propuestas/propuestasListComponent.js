@@ -20,8 +20,7 @@ const validateDom = (dom) => {
     Boolean(
       dom &&
       dom.propuestasContainer &&
-      dom.propuestaTemplate &&
-      dom.propuestasCount,
+      dom.propuestaTemplate
     ) && Boolean(dom.propuestaTemplate?.content?.firstElementChild)
   );
 };
@@ -32,7 +31,6 @@ const validateDom = (dom) => {
 const showMessage = (context, message) => {
   if (!context.dom.propuestasContainer) return;
   context.dom.propuestasContainer.replaceChildren();
-  updateCount(context, 0);
   if (!context.dom.emptyStateContainer) return;
   context.dom.emptyStateContainer.replaceChildren();
   const messageElement = context.dependencies.root.createElement("div");
@@ -112,7 +110,6 @@ const renderEmptyState = (
 const render = (context, propuestas = [], emptyMessage) => {
   if (!context.dom.propuestasContainer || !Array.isArray(propuestas)) return;
   context.dom.propuestasContainer.replaceChildren();
-  updateCount(context, propuestas.length);
   if (propuestas.length === 0) {
     renderEmptyState(
       context,
@@ -147,12 +144,6 @@ const createPropuestaElement = (context, propuesta) => {
   renderPilotoAntecedente(context, clone, propuesta.tieneAntecedentePiloto);
   renderVigencia(context, clone, propuesta.vigente);
   return clone;
-};
-
-const updateCount = (context, count) => {
-  if (!context.dom.propuestasCount) return false;
-  context.dom.propuestasCount.textContent = `${count} ${count === 1 ? "propuesta" : "propuestas"}`;
-  return true;
 };
 
 const handlePropuestasContainerClick = async (

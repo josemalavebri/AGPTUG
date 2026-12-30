@@ -18,6 +18,9 @@ public sealed class UsuarioCreateRequestValidator : AbstractValidator<UsuarioCre
             .WithMessage("No se permiten roles duplicados.");
         RuleForEach(x => x.RolesIds).GreaterThan(0)
             .WithMessage("El identificador del rol debe ser mayor que cero.");
+        When(x => x.PerfilDocente is not null, () =>
+            RuleFor(x => x.PerfilDocente!)
+                .SetValidator(new UsuarioPerfilDocenteCreateRequestValidator()));
         if (validationService is not null)
         {
             RuleFor(x => x).CustomAsync(async (request, context, _) =>

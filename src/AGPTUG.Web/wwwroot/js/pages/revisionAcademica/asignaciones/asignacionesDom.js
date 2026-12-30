@@ -6,8 +6,6 @@ const initAsignacionesListComponentDom = (root) => {
   const dom = {};
   dom.tableBody = root.querySelector("#proposalTable");
   dom.searchInput = root.querySelector("#searchInput");
-  dom.countElement = root.querySelector("#recordCount");
-  dom.proposalCount = root.querySelector("#proposalCount");
   dom.emptyState = root.querySelector("#proposalEmptyState");
   return dom;
 };

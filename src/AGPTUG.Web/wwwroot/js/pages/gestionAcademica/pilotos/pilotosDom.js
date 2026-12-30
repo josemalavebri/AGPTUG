@@ -33,7 +33,6 @@ const initPilotosListComponentDom = (root) => {
   dom.pilotoContainer = root.querySelector("#pilotoContainer");
   dom.pilotoTemplate = root.querySelector("#pilotoTemplate");
   dom.emptyStateContainer = root.querySelector("#emptyState");
-  dom.pilotosCount = root.querySelector("#pilotosCount");
   return dom;
 };
 

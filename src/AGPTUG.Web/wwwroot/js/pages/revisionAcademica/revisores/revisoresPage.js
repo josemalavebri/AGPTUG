@@ -95,7 +95,6 @@ const initializeModal = (context) => {
 const renderRevisores = (context) => {
   const filteredRevisores = filterRevisores(context);
   revisorTable.render(context.components.revisorTable, filteredRevisores);
-  revisorTable.renderCount(context.components.revisorTable, filteredRevisores.length);
 };
 // ======================================================
 // ACCIONES Y MANEJADORES

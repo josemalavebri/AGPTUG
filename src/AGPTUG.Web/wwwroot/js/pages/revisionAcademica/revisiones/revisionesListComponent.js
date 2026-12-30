@@ -32,7 +32,7 @@ const initializeState = (context) => {
 // ======================================================
 
 const validateDom = (dom) => {
-  return Boolean(dom && dom.revisionTableBody && dom.revisionCount && dom.revisionItemTemplate) &&
+  return Boolean(dom && dom.revisionTableBody && dom.revisionItemTemplate) &&
     Boolean(dom.revisionItemTemplate?.content?.firstElementChild);
 };
 // ======================================================
@@ -55,7 +55,6 @@ const render = (context, revisiones = []) => {
   if (!context.dom.revisionTableBody || !context.dom.revisionItemTemplate)
     return;
   context.dom.revisionTableBody.replaceChildren();
-  context.dom.revisionCount.textContent = revisiones.length;
   if (!revisiones.length) {
     context.dom.emptyState?.classList.remove("d-none");
     return;

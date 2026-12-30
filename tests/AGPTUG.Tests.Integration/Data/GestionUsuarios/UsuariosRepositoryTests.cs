@@ -13,6 +13,93 @@ namespace AGPTUG.Tests.Integration.Data.GestionUsuarios;
 public sealed class UsuariosRepositoryTests(SqlServerFixture database)
 {
     [Fact]
+    public async Task CrearUsuario_ConPerfilDocente_GuardaAmbosYLasAreas()
+    {
+        await using var db = database.CrearContexto();
+        var existente = await db.UsuarioAsync();
+        var tipoId = await db.TiposTrabajosTitulacion.Select(x => x.Id).FirstAsync();
+        var areaId = await db.AreasConocimiento.Select(x => x.Id).FirstAsync();
+        var cedula = RepositoryScenario.Cedula();
+
+        var creado = await db.Repository<UsuariosRepository>().CreateAsync(new()
+        {
+            Cedula = cedula, Nombres = "Ana", Apellidos = "Pérez",
+            CorreoPersonal = RepositoryScenario.Nombre() + "@example.test",
+            Telefono = "0912345678", CarreraId = existente.Persona.CarreraId,
+            Password = "Clave123", RolesIds = [1],
+            PerfilDocente = new()
+            {
+                TituloTercerNivel = "Ingeniería",
+                TipoTrabajoTitulacionId = tipoId,
+                AreasConocimientoIds = [areaId]
+            }
+        });
+
+        Assert.NotNull(creado);
+        var usuario = await db.Usuarios.AsNoTracking()
+            .Include(x => x.Persona).ThenInclude(x => x.PerfilDocente)
+            .ThenInclude(x => x!.AreasConocimiento)
+            .SingleAsync(x => x.Id == creado.Id);
+        Assert.Equal("Ingeniería", usuario.Persona.PerfilDocente!.TituloTercerNivel);
+        Assert.Contains(usuario.Persona.PerfilDocente.AreasConocimiento,
+            x => x.AreaConocimientoId == areaId);
+    }
+
+    [Fact]
+    public async Task CrearUsuario_ConAreaInexistente_NoGuardaUsuarioNiPerfil()
+    {
+        await using var db = database.CrearContexto();
+        var existente = await db.UsuarioAsync();
+        var tipoId = await db.TiposTrabajosTitulacion.Select(x => x.Id).FirstAsync();
+        var cedula = RepositoryScenario.Cedula();
+        var servicio = new UsuariosService(db.Repository<UsuariosRepository>(),
+            new UsuariosBusinessValidator(), db.Repository<EstudiantesRepository>());
+
+        var error = await Assert.ThrowsAsync<BusinessException>(() => servicio.CreateAsync(new()
+        {
+            Cedula = cedula, Nombres = "Ana", Apellidos = "Pérez",
+            CorreoPersonal = RepositoryScenario.Nombre() + "@example.test",
+            Telefono = "0912345678", CarreraId = existente.Persona.CarreraId,
+            Password = "Clave123", RolesIds = [1],
+            PerfilDocente = new()
+            {
+                TituloTercerNivel = "Ingeniería",
+                TipoTrabajoTitulacionId = tipoId,
+                AreasConocimientoIds = [int.MaxValue]
+            }
+        }));
+
+        Assert.Contains("perfilDocente.areasConocimientoIds", error.ValidationErrors!.Keys);
+        Assert.False(await db.Personas.IgnoreQueryFilters().AnyAsync(x => x.Cedula == cedula));
+    }
+
+    [Fact]
+    public async Task CrearUsuario_CuandoFallaLaPersistencia_NoGuardaAltaParcial()
+    {
+        await using var db = database.CrearContexto();
+        var existente = await db.UsuarioAsync();
+        var tipoId = await db.TiposTrabajosTitulacion.Select(x => x.Id).FirstAsync();
+        var cedula = RepositoryScenario.Cedula();
+
+        await Assert.ThrowsAnyAsync<Exception>(() => db.Repository<UsuariosRepository>().CreateAsync(new()
+        {
+            Cedula = cedula, Nombres = "Ana", Apellidos = "Pérez",
+            CorreoPersonal = RepositoryScenario.Nombre() + "@example.test",
+            Telefono = "0912345678", CarreraId = existente.Persona.CarreraId,
+            Password = "Clave123", RolesIds = [1],
+            PerfilDocente = new()
+            {
+                TituloTercerNivel = "Ingeniería",
+                TipoTrabajoTitulacionId = tipoId,
+                AreasConocimientoIds = [int.MaxValue]
+            }
+        }));
+
+        await using var verificacion = database.CrearContexto();
+        Assert.False(await verificacion.Personas.IgnoreQueryFilters().AnyAsync(x => x.Cedula == cedula));
+    }
+
+    [Fact]
     public async Task UsuarioSinPerfilDocente_ConsultaYActualizaDatosPersonales()
     {
         await using var db = database.CrearContexto();
@@ -176,7 +263,13 @@ public sealed class UsuariosRepositoryTests(SqlServerFixture database)
         Assert.NotEqual("Clave123", user.ContrasenaHash);
         Assert.True(await repo.ExistsAsync(user.Id));
         Assert.Contains(await repo.GetAllAsync(), x => x.Id == user.Id);
-        Assert.Single((await repo.GetByIdAsync(user.Id))!.Roles);
+        var detalle = await repo.GetByIdAsync(user.Id);
+        Assert.NotNull(detalle);
+        Assert.Single(detalle.Roles);
+        Assert.Equal(user.PersonaId, detalle.PersonaId);
+        Assert.Equal(user.FechaCreacion, detalle.FechaCreacion);
+        Assert.NotEmpty(detalle.Carrera);
+        Assert.DoesNotContain("ContrasenaHash", JsonSerializer.Serialize(detalle));
         var json = JsonSerializer.Serialize(new
         {
             nombres = "María", apellidos = "Pérez", correoPersonal = user.Persona.CorreoPersonal,

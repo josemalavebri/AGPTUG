@@ -101,12 +101,6 @@ const render = (context) => {
     context.dom.tableBody.append(renderRow(context, propuesta));
   });
   context.dom.emptyState?.classList.toggle("d-none", filteredPropuestas.length > 0);
-  if (context.dom.proposalCount) {
-    context.dom.proposalCount.textContent = filteredPropuestas.length;
-  }
-  if (context.dom.countElement) {
-    context.dom.countElement.textContent = `Mostrando ${filteredPropuestas.length} de ${context.state.propuestas.length} propuestas`;
-  }
 };
 // ======================================================
 // ACCIONES Y MANEJADORES

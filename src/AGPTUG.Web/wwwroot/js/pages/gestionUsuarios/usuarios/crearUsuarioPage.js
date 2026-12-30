@@ -3,8 +3,10 @@
 // ======================================================
 
 import usuarioFormulario from "./usuarioFormComponent.js";
+import perfilDocenteFormulario from "./usuarioPerfilDocenteComponent.js";
 import usuarioService from "../../../services/gestionUsuarios/usuarioService.js";
 import rolService from "../../../services/gestionUsuarios/rolService.js";
+import perfilDocenteService from "../../../services/gestionUsuarios/perfilDocenteService.js";
 import showValidationErrors from "../../../components/ui/forms/validationErrors.js";
 import alertUI from "../../../components/ui/feedback/alert.js";
 import { MESSAGES } from "../../../constants/messages.js";
@@ -23,6 +25,7 @@ const getDependencies = (options) => {
     handleError: options.handleError,
     usuarioService: options.usuarioService ?? usuarioService,
     rolService: options.rolService ?? rolService,
+    perfilDocenteService: options.perfilDocenteService ?? perfilDocenteService,
     showValidationErrors: options.showValidationErrors ?? showValidationErrors,
     alertUI: options.alertUI ?? alertUI,
     MESSAGES: options.MESSAGES ?? MESSAGES
@@ -38,7 +41,8 @@ const createContext = (dom, dependencies, onError) => {
 
 const validateDom = (dom) => {
   return Boolean(dom && dom.appRoot) &&
-    usuarioFormulario.validateDom(dom.components.usuarioFormulario);
+    usuarioFormulario.validateDom(dom.components.usuarioFormulario) &&
+    perfilDocenteFormulario.validateDom(dom.components.perfilDocente);
 };
 // ======================================================
 // ACCIONES Y MANEJADORES
@@ -54,7 +58,21 @@ const loadRoles = async (context) => {
   return { success: true };
 };
 
+const loadPerfilCatalogs = async (context) => {
+  const [tipos, areas] = await Promise.all([
+    context.dependencies.perfilDocenteService.getTiposTrabajoTitulacion(),
+    context.dependencies.perfilDocenteService.getAreasConocimiento()
+  ]);
+  perfilDocenteFormulario.renderCatalogs(context.components.perfilDocente, tipos, areas);
+  return { success: true };
+};
+
 const handleSubmit = async (context, request) => {
+  if (!perfilDocenteFormulario.validate(context.components.perfilDocente))
+    return { success: false, reason: "validation" };
+  const perfilDocente = perfilDocenteFormulario.getData(context.components.perfilDocente);
+  if (perfilDocente)
+    request.perfilDocente = perfilDocente;
   usuarioFormulario.setLoading(context.components.usuarioFormulario, true);
   try {
     await context.dependencies.usuarioService.create(request);
@@ -62,7 +80,9 @@ const handleSubmit = async (context, request) => {
     context.dependencies.browser.location.href = "/Usuario";
   }
   catch (error) {
-    return context.onError(error, { renderValidation: () => usuarioFormulario.showServerErrors(context.components.usuarioFormulario, error) });
+    return context.onError(error, { renderValidation: () => usuarioFormulario.showServerErrors(
+      context.components.usuarioFormulario, error,
+      perfilDocenteFormulario.getValidationFields(context.components.perfilDocente)) });
   }
   finally {
     usuarioFormulario.setLoading(context.components.usuarioFormulario, false);
@@ -78,6 +98,7 @@ const initEvents = (context) => {
     requirePassword: true,
     validateWithServer: true
   });
+  perfilDocenteFormulario.initEvents(context.components.perfilDocente, loadPerfilCatalogs.bind(null, context));
   return true;
 };
 // ======================================================
@@ -87,6 +108,9 @@ const initEvents = (context) => {
 const initComponents = (context) => {
   context.components.usuarioFormulario = usuarioFormulario.init(context.dom.components.usuarioFormulario, context.dependencies, context.onError);
   if (!context.components.usuarioFormulario)
+    return false;
+  context.components.perfilDocente = perfilDocenteFormulario.init(context.dom.components.perfilDocente, context.onError);
+  if (!context.components.perfilDocente)
     return false;
   return true;
 };

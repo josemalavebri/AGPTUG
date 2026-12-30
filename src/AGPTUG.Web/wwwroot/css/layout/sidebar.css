@@ -3,7 +3,7 @@
    ========================================== */
 
 .app-sidebar {
-  background: var(--gradient-sidebar);
+  background: var(--color-sidebar-bg);
   color: var(--color-sidebar-text);
 }
 .app-sidebar__content {
@@ -25,7 +25,7 @@
 }
 
 .app-sidebar__brand-mark {
-  color: var(--color-sidebar-text);
+  color: var(--color-sidebar-bg);
   background-color: var(--color-sidebar-brand-surface);
   border: var(--bs-border-width) solid var(--color-sidebar-brand-border);
   border-radius: var(--radius-md);
@@ -84,6 +84,7 @@
 
 /* Hover */
 
+.app-sidebar__navigation .app-sidebar__link:focus-visible,
 .app-sidebar__navigation .app-sidebar__link:hover {
   color: var(--color-sidebar-text);
   background-color: var(--color-sidebar-hover);
@@ -92,10 +93,9 @@
 /* Elemento activo */
 
 .app-sidebar__navigation .app-sidebar__link.active {
-  color: var(--color-text-inverse);
-  background: var(--gradient-sidebar-active);
+  color: var(--color-sidebar-bg);
+  background: var(--color-sidebar-active);
   font-weight: var(--font-weight-semibold);
-  box-shadow: var(--shadow-sidebar-active);
 }
 
 /* ==========================================
@@ -111,7 +111,7 @@
 
 .app-sidebar__navigation .app-sidebar__link--toggle.active {
   color: var(--color-sidebar-text);
-  background-color: transparent;
+  background: transparent;
 }
 
 .app-sidebar__navigation .app-sidebar__link--toggle.active:hover {

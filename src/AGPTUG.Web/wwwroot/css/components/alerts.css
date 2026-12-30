@@ -7,10 +7,8 @@
   color: var(--color-text);
 
   border: var(--bs-border-width) solid var(--color-border);
-  border-left: var(--border-width-accent) solid var(--color-border-strong);
 
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
 }
 
 /* ==========================================
@@ -19,25 +17,25 @@
 
 .alert-primary,
 .alert-info {
-  border-left-color: var(--color-brand);
+  border-color: var(--color-brand-light);
   background-color: var(--color-brand-light);
   color: var(--color-text-accent);
 }
 
 .alert-success {
-  border-left-color: var(--color-success);
+  border-color: var(--color-success-bg);
   background-color: var(--color-success-bg);
   color: var(--color-success);
 }
 
 .alert-warning {
-  border-left-color: var(--color-warning);
+  border-color: var(--color-warning-bg);
   background-color: var(--color-warning-bg);
   color: var(--color-warning);
 }
 
 .alert-danger {
-  border-left-color: var(--color-danger);
+  border-color: var(--color-danger-bg);
   background-color: var(--color-danger-bg);
   color: var(--color-danger);
 }

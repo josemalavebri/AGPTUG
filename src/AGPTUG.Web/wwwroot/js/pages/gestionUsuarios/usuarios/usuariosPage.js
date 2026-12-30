@@ -4,6 +4,7 @@
 
 import usuarioFilter from "./usuariosFilterComponent.js";
 import usuarioList from "./usuariosListComponent.js";
+import usuarioDetalle from "./usuarioDetalleComponent.js";
 import usuarioService from "../../../services/gestionUsuarios/usuarioService.js";
 import perfilDocenteService from "../../../services/gestionUsuarios/perfilDocenteService.js";
 import alertUI from "../../../components/ui/feedback/alert.js";
@@ -33,7 +34,7 @@ const getDependencies = (options) => {
 };
 
 const createContext = (dom, dependencies, onError) => {
-  return { dom, dependencies, onError, state: { pendingDeletes: new Set() }, components: {} };
+  return { dom, dependencies, onError, state: { pendingDeletes: new Set(), pendingDetails: new Set() }, components: {} };
 };
 
 const initializeState = (context) => {
@@ -47,7 +48,8 @@ const initializeState = (context) => {
 const validateDom = (dom) => {
   return Boolean(dom && dom.appRoot) &&
     usuarioFilter.validateDom(dom.components.usuarioFilter) &&
-    usuarioList.validateDom(dom.components.usuarioList);
+    usuarioList.validateDom(dom.components.usuarioList) &&
+    usuarioDetalle.validateDom(dom.components.usuarioDetalle);
 };
 // ======================================================
 // RENDERIZADO
@@ -84,16 +86,37 @@ const handleEdit = (context, id) => {
   return true;
 };
 
-const handleProfile = (context, personaId, perfilDocenteId) => {
-  context.dependencies.browser.location.href = perfilDocenteId
-    ? `/PerfilDocente/Editar/${perfilDocenteId}`
-    : `/PerfilDocente/Crear?personaId=${personaId}`;
+const handleProfileEdit = (context, perfilDocenteId) => {
+  context.dependencies.browser.location.href = `/PerfilDocente/Editar/${perfilDocenteId}`;
   return true;
+};
+
+const handleDetail = async (context, usuarioId, perfilDocenteId) => {
+  if (context.state.pendingDetails.has(usuarioId))
+    return { success: false, reason: "busy" };
+  context.state.pendingDetails.add(usuarioId);
+  try {
+    const usuario = await context.dependencies.usuarioService.getById(usuarioId);
+    if (!usuario || Number(usuario.id) !== usuarioId)
+      throw errors.createClientError(new Error("El detalle del usuario no coincide con la fila seleccionada."));
+    const perfil = perfilDocenteId > 0
+      ? await context.dependencies.perfilDocenteService.getById(perfilDocenteId) : null;
+    if (perfil && (Number(perfil.id) !== perfilDocenteId || Number(perfil.personaId) !== Number(usuario.personaId)))
+      throw errors.createClientError(new Error("El perfil docente no corresponde al usuario seleccionado."));
+    usuarioDetalle.render(context.components.usuarioDetalle, usuario, perfil);
+    return { success: true };
+  }
+  catch (error) {
+    return context.onError(errors.normalizeClientError(error));
+  }
+  finally {
+    context.state.pendingDetails.delete(usuarioId);
+  }
 };
 
 const handleProfileDelete = async (context, id) => {
   if (!Number.isInteger(id) || id <= 0 || context.state.pendingDeletes.has(`perfil:${id}`))
-    return false;
+    return { success: false, reason: "busy" };
   context.state.pendingDeletes.add(`perfil:${id}`);
   try {
     const confirmed = await context.dependencies.alertUI.confirm({
@@ -161,8 +184,9 @@ const initEvents = (context) => {
   usuarioList.initEvent(context.components.usuarioList, {
     onEdit: handleEdit.bind(null, context),
     onDelete: handleDelete.bind(null, context),
-    onProfile: handleProfile.bind(null, context),
-    onProfileDelete: handleProfileDelete.bind(null, context)
+    onProfileEdit: handleProfileEdit.bind(null, context),
+    onProfileDelete: handleProfileDelete.bind(null, context),
+    onDetail: handleDetail.bind(null, context)
   });
   return true;
 };
@@ -176,6 +200,9 @@ const initComponents = (context) => {
     return false;
   context.components.usuarioList = usuarioList.init(context.dom.components.usuarioList, context.dependencies, context.onError);
   if (!context.components.usuarioList)
+    return false;
+  context.components.usuarioDetalle = usuarioDetalle.init(context.dom.components.usuarioDetalle, context.dependencies);
+  if (!context.components.usuarioDetalle)
     return false;
   return true;
 };

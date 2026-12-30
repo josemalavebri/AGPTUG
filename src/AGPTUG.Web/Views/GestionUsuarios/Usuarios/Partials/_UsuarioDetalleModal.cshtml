@@ -1,0 +1,63 @@
+<div class="modal fade" id="usuarioDetalleModal" tabindex="-1" aria-labelledby="usuarioDetalleTitulo" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content usuario-detalle">
+      <div class="modal-header usuario-detalle__header">
+        <div>
+          <p class="usuario-detalle__eyebrow mb-1">Gestión de usuarios</p>
+          <h2 class="modal-title" id="usuarioDetalleTitulo">Detalle del usuario</h2>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+
+      <div class="modal-body usuario-detalle__body">
+        <div class="usuario-detalle__identity">
+          <span class="usuario-detalle__avatar" aria-hidden="true"><i class="bi bi-person"></i></span>
+          <div class="min-w-0">
+            <p class="usuario-detalle__eyebrow mb-1">Ficha de usuario</p>
+            <p class="usuario-detalle__name mb-1" data-detail="nombreCompleto"></p>
+            <p class="usuario-detalle__identifier mb-0">Cédula <span data-detail="cedula"></span></p>
+          </div>
+        </div>
+
+        <section class="usuario-detalle__section" aria-labelledby="usuarioDetalleGeneralTitulo">
+          <div class="usuario-detalle__section-heading">
+            <span class="usuario-detalle__section-icon" aria-hidden="true"><i class="bi bi-person-vcard"></i></span>
+            <h3 id="usuarioDetalleGeneralTitulo">Información general</h3>
+          </div>
+          <dl class="usuario-detalle__grid mb-0">
+            <div class="usuario-detalle__field"><dt>ID de usuario</dt><dd data-detail="usuarioId"></dd></div>
+            <div class="usuario-detalle__field"><dt>Fecha de creación</dt><dd data-detail="fechaCreacion"></dd></div>
+            <div class="usuario-detalle__field usuario-detalle__field--wide"><dt>Roles</dt><dd data-detail="roles"></dd></div>
+            <div class="usuario-detalle__field"><dt>Nombres</dt><dd data-detail="nombres"></dd></div>
+            <div class="usuario-detalle__field"><dt>Apellidos</dt><dd data-detail="apellidos"></dd></div>
+            <div class="usuario-detalle__field"><dt>Correo personal</dt><dd data-detail="correoPersonal"></dd></div>
+            <div class="usuario-detalle__field"><dt>Correo institucional</dt><dd data-detail="correoInstitucional"></dd></div>
+            <div class="usuario-detalle__field"><dt>Teléfono</dt><dd data-detail="telefono"></dd></div>
+            <div class="usuario-detalle__field"><dt>Carrera</dt><dd data-detail="carrera"></dd></div>
+          </dl>
+        </section>
+
+        <section class="usuario-detalle__section" id="usuarioDetallePerfil" aria-labelledby="usuarioDetallePerfilTitulo">
+          <div class="usuario-detalle__section-heading">
+            <span class="usuario-detalle__section-icon" aria-hidden="true"><i class="bi bi-mortarboard"></i></span>
+            <h3 id="usuarioDetallePerfilTitulo">Perfil docente</h3>
+          </div>
+          <div id="usuarioDetalleSinPerfil" class="usuario-detalle__notice d-none" role="status">
+            <i class="bi bi-info-circle" aria-hidden="true"></i>
+            <span>No posee un perfil docente.</span>
+          </div>
+          <dl class="usuario-detalle__grid mb-0" id="usuarioDetallePerfilDatos">
+            <div class="usuario-detalle__field usuario-detalle__field--wide"><dt>Tipo de trabajo de titulación</dt><dd data-detail="tipoTrabajoTitulacion"></dd></div>
+            <div class="usuario-detalle__field"><dt>Título de tercer nivel</dt><dd data-detail="tituloTercerNivel"></dd></div>
+            <div class="usuario-detalle__field"><dt>Título de cuarto nivel</dt><dd data-detail="tituloCuartoNivel"></dd></div>
+            <div class="usuario-detalle__field usuario-detalle__field--wide"><dt>Áreas de conocimiento</dt><dd data-detail="areasConocimiento"></dd></div>
+          </dl>
+        </section>
+      </div>
+
+      <div class="modal-footer usuario-detalle__footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>

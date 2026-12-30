@@ -69,7 +69,7 @@ const handleSubmit = async (context, request) => {
     const { personaId, ...updateRequest } = request;
     await context.dependencies.perfilDocenteService.update(context.state.perfilDocenteId, updateRequest);
     await context.dependencies.alertUI.success(context.dependencies.MESSAGES.SUCCESS.UPDATE);
-    context.dependencies.browser.location.href = "/PerfilDocente";
+    context.dependencies.browser.location.href = "/Usuario";
   }
   catch (error) {
     return context.onError(error, { renderValidation: () => perfilDocenteForm.showServerErrors(context.components.perfilDocenteForm, error) });

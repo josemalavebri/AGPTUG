@@ -26,7 +26,6 @@ const initRevisoresTableComponentDom = (root) => {
   dom.revisoresEmptyStateElement = root.querySelector("#revisoresEmptyState");
   dom.revisoresErrorStateElement = root.querySelector("#revisoresErrorState");
   dom.revisoresErrorMessageElement = root.querySelector("#revisoresErrorMessage");
-  dom.revisoresCountElement = root.querySelector("#revisoresCount");
   return dom;
 };
 

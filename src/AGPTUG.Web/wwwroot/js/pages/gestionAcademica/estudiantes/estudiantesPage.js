@@ -74,7 +74,6 @@ const editEstudiante = async (context, id) => {
 
 const renderEstudiantes = (context, data = context.state.estudiantes) => {
   estudiantesListComponent.render(context.components.estudianteList, data);
-  estudiantesListComponent.setCount(context.components.estudianteList, context.state.estudiantes.length);
 };
 // ======================================================
 // ACCIONES Y MANEJADORES

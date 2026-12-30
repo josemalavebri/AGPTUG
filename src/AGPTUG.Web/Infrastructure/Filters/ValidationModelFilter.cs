@@ -86,12 +86,12 @@ public sealed class ValidationModelFilter : IAsyncActionFilter
         if (propertyName.StartsWith("$.", StringComparison.Ordinal))
             propertyName = propertyName[2..];
 
-        var separator = propertyName.IndexOfAny(['.', '[']);
-        var firstSegment = separator < 0
-            ? propertyName
-            : propertyName[..separator];
-
-        return JsonNamingPolicy.CamelCase.ConvertName(firstSegment)
-            + (separator < 0 ? string.Empty : propertyName[separator..]);
+        return string.Join('.', propertyName.Split('.').Select(segment =>
+        {
+            var index = segment.IndexOf('[');
+            var name = index < 0 ? segment : segment[..index];
+            return JsonNamingPolicy.CamelCase.ConvertName(name)
+                + (index < 0 ? string.Empty : segment[index..]);
+        }));
     }
 }

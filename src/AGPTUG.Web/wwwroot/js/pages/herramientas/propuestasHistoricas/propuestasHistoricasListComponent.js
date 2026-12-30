@@ -20,6 +20,13 @@ const validateDom = (dom) => {
 // ======================================================
 // HELPERS INTERNOS
 // ======================================================
+const renderCd = (value) => {
+  if (value === 1 || value === "1" || value === true)
+    return '<span class="badge badge-success">Sí</span>';
+  if (value === 0 || value === "0" || value === false)
+    return '<span class="badge badge-secondary">No</span>';
+  return "—";
+};
 
 // ======================================================
 // RENDERIZADO
@@ -43,7 +50,7 @@ const renderPropuestas = (context, propuestas) => {
 <td>${escapeHtml(propuesta.anioPublicacion)}</td>
 <td>${escapeHtml(propuesta.ejemplares)}</td>
 <td>${escapeHtml(propuesta.codigoInventario)}</td>
-<td>${escapeHtml(propuesta.cd)}</td>
+<td>${renderCd(propuesta.cd)}</td>
 <td>${escapeHtml(propuesta.estadoRepositorio)}</td>
 <td>${escapeHtml(propuesta.estado)}</td>
 <td>

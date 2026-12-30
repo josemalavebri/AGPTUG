@@ -8,7 +8,8 @@ import { MESSAGES } from "../../../constants/messages.js";
 
 const findInput = (form, field, fields) => {
   const name = field.replace(/^\$\./, "").split(/[.\[]/)[0];
-  const mapped = Object.hasOwn(fields, name) ? fields[name] : null;
+  const mapped = Object.hasOwn(fields, field) ? fields[field]
+    : Object.hasOwn(fields, name) ? fields[name] : null;
   if (mapped) return typeof mapped === "string" ? form.querySelector(mapped) : mapped;
 
   const inputs = form.elements ?? form.querySelectorAll("input,select,textarea");
@@ -22,6 +23,9 @@ const findFeedback = (input) => {
   const anchor = input.closest(".input-group") ?? input;
   const sibling = anchor.nextElementSibling;
   if (sibling?.classList.contains("invalid-feedback")) return sibling;
+  if (sibling?.classList.contains("form-text") &&
+      sibling.nextElementSibling?.classList.contains("invalid-feedback"))
+    return sibling.nextElementSibling;
 
   const feedback = input.ownerDocument.createElement("div");
   feedback.className = "invalid-feedback";

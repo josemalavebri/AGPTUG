@@ -25,7 +25,6 @@ const initLineasInvestigacionListComponentDom = (root) => {
   const dom = {};
   dom.tableBody = root.querySelector("#lineasTableBody");
   dom.rowTemplate = root.querySelector("#lineaRowTemplate");
-  dom.countElement = root.querySelector("#lineasCount");
   dom.emptyState = root.querySelector("#lineasEmptyState");
   dom.components = { sublineasList: initSublineasInvestigacionListComponentDom(root) };
   return dom;

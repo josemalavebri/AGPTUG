@@ -15,7 +15,7 @@ const createContext = (dom, dependencies, onError) => {
 // ======================================================
 
 const validateDom = (dom) => {
-  return Boolean(dom && dom.revisoresEmptyStateElement && dom.revisoresErrorStateElement && dom.revisoresTableBodyElement && dom.revisoresErrorMessageElement && dom.revisoresCountElement);
+  return Boolean(dom && dom.revisoresEmptyStateElement && dom.revisoresErrorStateElement && dom.revisoresTableBodyElement && dom.revisoresErrorMessageElement);
 };
 // ======================================================
 // HELPERS INTERNOS
@@ -74,7 +74,7 @@ const render = (context, revisores) => {
 <td class="text-end pe-3">
  <button
  type="button"
- class="btn btn-sm btn-outline-primary"
+ class="btn btn-sm btn-ghost btn-ghost--row"
  data-action="view-detail"
  data-revisor-id="${revisor.id}">
  <i class="bi bi-eye me-1"></i>
@@ -110,9 +110,6 @@ const renderError = (context, message) => {
   errorState.classList.remove("d-none");
 };
 
-const renderCount = (context, count) => {
-  context.dom.revisoresCountElement.textContent = `${count} ${count === 1 ? "revisor" : "revisores"}`;
-};
 // ======================================================
 // INICIALIZACIÓN DEL MÓDULO
 // ======================================================
@@ -126,4 +123,4 @@ const init = (dom, dependencies, onError) => {
   return context;
 };
 
-export default { init, render, renderLoading, renderError, renderCount, validateDom };
+export default { init, render, renderLoading, renderError, validateDom };

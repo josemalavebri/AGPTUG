@@ -31,7 +31,6 @@ const initEstudiantesListComponentDom = (root) => {
   const dom = {};
   dom.tableBody = root.querySelector("#estudianteTableBody");
   dom.rowTemplate = root.querySelector("#estudianteRowTemplate");
-  dom.countElement = root.querySelector("#estudianteCount");
   dom.emptyState = root.querySelector("#estudianteEmptyState");
   return dom;
 };

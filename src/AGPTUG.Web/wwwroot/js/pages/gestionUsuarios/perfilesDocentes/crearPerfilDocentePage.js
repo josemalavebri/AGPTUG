@@ -51,7 +51,7 @@ const handleSubmit = async (context, request) => {
   try {
     await context.dependencies.perfilDocenteService.create(request);
     await context.dependencies.alertUI.success(context.dependencies.MESSAGES.SUCCESS.SAVE);
-    context.dependencies.browser.location.href = "/PerfilDocente";
+    context.dependencies.browser.location.href = "/Usuario";
   }
   catch (error) {
     return context.onError(error, { renderValidation: () => perfilDocenteForm.showServerErrors(context.components.perfilDocenteForm, error) });

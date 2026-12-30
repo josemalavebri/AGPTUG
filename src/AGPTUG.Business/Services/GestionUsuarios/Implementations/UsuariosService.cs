@@ -35,7 +35,7 @@ public class UsuariosService : IUsuariosService, IUsuarioCreateValidationService
         var errors = await GetCreateErrorsAsync(request);
         if (errors.Count > 0)
             throw new BusinessException(ErrorCode.Validation,
-                "La solicitud contiene datos ya registrados.", errors);
+                "La solicitud contiene datos inválidos o ya registrados.", errors);
 
         var usuario = await _usuarioRepository.CreateAsync(request);
 
@@ -56,8 +56,17 @@ public class UsuariosService : IUsuariosService, IUsuarioCreateValidationService
             await _usuarioRepository.ExistsByCorreoPersonalEnOtraPersonaAsync(correoPersonal, cedula);
         var correoInstitucionalDuplicado = correoInstitucional.Length > 0 &&
             await _usuarioRepository.ExistsByCorreoInstitucionalEnOtraPersonaAsync(correoInstitucional, cedula);
-        return _validator.GetCreateUniquenessErrors(cedulaUsuario, cedulaEstudiante,
-            correoPersonalDuplicado, correoInstitucionalDuplicado);
+        var errors = new Dictionary<string, string[]>(
+            _validator.GetCreateUniquenessErrors(cedulaUsuario, cedulaEstudiante,
+                correoPersonalDuplicado, correoInstitucionalDuplicado));
+        if (request.PerfilDocente is not null)
+        {
+            var profileErrors = await _usuarioRepository.GetCreateProfileErrorsAsync(
+                cedula, request.PerfilDocente);
+            foreach (var (field, messages) in profileErrors)
+                errors[field] = messages;
+        }
+        return errors;
     }
 
     public async Task<UsuarioResponseDto?> UpdateAsync(

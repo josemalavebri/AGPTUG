@@ -5,7 +5,10 @@
 const initCrearUsuarioPageDom = (root) => {
   const dom = {};
   dom.appRoot = root.querySelector("#app[data-page=\"crearUsuarioPage\"]");
-  dom.components = { usuarioFormulario: initUsuarioFormComponentDom(root) };
+  dom.components = {
+    usuarioFormulario: initUsuarioFormComponentDom(root),
+    perfilDocente: initUsuarioPerfilDocenteComponentDom(root)
+  };
   return dom;
 };
 
@@ -35,6 +38,15 @@ const initUsuarioFormComponentDom = (root) => {
   return dom;
 };
 
+const initUsuarioPerfilDocenteComponentDom = (root) => ({
+  toggle: root.querySelector("#crearPerfilDocenteToggle"),
+  fields: root.querySelector("#usuarioPerfilDocenteFields"),
+  tituloTercerNivelInput: root.querySelector("#usuarioTituloTercerNivelInput"),
+  tituloCuartoNivelInput: root.querySelector("#usuarioTituloCuartoNivelInput"),
+  tipoTrabajoSelect: root.querySelector("#usuarioTipoTrabajoSelect"),
+  areasConocimientoSelect: root.querySelector("#usuarioAreasConocimientoSelect")
+});
+
 const initUsuariosFilterComponentDom = (root) => {
   const dom = {};
   dom.searchInput = root.querySelector("#searchInput");
@@ -53,7 +65,16 @@ const initUsuariosListComponentDom = (root) => {
 const initUsuariosPageDom = (root) => {
   const dom = {};
   dom.appRoot = root.querySelector("#app[data-page=\"usuariosPage\"]");
-  dom.components = { usuarioFilter: initUsuariosFilterComponentDom(root), usuarioList: initUsuariosListComponentDom(root) };
+  dom.components = {
+    usuarioFilter: initUsuariosFilterComponentDom(root),
+    usuarioList: initUsuariosListComponentDom(root),
+    usuarioDetalle: {
+      modalElement: root.querySelector("#usuarioDetalleModal"),
+      perfilSection: root.querySelector("#usuarioDetallePerfil"),
+      perfilFields: root.querySelector("#usuarioDetallePerfilDatos"),
+      sinPerfilNotice: root.querySelector("#usuarioDetalleSinPerfil")
+    }
+  };
   return dom;
 };
 

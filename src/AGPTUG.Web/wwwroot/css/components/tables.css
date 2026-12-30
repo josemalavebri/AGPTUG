@@ -13,7 +13,7 @@
    CELDAS
    ========================================== */
 
-.table > :not(caption) > * > * {
+.table > tbody > tr > * {
   color: inherit;
   background-color: transparent;
   border-bottom-color: var(--color-border);
@@ -23,21 +23,21 @@
    ENCABEZADOS
    ========================================== */
 
-.table thead th {
+.table > thead > tr > th {
   color: var(--color-text-secondary);
   background-color: var(--color-table-head);
 
-  border-bottom: var(--border-width-strong) solid var(--color-brand-secondary);
+  border-bottom: var(--bs-border-width) solid var(--color-border);
 
   font-family: var(--font-heading);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
 
-  text-transform: uppercase;
+
   letter-spacing: var(--tracking-table-heading);
 }
 
-.table-sm thead th {
+.table-sm > thead > tr > th {
   font-size: var(--font-size-xs);
 }
 
@@ -54,7 +54,7 @@
    ========================================== */
 
 .table-hover > tbody > tr:hover > * {
-  color: var(--color-brand-active);
+  color: var(--color-text);
   background-color: var(--color-table-hover);
 }
 

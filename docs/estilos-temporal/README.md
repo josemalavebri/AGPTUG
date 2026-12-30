@@ -97,7 +97,7 @@ Se eliminaron nueve hojas sin referencias de pages/tickets y pages/tecnico. La l
 - La herramienta de navegador no dispone de un navegador ni de acceso al equipo en esta sesión. La revisión visual de acceso, páginas públicas, sidebar, formularios, modal de aprobación y colores queda pendiente. Esta limitación impide afirmar que la fase visual esté verificada.
 - Se conserva esta carpeta temporal para continuar la comprobación y registrar cualquier ajuste visual posterior.
 
-## Propuesta visual aplicada desde `replica.html`
+## Propuesta visual aplicada desde [replica.html](../visual/replica.html)
 
 - Los listados principales reúnen visualmente filtros y tabla en una sola superficie mediante utilidades Bootstrap de bordes y radios. Las búsquedas, selectores y botones de filtros usan la variante compacta; los formularios de los modales conservan su tamaño normal.
 - Las tablas Razor usan `table-sm` para reducir altura de filas sin disminuir el texto del cuerpo. También se ajustó la tabla generada por JavaScript para resultados de similitud. Los encabezados de tabla pequeños reutilizan `--font-size-xs` y los controles compactos usan una altura mínima con nombre en `variables.css`.

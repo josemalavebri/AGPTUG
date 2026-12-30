@@ -74,7 +74,7 @@ async function createFixture() {
   const selectors = [
     '#app[data-page="areasConocimientoPage"]', 'button#createAreaButton',
     'input#areaSearchInput', 'button#resetAreasFiltersButton', 'tbody#areasTableBody',
-    'template#areaRowTemplate', '#areasCount', '#areasEmptyState', 'form#areaForm',
+    'template#areaRowTemplate', '#areasEmptyState', 'form#areaForm',
     '#areaFormModal', '#areaFormModalTitle', 'input#areaId', 'input#areaNombre',
     '#areaForm .invalid-feedback', 'button#saveAreaButton',
   ];
@@ -139,7 +139,7 @@ test('importación sin DOM; el arranque carga la lista vacía y registra los eve
   assert.equal(result.success, true);
   assert.equal(fixture.calls.reads, 1);
   assert.equal(fixture.nodes.get('form#areaForm').listeners.get('submit').length, 1);
-  assert.equal(fixture.nodes.get('#areasCount').textContent, '0 áreas');
+  assert.equal(fixture.nodes.get('#areasEmptyState').classList.contains('d-none'), false);
 });
 
 test('cada elemento ausente y una plantilla incompleta devuelven fallo sin alertas ni efectos', async () => {
@@ -296,7 +296,6 @@ test('los componentes se inicializan y funcionan sin importar la página', async
     resetFiltersButton: fixture.nodes.get('button#resetAreasFiltersButton'),
     tableBody: fixture.nodes.get('tbody#areasTableBody'),
     rowTemplate: fixture.nodes.get('template#areaRowTemplate'),
-    countElement: fixture.nodes.get('#areasCount'),
     emptyState: fixture.nodes.get('#areasEmptyState'),
   };
   const onSubmit = async () => ({ success: true });

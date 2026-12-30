@@ -18,4 +18,6 @@ public class UsuarioCreateRequestDto
     public string Password { get; set; } = string.Empty;
 
     public List<int> RolesIds { get; set; } = [];
+
+    public UsuarioPerfilDocenteCreateRequestDto? PerfilDocente { get; set; }
 }

@@ -4,6 +4,7 @@
 
 import { setTextIn } from "../../../utils/interaction/dom.js";
 import errors from "../../../infrastructure/errors.js";
+import { getRoleName, getRoleClass } from "./usuarioRolStyles.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
 // ======================================================
@@ -37,8 +38,8 @@ const renderRoles = (context, container, roles = []) => {
   }
   roles.forEach((role) => {
     const badge = context.dependencies.root.createElement("span");
-    badge.className = "badge text-bg-light border";
-    badge.textContent = typeof role === "string" ? role : (role?.nombre ?? "");
+    badge.className = `badge usuario-rol ${getRoleClass(role)}`;
+    badge.textContent = getRoleName(role);
     rolesContainer.appendChild(badge);
   });
 };
@@ -88,15 +89,24 @@ const createUsuarioElement = (context, usuario) => {
   usuarioElement.dataset.perfilDocenteId = usuario.perfilDocenteId ?? "";
   const perfilButton = clone.querySelector(".usuario-perfil");
   if (perfilButton)
-    perfilButton.title = usuario.perfilDocenteId ? "Editar perfil docente" : "Asignar perfil docente";
-  clone.querySelector(".usuario-perfil-delete")?.classList.toggle("d-none", !usuario.perfilDocenteId);
+    perfilButton.disabled = !usuario.perfilDocenteId;
+  const perfilDeleteButton = clone.querySelector(".usuario-perfil-delete");
+  if (perfilDeleteButton)
+    perfilDeleteButton.disabled = !usuario.perfilDocenteId;
   const nombreCompleto = `${usuario.nombres ?? ""} ${usuario.apellidos ?? ""}`.trim();
-  setTextIn(clone, ".usuario-name", nombreCompleto);
   setTextIn(clone, ".usuario-id", String(usuario.id));
-  setTextIn(clone, ".usuario-perfil-estado", usuario.perfilDocenteId
-    ? "Con perfil docente" : "Sin perfil docente");
+  setTextIn(clone, ".usuario-cedula", usuario.cedula ?? "—");
+  setTextIn(clone, ".usuario-name", nombreCompleto);
+  const perfilEstado = clone.querySelector(".usuario-perfil-estado");
+  if (perfilEstado) {
+    const badge = context.dependencies.root.createElement("span");
+    badge.className = usuario.perfilDocenteId
+      ? "badge border-0 bg-success-subtle text-success-emphasis"
+      : "badge border-0 bg-secondary-subtle text-secondary-emphasis";
+    badge.textContent = usuario.perfilDocenteId ? "Sí" : "No";
+    perfilEstado.replaceChildren(badge);
+  }
   setTextIn(clone, ".usuario-correo-personal", usuario.correoPersonal ?? "—");
-  setTextIn(clone, ".usuario-correo-institucional", usuario.correoInstitucional ?? "—");
   setTextIn(clone, ".usuario-status", usuario.activo ? "Activo" : "Inactivo");
   renderRoles(context, clone, usuario.roles);
   return clone;
@@ -105,7 +115,7 @@ const createUsuarioElement = (context, usuario) => {
 const handleUsuarioContainerClick = async (context, actions, event) => {
   try {
     const button = event.target.closest("[data-action]");
-    if (!button || !context.dom.usuarioContainer.contains(button))
+    if (!button || button.disabled || !context.dom.usuarioContainer.contains(button))
       return false;
     const usuarioElement = button.closest(".usuario-item");
     if (!usuarioElement)
@@ -120,11 +130,16 @@ const handleUsuarioContainerClick = async (context, actions, event) => {
       case "delete":
         await actions.onDelete?.(usuarioId);
         break;
-      case "perfil":
-        await actions.onProfile?.(Number(usuarioElement.dataset.personaId), Number(usuarioElement.dataset.perfilDocenteId));
+      case "perfil-edit":
+        if (Number(usuarioElement.dataset.perfilDocenteId) > 0)
+          await actions.onProfileEdit?.(Number(usuarioElement.dataset.perfilDocenteId));
         break;
       case "perfil-delete":
-        await actions.onProfileDelete?.(Number(usuarioElement.dataset.perfilDocenteId));
+        if (Number(usuarioElement.dataset.perfilDocenteId) > 0)
+          await actions.onProfileDelete?.(Number(usuarioElement.dataset.perfilDocenteId));
+        break;
+      case "detail":
+        await actions.onDetail?.(usuarioId, Number(usuarioElement.dataset.perfilDocenteId));
         break;
     }
     return true;

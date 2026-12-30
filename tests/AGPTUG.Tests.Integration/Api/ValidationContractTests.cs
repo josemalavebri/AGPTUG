@@ -94,6 +94,26 @@ public sealed class ValidationContractTests
     }
 
     [Fact]
+    public async Task Post_UsuarioConPerfilIncompleto_UsaNombresJsonAnidados()
+    {
+        await using var factory = new ApiFactory();
+        using var client = factory.CrearCliente();
+        using var response = await client.PostAsJsonAsync("/api/test-contract/usuario", new
+        {
+            cedula = "0912345678", nombres = "María", apellidos = "Pérez",
+            correoPersonal = "persona@example.test", telefono = "0912345678",
+            carreraId = 1, password = "Clave123", rolesIds = new[] { 1 },
+            perfilDocente = new { tituloTercerNivel = "", tipoTrabajoTitulacionId = 0, areasConocimientoIds = Array.Empty<int>() }
+        });
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        using var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        var fields = body.RootElement.GetProperty("error").GetProperty("validationErrors");
+        Assert.NotEmpty(fields.GetProperty("perfilDocente.tituloTercerNivel").EnumerateArray());
+        Assert.NotEmpty(fields.GetProperty("perfilDocente.areasConocimientoIds").EnumerateArray());
+    }
+
+    [Fact]
     public async Task Post_UsuarioConFormatoYDuplicados_DevuelveTodosLosCampos()
     {
         await using var factory = new ApiFactory();

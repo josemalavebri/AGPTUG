@@ -5,7 +5,7 @@
 .empty-state {
   background-color: var(--color-bg);
 
-  border: var(--bs-border-width) dashed var(--color-border-strong);
+  border: var(--bs-border-width) solid var(--color-border);
   border-radius: var(--radius-lg);
 }
 

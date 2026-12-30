@@ -2,48 +2,58 @@
 
   <tr class="usuario-item">
 
-    <td class="ps-4">
+    <td class="ps-4 text-nowrap usuario-id"></td>
+    <td class="text-nowrap usuario-cedula"></td>
+    <td>
       <span class="fw-semibold usuario-name"></span>
     </td>
-    <td class="text-nowrap usuario-id"></td>
     <td class="text-nowrap usuario-perfil-estado"></td>
     <td class="text-nowrap usuario-correo-personal"></td>
-    <td class="text-nowrap usuario-correo-institucional"></td>
 
     <td>
-      <div class="usuario-roles d-flex flex-nowrap gap-1"></div>
+      <div class="usuario-roles d-flex flex-wrap gap-1"></div>
     </td>
 
-    <td class="text-end pe-4">
+    <td class="text-end text-nowrap">
 
-      <div class="btn-group">
+      <div class="d-inline-flex align-items-center gap-1">
 
-        <button type="button" class="btn btn-sm btn-outline-secondary usuario-perfil" data-action="perfil"
-                title="Gestionar perfil docente">
-          <i class="bi bi-person-badge"></i>
-        </button>
-
-        <button type="button" class="btn btn-sm btn-outline-danger usuario-perfil-delete d-none" data-action="perfil-delete"
-                title="Desactivar perfil docente">
-          <i class="bi bi-person-x"></i>
-        </button>
-
-        <button type="button" class="btn btn-sm btn-outline-primary" data-action="edit"
+        <button type="button" class="btn btn-sm btn-ghost btn-ghost--row" data-action="edit"
                 title="Editar usuario">
-
           <i class="bi bi-pencil"></i>
-
         </button>
 
-        <button type="button" class="btn btn-sm btn-outline-danger" data-action="delete"
+        <button type="button" class="btn btn-sm btn-ghost btn-ghost--row btn-ghost--danger" data-action="delete"
                 title="Desactivar usuario">
-
           <i class="bi bi-trash"></i>
-
         </button>
 
       </div>
 
+    </td>
+
+    <td class="text-end text-nowrap">
+
+      <div class="d-inline-flex align-items-center gap-1">
+
+        <button type="button" class="btn btn-sm btn-ghost btn-ghost--row usuario-perfil" data-action="perfil-edit"
+                title="Editar perfil docente" aria-label="Editar perfil docente" disabled>
+          <i class="bi bi-pencil"></i>
+        </button>
+        <button type="button" class="btn btn-sm btn-ghost btn-ghost--row btn-ghost--danger usuario-perfil-delete"
+                data-action="perfil-delete" title="Desactivar perfil docente" aria-label="Desactivar perfil docente" disabled>
+          <i class="bi bi-person-x"></i>
+        </button>
+
+      </div>
+
+    </td>
+
+    <td class="text-end text-nowrap pe-4">
+      <button type="button" class="btn btn-sm btn-ghost btn-ghost--row" data-action="detail"
+              title="Ver detalle" aria-label="Ver detalle del usuario">
+        <i class="bi bi-eye me-1"></i>Detalle
+      </button>
     </td>
 
   </tr>

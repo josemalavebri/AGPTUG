@@ -9,6 +9,8 @@ Este índice explica la función de cada documento y dónde registrar informaci�
 | [arquitectura.md](arquitectura.md) | Proyectos, dependencias y recorrido general de una operación entre capas. | Cuando cambia la estructura o la responsabilidad de un proyecto. |
 | [modulos.md](modulos.md) | Dominios, módulos y puntos de entrada para localizar código. | Al añadir, mover o retirar un módulo. |
 | [frontend.md](frontend.md) | Convenciones de Razor, JavaScript, navegación, estilos y tratamiento de errores en la interfaz. | Cuando cambia un patrón compartido del frontend. |
+| [visual/guia-visual.html](visual/guia-visual.html) | Referencia visual de paleta y componentes, con datos ficticios. | Cuando se incorpora o ajusta un componente visual que debe seguir el resto de la interfaz. |
+| [visual/replica.html](visual/replica.html) | Prototipo histórico independiente de la aplicación. | Solo cuando se decide actualizar el prototipo; no es una vista ni documentación de contratos. |
 | [backend.md](backend.md) | Convenciones de API, servicios, repositorios, validación, EF Core y persistencia. | Cuando cambia un patrón técnico compartido del backend. |
 | [contratos-y-seguridad.md](contratos-y-seguridad.md) | Cómo revisar contratos HTTP, DTO, respuestas, permisos y alcance. | Cuando cambia una convención transversal de contratos o autorización. |
 | [desarrollo-local.md](desarrollo-local.md) | Requisitos, arranque local, configuración y migraciones. | Cuando cambia un comando o paso necesario para trabajar localmente. |
@@ -26,4 +28,3 @@ Este índice explica la función de cada documento y dónde registrar informaci�
 - **Comando o procedimiento operativo:** actualiza `desarrollo-local.md`, `pruebas.md` o `integraciones.md`, según la operación.
 
 Antes de editar una guía, identifica si la información explica **cómo se trabaja en varias partes del sistema** o **qué hace un módulo concreto**. En el segundo caso, usa documentación del módulo cuando haga falta y mantén la guía técnica general.
- 

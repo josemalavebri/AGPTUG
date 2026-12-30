@@ -59,9 +59,6 @@ const renderPilotos = (context, pilotos = []) => {
   if (!context.dom.pilotoContainer || !Array.isArray(pilotos))
     return;
   context.dom.pilotoContainer.replaceChildren();
-  if (context.dom.pilotosCount) {
-    context.dom.pilotosCount.textContent = `${pilotos.length} ${pilotos.length === 1 ? "piloto" : "pilotos"}`;
-  }
   if (!pilotos.length) {
     renderEmptyState(context);
     return;

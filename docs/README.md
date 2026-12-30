@@ -7,6 +7,7 @@
 | Configurar y ejecutar la aplicación | [Desarrollo local](desarrollo-local.md) |
 | Elegir y ejecutar las comprobaciones | [Pruebas](pruebas.md) |
 | Modificar Razor, JavaScript, navegación o estilos | [Frontend](frontend.md) |
+| Contrastar componentes y paleta de la interfaz | [Referencias visuales](visual/README.md) |
 | Modificar API, negocio o persistencia | [Backend](backend.md) |
 | Cambiar rutas, DTO, respuestas o permisos | [Contratos y seguridad](contratos-y-seguridad.md) |
 | Localizar módulos por dominio | [Mapa de módulos](modulos.md) |
