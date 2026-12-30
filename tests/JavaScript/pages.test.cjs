@@ -697,6 +697,40 @@ test('authPage: un fallo del servidor conserva la alerta general', async () => {
   assert.equal(fixture.document.getElementById('correo').classList.contains('is-invalid'), false);
 });
 
+test('usuariosPage: envía filtros, orden y paginación; Limpiar restaura la consulta', async () => {
+  const fixture = await createPageFixture(pageFile('usuariosPage'), { responses: {
+    'services/gestionUsuarios/usuarioService.js:getRolesDisponibles': [{ id: 2, nombre: 'Coordinador' }]
+  } });
+  const queries = () => fixture.calls.filter(x => x.method === 'getAll' && x.service.includes('usuarioService')).map(x => x.args[0]);
+  assert.deepEqual({ ...queries()[0] }, { ordenFechaCreacion: 'Desc' });
+  fixture.document.getElementById('perfilDocenteFilter').value = 'true';
+  await fixture.document.getElementById('perfilDocenteFilter').emit('change');
+  fixture.document.getElementById('rolFilter').value = '2';
+  await fixture.document.getElementById('rolFilter').emit('change');
+  fixture.document.getElementById('pageSizeSelect').value = '20';
+  await fixture.document.getElementById('pageSizeSelect').emit('change');
+  fixture.document.getElementById('sortFilter').value = 'antiguo';
+  await fixture.document.getElementById('sortFilter').emit('change');
+  assert.deepEqual({ ...queries().at(-1) }, { ordenFechaCreacion: 'Asc', tienePerfilDocente: 'true', rolId: '2', pageSize: 20 });
+  await fixture.document.getElementById('resetFiltersButton').emit('click');
+  assert.deepEqual({ ...queries().at(-1) }, { ordenFechaCreacion: 'Desc' });
+});
+
+test('usuariosPage: al navegar conserva los criterios y envía la página', async () => {
+  const fixture = await createPageFixture(pageFile('usuariosPage'), { responses: {
+    'services/gestionUsuarios/usuarioService.js:getAll': query => ({
+      items: [], page: query.page ?? 1, pageSize: 10, totalRecords: 11, totalPages: 2,
+      hasPreviousPage: (query.page ?? 1) > 1, hasNextPage: (query.page ?? 1) < 2
+    })
+  } });
+  fixture.document.getElementById('perfilDocenteFilter').value = 'false';
+  await fixture.document.getElementById('perfilDocenteFilter').emit('change');
+  const next = fixture.document.getElementById('paginationContainer').querySelectorAll('button').at(-1);
+  await next.emit('click');
+  const calls = fixture.calls.filter(x => x.method === 'getAll' && x.service.includes('usuarioService'));
+  assert.deepEqual({ ...calls.at(-1).args[0] }, { ordenFechaCreacion: 'Desc', tienePerfilDocente: 'false', page: 2 });
+});
+
 test('usuariosPage: edita y desactiva solo perfiles existentes y ofrece el alta separada', async () => {
   const responses = { 'services/gestionUsuarios/usuarioService.js:getAll': [
     { ...sample, id: 1, personaId: 11, perfilDocenteId: null },

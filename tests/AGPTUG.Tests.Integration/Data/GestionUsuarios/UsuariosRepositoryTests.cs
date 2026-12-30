@@ -6,12 +6,58 @@ using AGPTUG.Business.Validations.GestionUsuarios;
 using AGPTUG.Business.Common.Exceptions;
 using AGPTUG.Tests.Integration.Data.Infrastructure;
 using Microsoft.EntityFrameworkCore;
+using AGPTUG.Models.GestionUsuarios.Usuarios.Request;
+using AGPTUG.Models.Common.Query;
 
 namespace AGPTUG.Tests.Integration.Data.GestionUsuarios;
 
 [Collection("SqlServer"), Trait("Category", "Persistence")]
 public sealed class UsuariosRepositoryTests(SqlServerFixture database)
 {
+    [Fact]
+    public async Task GetAllAsync_OrdenaPorFechaCreacionEnAmbosSentidos()
+    {
+        await using var db = database.CrearContexto();
+        var antiguo = await db.UsuarioAsync();
+        var reciente = await db.UsuarioAsync();
+        antiguo.FechaCreacion = new DateTime(2020, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+        reciente.FechaCreacion = new DateTime(2021, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+        await db.SaveChangesAsync();
+
+        var repo = db.Repository<UsuariosRepository>();
+        var descendente = (await repo.GetAllAsync(new UsuarioQueryDto { PageSize = 100 })).Items.ToList();
+        var ascendente = (await repo.GetAllAsync(new UsuarioQueryDto
+        {
+            OrdenFechaCreacion = EOrderDirection.Asc, PageSize = 100
+        })).Items.ToList();
+
+        Assert.True(descendente.FindIndex(x => x.Id == reciente.Id) <
+            descendente.FindIndex(x => x.Id == antiguo.Id));
+        Assert.True(ascendente.FindIndex(x => x.Id == antiguo.Id) <
+            ascendente.FindIndex(x => x.Id == reciente.Id));
+    }
+
+    [Fact]
+    public async Task GetAllAsync_FiltraBuscaYPaginaAntesDeProyectar()
+    {
+        await using var db = database.CrearContexto();
+        var usuario = await db.UsuarioAsync();
+        var repo = db.Repository<UsuariosRepository>();
+
+        var result = await repo.GetAllAsync(new UsuarioQueryDto
+        {
+            Buscar = usuario.Persona.Cedula,
+            TienePerfilDocente = false,
+            RolId = 1,
+            PageSize = 1
+        });
+
+        Assert.Equal(1, result.TotalRecords);
+        Assert.Equal(1, result.TotalPages);
+        Assert.Equal(usuario.Id, Assert.Single(result.Items).Id);
+        Assert.False(result.HasNextPage);
+    }
+
     [Fact]
     public async Task CrearUsuario_ConPerfilDocente_GuardaAmbosYLasAreas()
     {
@@ -262,7 +308,7 @@ public sealed class UsuariosRepositoryTests(SqlServerFixture database)
         var repo = db.Repository<UsuariosRepository>();
         Assert.NotEqual("Clave123", user.ContrasenaHash);
         Assert.True(await repo.ExistsAsync(user.Id));
-        Assert.Contains(await repo.GetAllAsync(), x => x.Id == user.Id);
+        Assert.Contains((await repo.GetAllAsync(new UsuarioQueryDto { PageSize = 100 })).Items, x => x.Id == user.Id);
         var detalle = await repo.GetByIdAsync(user.Id);
         Assert.NotNull(detalle);
         Assert.Single(detalle.Roles);

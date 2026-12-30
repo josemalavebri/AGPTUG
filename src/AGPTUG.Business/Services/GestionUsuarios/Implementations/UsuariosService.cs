@@ -16,9 +16,9 @@ public class UsuariosService : IUsuariosService, IUsuarioCreateValidationService
         _estudianteRepository = estudianteRepository;
     }
 
-    public async Task<List<UsuarioListResponseDto>> GetAllAsync()
+    public async Task<PagedResult<UsuarioListResponseDto>> GetAllAsync(UsuarioQueryDto query)
     {
-        return await _usuarioRepository.GetAllAsync();
+        return await _usuarioRepository.GetAllAsync(query);
     }
 
     public async Task<UsuarioDetailResponseDto?> GetByIdAsync(

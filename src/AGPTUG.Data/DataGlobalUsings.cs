@@ -58,6 +58,8 @@ global using AGPTUG.Models.GestionAcademica.Propuestas.Request;
 global using AGPTUG.Models.GestionAcademica.Propuestas.Response;
 global using AGPTUG.Models.GestionUsuarios.PerfilUsuario.Response.Options;
 global using AGPTUG.Models.GestionUsuarios.Usuarios.Request;
+global using AGPTUG.Models.Common.Api;
+global using AGPTUG.Models.Common.Query;
 global using AGPTUG.Models.GestionUsuarios.Usuarios.Response;
 global using AGPTUG.Models.RevisionAcademica.Asignaciones.Request;
 global using AGPTUG.Models.RevisionAcademica.Asignaciones.Response;

@@ -47,6 +47,7 @@ global using AGPTUG.Models.GestionAcademica.Propuestas.Request;
 global using AGPTUG.Models.RevisionAcademica.Asignaciones.Request;
 global using AGPTUG.Models.RevisionAcademica.Revisiones.Request;
 global using AGPTUG.Models.GestionUsuarios.Usuarios.Request;
+global using AGPTUG.Models.Common.Query;
 global using AGPTUG.Models.GestionUsuarios.PerfilUsuario.Request;
 
 // AGPTUG - Shared

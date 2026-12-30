@@ -5,6 +5,7 @@
 import usuarioFilter from "./usuariosFilterComponent.js";
 import usuarioList from "./usuariosListComponent.js";
 import usuarioDetalle from "./usuarioDetalleComponent.js";
+import paginationComponent from "../../../components/data/pagination.js";
 import usuarioService from "../../../services/gestionUsuarios/usuarioService.js";
 import perfilDocenteService from "../../../services/gestionUsuarios/perfilDocenteService.js";
 import alertUI from "../../../components/ui/feedback/alert.js";
@@ -39,6 +40,7 @@ const createContext = (dom, dependencies, onError) => {
 
 const initializeState = (context) => {
   context.state.usuarios = [];
+  context.state.currentPage = 1;
   return true;
 };
 // ======================================================
@@ -48,6 +50,7 @@ const initializeState = (context) => {
 const validateDom = (dom) => {
   return Boolean(dom && dom.appRoot) &&
     usuarioFilter.validateDom(dom.components.usuarioFilter) &&
+    paginationComponent.validateDom(dom.components.pagination) &&
     usuarioList.validateDom(dom.components.usuarioList) &&
     usuarioDetalle.validateDom(dom.components.usuarioDetalle);
 };
@@ -56,8 +59,7 @@ const validateDom = (dom) => {
 // ======================================================
 
 const renderUsers = (context) => {
-  const filteredUsers = usuarioFilter.filterUsers(context.components.usuarioFilter, context.state.usuarios);
-  usuarioList.renderUsers(context.components.usuarioList, filteredUsers);
+  usuarioList.renderUsers(context.components.usuarioList, context.state.usuarios);
 };
 // ======================================================
 // ACCIONES Y MANEJADORES
@@ -68,17 +70,38 @@ const handleModuleError = (context, error, options = {}) => {
 };
 
 const loadUsuarios = async (context) => {
+  const requestId = (context.state.listRequestId ?? 0) + 1;
+  context.state.listRequestId = requestId;
   try {
-    const usuarios = await context.dependencies.usuarioService.getAll();
-    if (!Array.isArray(usuarios))
+    const result = await context.dependencies.usuarioService.getAll(usuarioFilter.getQuery(context.components.usuarioFilter, context.state.currentPage));
+    if (requestId !== context.state.listRequestId)
+      return { success: true };
+    if (!result || !Array.isArray(result.items) || !Number.isInteger(result.totalRecords))
       throw errors.createClientError(new Error("La respuesta del listado no es válida."));
-    context.state.usuarios = usuarios;
+    if (result.totalPages > 0 && context.state.currentPage > result.totalPages) {
+      context.state.currentPage = result.totalPages;
+      return await loadUsuarios(context);
+    }
+    context.state.usuarios = result.items;
     renderUsers(context);
+    paginationComponent.renderPagination(context.components.pagination, result, handlePageChange.bind(null, context));
     return { success: true };
   }
   catch (error) {
+    if (requestId !== context.state.listRequestId)
+      return { success: true };
     return context.onError(error);
   }
+};
+
+const handleCriteriaChange = async (context) => {
+  context.state.currentPage = 1;
+  return await loadUsuarios(context);
+};
+
+const handlePageChange = async (context, page) => {
+  context.state.currentPage = page;
+  return await loadUsuarios(context);
 };
 
 const handleEdit = (context, id) => {
@@ -180,7 +203,7 @@ const handleDelete = async (context, id) => {
 // ======================================================
 
 const initEvents = (context) => {
-  usuarioFilter.initEvents(context.components.usuarioFilter, renderUsers.bind(null, context));
+  usuarioFilter.initEvents(context.components.usuarioFilter, handleCriteriaChange.bind(null, context));
   usuarioList.initEvent(context.components.usuarioList, {
     onEdit: handleEdit.bind(null, context),
     onDelete: handleDelete.bind(null, context),
@@ -195,8 +218,11 @@ const initEvents = (context) => {
 // ======================================================
 
 const initComponents = (context) => {
-  context.components.usuarioFilter = usuarioFilter.init(context.dom.components.usuarioFilter, context.dependencies, context.onError);
+  context.components.usuarioFilter = usuarioFilter.init(context.dom.components.usuarioFilter, context.dependencies, context.onError, handleCriteriaChange.bind(null, context));
   if (!context.components.usuarioFilter)
+    return false;
+  context.components.pagination = paginationComponent.init(context.dom.components.pagination, context.dependencies, context.onError);
+  if (!context.components.pagination)
     return false;
   context.components.usuarioList = usuarioList.init(context.dom.components.usuarioList, context.dependencies, context.onError);
   if (!context.components.usuarioList)
@@ -212,6 +238,8 @@ const initComponents = (context) => {
 
 const initializePage = async (context) => {
   initEvents(context);
+  const roles = await context.dependencies.usuarioService.getRolesDisponibles();
+  usuarioFilter.renderRoles(context.components.usuarioFilter, roles);
   return await loadUsuarios(context);
 };
 // ======================================================

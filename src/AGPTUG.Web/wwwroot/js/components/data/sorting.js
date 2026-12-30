@@ -1,28 +1,20 @@
-const SORT_OPTIONS = {
-  FechaCreacion_desc: { column: "FechaCreacion", direction: "Desc" },
-  FechaCreacion_asc: { column: "FechaCreacion", direction: "Asc" },
-  Prioridad_desc: { column: "Prioridad", direction: "Desc" },
-  Prioridad_asc: { column: "Prioridad", direction: "Asc" },
-  Titulo_asc: { column: "Titulo", direction: "Asc" },
-  Titulo_desc: { column: "Titulo", direction: "Desc" },
+const DEFAULT_ORDER = "reciente";
+
+const validateDom = (dom) => Boolean(dom?.sortSelect);
+
+const init = (dom, onChange) => {
+  if (!validateDom(dom) || typeof onChange !== "function")
+    return null;
+  const context = { dom, onChange };
+  dom.sortSelect.value = DEFAULT_ORDER;
+  dom.sortSelect.addEventListener("change", () => onChange(getOrder(context)));
+  return context;
 };
 
-const getSortParams = () => {
-  const sortElement = document.querySelector("#sortFilter");
-  if (!sortElement?.value) return null;
+const getOrder = (context) => context.dom.sortSelect.value === "antiguo" ? "antiguo" : DEFAULT_ORDER;
 
-  return SORT_OPTIONS[sortElement.value] ?? null;
+const reset = (context) => {
+  context.dom.sortSelect.value = DEFAULT_ORDER;
 };
 
-const initEvents = (onSortChange) => {
-  const sortElement = document.querySelector("#sortFilter");
-  if (!sortElement) return;
-
-  sortElement.addEventListener("change", onSortChange);
-
-};
-
-export default {
-  initEvents,
-  getSortParams,
-};
+export default { init, getOrder, reset, validateDom };

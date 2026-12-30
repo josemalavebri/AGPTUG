@@ -22,6 +22,7 @@ export const API_ROUTES = {
   // Usuarios
   usuario: {
     getAll: "/usuarios",
+      getRolesDisponibles: "/usuarios/roles-disponibles",
     getById: (id) => `/usuarios/${id}`,
     create: "/usuarios",
     update: (id) => `/usuarios/${id}`,

@@ -2,7 +2,7 @@ namespace AGPTUG.Business.Services.GestionUsuarios.Interfaces;
 
 public interface IUsuariosService
 {
-    Task<List<UsuarioListResponseDto>> GetAllAsync();
+    Task<PagedResult<UsuarioListResponseDto>> GetAllAsync(UsuarioQueryDto query);
 
     Task<UsuarioDetailResponseDto?> GetByIdAsync(int id);
 

@@ -4,7 +4,7 @@
 
 import filterComponent from "./propuestasHistoricasFilterComponent.js";
 import listComponent from "./propuestasHistoricasListComponent.js";
-import paginationComponent from "./propuestasHistoricasPaginationComponent.js";
+import paginationComponent from "../../../components/data/pagination.js";
 import propuestasHistoricasService from "../../../services/herramientas/propuestasHistoricasService.js";
 import alertUI from "../../../components/ui/feedback/alert.js";
 import { MESSAGES } from "../../../constants/messages.js";

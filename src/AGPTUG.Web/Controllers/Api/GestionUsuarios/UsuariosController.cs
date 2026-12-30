@@ -5,16 +5,24 @@ namespace AGPTUG.Web.Controllers.Api.GestionUsuarios;
 public class UsuariosController : BaseApiController
 {
     private readonly IUsuariosService _usuarioService;
+    private readonly IRolesService _rolesService;
 
-    public UsuariosController(IUsuariosService usuarioService)
+    public UsuariosController(IUsuariosService usuarioService, IRolesService rolesService)
     {
         _usuarioService = usuarioService;
+        _rolesService = rolesService;
+    }
+
+    [HttpGet("roles-disponibles")]
+    public async Task<IActionResult> GetRolesDisponibles()
+    {
+        return Success(await _rolesService.GetAllAsync());
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetAll()
+    public async Task<IActionResult> GetAll([FromQuery] UsuarioQueryDto query)
     {
-        var usuarios = await _usuarioService.GetAllAsync();
+        var usuarios = await _usuarioService.GetAllAsync(query);
 
         return Success(usuarios);
     }

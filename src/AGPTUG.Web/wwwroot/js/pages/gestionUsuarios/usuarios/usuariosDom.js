@@ -51,6 +51,10 @@ const initUsuariosFilterComponentDom = (root) => {
   const dom = {};
   dom.searchInput = root.querySelector("#searchInput");
   dom.resetFiltersButton = root.querySelector("#resetFiltersButton");
+  dom.sortSelect = root.querySelector("#sortFilter");
+  dom.perfilDocenteSelect = root.querySelector("#perfilDocenteFilter");
+  dom.rolSelect = root.querySelector("#rolFilter");
+  dom.pageSizeSelect = root.querySelector("#pageSizeSelect");
   return dom;
 };
 
@@ -67,6 +71,7 @@ const initUsuariosPageDom = (root) => {
   dom.appRoot = root.querySelector("#app[data-page=\"usuariosPage\"]");
   dom.components = {
     usuarioFilter: initUsuariosFilterComponentDom(root),
+    pagination: { container: root.querySelector("#paginationContainer"), paginationInfo: root.querySelector("#paginationInfo") },
     usuarioList: initUsuariosListComponentDom(root),
     usuarioDetalle: {
       modalElement: root.querySelector("#usuarioDetalleModal"),

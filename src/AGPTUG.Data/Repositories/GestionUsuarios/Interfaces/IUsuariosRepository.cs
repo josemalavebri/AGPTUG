@@ -3,7 +3,7 @@ namespace AGPTUG.Data.Repositories.GestionUsuarios.Interfaces;
 
 public interface IUsuariosRepository
 {
-    Task<List<UsuarioListResponseDto>> GetAllAsync();
+    Task<PagedResult<UsuarioListResponseDto>> GetAllAsync(UsuarioQueryDto query);
 
     Task<UsuarioDetailResponseDto?> GetByIdAsync(int id);
 

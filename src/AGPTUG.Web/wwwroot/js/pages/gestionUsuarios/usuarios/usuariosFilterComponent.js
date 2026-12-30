@@ -2,8 +2,8 @@
 // IMPORTACIONES
 // ======================================================
 
-import { normalizeSearchText } from "../../../utils/presentation/text.js";
 import errors from "../../../infrastructure/errors.js";
+import sorting from "../../../components/data/sorting.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
 // ======================================================
@@ -16,44 +16,44 @@ const createContext = (dom, dependencies, onError) => {
 // ======================================================
 
 const validateDom = (dom) => {
-  return Boolean(dom && dom.searchInput);
+  return Boolean(dom?.searchInput && dom.resetFiltersButton && dom.perfilDocenteSelect &&
+    dom.rolSelect && dom.pageSizeSelect && sorting.validateDom(dom));
 };
 // ======================================================
 // HELPERS INTERNOS
 // ======================================================
 
-const getSearchTerm = (context) => {
-  return normalizeSearchText(context.dom.searchInput?.value);
+const getQuery = (context, page = 1) => {
+  const query = { ordenFechaCreacion: sorting.getOrder(context.components.sorting) === "antiguo" ? "Asc" : "Desc" };
+  const buscar = context.dom.searchInput.value.trim();
+  if (buscar) query.buscar = buscar;
+  if (context.dom.perfilDocenteSelect.value) query.tienePerfilDocente = context.dom.perfilDocenteSelect.value;
+  if (context.dom.rolSelect.value) query.rolId = context.dom.rolSelect.value;
+  if (page !== 1) query.page = page;
+  if (context.dom.pageSizeSelect.value !== "10") query.pageSize = Number(context.dom.pageSizeSelect.value);
+  return query;
 };
 
-const filterUsers = (context, users = []) => {
-  const search = getSearchTerm(context);
-  if (!search)
-    return users;
-  return users.filter((user) => {
-    const nombres = normalizeSearchText(user.nombres);
-    const apellidos = normalizeSearchText(user.apellidos);
-    const cedula = normalizeSearchText(user.cedula);
-    const correo = normalizeSearchText(`${user.correoPersonal ?? ""} ${user.correoInstitucional ?? ""}`);
-    const roles = user.roles
-      ?.filter((role) => role.activo)
-      .map((role) => normalizeSearchText(role.nombre))
-      .join(" ") ?? "";
-    return (nombres.includes(search) ||
-      apellidos.includes(search) ||
-      `${nombres} ${apellidos}`.includes(search) ||
-      cedula.includes(search) ||
-      correo.includes(search) ||
-      roles.includes(search));
-  });
+const renderRoles = (context, roles) => {
+  if (!Array.isArray(roles))
+    throw new Error("La respuesta de roles no es válida.");
+  for (const rol of roles) {
+    const option = context.dependencies.root.createElement("option");
+    option.value = String(rol.id);
+    option.textContent = rol.nombre;
+    context.dom.rolSelect.appendChild(option);
+  }
 };
 
 const reset = (context, onFilter) => {
   if (context.dom.searchInput) {
     context.dom.searchInput.value = "";
   }
-  onFilter();
-  return true;
+  sorting.reset(context.components.sorting);
+  context.dom.perfilDocenteSelect.value = "";
+  context.dom.rolSelect.value = "";
+  context.dom.pageSizeSelect.value = "10";
+  return onFilter();
 };
 // ======================================================
 // ACCIONES Y MANEJADORES
@@ -79,8 +79,7 @@ const handleSearchInput = async (context, debouncedFilter, ...args) => {
 
 const handleResetFiltersClick = async (context, onFilter) => {
   try {
-    reset(context, onFilter);
-    return true;
+    return await reset(context, onFilter);
   }
   catch (error) {
     return context.onError(errors.normalizeClientError(error));
@@ -90,10 +89,16 @@ const handleResetFiltersClick = async (context, onFilter) => {
 // REGISTRO DE EVENTOS
 // ======================================================
 
-const initEvents = (context, onFilter) => {
+const initEvents = (context, onFilter, onReset = onFilter) => {
   const debouncedFilter = context.dependencies.debounce(handleDebouncedFilter.bind(null, context, onFilter), 300);
   initSearchInputEvent(context, debouncedFilter);
-  initResetFiltersButtonClickEvent(context, onFilter);
+  context.dom.perfilDocenteSelect.addEventListener("change", onFilter);
+  context.dom.rolSelect.addEventListener("change", onFilter);
+  context.dom.pageSizeSelect.addEventListener("change", onFilter);
+  initResetFiltersButtonClickEvent(context, (...args) => {
+    debouncedFilter.cancel?.();
+    return onReset(...args);
+  });
   return true;
 };
 
@@ -110,13 +115,19 @@ const initResetFiltersButtonClickEvent = (context, onFilter) => {
 // INICIALIZACIÓN DEL MÓDULO
 // ======================================================
 
-const init = (dom, dependencies, onError) => {
+const init = (dom, dependencies, onError, onSortChange) => {
   if (!validateDom(dom))
     return null;
   if (typeof onError !== "function")
     return null;
   const context = createContext(dom, dependencies, onError);
+  dom.pageSizeSelect.value = "10";
+  dom.perfilDocenteSelect.value = "";
+  dom.rolSelect.value = "";
+  context.components.sorting = sorting.init(dom, onSortChange);
+  if (!context.components.sorting)
+    return null;
   return context;
 };
 
-export default { init, filterUsers, initEvents, validateDom };
+export default { init, initEvents, validateDom, getQuery, renderRoles };

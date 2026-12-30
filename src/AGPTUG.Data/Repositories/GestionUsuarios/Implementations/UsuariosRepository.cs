@@ -17,16 +17,37 @@ public class UsuariosRepository : IUsuariosRepository
         _passwordHasher = passwordHasher;
     }
 
-    public async Task<List<UsuarioListResponseDto>> GetAllAsync()
+    public async Task<PagedResult<UsuarioListResponseDto>> GetAllAsync(UsuarioQueryDto query)
     {
+        var usuarios = _context.Usuarios.AsNoTracking();
+        var buscar = query.Buscar?.Trim();
+        if (!string.IsNullOrEmpty(buscar))
+            usuarios = usuarios.Where(u => u.Persona.Cedula.Contains(buscar) ||
+                u.Persona.Nombres.Contains(buscar) || u.Persona.Apellidos.Contains(buscar) ||
+                (u.Persona.Nombres + " " + u.Persona.Apellidos).Contains(buscar) ||
+                u.Persona.CorreoPersonal.Contains(buscar) ||
+                (u.Persona.CorreoInstitucional != null && u.Persona.CorreoInstitucional.Contains(buscar)) ||
+                u.UsuariosRoles.Any(ur => ur.Activo && ur.Rol.Nombre.Contains(buscar)));
+        if (query.TienePerfilDocente.HasValue)
+            usuarios = usuarios.Where(u => (u.Persona.PerfilDocente != null &&
+                u.Persona.PerfilDocente.Activo) == query.TienePerfilDocente.Value);
+        if (query.RolId.HasValue)
+            usuarios = usuarios.Where(u => u.UsuariosRoles.Any(ur => ur.Activo && ur.RolId == query.RolId.Value));
+
+        var ordenados = query.OrdenFechaCreacion == EOrderDirection.Asc
+            ? usuarios.OrderBy(u => u.FechaCreacion).ThenBy(u => u.Id)
+            : usuarios.OrderByDescending(u => u.FechaCreacion).ThenByDescending(u => u.Id);
         return await _persistenceService.ExecuteAsync(async () =>
-            await _context.Usuarios
-                .AsNoTracking()
+        {
+            var total = await usuarios.CountAsync();
+            var items = await ordenados
+                .Skip((query.Page - 1) * query.PageSize)
+                .Take(query.PageSize)
                 .Select(u => new UsuarioListResponseDto
                 {
                     Id = u.Id,
                     PersonaId = u.PersonaId,
-                    PerfilDocenteId = u.Persona.PerfilDocente != null
+                    PerfilDocenteId = u.Persona.PerfilDocente != null && u.Persona.PerfilDocente.Activo
                         ? u.Persona.PerfilDocente.Id : null,
                     Cedula = u.Persona.Cedula,
                     Nombres = u.Persona.Nombres,
@@ -37,7 +58,7 @@ public class UsuariosRepository : IUsuariosRepository
                     Activo = u.Activo,
 
                     TipoTrabajoTitulacion =
-                        u.Persona.PerfilDocente != null
+                        u.Persona.PerfilDocente != null && u.Persona.PerfilDocente.Activo
                             ? u.Persona.PerfilDocente
                                 .TipoTrabajoTitulacion.Nombre
                             : string.Empty,
@@ -47,7 +68,13 @@ public class UsuariosRepository : IUsuariosRepository
                         .Select(ur => ur.Rol.Nombre)
                         .ToList()
                 })
-                .ToListAsync());
+                .ToListAsync();
+            return new PagedResult<UsuarioListResponseDto>
+            {
+                Items = items, Page = query.Page, PageSize = query.PageSize,
+                TotalRecords = total, TotalPages = (int)Math.Ceiling((double)total / query.PageSize)
+            };
+        });
     }
 
     public async Task<UsuarioDetailResponseDto?> GetByIdAsync(int id)

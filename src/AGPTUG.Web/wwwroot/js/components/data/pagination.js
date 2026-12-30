@@ -2,7 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
-import errors from "../../../infrastructure/errors.js";
+import errors from "../../infrastructure/errors.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
 // ======================================================
@@ -110,3 +110,4 @@ const init = (dom, dependencies, onError) => {
 };
 
 export default { init, renderPagination, clearPagination, validateDom };
+

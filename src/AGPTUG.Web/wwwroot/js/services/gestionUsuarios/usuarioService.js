@@ -2,9 +2,14 @@
 import apiClient from "../../infrastructure/apiClient.js";
 import { API_ROUTES } from "../../constants/apiRoutes.js";
 
-const getAll = async () => {
-  const response = await apiClient.get(API_ROUTES.usuario.getAll);
+const getAll = async (query = { ordenFechaCreacion: "Desc" }) => {
+  const response = await apiClient.getParams(API_ROUTES.usuario.getAll, query);
 
+  return response.data;
+};
+
+const getRolesDisponibles = async () => {
+  const response = await apiClient.get(API_ROUTES.usuario.getRolesDisponibles);
   return response.data;
 };
 
@@ -27,6 +32,7 @@ const remove = async (id) => {
 
 export default {
   getAll,
+  getRolesDisponibles,
   getById,
   create,
   update,

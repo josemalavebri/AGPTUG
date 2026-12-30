@@ -50,6 +50,7 @@ global using AGPTUG.Infrastructure.Similitud;
 // AGPTUG - Models
 global using AGPTUG.Models.Auth;
 global using AGPTUG.Models.Common.Api;
+global using AGPTUG.Models.Common.Query;
 global using AGPTUG.Models.Dashboard.Academico;
 global using AGPTUG.Models.Dashboard.Seguimiento;
 global using AGPTUG.Models.GestionAcademica.CiclosAcademicos.Request;

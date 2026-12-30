@@ -3,7 +3,8 @@ const updateLabel = (label) => {
   if (!control?.matches("input:not([type=hidden]):not([type=checkbox]):not([type=radio]), select, textarea")) return;
 
   const existing = label.querySelector(".field-requirement");
-  if (label.closest('[data-page="authPage"], [data-requirement-group]') ||
+  if (label.matches("[data-hide-requirement]") ||
+      label.closest('[data-page="authPage"], [data-requirement-group]') ||
       control.matches("input[type=search]") ||
       /search|buscar/i.test(control.id) ||
       /^\s*buscar\b/i.test(label.textContent)) {
