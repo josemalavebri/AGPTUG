@@ -12,4 +12,4 @@ La columna de ubicación identifica el dominio principal para buscar vistas, con
 | `Dashboard` | Vista de panel y API DashboardAcademico. |
 | `Herramientas` | Propuestas históricas y similitud. Combina Web, el contexto histórico y el servicio Python. |
 
-Usa las cinco rutas del **slice lógico** en [AGENTS.md](../AGENTS.md) para localizar un cambio y las guías de [Frontend](frontend.md) y [Backend](backend.md) para seguirlo de punta a punta.
+Usa las cinco rutas del **slice lógico** en [AGENTS.md](../../AGENTS.md) para localizar un cambio y las guías de [Frontend](../guias/frontend.md) y [Backend](../guias/backend.md) para seguirlo de punta a punta.

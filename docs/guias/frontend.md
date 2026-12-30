@@ -2,7 +2,7 @@
 
 Rutas relativas a `src/AGPTUG.Web`. La aplicación usa vistas MVC Razor, Bootstrap 5, Bootstrap Icons y módulos JavaScript nativos.
 
-Para paleta, jerarquía y ejemplos de componentes, consulta la [guía visual](visual/guia-visual.html). Implementa las variantes con tokens de `wwwroot/css/base/variables.css` y verifica que la guía refleje los componentes nuevos o modificados.
+Para paleta, jerarquía y ejemplos de componentes, consulta la [guía visual](../visual/guia-visual.html). Implementa las variantes con tokens de `wwwroot/css/base/variables.css` y verifica que la guía refleje los componentes nuevos o modificados.
 
 ## Cómo añadir una página
 
@@ -69,13 +69,17 @@ Las páginas de `pages` y la página de similitud de `hub` usan inicialización 
 - Para filas dinámicas, clona el `<template>` del parcial, usa `textContent` para datos externos y limpia el contenedor antes de renderizar. Evita duplicar manejadores tras recargar la lista.
 - Confirma eliminaciones. Bloquea envíos repetidos y restaura el botón en `finally`. Ante un fallo de guardado conserva los valores del formulario. Distingue un error al guardar de un error al recargar.
 
-Consulta [Pruebas](pruebas.md#javascript-navegador-y-python) para ejecutar la suite JavaScript y conocer sus límites.
+Consulta [Pruebas](../operacion/pruebas.md#javascript-navegador-y-python) para ejecutar la suite JavaScript y conocer sus límites.
 
 ## Estilos y comprobación
 
 Usa `btn-primary` para la acción principal, botones de borde neutro para acciones secundarias y `btn-ghost btn-ghost--row` con fondo azul suave para las acciones compactas de tabla. Añade `btn-ghost--danger` con fondo rojo suave a las acciones destructivas de fila y reserva `btn-danger` para la confirmación explícita.
 
 Reutiliza utilidades Bootstrap y variables de `wwwroot/css/base/variables.css`. Ubica estilos por alcance en `base`, `layout`, `components` o `pages`. Comprueba los imports de `site.css` y la sección `Styles` del layout para cargar cada hoja una sola vez. Limita los selectores específicos al módulo.
+
+Deja a Bootstrap la cuadrícula, flex, alineación, espaciado, visibilidad y tamaños que ya ofrecen sus utilidades. Usa CSS propio para apariencia, estados y comportamiento que esas utilidades no expresan. Nombra las clases propias de componentes con BEM (`bloque`, `bloque__elemento`, `bloque--modificador`) y revisa sus consumidores JavaScript antes de renombrarlas. Mantén el orden de carga de lo general a lo específico: Bootstrap, tokens y base, layout y componentes, y finalmente estilos de página. Añade tokens a `variables.css` cuando una medida o color tenga una función compartida; conserva literales que describan geometría o comportamiento puntual.
+
+Los colores semánticos de Bootstrap se conectan a los tokens del proyecto en `wwwroot/css/base/bootstrap-overrides.css`. Reutiliza sus variantes de texto, fondo y borde antes de crear utilidades paralelas. Conserva los atributos `data-page`, `data-action` y las clases usadas como anclas por JavaScript al ajustar el marcado.
 
 La navegación usa azul oscuro y una superficie clara para la opción activa. Usa superficies neutras para el contenido, azul para la acción principal y colores semánticos para comunicar estados. La cabecera autenticada aporta el H1 de la página. Para los paneles de resumen destacados, reutiliza `card card--feature`, como en el Dashboard académico.
 

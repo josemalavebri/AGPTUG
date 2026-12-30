@@ -4,13 +4,13 @@ Aplica estas instrucciones desde la raíz de la solución .NET 10. Antes de edit
 
 | Trabajo | Guía |
 | --- | --- |
-| MVC de vistas, Razor, navegación, estilos, JavaScript y consumo de la API | [Frontend](docs/frontend.md) |
-| API, servicios, validaciones de negocio y persistencia | [Backend](docs/backend.md) |
-| Módulo completo o cambios compartidos entre la API y la interfaz | [Frontend](docs/frontend.md) y [Backend](docs/backend.md) |
-| Rutas, DTO, respuestas o permisos | [Contratos y seguridad](docs/contratos-y-seguridad.md) y las guías de las capas afectadas |
-| Arranque local y migraciones | [Desarrollo local](docs/desarrollo-local.md) |
-| Similitud, documentos y propuestas históricas | [Integraciones](docs/integraciones.md) |
-| Selección y ejecución de comprobaciones | [Pruebas](docs/pruebas.md) |
+| MVC de vistas, Razor, navegación, estilos, JavaScript y consumo de la API | [Frontend](docs/guias/frontend.md) |
+| API, servicios, validaciones de negocio y persistencia | [Backend](docs/guias/backend.md) |
+| Módulo completo o cambios compartidos entre la API y la interfaz | [Frontend](docs/guias/frontend.md) y [Backend](docs/guias/backend.md) |
+| Rutas, DTO, respuestas o permisos | [Contratos y seguridad](docs/guias/contratos-y-seguridad.md) y las guías de las capas afectadas |
+| Arranque local y migraciones | [Desarrollo local](docs/operacion/desarrollo-local.md) |
+| Similitud, documentos y propuestas históricas | [Integraciones](docs/guias/integraciones.md) |
+| Selección y ejecución de comprobaciones | [Pruebas](docs/operacion/pruebas.md) |
 | Decidir si un cambio se documenta y en qué archivo | [Guía de documentación](docs/guia-documentacion.md) |
 
 ## Antes de cambiar código
@@ -23,7 +23,7 @@ Aplica estas instrucciones desde la raíz de la solución .NET 10. Antes de edit
 
 ## Slice lógico de un módulo
 
-Identifica el dominio en el [mapa de módulos](docs/modulos.md) y consulta [Arquitectura](docs/arquitectura.md) para seguir la operación entre proyectos. Para un dominio `X` como `GestionAcademica`, empieza por estas cinco ubicaciones.
+Identifica el dominio en el [mapa de módulos](docs/sistema/modulos.md) y consulta [Arquitectura](docs/sistema/arquitectura.md) para seguir la operación entre proyectos. Para un dominio `X` como `GestionAcademica`, empieza por estas cinco ubicaciones.
 
 | Responsabilidad | Ruta |
 | --- | --- |
@@ -46,7 +46,7 @@ Por ejemplo, en Áreas de Conocimiento la vista se sirve desde `AreaConocimiento
 ## Verificación y entrega
 
 - Para cambios en C# o Razor, ejecuta `dotnet build AGPTUG.slnx` desde la raíz. Verifica por separado los cambios en JavaScript, CSS y Python.
-- Ejecuta `dotnet test tests/AGPTUG.Tests/AGPTUG.Tests.csproj` para los cambios cubiertos por .NET. Usa la [guía de pruebas](docs/pruebas.md) para elegir las pruebas HTTP, de persistencia y de JavaScript que correspondan. Para integración de persistencia, usa SQL Server o LocalDB con una base aislada de pruebas.
+- Ejecuta `dotnet test tests/AGPTUG.Tests/AGPTUG.Tests.csproj` para los cambios cubiertos por .NET. Usa la [guía de pruebas](docs/operacion/pruebas.md) para elegir las pruebas HTTP, de persistencia y de JavaScript que correspondan. Para integración de persistencia, usa SQL Server o LocalDB con una base aislada de pruebas.
 - Para cambios de Razor, estilos o navegación, comprueba también el flujo en navegador. Para cambios en Python, ejecuta el flujo afectado con una entrada conocida.
 - Comprueba el caso correcto y al menos un fallo relevante según la guía. Usa datos de prueba. Mantén credenciales, conexiones privadas y datos personales fuera de los cambios y de los informes.
 - Resume el comportamiento modificado, las comprobaciones ejecutadas y cualquier limitación. Distingue una revisión estática de una prueba ejecutada.

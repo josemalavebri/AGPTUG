@@ -75,4 +75,4 @@ Desde la raíz, con Node 24:
 node --experimental-vm-modules --test "tests/JavaScript/*.test.cjs"
 ```
 
-La suite comprueba páginas con DOM simulado, transporte, errores, sesión y SignalR simulado. Para cambios de Razor, estilos o navegación revisa también en navegador la consola, la red, el flujo correcto y la recuperación ante un fallo relevante. Para cambios del motor Python ejecuta el flujo afectado con una entrada conocida. Consulta [Frontend](frontend.md) e [Integraciones](integraciones.md).
+La suite comprueba páginas con DOM simulado, transporte, errores, sesión y SignalR simulado. Para cambios de Razor, estilos o navegación revisa también en navegador la consola, la red, el flujo correcto y la recuperación ante un fallo relevante. Para cambios del motor Python ejecuta el flujo afectado con una entrada conocida. Consulta [Frontend](../guias/frontend.md) e [Integraciones](../guias/integraciones.md).
