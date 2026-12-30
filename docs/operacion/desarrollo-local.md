@@ -29,4 +29,14 @@ Revisa el código de migración, el snapshot, el destino y la reversión antes d
 dotnet ef database update --project src/AGPTUG.Data --startup-project src/AGPTUG.Data --context AGPTUGDbContext
 ```
 
+Para eliminar la base del contexto principal en desarrollo y volver a crearla desde las migraciones, comprueba primero que `ConnectionStrings__DefaultConnection` apunta a la base local correcta. El siguiente comando elimina esa base y todos sus datos:
+
+```powershell
+dotnet ef database drop --project src/AGPTUG.Data --startup-project src/AGPTUG.Data --context AGPTUGDbContext
+```
+
 El contexto histórico tiene su propia factoría y migraciones. Consulta [Integraciones](../guias/integraciones.md) para localizar ese proyecto y [Pruebas](pruebas.md) para preparar una base aislada.
+
+## Datos de desarrollo
+
+Tras aplicar las migraciones en una base local nueva, ejecuta primero `database/data-inserts-usuario-dev.sql` y después `database/data-inserts-flujos-academicos-dev.sql`. El segundo script crea estudiantes, un piloto anterior, propuestas del ciclo vigente, asignaciones y revisiones de prueba. Ambos usan datos ficticios y transacciones. Revisa la base de destino antes de ejecutarlos; el script de usuarios no renumera registros de cargas anteriores.

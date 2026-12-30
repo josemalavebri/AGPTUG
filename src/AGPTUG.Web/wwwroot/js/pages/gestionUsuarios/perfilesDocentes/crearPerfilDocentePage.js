@@ -3,6 +3,7 @@
 // ======================================================
 
 import perfilDocenteForm from "./perfilDocenteFormComponent.js";
+import usuarioSelectorModal from "./usuarioSelectorModal.js";
 import perfilDocenteService from "../../../services/gestionUsuarios/perfilDocenteService.js";
 import showValidationErrors from "../../../components/ui/forms/validationErrors.js";
 import alertUI from "../../../components/ui/feedback/alert.js";
@@ -18,7 +19,7 @@ const getDependencies = (options) => {
   return {
     root: options.root ?? browser?.document,
     browser,
-    bootstrap: options.bootstrap ?? browser?.bootstrap,
+    bootstrap: options.bootstrap ?? browser?.bootstrap ?? globalThis.bootstrap,
     handleError: options.handleError,
     perfilDocenteService: options.perfilDocenteService ?? perfilDocenteService,
     showValidationErrors: options.showValidationErrors ?? showValidationErrors,
@@ -36,7 +37,8 @@ const createContext = (dom, dependencies, onError) => {
 
 const validateDom = (dom) => {
   return Boolean(dom && dom.appRoot) &&
-    perfilDocenteForm.validateDom(dom.components.perfilDocenteForm);
+    perfilDocenteForm.validateDom(dom.components.perfilDocenteForm) &&
+    usuarioSelectorModal.validateDom(dom.components.usuarioSelectorModal);
 };
 // ======================================================
 // ACCIONES Y MANEJADORES
@@ -76,6 +78,11 @@ const initEvents = (context) => {
 const initComponents = (context) => {
   context.components.perfilDocenteForm = perfilDocenteForm.init(context.dom.components.perfilDocenteForm, context.dependencies, context.onError);
   if (!context.components.perfilDocenteForm)
+    return false;
+  context.components.usuarioSelectorModal = usuarioSelectorModal.init(
+    context.dom.components.usuarioSelectorModal, context.dependencies, context.onError,
+    { getPersonas: () => context.components.perfilDocenteForm.state.personasDisponibles });
+  if (!context.components.usuarioSelectorModal)
     return false;
   return true;
 };

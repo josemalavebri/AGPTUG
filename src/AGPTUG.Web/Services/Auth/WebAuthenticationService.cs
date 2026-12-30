@@ -14,23 +14,25 @@ public sealed class WebAuthenticationService(
         var identificador = request.Identificador;
         var password = request.Password;
 
+        var user = await _authService.GetAuthUserByIdentificadorAsync(
+            identificador);
+
+        if (user is null)
+        {
+            throw new WebException(
+                ErrorCode.AccountNotFound,
+                "El correo electrónico o cédula que ingresaste no está conectado a una cuenta.");
+        }
+
         var isVerified = await _authService.VerifyCredentialsAsync(
             identificador,
             password);
 
         if (!isVerified)
         {
-            throw new UnauthorizedWebException(
-                "Correo o contraseña incorrectos.");
-        }
-
-        var user = await _authService.GetAuthUserByIdentificadorAsync(
-            identificador);
-
-        if (user is null)
-        {
-            throw new UnauthorizedWebException(
-                "Usuario no encontrado.");
+            throw new WebException(
+                ErrorCode.InvalidCredentials,
+                "La contraseña no es correcta.");
         }
 
         var claims = new List<Claim>

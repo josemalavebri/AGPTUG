@@ -7,6 +7,7 @@ import { initSidebar } from "../components/ui/navigation/sidebar.js";
 import errorHandler from "../components/ui/feedback/errorHandlerComponent.js";
 import sessionWatcher from "../auth/sessionWatcher.js";
 import multiSelectChoices from "../components/ui/forms/multiSelectChoices.js";
+import fieldRequirement from "../components/ui/forms/fieldRequirement.js";
 import { pages, publicPages } from "./routes.js";
 
 // ======================================================
@@ -38,6 +39,7 @@ const initializeGlobalComponents = () => {
   initSidebar();
   sessionWatcher.init();
   multiSelectChoices.init();
+  fieldRequirement.init();
 };
 
 // ======================================================

@@ -11,9 +11,23 @@
       Docente
     </label>
 
-    <select id="personaSelect" class="form-select" required disabled="@(!Model)">
-      <option value="">Seleccione un docente usuario</option>
-    </select>
+    @if (Model)
+    {
+      <div class="input-group">
+        <select id="personaSelect" class="form-select" required>
+          <option value="">Seleccione un docente usuario</option>
+        </select>
+        <button type="button" id="buscarPersonaButton" class="btn btn-outline-primary" aria-label="Buscar usuario">
+          <i class="bi bi-search"></i>
+        </button>
+      </div>
+    }
+    else
+    {
+      <select id="personaSelect" class="form-select" required disabled>
+        <option value="">Seleccione un docente usuario</option>
+      </select>
+    }
 
     <div class="invalid-feedback"></div>
 

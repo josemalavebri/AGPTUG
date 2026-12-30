@@ -7,6 +7,7 @@ public enum ErrorCode
     InvalidOperation,    // 400 - Solicitud incorrecta
     Unauthorized,        // 401 - No autorizado
     InvalidCredentials,  // 401 - No autorizado
+    AccountNotFound,      // 401 - Cuenta no disponible para iniciar sesión
     Forbidden,           // 403 - Prohibido
     UnauthorizedAction,  // 403 - Prohibido
     NotFound,            // 404 - No encontrado

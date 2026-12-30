@@ -22,6 +22,7 @@ const ERROR_MESSAGES = {
   PersistenceWrite: MESSAGES.ERROR.PERSISTENCE_WRITE,
   Concurrency: MESSAGES.ERROR.CONCURRENCY,
   InvalidCredentials: MESSAGES.ERROR.INVALID_CREDENTIALS,
+  AccountNotFound: MESSAGES.ERROR.ACCOUNT_NOT_FOUND,
   InternalError: MESSAGES.ERROR.INTERNAL,
 };
 
@@ -37,7 +38,7 @@ const HTTP_MESSAGES = {
 
 const HTTP_ERROR_CODES = {
   400: ["Validation", "BadRequest", "InvalidOperation"],
-  401: ["Unauthorized", "InvalidCredentials"],
+  401: ["Unauthorized", "InvalidCredentials", "AccountNotFound"],
   403: ["Forbidden", "UnauthorizedAction"],
   404: ["NotFound"],
   409: ["Conflict", "Concurrency"],

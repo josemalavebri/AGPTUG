@@ -27,6 +27,8 @@ export const MESSAGES = {
     CONCURRENCY: "El registro fue modificado por otro usuario",
 
     INVALID_CREDENTIALS: "Correo o contraseña incorrectos",
+    ACCOUNT_NOT_FOUND: "El correo electrónico o cédula que ingresaste no está conectado a una cuenta.",
+    INCORRECT_PASSWORD: "La contraseña no es correcta",
 
     INTERNAL: "Error interno del servidor",
   },

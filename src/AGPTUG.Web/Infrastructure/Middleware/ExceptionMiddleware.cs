@@ -73,6 +73,7 @@ public sealed class ExceptionMiddleware
 
             ErrorCode.Unauthorized => StatusCodes.Status401Unauthorized,
             ErrorCode.InvalidCredentials => StatusCodes.Status401Unauthorized,
+            ErrorCode.AccountNotFound => StatusCodes.Status401Unauthorized,
 
             ErrorCode.Forbidden => StatusCodes.Status403Forbidden,
             ErrorCode.UnauthorizedAction => StatusCodes.Status403Forbidden,

@@ -5,8 +5,27 @@
 const initCrearPerfilDocentePageDom = (root) => {
   const dom = {};
   dom.appRoot = root.querySelector("#app[data-page=\"crearPerfilDocentePage\"]");
-  dom.components = { perfilDocenteForm: initPerfilDocenteFormComponentDom(root) };
+  dom.components = {
+    perfilDocenteForm: initPerfilDocenteFormComponentDom(root),
+    usuarioSelectorModal: initUsuarioSelectorModalDom(root)
+  };
   return dom;
+};
+
+const initUsuarioSelectorModalDom = (root) => {
+  const modalElement = root.querySelector("#usuarioSelectorModal");
+  return {
+    modalElement,
+    openButton: root.querySelector("#buscarPersonaButton"),
+    personaSelect: root.querySelector("#personaSelect"),
+    searchInput: modalElement?.querySelector("#buscarUsuario"),
+    clearButton: modalElement?.querySelector("#limpiarBusquedaUsuario"),
+    loading: modalElement?.querySelector("#usuarioSearchLoading"),
+    initial: modalElement?.querySelector("#usuarioSearchInitial"),
+    results: modalElement?.querySelector("#usuarioSearchResults"),
+    empty: modalElement?.querySelector("#usuarioSearchEmpty"),
+    error: modalElement?.querySelector("#usuarioSearchError")
+  };
 };
 
 const initEditarPerfilDocentePageDom = (root) => {

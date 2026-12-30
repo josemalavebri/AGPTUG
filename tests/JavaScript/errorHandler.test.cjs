@@ -39,6 +39,8 @@ test('usa estado HTTP cuando no hay código reconocido y oculta validaciones con
     await handleError({ code: 'HTTP_ERROR', status, message: 'Detalle privado' });
     assert.equal(shown.at(-1), messages[expected]);
   }
+  await handleError({ code: 'InvalidCredentials', status: 401, message: 'Detalle privado' });
+  assert.equal(shown.at(-1), messages.INVALID_CREDENTIALS);
   let validationCalls = 0;
   await handleError({ code: 'Validation', status: 500 }, { renderValidation: () => { validationCalls++; return true; } });
   assert.equal(validationCalls, 0);

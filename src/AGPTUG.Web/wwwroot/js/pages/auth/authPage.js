@@ -9,6 +9,7 @@ import { renderFieldError } from "../../components/ui/forms/formControls.js";
 import authFormValidation from "./authFormValidation.js";
 import pageDom from "./authDom.js";
 import errors from "../../infrastructure/errors.js";
+import { MESSAGES } from "../../constants/messages.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
 // ======================================================
@@ -43,7 +44,7 @@ const renderFieldState = (input, message) => {
   const feedback = input.parentElement?.nextElementSibling;
   renderFieldError(input, message ?? null, feedback);
   feedback?.classList.toggle("d-block", Boolean(message));
-  input.classList.toggle("is-valid", !message && Boolean(input.value.trim()));
+  input.classList.remove("is-valid");
 };
 
 const validate = (context, changedField = null) => {
@@ -73,9 +74,6 @@ const handleFormSubmit = async (context, event) => {
   context.state.pendingSubmissions.add("handleFormSubmit");
   try {
     event.preventDefault();
-    if (context.dom.errorAlert) {
-      context.dom.errorAlert.classList.add("d-none");
-    }
     if (!validate(context))
       return { success: false, reason: "invalid" };
     const correo = context.dom.correoElement.value;
@@ -85,6 +83,17 @@ const handleFormSubmit = async (context, event) => {
     return true;
   }
   catch (error) {
+    if (error?.status === 401 && error?.code === "AccountNotFound") {
+      renderFieldState(context.dom.correoElement, MESSAGES.ERROR.ACCOUNT_NOT_FOUND);
+      context.dom.correoElement.focus();
+      return { success: false, reason: "accountNotFound", handled: true, displayed: true };
+    }
+    if (error?.status === 401 && error?.code === "InvalidCredentials") {
+      const message = MESSAGES.ERROR.INCORRECT_PASSWORD;
+      renderFieldState(context.dom.passwordElement, message);
+      context.dom.passwordElement.focus();
+      return { success: false, reason: "invalidCredentials", handled: true, displayed: true };
+    }
     return context.onError(error, {
       renderValidation: () => context.dependencies.showValidationErrors(context.dom.form, error, {
         identificador: context.dom.correoElement,

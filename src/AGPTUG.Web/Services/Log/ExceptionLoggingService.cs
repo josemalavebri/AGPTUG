@@ -73,6 +73,12 @@ public class ExceptionLoggingService
             ErrorCode.Unauthorized =>
                 LogLevel.Warning,
 
+            ErrorCode.InvalidCredentials =>
+                LogLevel.Information,
+
+            ErrorCode.AccountNotFound =>
+                LogLevel.Information,
+
             ErrorCode.Forbidden =>
                 LogLevel.Warning,
 

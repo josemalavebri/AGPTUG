@@ -14,9 +14,13 @@
   font-weight: var(--font-weight-semibold);
 }
 
-.form-label-required::after {
-  content: " *";
+.field-requirement--required {
   color: var(--color-danger);
+}
+
+.field-requirement--optional {
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-regular);
 }
 
 /* ==========================================

@@ -14,6 +14,8 @@ Para paleta, jerarquía y ejemplos de componentes, consulta la [guía visual](..
 
 ## JavaScript y datos
 
+Las etiquetas asociadas a campos editables mediante `for` muestran «(obligatorio)» cuando el control tiene `required` y «(opcional)» en los demás casos, también fuera de un elemento `<form>`. El inicio de sesión y los buscadores no muestran indicador; los demás filtros muestran «(opcional)». En grupos opcionales marcados con `data-requirement-group`, indica la condición solo en el título del grupo. El indicador compartido sigue los cambios dinámicos de `required`; conserva el atributo HTML sincronizado con las reglas del formulario.
+
 Los formularios y listados de estudiantes, usuarios y perfil de usuario usan `correoInstitucional` en las peticiones y respuestas, con la etiqueta «Correo institucional».
 
 Los campos `<select multiple>` se presentan como casillas mediante `multiSelectChoices`. El componente conserva el select como fuente de los valores y sus eventos `change`, para que el formulario y sus validaciones sigan leyendo los identificadores seleccionados.
@@ -72,6 +74,8 @@ Las páginas de `pages` y la página de similitud de `hub` usan inicialización 
 Consulta [Pruebas](../operacion/pruebas.md#javascript-navegador-y-python) para ejecutar la suite JavaScript y conocer sus límites.
 
 ## Estilos y comprobación
+
+En páginas de detalle y formularios, presenta la acción de regreso antes del contenido, alineada a la izquierda, con el icono `bi-arrow-left` y el texto «Volver». En los modales con una acción de regreso, colócala al inicio del pie y conserva las demás acciones a la derecha.
 
 Usa `btn-primary` para la acción principal, botones de borde neutro para acciones secundarias y `btn-ghost btn-ghost--row` con fondo azul suave para las acciones compactas de tabla. Añade `btn-ghost--danger` con fondo rojo suave a las acciones destructivas de fila y reserva `btn-danger` para la confirmación explícita.
 

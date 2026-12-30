@@ -613,7 +613,8 @@ test('acceso y perfil de usuario: validan campos comunes mientras se escribe', a
   assert.equal(identificador.classList.contains('is-invalid'), true);
   identificador.value = '0912345678';
   await identificador.emit('input');
-  assert.equal(identificador.classList.contains('is-valid'), true);
+  assert.equal(identificador.classList.contains('is-valid'), false);
+  assert.equal(identificador.classList.contains('is-invalid'), false);
 
   const perfil = await createPageFixture(pageFile('perfilUsuarioPage'));
   const nombres = perfil.document.getElementById('nombres');
@@ -624,6 +625,76 @@ test('acceso y perfil de usuario: validan campos comunes mientras se escribe', a
   nombres.value = 'María';
   await nombres.emit('input');
   assert.equal(nombres.classList.contains('is-valid'), true);
+});
+
+test('authPage: contraseña incorrecta se muestra bajo su campo sin alerta', async () => {
+  const fixture = await createPageFixture(pageFile('authPage'), {
+    responses: {
+      'services/auth/authService.js:login': () => {
+        throw { status: 401, code: 'InvalidCredentials' };
+      }
+    }
+  });
+  const form = fixture.document.getElementById('loginForm');
+  const identificador = fixture.document.getElementById('correo');
+  const password = fixture.document.getElementById('password');
+  identificador.value = 'ausente@example.test';
+  password.value = 'clave-de-prueba';
+
+  await form.emit('submit');
+
+  assert.equal(identificador.classList.contains('is-invalid'), false);
+  assert.equal(password.classList.contains('is-invalid'), true);
+  assert.equal(identificador.parentElement.nextElementSibling.textContent, '');
+  assert.equal(password.parentElement.nextElementSibling.textContent, 'La contraseña no es correcta');
+  assert.equal(fixture.errors.length, 0);
+  await password.emit('input');
+  assert.equal(password.classList.contains('is-invalid'), false);
+});
+
+test('authPage: cuenta ausente se muestra bajo el identificador sin alerta', async () => {
+  const fixture = await createPageFixture(pageFile('authPage'), {
+    responses: {
+      'services/auth/authService.js:login': () => {
+        throw { status: 401, code: 'AccountNotFound' };
+      }
+    }
+  });
+  const form = fixture.document.getElementById('loginForm');
+  const identificador = fixture.document.getElementById('correo');
+  const password = fixture.document.getElementById('password');
+  identificador.value = 'ausente@example.test';
+  password.value = 'clave-de-prueba';
+
+  await form.emit('submit');
+
+  assert.equal(identificador.classList.contains('is-invalid'), true);
+  assert.equal(password.classList.contains('is-invalid'), false);
+  assert.equal(identificador.parentElement.nextElementSibling.textContent,
+    'El correo electrónico o cédula que ingresaste no está conectado a una cuenta.');
+  assert.equal(password.parentElement.nextElementSibling.textContent, '');
+  assert.equal(fixture.errors.length, 0);
+  await identificador.emit('input');
+  assert.equal(identificador.classList.contains('is-invalid'), false);
+  assert.equal(identificador.classList.contains('is-valid'), false);
+});
+
+test('authPage: un fallo del servidor conserva la alerta general', async () => {
+  const fixture = await createPageFixture(pageFile('authPage'), {
+    responses: {
+      'services/auth/authService.js:login': () => {
+        throw { status: 500, code: 'InternalError' };
+      }
+    }
+  });
+  const form = fixture.document.getElementById('loginForm');
+  fixture.document.getElementById('correo').value = 'usuario@example.test';
+  fixture.document.getElementById('password').value = 'clave-de-prueba';
+
+  await form.emit('submit');
+
+  assert.equal(fixture.errors.length, 1);
+  assert.equal(fixture.document.getElementById('correo').classList.contains('is-invalid'), false);
 });
 
 test('usuariosPage: edita y desactiva solo perfiles existentes y ofrece el alta separada', async () => {
@@ -935,6 +1006,47 @@ test('crearPerfilDocentePage: preselecciona el usuario enviado desde la lista', 
   });
   assert.equal(fixture.result.success, true);
   assert.equal(document.getElementById('personaSelect').value, '22');
+});
+
+test('crearPerfilDocentePage: busca un usuario en el modal y lo selecciona', async () => {
+  const document = readView('crearPerfilDocentePage');
+  const fixture = await createPageFixture(pageFile('crearPerfilDocentePage'), {
+    rootDocument: document,
+    responses: { 'services/gestionUsuarios/perfilDocenteService.js:getPersonasDisponibles': [
+      { id: 22, nombres: 'Ana', apellidos: 'Pérez', cedula: '0912345678', correo: 'ana@example.test' },
+      { id: 23, nombres: 'Luis', apellidos: 'Gómez', cedula: '0912345679', correo: 'luis@example.test' }
+    ] }
+  });
+  assert.equal(fixture.result.success, true);
+  await document.getElementById('buscarPersonaButton').emit('click');
+  assert.equal(document.getElementById('usuarioSelectorModal').classList.contains('show'), true);
+  const search = document.getElementById('buscarUsuario');
+  search.value = 'ana';
+  await search.emit('input');
+  await new Promise(resolve => setTimeout(resolve, 400));
+  const results = document.getElementById('usuarioSearchResults');
+  assert.equal(results.children.length, 1);
+  assert.match(results.textContent, /Ana Pérez/);
+  await results.children[0].emit('click');
+  assert.equal(document.getElementById('personaSelect').value, '22');
+  assert.equal(document.getElementById('usuarioSelectorModal').classList.contains('show'), false);
+  assert.equal(fixture.errors.length, 0);
+});
+
+test('crearPerfilDocentePage: indica cuando la búsqueda no encuentra usuarios', async () => {
+  const document = readView('crearPerfilDocentePage');
+  const fixture = await createPageFixture(pageFile('crearPerfilDocentePage'), {
+    rootDocument: document,
+    responses: { 'services/gestionUsuarios/perfilDocenteService.js:getPersonasDisponibles': [] }
+  });
+  assert.equal(fixture.result.success, true);
+  await document.getElementById('buscarPersonaButton').emit('click');
+  const search = document.getElementById('buscarUsuario');
+  search.value = 'inexistente';
+  await search.emit('input');
+  await new Promise(resolve => setTimeout(resolve, 400));
+  assert.equal(document.getElementById('usuarioSearchEmpty').classList.contains('d-none'), false);
+  assert.equal(document.getElementById('usuarioSearchResults').children.length, 0);
 });
 
 test('crearPerfilDocentePage: informa la reactivación del perfil inactivo', async () => {
