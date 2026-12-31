@@ -198,7 +198,9 @@ const openApprovalVersionModal = (context, revision) => {
 
 const loadRevisiones = async (context) => {
   try {
-    const revisiones = await context.dependencies.revisionService.getAll({ orden: sorting.getDirection(context.sorting) });
+    const { current, value: revisiones } = await sorting.latest(context.sorting,
+      () => context.dependencies.revisionService.getAll({ orden: sorting.getDirection(context.sorting) }));
+    if (!current) return { success: false, reason: "superseded" };
     if (!Array.isArray(revisiones))
       throw errors.createClientError(new Error("La respuesta del listado no es válida."));
     context.state.revisiones = revisiones;

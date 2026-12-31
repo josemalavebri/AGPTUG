@@ -3,7 +3,7 @@ namespace AGPTUG.Business.Services.GestionInvestigacion.Interfaces;
 
 public interface IAreasConocimientoService
 {
-    Task<List<AreaConocimientoResponseDto>> GetAllAsync();
+    Task<List<AreaConocimientoResponseDto>> GetAllAsync(OrderQueryDto? query = null);
 
     Task<AreaConocimientoResponseDto?> GetByIdAsync(int id);
 

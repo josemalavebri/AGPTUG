@@ -5,6 +5,7 @@ using AGPTUG.Data.Repositories.GestionAcademica.Interfaces;
 using AGPTUG.Data.Repositories.RevisionAcademica.Interfaces;
 using AGPTUG.Models.GestionAcademica.Propuestas.Request;
 using AGPTUG.Models.GestionAcademica.Propuestas.Response;
+using AGPTUG.Models.Common.Query;
 using AGPTUG.Models.RevisionAcademica.Asignaciones.Request;
 using AGPTUG.Models.RevisionAcademica.Asignaciones.Response;
 using AGPTUG.Models.RevisionAcademica.Revisiones.Request;
@@ -133,7 +134,7 @@ public sealed class RevisionesAuthorizationTests
             return Task.FromResult<RevisionResponseDto?>(new());
         }
         public Task<List<RevisionResponseDto>> GetAllAsync(RevisionQueryDto query) => throw new NotImplementedException();
-        public Task<List<RevisionListResponseDto>> GetAllByUsuarioAsync(int usuarioId) => throw new NotImplementedException();
+        public Task<List<RevisionListResponseDto>> GetAllByUsuarioAsync(int usuarioId, OrderQueryDto? query = null) => throw new NotImplementedException();
         public Task<RevisionResponseDto?> GetByIdAsync(int id) => throw new NotImplementedException();
         public Task<RevisionResponseDto?> RequestReviewerChangeAsync(int asignacionId, RevisionCreateRequestDto request) => throw new NotImplementedException();
         public Task<bool> UpdateAsync(int id, RevisionUpdateRequestDto request) => throw new NotImplementedException();

@@ -45,6 +45,8 @@ Para un listado que combina búsqueda, filtros, orden y paginación, define un D
 
 En el repositorio aplica búsqueda y filtros sobre `IQueryable` antes de contar los resultados. Ordena por el criterio admitido y añade un desempate estable; después aplica `Skip` y `Take` y proyecta solo la página solicitada. Devuelve `PagedResult<T>` con `Items`, página, tamaño, total de registros filtrados y total de páginas. Sus propiedades `HasPreviousPage` y `HasNextPage` se derivan de esos metadatos. Comprueba que los filtros sobre relaciones respeten su estado activo y los filtros globales de EF Core.
 
+En listados todavía no paginados, pasa igualmente el DTO de orden desde Web por Business hasta Data. Aplica el orden sobre `IQueryable` antes de proyectar y materializar, con ID como desempate, usando `OrderByDirection` cuando corresponda. No reordenes la lista en el controlador.
+
 ## Integraciones y pruebas
 
 `AGPTUG.Infrastructure` contiene adaptadores de Excel, Word y similitud. `AGPTUG.Herramientas` contiene la consola y el contexto de propuestas históricas, además de `AGPTUG.Similitud` en Python. Distingue `PropuestasHistoricasDbContext` del contexto principal. Si cambia un contrato, revisa ambos extremos, incluidos el cliente y el hub SignalR `/hubs/propuestas` cuando corresponda.

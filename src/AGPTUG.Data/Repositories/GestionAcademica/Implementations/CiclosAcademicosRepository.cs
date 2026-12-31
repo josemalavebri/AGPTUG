@@ -50,7 +50,7 @@ public class CiclosAcademicosRepository : ICiclosAcademicosRepository
             }
 
             return await consulta
-                .OrderBy(c => c.FechaInicio)
+                .OrderByDirection(query.Orden, c => c.FechaInicio, c => c.Id)
                 .Select(c => new CicloAcademicoListResponseDto
                 {
                     Id = c.Id,

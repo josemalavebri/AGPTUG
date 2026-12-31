@@ -2,8 +2,8 @@
 import apiClient from "../../infrastructure/apiClient.js";
 import { API_ROUTES } from "../../constants/apiRoutes.js";
 
-const getAll = async (query = { ordenFechaCreacion: "Desc" }) => {
-  const response = await apiClient.getParams(API_ROUTES.usuario.getAll, query);
+const getAll = async (query = {}) => {
+  const response = await apiClient.getParams(API_ROUTES.usuario.getAll, { orden: "Desc", ...query });
 
   return response.data;
 };

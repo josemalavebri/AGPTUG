@@ -10,9 +10,9 @@ public class RevisoresService : IRevisoresService
         _revisorRepository = revisorRepository;
     }
 
-    public async Task<List<RevisorListResponseDto>> GetAllAsync()
+    public async Task<List<RevisorListResponseDto>> GetAllAsync(OrderQueryDto? query = null)
     {
-        return await _revisorRepository.GetAllAsync();
+        return await _revisorRepository.GetAllAsync(query);
     }
 
     public async Task<RevisorDetailResponseDto?> GetByIdAsync(

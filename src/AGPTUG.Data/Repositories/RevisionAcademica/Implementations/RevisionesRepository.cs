@@ -56,7 +56,7 @@ public class RevisionesRepository : IRevisionesRepository
 
             return await revisiones
                 .Where(r => ultimasRevisionesIds.Contains(r.Id))
-                .OrderByDescending(r => r.FechaRevision)
+                .OrderByDirection(query.Orden, r => r.FechaRevision, r => r.Id)
                 .Select(r => new RevisionResponseDto
                 {
                     Id = r.Id,
@@ -82,8 +82,9 @@ public class RevisionesRepository : IRevisionesRepository
         });
     }
     public async Task<List<RevisionListResponseDto>> GetAllByUsuarioAsync(
-    int usuarioId)
+    int usuarioId, OrderQueryDto? query = null)
     {
+        var orden = query?.Orden ?? EOrderDirection.Desc;
         return await _persistenceService.ExecuteAsync(async () =>
         {
             var revisionesUsuario = _context.Revisiones
@@ -101,7 +102,7 @@ public class RevisionesRepository : IRevisionesRepository
             return await _context.Revisiones
                 .AsNoTracking()
                 .Where(r => ultimasRevisionesIds.Contains(r.Id))
-                .OrderByDescending(r => r.Asignacion.FechaAsignacion)
+                .OrderByDirection(orden, r => r.Asignacion.FechaAsignacion, r => r.Id)
                 .Select(r => new RevisionListResponseDto
                 {
                     Id = r.Id,

@@ -129,7 +129,9 @@ const loadPropuestas = async (context) => {
       context.components.propuestaList,
       "Cargando propuestas...",
     );
-    const propuestas = await context.dependencies.propuestaService.getAll({ orden: sorting.getDirection(context.sorting) });
+    const { current, value: propuestas } = await sorting.latest(context.sorting,
+      () => context.dependencies.propuestaService.getAll({ orden: sorting.getDirection(context.sorting) }));
+    if (!current) return { success: false, reason: "superseded" };
     if (!Array.isArray(propuestas))
       throw errors.createClientError(
         new Error("La respuesta del listado no es válida."),

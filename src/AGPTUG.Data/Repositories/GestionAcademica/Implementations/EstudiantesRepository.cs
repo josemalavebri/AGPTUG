@@ -42,8 +42,7 @@ public class EstudiantesRepository : IEstudiantesRepository
             }
 
             return await consulta
-                .OrderBy(e => e.Persona.Apellidos)
-                .ThenBy(e => e.Persona.Nombres)
+                .OrderByDirection(query.Orden, e => e.Id)
                 .Select(e => new EstudianteListResponseDto
                 {
                     Id = e.Id,

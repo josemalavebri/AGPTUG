@@ -87,7 +87,10 @@ const handleModuleError = (context, error, options = {}) => {
 const loadEstudiantes = async (context) => {
   try {
     estudiantesListComponent.renderLoading(context.components.estudianteList);
-    const estudiantes = (await context.dependencies.estudianteService.getAll({ orden: sorting.getDirection(context.sorting) })) ?? [];
+    const { current, value } = await sorting.latest(context.sorting,
+      () => context.dependencies.estudianteService.getAll({ orden: sorting.getDirection(context.sorting) }));
+    if (!current) return { success: false, reason: "superseded" };
+    const estudiantes = value ?? [];
     if (!Array.isArray(estudiantes))
       throw errors.createClientError(new Error("La respuesta del listado no es válida."));
     context.state.estudiantes = estudiantes;

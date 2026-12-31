@@ -108,7 +108,9 @@ const handleModuleError = (context, error, options = {}) => {
 const loadRevisores = async (context) => {
   revisorTable.renderLoading(context.components.revisorTable);
   try {
-    const revisores = await context.dependencies.revisorService.getAll({ orden: sorting.getDirection(context.sorting) });
+    const { current, value: revisores } = await sorting.latest(context.sorting,
+      () => context.dependencies.revisorService.getAll({ orden: sorting.getDirection(context.sorting) }));
+    if (!current) return { success: false, reason: "superseded" };
     if (!Array.isArray(revisores))
       throw errors.createClientError(new Error("La respuesta del listado no es válida."));
     context.state.revisores = revisores;

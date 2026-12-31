@@ -23,8 +23,9 @@ public class RevisoresRepository : IRevisoresRepository
         _persistenceService = persistenceService;
     }
 
-    public async Task<List<RevisorListResponseDto>> GetAllAsync()
+    public async Task<List<RevisorListResponseDto>> GetAllAsync(OrderQueryDto? query = null)
     {
+        var orden = query?.Orden ?? EOrderDirection.Desc;
         return await _persistenceService.ExecuteAsync(async () =>
         {
             var cicloId = await GetCicloVigenteIdAsync();
@@ -33,8 +34,7 @@ public class RevisoresRepository : IRevisoresRepository
                 return [];
 
             var revisores = await GetRevisoresQuery(cicloId.Value)
-                .OrderBy(u => u.Persona.Apellidos)
-                .ThenBy(u => u.Persona.Nombres)
+                .OrderByDirection(orden, u => u.Id)
                 .Select(u => new RevisorListResponseDto
                 {
                     Id = u.Id,

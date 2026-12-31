@@ -7,7 +7,7 @@ public sealed class UsuarioQueryValidator : AbstractValidator<UsuarioQueryDto>
         RuleFor(x => x.RolId).OptionalPositiveId("El rol");
         RuleFor(x => x.Page).InclusiveBetween(1, 1000000);
         RuleFor(x => x.PageSize).InclusiveBetween(1, 100);
-        RuleFor(x => x.OrdenFechaCreacion).IsInEnum();
+        RuleFor(x => x.Orden).IsInEnum();
         RuleFor(x => x.Buscar).MaximumLength(200);
     }
 }

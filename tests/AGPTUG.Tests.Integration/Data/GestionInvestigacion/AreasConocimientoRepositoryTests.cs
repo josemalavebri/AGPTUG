@@ -5,6 +5,7 @@ using AGPTUG.Business.Services.GestionInvestigacion.Implementations;
 using AGPTUG.Business.Validations.GestionInvestigacion;
 using AGPTUG.Data.Services.Persistence.Implementations;
 using AGPTUG.Models.GestionInvestigacion.AreasConocimiento.Request;
+using AGPTUG.Models.Common.Query;
 using AGPTUG.Tests.Integration.Data.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -92,14 +93,16 @@ public sealed class AreasConocimientoRepositoryTests(SqlServerFixture database)
     }
 
     [Fact]
-    public async Task GetAll_OrdenaPorNombreSinRastrearEntidades()
+    public async Task GetAll_OrdenaPorIdEnAmbosSentidosSinRastrearEntidades()
     {
         await using var context = database.CrearContexto();
         var repository = new AreasConocimientoRepository(context, new PersistenceService(context, NullLogger<PersistenceService>.Instance));
         var areas = await repository.GetAllAsync();
-        var orderedIds = await context.AreasConocimiento.AsNoTracking().OrderBy(x => x.Nombre).Select(x => x.Id).ToListAsync();
+        var ascending = await repository.GetAllAsync(new() { Orden = EOrderDirection.Asc });
+        var orderedIds = await context.AreasConocimiento.AsNoTracking().OrderByDescending(x => x.Id).Select(x => x.Id).ToListAsync();
         Assert.NotEmpty(areas);
         Assert.Equal(orderedIds, areas.Select(x => x.Id));
+        Assert.Equal(orderedIds.AsEnumerable().Reverse(), ascending.Select(x => x.Id));
         Assert.Empty(context.ChangeTracker.Entries());
         Assert.Null(await repository.GetByIdAsync(int.MaxValue));
     }

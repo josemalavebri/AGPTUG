@@ -34,7 +34,7 @@ public class UsuariosRepository : IUsuariosRepository
         if (query.RolId.HasValue)
             usuarios = usuarios.Where(u => u.UsuariosRoles.Any(ur => ur.Activo && ur.RolId == query.RolId.Value));
 
-        var ordenados = query.OrdenFechaCreacion == EOrderDirection.Asc
+        var ordenados = query.Orden == EOrderDirection.Asc
             ? usuarios.OrderBy(u => u.FechaCreacion).ThenBy(u => u.Id)
             : usuarios.OrderByDescending(u => u.FechaCreacion).ThenByDescending(u => u.Id);
         return await _persistenceService.ExecuteAsync(async () =>

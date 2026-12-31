@@ -9,9 +9,9 @@ public class PerfilDocenteService : IPerfilDocenteService
         _repository = repository;
     }
 
-    public async Task<List<PerfilDocenteListResponseDto>> GetAllAsync()
+    public async Task<List<PerfilDocenteListResponseDto>> GetAllAsync(OrderQueryDto? query = null)
     {
-        return await _repository.GetAllAsync();
+        return await _repository.GetAllAsync(query);
     }
 
     public async Task<PerfilDocenteDetailResponseDto?> GetByIdAsync(

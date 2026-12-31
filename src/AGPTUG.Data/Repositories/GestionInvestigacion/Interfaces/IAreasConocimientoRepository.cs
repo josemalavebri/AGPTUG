@@ -2,7 +2,7 @@ namespace AGPTUG.Data.Repositories.GestionInvestigacion.Interfaces;
 
 public interface IAreasConocimientoRepository
 {
-    Task<List<AreaConocimientoResponseDto>> GetAllAsync();
+    Task<List<AreaConocimientoResponseDto>> GetAllAsync(OrderQueryDto? query = null);
 
     Task<AreaConocimientoResponseDto?> GetByIdAsync(int id);
 

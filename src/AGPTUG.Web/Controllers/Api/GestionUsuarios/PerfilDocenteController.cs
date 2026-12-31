@@ -12,11 +12,11 @@ public class PerfilDocenteController : BaseApiController
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetAll([FromQuery] EOrderDirection orden = EOrderDirection.Desc)
+    public async Task<IActionResult> GetAll([FromQuery] OrderQueryDto query)
     {
-        var perfiles = await _service.GetAllAsync();
+        var perfiles = await _service.GetAllAsync(query);
 
-        return Success(OrderList(perfiles, orden, perfil => perfil.Id, perfil => perfil.Id));
+        return Success(perfiles);
     }
 
     [HttpGet("{id:int}")]

@@ -40,7 +40,7 @@ public class AsignacionesRepository : IAsignacionesRepository
             }
 
             return await asignaciones
-                .OrderByDescending(a => a.FechaAsignacion)
+                .OrderByDirection(query.Orden, a => a.FechaAsignacion, a => a.Id)
                 .Select(a => new AsignacionListResponseDto
                 {
                     Id = a.Id,

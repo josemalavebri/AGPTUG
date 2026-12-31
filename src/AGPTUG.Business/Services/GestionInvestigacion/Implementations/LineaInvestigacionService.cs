@@ -13,9 +13,9 @@ public class LineaInvestigacionService : ILineaInvestigacionService
         _validator = validator;
     }
 
-    public async Task<List<LineaInvestigacionListResponseDto>> GetAllAsync()
+    public async Task<List<LineaInvestigacionListResponseDto>> GetAllAsync(OrderQueryDto? query = null)
     {
-        return await _lineaRepository.GetAllAsync();
+        return await _lineaRepository.GetAllAsync(query);
     }
 
     public async Task<List<SublineaInvestigacionResponseDto>>

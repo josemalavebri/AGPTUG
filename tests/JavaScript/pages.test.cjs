@@ -702,18 +702,18 @@ test('usuariosPage: envía filtros, orden y paginación; Limpiar restaura la con
     'services/gestionUsuarios/usuarioService.js:getRolesDisponibles': [{ id: 2, nombre: 'Coordinador' }]
   } });
   const queries = () => fixture.calls.filter(x => x.method === 'getAll' && x.service.includes('usuarioService')).map(x => x.args[0]);
-  assert.deepEqual({ ...queries()[0] }, { ordenFechaCreacion: 'Desc' });
+  assert.deepEqual({ ...queries()[0] }, { orden: 'Desc' });
   fixture.document.getElementById('perfilDocenteFilter').value = 'true';
   await fixture.document.getElementById('perfilDocenteFilter').emit('change');
   fixture.document.getElementById('rolFilter').value = '2';
   await fixture.document.getElementById('rolFilter').emit('change');
   fixture.document.getElementById('pageSizeSelect').value = '20';
   await fixture.document.getElementById('pageSizeSelect').emit('change');
-  fixture.document.getElementById('sortFilter').value = 'antiguo';
+  fixture.document.getElementById('sortFilter').value = 'Asc';
   await fixture.document.getElementById('sortFilter').emit('change');
-  assert.deepEqual({ ...queries().at(-1) }, { ordenFechaCreacion: 'Asc', tienePerfilDocente: 'true', rolId: '2', pageSize: 20 });
+  assert.deepEqual({ ...queries().at(-1) }, { orden: 'Asc', tienePerfilDocente: 'true', rolId: '2', pageSize: 20 });
   await fixture.document.getElementById('resetFiltersButton').emit('click');
-  assert.deepEqual({ ...queries().at(-1) }, { ordenFechaCreacion: 'Desc' });
+  assert.deepEqual({ ...queries().at(-1) }, { orden: 'Desc' });
 });
 
 test('usuariosPage: al navegar conserva los criterios y envía la página', async () => {
@@ -728,7 +728,7 @@ test('usuariosPage: al navegar conserva los criterios y envía la página', asyn
   const next = fixture.document.getElementById('paginationContainer').querySelectorAll('button').at(-1);
   await next.emit('click');
   const calls = fixture.calls.filter(x => x.method === 'getAll' && x.service.includes('usuarioService'));
-  assert.deepEqual({ ...calls.at(-1).args[0] }, { ordenFechaCreacion: 'Desc', tienePerfilDocente: 'false', page: 2 });
+  assert.deepEqual({ ...calls.at(-1).args[0] }, { orden: 'Desc', tienePerfilDocente: 'false', page: 2 });
 });
 
 for (const [pageName, serviceName] of [
@@ -757,6 +757,53 @@ for (const [pageName, serviceName] of [
     assert.equal(calls.at(-1).args[0].orden, 'Asc');
   });
 }
+
+for (const [pageName, serviceName, resetId] of [
+  ['areasConocimientoPage', 'areasConocimientoService.js', 'resetAreasFiltersButton'],
+  ['lineasInvestigacionPage', 'lineasInvestigacionService.js', 'resetLineasFiltersButton'],
+  ['perfilesDocentesPage', 'perfilDocenteService.js', 'resetFiltersButton'],
+  ['estudiantesPage', 'estudianteService.js', 'resetFiltersButton'],
+  ['ciclosAcademicosPage', 'cicloAcademicoService.js', 'resetFiltersButton'],
+  ['pilotosPage', 'pilotoService.js', 'resetFiltersButton'],
+  ['propuestasPage', 'propuestaService.js', 'resetFiltersButton'],
+  ['revisionesPage', 'revisionService.js', 'resetFiltersButton']
+]) {
+  test(`${pageName}: Limpiar restaura Desc con una sola consulta`, async () => {
+    const file = pageName === 'areasConocimientoPage'
+      ? path.join(root, 'pages/gestionInvestigacion/areasConocimiento/areasConocimientoPage.js')
+      : pageFile(pageName);
+    const fixture = await createPageFixture(file);
+    const select = fixture.document.getElementById('sortFilter');
+    select.value = 'Asc';
+    await select.emit('change');
+    const calls = () => fixture.calls.filter(call => call.service.endsWith(serviceName) && call.method === 'getAll');
+    const before = calls().length;
+    await fixture.document.getElementById(resetId).emit('click');
+    assert.equal(select.value, 'Desc');
+    assert.equal(calls().length, before + 1);
+    assert.equal(calls().at(-1).args[0].orden, 'Desc');
+  });
+}
+
+test('areasConocimientoPage: Limpiar descarta una respuesta anterior en Asc', async () => {
+  const responses = {};
+  const fixture = await createPageFixture(path.join(root, 'pages/gestionInvestigacion/areasConocimiento/areasConocimientoPage.js'), { responses });
+  const pending = [];
+  responses['services/gestionInvestigacion/areasConocimientoService.js:getAll'] = () =>
+    new Promise(resolve => pending.push(resolve));
+  const select = fixture.document.getElementById('sortFilter');
+  select.value = 'Asc';
+  const first = select.emit('change');
+  const reset = fixture.document.getElementById('resetAreasFiltersButton').emit('click');
+  assert.equal(pending.length, 2);
+  pending[1]([{ ...sample, nombre: 'Área vigente' }]);
+  await reset;
+  pending[0]([{ ...sample, nombre: 'Área obsoleta' }]);
+  await first;
+  const rendered = fixture.document.getElementById('areasTableBody').textContent;
+  assert.ok(rendered.includes('Área vigente'));
+  assert.ok(!rendered.includes('Área obsoleta'));
+});
 
 test('usuariosPage: edita y desactiva solo perfiles existentes y ofrece el alta separada', async () => {
   const responses = { 'services/gestionUsuarios/usuarioService.js:getAll': [

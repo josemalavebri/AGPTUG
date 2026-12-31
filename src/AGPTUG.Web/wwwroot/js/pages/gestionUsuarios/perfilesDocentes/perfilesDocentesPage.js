@@ -66,7 +66,9 @@ const handleModuleError = (context, error, options = {}) => {
 
 const loadPerfilesDocentes = async (context) => {
   try {
-    const perfilesDocentes = await context.dependencies.perfilDocenteService.getAll({ orden: sorting.getDirection(context.sorting) });
+    const { current, value: perfilesDocentes } = await sorting.latest(context.sorting,
+      () => context.dependencies.perfilDocenteService.getAll({ orden: sorting.getDirection(context.sorting) }));
+    if (!current) return { success: false, reason: "superseded" };
     if (!Array.isArray(perfilesDocentes))
       throw errors.createClientError(new Error("La respuesta del listado no es válida."));
     context.state.perfilesDocentes = perfilesDocentes;

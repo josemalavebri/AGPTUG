@@ -7,6 +7,7 @@ docs/
 ├── README.md                  Índice y rutas de lectura
 ├── guia-documentacion.md     Criterios para mantener las guías
 ├── sistema/                   Arquitectura y mapa de módulos
+├── modulos/                   Reglas funcionales que necesitan referencia estable
 ├── guias/                     Patrones técnicos por capa e integraciones
 ├── operacion/                 Arranque local y pruebas
 ├── visual/                    Guía visual y prototipo histórico
@@ -21,6 +22,8 @@ Las reglas funcionales de un módulo que necesiten una referencia estable pueden
 2. [Arquitectura](sistema/arquitectura.md): entender los proyectos y el recorrido entre capas.
 3. [Mapa de módulos](sistema/modulos.md): localizar el dominio y sus puntos de entrada.
 4. [Pruebas](operacion/pruebas.md): elegir y ejecutar las comprobaciones.
+
+Los listados de gestión tienen una [referencia de criterios de ordenamiento](modulos/ordenamiento-listados.md).
 
 ## Para cambiar una funcionalidad
 

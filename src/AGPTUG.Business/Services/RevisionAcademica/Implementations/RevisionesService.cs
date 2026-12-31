@@ -35,9 +35,9 @@ public class RevisionesService : IRevisionesService
     }
 
     public async Task<List<RevisionListResponseDto>> GetAllByUsuarioAsync(
-        int usuarioId)
+        int usuarioId, OrderQueryDto? query = null)
     {
-        return await _revisionRepository.GetAllByUsuarioAsync(usuarioId);
+        return await _revisionRepository.GetAllByUsuarioAsync(usuarioId, query);
     }
 
     public async Task<RevisionDetailResponseDto?> GetDetailByAsignacionAsync(

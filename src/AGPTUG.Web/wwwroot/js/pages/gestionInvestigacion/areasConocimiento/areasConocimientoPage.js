@@ -58,7 +58,9 @@ const renderAreas = (context) => {
 
 const loadAreas = async (context) => {
   try {
-    const areas = await context.dependencies.service.getAll({ orden: sorting.getDirection(context.sorting) });
+    const { current, value: areas } = await sorting.latest(context.sorting,
+      () => context.dependencies.service.getAll({ orden: sorting.getDirection(context.sorting) }));
+    if (!current) return { success: false, reason: "superseded" };
     if (!Array.isArray(areas)) {
       throw errors.createClientError(new Error("La respuesta de áreas debe ser una lista."));
     }

@@ -77,7 +77,7 @@ public class PropuestasRepository : IPropuestasRepository
             }
 
             return await propuestas
-                .OrderByDescending(p => p.FechaRegistro)
+                .OrderByDirection(query.Orden, p => p.FechaRegistro, p => p.Id)
                 .Select(p => new PropuestaListResponseDto
                 {
                     Id = p.Id,

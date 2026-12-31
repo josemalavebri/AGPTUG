@@ -71,7 +71,9 @@ const handleModuleError = (context, error, options = {}) => {
 
 const loadCiclos = async (context) => {
   try {
-    const ciclos = await context.dependencies.cicloAcademicoService.getAll({ orden: sorting.getDirection(context.sorting) });
+    const { current, value: ciclos } = await sorting.latest(context.sorting,
+      () => context.dependencies.cicloAcademicoService.getAll({ orden: sorting.getDirection(context.sorting) }));
+    if (!current) return { success: false, reason: "superseded" };
     if (!Array.isArray(ciclos))
       throw errors.createClientError(new Error("La respuesta del listado no es válida."));
     context.state.ciclos = ciclos;

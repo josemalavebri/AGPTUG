@@ -12,10 +12,10 @@ public class AreasConocimientoController : BaseApiController
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetAll([FromQuery] EOrderDirection orden = EOrderDirection.Desc)
+    public async Task<IActionResult> GetAll([FromQuery] OrderQueryDto query)
     {
-        var areas = await _service.GetAllAsync();
-        return Success(OrderList(areas, orden, area => area.Id, area => area.Id));
+        var areas = await _service.GetAllAsync(query);
+        return Success(areas);
     }
 
     [HttpGet("{id:int}")]

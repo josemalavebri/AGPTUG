@@ -5,6 +5,7 @@ using AGPTUG.Models.GestionUsuarios.PerfilUsuario.Request;
 using AGPTUG.Models.GestionUsuarios.PerfilUsuario.Response;
 using AGPTUG.Models.GestionInvestigacion.AreasConocimiento.Request;
 using AGPTUG.Models.GestionInvestigacion.AreasConocimiento.Response;
+using AGPTUG.Models.Common.Query;
 using AGPTUG.Models.RevisionAcademica.Revisiones.Request;
 using AGPTUG.Models.RevisionAcademica.Revisiones.Response;
 using Microsoft.AspNetCore.Hosting;
@@ -87,7 +88,7 @@ public sealed class RevisionesServiceDouble : IRevisionesService
 {
     public int? LastUsuarioId { get; private set; }
     public int? LastPropietarioRequeridoId { get; private set; }
-    public Task<List<RevisionListResponseDto>> GetAllByUsuarioAsync(int usuarioId)
+    public Task<List<RevisionListResponseDto>> GetAllByUsuarioAsync(int usuarioId, OrderQueryDto? query = null)
     {
         LastUsuarioId = usuarioId;
         return Task.FromResult(new List<RevisionListResponseDto>());
@@ -124,11 +125,11 @@ public sealed class PerfilUsuarioServiceDouble : IPerfilUsuarioService
 public sealed class AreasServiceDouble : IAreasConocimientoService
 {
     public int Writes { get; private set; }
-    public Task<List<AreaConocimientoResponseDto>> GetAllAsync() => Task.FromResult(new List<AreaConocimientoResponseDto>
-    {
-        new() { Id = 2, Nombre = "Segunda" },
-        new() { Id = 1, Nombre = "Primera" }
-    });
+    public Task<List<AreaConocimientoResponseDto>> GetAllAsync(OrderQueryDto? query = null) =>
+        Task.FromResult((query?.Orden == EOrderDirection.Asc
+            ? new[] { 1, 2 } : new[] { 2, 1 })
+            .Select(id => new AreaConocimientoResponseDto { Id = id, Nombre = $"Área {id}" })
+            .ToList());
     public Task<AreaConocimientoResponseDto?> GetByIdAsync(int id) => Task.FromResult<AreaConocimientoResponseDto?>(new() { Id = id, Nombre = "Área de prueba" });
     public Task<AreaConocimientoResponseDto> CreateAsync(AreaConocimientoCreateRequestDto request)
     {

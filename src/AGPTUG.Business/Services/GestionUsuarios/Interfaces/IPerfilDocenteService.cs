@@ -3,7 +3,7 @@ namespace AGPTUG.Business.Services.GestionUsuarios.Interfaces;
 
 public interface IPerfilDocenteService
 {
-    Task<List<PerfilDocenteListResponseDto>> GetAllAsync();
+    Task<List<PerfilDocenteListResponseDto>> GetAllAsync(OrderQueryDto? query = null);
 
     Task<PerfilDocenteDetailResponseDto?> GetByIdAsync(int id);
 

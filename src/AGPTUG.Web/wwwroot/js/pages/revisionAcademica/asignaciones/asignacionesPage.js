@@ -51,10 +51,12 @@ const handleModuleError = (context, error, options = {}) => {
 
 const loadData = async (context) => {
   try {
-    const [propuestas, asignaciones] = await Promise.all([
-      context.dependencies.propuestaService.getAll(),
-      context.dependencies.asignacionService.getAll({ orden: sorting.getDirection(context.sorting) }),
-    ]);
+    const { current, value: [propuestas, asignaciones] } = await sorting.latest(context.sorting,
+      () => Promise.all([
+        context.dependencies.propuestaService.getAll(),
+        context.dependencies.asignacionService.getAll({ orden: sorting.getDirection(context.sorting) }),
+      ]));
+    if (!current) return { success: false, reason: "superseded" };
     asignacionesListComponent.setData(context.components.asignacionList, propuestas ?? [], asignaciones ?? []);
   }
   catch (error) {

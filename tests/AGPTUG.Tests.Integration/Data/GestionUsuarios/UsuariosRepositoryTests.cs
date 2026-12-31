@@ -28,7 +28,7 @@ public sealed class UsuariosRepositoryTests(SqlServerFixture database)
         var descendente = (await repo.GetAllAsync(new UsuarioQueryDto { PageSize = 100 })).Items.ToList();
         var ascendente = (await repo.GetAllAsync(new UsuarioQueryDto
         {
-            OrdenFechaCreacion = EOrderDirection.Asc, PageSize = 100
+            Orden = EOrderDirection.Asc, PageSize = 100
         })).Items.ToList();
 
         Assert.True(descendente.FindIndex(x => x.Id == reciente.Id) <

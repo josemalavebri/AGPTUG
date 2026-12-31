@@ -57,13 +57,7 @@
           </select>
         </div>
 
-        <div class="col-12 col-lg-2">
-          <label for="sortFilter" class="form-label small fw-semibold mb-1" data-hide-requirement>Ordenar por</label>
-          <select id="sortFilter" class="form-select form-select-sm">
-            <option value="reciente">Más reciente</option>
-            <option value="antiguo">Más antiguo</option>
-          </select>
-        </div>
+        <partial name="~/Views/Shared/_SortFilter.cshtml" />
 
         <!-- REINICIAR -->
         <div class="col-12 col-lg-2 d-flex align-items-end">

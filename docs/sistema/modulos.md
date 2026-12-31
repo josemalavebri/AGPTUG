@@ -13,3 +13,5 @@ La columna de ubicación identifica el dominio principal para buscar vistas, con
 | `Herramientas` | Propuestas históricas y similitud. Combina Web, el contexto histórico y el servicio Python. |
 
 Usa las cinco rutas del **slice lógico** en [AGENTS.md](../../AGENTS.md) para localizar un cambio y las guías de [Frontend](../guias/frontend.md) y [Backend](../guias/backend.md) para seguirlo de punta a punta.
+
+Los criterios de «Más reciente» de cada listado se detallan en [Ordenamiento de listados](../modulos/ordenamiento-listados.md).

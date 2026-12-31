@@ -2,7 +2,7 @@ namespace AGPTUG.Business.Services.GestionInvestigacion.Interfaces;
 
 public interface ILineaInvestigacionService
 {
-    Task<List<LineaInvestigacionListResponseDto>> GetAllAsync();
+    Task<List<LineaInvestigacionListResponseDto>> GetAllAsync(OrderQueryDto? query = null);
 
     Task<List<SublineaInvestigacionResponseDto>> GetAllSublineasAsync(CancellationToken cancellationToken);
 

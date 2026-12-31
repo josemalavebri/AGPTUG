@@ -24,7 +24,7 @@ const validateDom = (dom) => {
 // ======================================================
 
 const getQuery = (context, page = 1) => {
-  const query = { ordenFechaCreacion: sorting.getOrder(context.components.sorting) === "antiguo" ? "Asc" : "Desc" };
+  const query = { orden: sorting.getDirection(context.components.sorting) };
   const buscar = context.dom.searchInput.value.trim();
   if (buscar) query.buscar = buscar;
   if (context.dom.perfilDocenteSelect.value) query.tienePerfilDocente = context.dom.perfilDocenteSelect.value;

@@ -26,12 +26,14 @@ public class PerfilDocenteRepository : IPerfilDocenteRepository
             .ToListAsync();
     }
 
-    public async Task<List<PerfilDocenteListResponseDto>> GetAllAsync()
+    public async Task<List<PerfilDocenteListResponseDto>> GetAllAsync(OrderQueryDto? query = null)
     {
+        var orden = query?.Orden ?? EOrderDirection.Desc;
         return await _persistenceService.ExecuteAsync(async () =>
         {
             return await _context.PerfilesDocentes
                 .AsNoTracking()
+                .OrderByDirection(orden, p => p.Id)
                 .Select(p => new PerfilDocenteListResponseDto
                 {
                     Id = p.Id,

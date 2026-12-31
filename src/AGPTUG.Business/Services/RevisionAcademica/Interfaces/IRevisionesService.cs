@@ -7,7 +7,7 @@ public interface IRevisionesService
         int? propietarioRequeridoId);
 
     Task<List<RevisionListResponseDto>> GetAllByUsuarioAsync(
-        int usuarioId);
+        int usuarioId, OrderQueryDto? query = null);
 
     Task<RevisionDetailResponseDto?> GetDetailByAsignacionAsync(
         int asignacionId,

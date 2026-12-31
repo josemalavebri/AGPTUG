@@ -63,7 +63,9 @@ const handleModuleError = (context, error, options = {}) => {
 };
 
 const loadPilotos = async (context) => {
-  const pilotos = await context.dependencies.pilotoService.getAll({ orden: sorting.getDirection(context.sorting) });
+  const { current, value: pilotos } = await sorting.latest(context.sorting,
+    () => context.dependencies.pilotoService.getAll({ orden: sorting.getDirection(context.sorting) }));
+  if (!current) return { success: false, reason: "superseded" };
   if (!Array.isArray(pilotos))
     throw errors.createClientError(new Error("La respuesta del listado no es válida."));
   context.state.pilotos = pilotos;

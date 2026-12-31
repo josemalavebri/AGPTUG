@@ -13,9 +13,9 @@ public class AreasConocimientoService : IAreasConocimientoService
         _validator = validator;
     }
 
-    public async Task<List<AreaConocimientoResponseDto>> GetAllAsync()
+    public async Task<List<AreaConocimientoResponseDto>> GetAllAsync(OrderQueryDto? query = null)
     {
-        return await _repository.GetAllAsync();
+        return await _repository.GetAllAsync(query);
     }
 
     public async Task<AreaConocimientoResponseDto?> GetByIdAsync(

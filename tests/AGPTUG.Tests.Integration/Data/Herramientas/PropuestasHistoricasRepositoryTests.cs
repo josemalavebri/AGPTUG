@@ -1,5 +1,6 @@
 using AGPTUG.Data.PropuestasHistoricas.Entities;
 using AGPTUG.Data.PropuestasHistoricas.Implementations;
+using AGPTUG.Models.Common.Query;
 using AGPTUG.Tests.Integration.Data.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 
@@ -19,11 +20,14 @@ public sealed class PropuestasHistoricasRepositoryTests(SqlServerFixture databas
         var repo = new PropuestasHistoricasRepository(db);
         var first = await repo.GetAllAsync(1, 2, term);
         var second = await repo.GetAllAsync(2, 2, term);
+        var oldestFirst = await repo.GetAllAsync(1, 3, term, EOrderDirection.Asc);
         Assert.Equal(3, first.TotalRecords);
         Assert.Equal(2, first.TotalPages);
         Assert.Equal(2, first.Items.Count());
         Assert.Single(second.Items);
         Assert.Empty(first.Items.Select(x => x.Id).Intersect(second.Items.Select(x => x.Id)));
+        Assert.Equal(first.Items.Concat(second.Items).Select(x => x.Id).Reverse(),
+            oldestFirst.Items.Select(x => x.Id));
         var id = first.Items.First().Id;
         Assert.Equal(term + "1", (await repo.GetByIdAsync(id))!.Titulo);
         Assert.Null(await repo.GetByIdAsync(int.MaxValue));

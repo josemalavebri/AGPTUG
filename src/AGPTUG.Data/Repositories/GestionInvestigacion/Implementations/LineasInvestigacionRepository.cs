@@ -14,12 +14,13 @@ public class LineasInvestigacionRepository
         _persistenceService = persistenceService;
     }
 
-    public async Task<List<LineaInvestigacionListResponseDto>> GetAllAsync()
+    public async Task<List<LineaInvestigacionListResponseDto>> GetAllAsync(OrderQueryDto? query = null)
     {
+        var orden = query?.Orden ?? EOrderDirection.Desc;
         return await _persistenceService.ExecuteAsync(async () =>
             await _context.LineasInvestigacion
                 .AsNoTracking()
-                .OrderBy(l => l.Nombre)
+                .OrderByDirection(orden, l => l.Id)
                 .Select(l => new LineaInvestigacionListResponseDto
                 {
                     Id = l.Id,

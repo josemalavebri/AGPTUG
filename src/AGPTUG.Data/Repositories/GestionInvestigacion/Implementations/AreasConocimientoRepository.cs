@@ -13,12 +13,13 @@ public class AreasConocimientoRepository : IAreasConocimientoRepository
         _persistenceService = persistenceService;
     }
 
-    public async Task<List<AreaConocimientoResponseDto>> GetAllAsync()
+    public async Task<List<AreaConocimientoResponseDto>> GetAllAsync(OrderQueryDto? query = null)
     {
+        var orden = query?.Orden ?? EOrderDirection.Desc;
         return await _persistenceService.ExecuteAsync(async () =>
             await _context.AreasConocimiento
                 .AsNoTracking()
-                .OrderBy(area => area.Nombre)
+                .OrderByDirection(orden, area => area.Id)
                 .Select(area => new AreaConocimientoResponseDto
                 {
                     Id = area.Id,

@@ -38,6 +38,7 @@ public class PilotosRepository : IPilotosRepository
             // Búsqueda opcional
             pilotosQuery = AplicarBusqueda(pilotosQuery, query);
             var pilotos = await pilotosQuery
+                .OrderByDirection(query.Orden, p => p.FechaRegistro, p => p.Id)
                 .Select(p => new
                 {
                     p.Id,
@@ -78,8 +79,6 @@ public class PilotosRepository : IPilotosRepository
                             p.TotalPropuestasRelacionadas
                     };
                 })
-                .OrderBy(p => p.EstadoVigencia == "Vencido")
-                .ThenBy(p => p.Titulo)
                 .ToList();
         });
     }
