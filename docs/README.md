@@ -14,7 +14,7 @@ docs/
 └── estandarizacion/           Documentos de una fase anterior
 ```
 
-Las reglas funcionales de un módulo que necesiten una referencia estable pueden incorporarse en `docs/modulos/`, enlazadas desde el [mapa de módulos](sistema/modulos.md). No crees esa carpeta para reglas que ya quedan claras en código y pruebas.
+Las reglas funcionales que necesitan una referencia estable viven en `docs/modulos/` y se enlazan desde el [mapa de módulos](sistema/modulos.md).
 
 ## Para empezar
 
@@ -42,4 +42,4 @@ La [guía de documentación](guia-documentacion.md) indica qué corresponde a ca
 
 ## Referencias históricas
 
-Los [estándares](estandarizacion/02-estandares.md) y el [plan de refactorización](estandarizacion/03-plan-refactorizacion.md) registran una fase anterior. Para implementar cambios, contrasta sus estados con el código y las guías actuales. La [réplica visual](visual/replica.html) es también un prototipo histórico, no una vista vigente.
+Los [estándares de una fase anterior](estandarizacion/02-estandares.md) se conservan como antecedente, no como guía de implementación vigente. La [réplica visual](visual/replica.html) es también un prototipo histórico, no una vista vigente.

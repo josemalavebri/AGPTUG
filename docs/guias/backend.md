@@ -17,7 +17,6 @@ En C# sigue los espacios de nombres de archivo, cuatro espacios de indentación,
 | Resultado | Helper de la API |
 | --- | --- |
 | Consulta con datos | `Success(data)` |
-| Lista paginada | `SuccessPagination(data, pagination)` |
 | Resultado `PagedResult<T>` como dato de respuesta | `Success(data)` |
 | Alta | `SuccessCreate(data)` o `SuccessCreate()` según contrato |
 | Operación sin cuerpo | `SuccessNoContent()` |
@@ -41,11 +40,11 @@ Para comprobaciones directas en servicios, `BusinessValidationExtensions` ofrece
 
 ### Consultas de listados
 
-Para un listado que combina búsqueda, filtros, orden y paginación, define un DTO de consulta del módulo con propiedades planas. Reutiliza los tipos comunes para criterios transversales, valida los valores recibidos en Web y deja los valores iniciales en el DTO para que una petición que los omita tenga un resultado definido. El controlador pasa el mismo objeto a Business y Data.
+El parámetro transversal es `orden`, de tipo `EOrderDirection`, con `Desc` como valor inicial. Los endpoints que solo reciben el criterio usan `OrderQueryDto`; los que tienen filtros propios lo incluyen en su DTO de consulta. `ValidationModelFilter` ejecuta el validador registrado para rechazar valores ajenos al enum. El controlador pasa la consulta a Business y Data sin ordenar los DTO ya materializados.
 
-En el repositorio aplica búsqueda y filtros sobre `IQueryable` antes de contar los resultados. Ordena por el criterio admitido y añade un desempate estable; después aplica `Skip` y `Take` y proyecta solo la página solicitada. Devuelve `PagedResult<T>` con `Items`, página, tamaño, total de registros filtrados y total de páginas. Sus propiedades `HasPreviousPage` y `HasNextPage` se derivan de esos metadatos. Comprueba que los filtros sobre relaciones respeten su estado activo y los filtros globales de EF Core.
+En listados **no paginados**, el repositorio aplica los filtros que admite y ordena el `IQueryable` antes de proyectar y materializar. `OrderByDirection` invierte el campo elegido y añade el ID como desempate cuando el campo es una fecha; si el ID es el criterio principal, se ordena una sola vez por él. Los filtros que solo existen en la interfaz permanecen en el frontend.
 
-En listados todavía no paginados, pasa igualmente el DTO de orden desde Web por Business hasta Data. Aplica el orden sobre `IQueryable` antes de proyectar y materializar, con ID como desempate, usando `OrderByDirection` cuando corresponda. No reordenes la lista en el controlador.
+En listados **paginados**, aplica búsqueda y filtros antes de contar. Ordena de forma estable antes de `Skip` y `Take`, y proyecta solo la página. Devuelve `PagedResult<T>` con `Items`, `Page`, `PageSize`, `TotalRecords` y `TotalPages`; `HasPreviousPage` y `HasNextPage` se derivan de esos valores. Usuarios pasa `UsuarioQueryDto` entre capas; Propuestas Históricas conserva sus parámetros separados de página, tamaño y búsqueda y usa `OrderQueryDto` en Web para validar `orden`. Comprueba que los filtros sobre relaciones respeten su estado activo y los filtros globales de EF Core.
 
 ## Integraciones y pruebas
 

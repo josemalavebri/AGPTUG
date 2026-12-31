@@ -20,13 +20,13 @@ Los formularios y listados de estudiantes, usuarios y perfil de usuario usan `co
 
 Los campos `<select multiple>` se presentan como casillas mediante `multiSelectChoices`. El componente conserva el select como fuente de los valores y sus eventos `change`, para que el formulario y sus validaciones sigan leyendo los identificadores seleccionados.
 
-### Listados con consulta en el servidor
+### Listados, orden y paginación
 
-Sitúa el orden a la derecha de los filtros. `components/data/sorting.js` conserva el criterio seleccionado y permite restaurar el inicial. `components/data/pagination.js` representa los metadatos de `PagedResult<T>` y comunica los cambios de página a la página que coordina el listado.
+Sitúa «Ordenar por» a la derecha de los filtros y reutiliza `Views/Shared/_SortFilter.cshtml`. El control ofrece `Desc` («Más reciente», inicial) y `Asc` («Más antiguo»). `components/data/sorting.js` lee la dirección, la restablece a `Desc` y permite descartar respuestas anteriores. El servicio JavaScript envía `orden` en todas las consultas de listado mediante `apiClient.getParams`.
 
-La página reúne búsqueda, filtros, orden y paginación en un objeto plano y lo pasa al servicio JavaScript. El servicio usa `apiClient.getParams` para enviarlo como parámetros de consulta. Omite los criterios que están en su valor inicial, salvo el orden, que viaja en todas las peticiones. La respuesta paginada contiene los elementos de la página y sus metadatos; comprueba ambos antes de reemplazar la lista visible.
+En los listados **sin paginación**, el servidor entrega todos los registros ya ordenados y la página aplica la búsqueda y los demás filtros visibles sobre esa lista en memoria. «Limpiar» restablece los filtros locales y el orden antes de representar el resultado; si el orden cambió, hace una sola consulta nueva. Una respuesta de un orden anterior no debe reemplazar la lista vigente.
 
-Al cambiar búsqueda, filtros, orden o tamaño de página, vuelve a la primera página. Al navegar, conserva los demás criterios. «Limpiar» restablece todos los controles y la paginación inicial, cancela una búsqueda diferida pendiente y realiza una sola consulta. Descarta las respuestas de peticiones anteriores para que una consulta lenta no reemplace un resultado más reciente.
+En los listados **paginados**, búsqueda, filtros y tamaño de página viajan al servidor junto con `orden`. Usuarios construye un objeto de consulta plano y omite los criterios en su valor inicial salvo `orden`; Propuestas Históricas envía también sus valores iniciales de página, tamaño y búsqueda. `components/data/pagination.js` representa los metadatos de `PagedResult<T>`. Al cambiar un criterio vuelve a la primera página; al navegar conserva los demás. «Limpiar» restablece controles y paginación, cancela la búsqueda diferida si existe y hace una sola consulta. Comprueba elementos y metadatos antes de reemplazar la lista y descarta respuestas anteriores.
 
 Desde `wwwroot/js/`, usa nombres camelCase, importaciones relativas con extensión `.js` y la indentación local de dos espacios.
 

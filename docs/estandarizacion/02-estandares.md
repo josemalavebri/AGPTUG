@@ -1,5 +1,7 @@
 # Estándares de AGPTUG
 
+> Antecedente histórico. Para implementar o verificar cambios actuales usa las guías enlazadas desde [el índice vigente](../README.md); los estados y pendientes de este documento corresponden a aquella fase.
+
 ## Estado
 
 - Proyecto 01, fase 02 — Definición de estándares.
@@ -155,6 +157,6 @@ Este documento recoge las convenciones aprobadas para orientar el trabajo futuro
 
 ## Aplicación y verificación
 
-Estas convenciones se aplican a archivos nuevos y a archivos intervenidos para resolver un problema técnico identificado. Las diferencias existentes se registrarán en el plan de refactorización y se abordarán en unidades pequeñas. No se realizarán renombramientos o movimientos masivos por el solo hecho de aprobar este documento.
+Este documento registra las decisiones de aquella fase. Para cambios actuales, consulta las guías vigentes y modifica cada módulo según el comportamiento comprobado; no se realizan renombramientos o movimientos masivos por el solo hecho de conservar este antecedente.
 
 Cuando se apliquen cambios en C# o Razor, se compilará la solución y se ejecutarán las pruebas pertinentes. Los cambios de JavaScript y CSS se comprobarán por separado. Para cualquier contrato compartido se verificará al menos un caso correcto y un fallo relevante, siguiendo `AGENTS.md` y las guías de `docs/`.
