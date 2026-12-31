@@ -4,6 +4,8 @@ public interface IEstudiantesService
 {
     Task<List<EstudianteListResponseDto>> GetAllAsync(EstudianteQueryDto query);
 
+    Task<List<EstudianteListResponseDto>> GetParaSelectorAsync(string? buscar);
+
     Task<EstudianteDetailResponseDto?> GetByIdAsync(int id);
 
     Task<EstudianteResponseDto?> GetByCedulaAsync(string cedula);

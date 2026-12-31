@@ -397,6 +397,21 @@ public sealed class PropuestaUpdateRequestValidatorTests
         Assert.True(result.IsValid, string.Join("; ", result.Errors));
     }
 
+    [Theory]
+    [InlineData("Docente 2")]
+    [InlineData("Docente ٢")]
+    public void Validate_DocenteAuspiciaConNumero_ErrorDeCampo(string nombre)
+    {
+        var request = CrearSolicitudValida();
+        request.TieneDocenteAuspiciante = true;
+        request.DocenteAuspicia = nombre;
+
+        var result = new PropuestaUpdateRequestValidator().Validate(request);
+
+        Assert.Contains(result.Errors, error => error.PropertyName == "DocenteAuspicia" &&
+            error.ErrorMessage == "El nombre del docente auspiciante no puede contener números.");
+    }
+
     [Fact]
     public void Validate_NombreFciNulo_SinErrores()
     {

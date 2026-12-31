@@ -19,6 +19,14 @@ public class EstudiantesController : BaseApiController
         return Success(estudiantes);
     }
 
+    [HttpGet("selector")]
+    public async Task<IActionResult> GetParaSelector([FromQuery] string? buscar)
+    {
+        var estudiantes = await _estudianteService.GetParaSelectorAsync(buscar);
+
+        return Success(estudiantes);
+    }
+
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id)
     {

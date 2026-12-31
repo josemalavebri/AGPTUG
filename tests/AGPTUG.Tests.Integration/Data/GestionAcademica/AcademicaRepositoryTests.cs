@@ -59,6 +59,34 @@ public sealed class AcademicaRepositoryTests(SqlServerFixture database)
     }
 
     [Fact]
+    public async Task Estudiantes_SelectorFiltraActivosYDevuelveCincoMasRecientes()
+    {
+        await using var db = database.CrearContexto();
+        var repo = db.Repository<EstudiantesRepository>();
+        var nombre = RepositoryScenario.Nombre();
+        var ids = new List<int>();
+        for (var indice = 0; indice < 7; indice++)
+        {
+            var cedula = RepositoryScenario.Cedula();
+            var estudiante = await repo.CreateAsync(new()
+            {
+                Cedula = cedula, Nombres = nombre, Apellidos = "Prueba",
+                CorreoPersonal = cedula + "@example.test",
+                CorreoInstitucional = cedula + "@example.test",
+                Telefono = "0912345678", CarreraId = 2
+            });
+            ids.Add(estudiante!.Id);
+        }
+        await repo.DeleteAsync(ids[^1]);
+
+        var resultado = await repo.GetParaSelectorAsync(nombre);
+
+        Assert.Equal(ids.Skip(1).Take(5).Reverse(), resultado.Select(e => e.Id));
+        Assert.DoesNotContain(resultado, e => e.Id == ids[^1]);
+        Assert.Equal(6, (await repo.GetAllAsync(new() { Buscar = nombre })).Count);
+    }
+
+    [Fact]
     public async Task Estudiantes_DesactivaEstudianteYPersonaAlEliminar()
     {
         await using var db = database.CrearContexto();

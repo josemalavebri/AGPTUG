@@ -6,7 +6,7 @@ const updateLabel = (label) => {
   if (label.matches("[data-hide-requirement]") ||
       label.closest('[data-page="authPage"], [data-requirement-group]') ||
       control.matches("input[type=search]") ||
-      /search|buscar/i.test(control.id) ||
+      /search|buscar|filter|filtro/i.test(control.id) ||
       /^\s*buscar\b/i.test(label.textContent)) {
     existing?.remove();
     return;

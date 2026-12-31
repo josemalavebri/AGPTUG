@@ -18,6 +18,9 @@ public sealed class PropuestaUpdateRequestValidator : AbstractValidator<Propuest
         RuleFor(x => x.DocenteAuspicia).NotEmpty()
             .When(x => x.TieneDocenteAuspiciante)
             .WithMessage("El nombre del docente auspiciante es obligatorio.");
+        RuleFor(x => x.DocenteAuspicia).Must(nombre => nombre is null || !nombre.Any(char.IsDigit))
+            .When(x => x.TieneDocenteAuspiciante)
+            .WithMessage("El nombre del docente auspiciante no puede contener números.");
         RuleFor(x => x.NombreFci).OptionalText("El nombre FCI", 200);
         RuleFor(x => x.NombreFci).NotEmpty()
             .When(x => x.EsProyectoFci)

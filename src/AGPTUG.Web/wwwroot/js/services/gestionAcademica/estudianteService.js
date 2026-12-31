@@ -10,6 +10,15 @@ const getAll = async (filtros = {}) => {
   return response.data;
 };
 
+const getParaSelector = async (buscar = "") => {
+  const response = await apiClient.getParams(
+    API_ROUTES.estudiante.getParaSelector,
+    { buscar },
+  );
+
+  return response.data;
+};
+
 const getById = async (id) => {
   const response = await apiClient.get(API_ROUTES.estudiante.getById(id));
 
@@ -30,6 +39,7 @@ const remove = async (id) => {
 
 export default {
   getAll,
+  getParaSelector,
   getById,
   create,
   update,

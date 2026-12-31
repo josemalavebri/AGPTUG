@@ -48,10 +48,7 @@ const search = async (context, term) => {
   showState(context, "loading");
   clearResults(context);
   try {
-    const estudiantes = await context.dependencies.estudianteService.getAll({
-      buscar: term,
-      activo: true
-    });
+    const estudiantes = await context.dependencies.estudianteService.getParaSelector(term);
     if (currentRequestId !== context.state.requestId)
       return false;
     if (estudiantes.length === 0) {
@@ -95,12 +92,12 @@ const clearResults = (context) => {
 // ACCIONES Y MANEJADORES
 // ======================================================
 
-const open = (context, select) => {
+const open = async (context, select) => {
   context.state.targetSelect = select;
   reset(context);
   context.state.modal.show();
   context.dom.searchInput.focus();
-  return true;
+  return await search(context, "");
 };
 
 const createResult = (context, estudiante) => {
@@ -133,17 +130,16 @@ const handleSearch = (context) => {
   context.state.requestId++;
   clearResults(context);
   if (term.length < 2) {
-    showState(context, "initial");
-    return false;
+    return search(context, "");
   }
   context.state.scheduleSearch(term);
   return true;
 };
 
-const handleClear = (context) => {
+const handleClear = async (context) => {
   reset(context);
   context.dom.searchInput.focus();
-  return true;
+  return await search(context, "");
 };
 
 const handleSelectStudent = async (context, estudiante) => {
@@ -204,7 +200,7 @@ const handleOpenStudentSelector = async (context, button) => {
     const select = context.dom.bySelector[`#${targetId}`];
     if (!select)
       return false;
-    open(context, select);
+    await open(context, select);
     return true;
   }
   catch (error) {

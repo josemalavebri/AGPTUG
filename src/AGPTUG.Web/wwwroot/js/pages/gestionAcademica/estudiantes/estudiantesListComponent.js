@@ -35,6 +35,7 @@ const render = (context, estudiantes = []) => {
     const row = context.dom.rowTemplate.content.cloneNode(true);
     const element = row.querySelector("tr");
     element.dataset.id = estudiante.id;
+    element.querySelector("[data-field=\"id\"]").textContent = estudiante.id;
     element.querySelector("[data-field=\"nombre\"]").textContent = `${estudiante.nombres} ${estudiante.apellidos}`;
     element.querySelector("[data-field=\"cedula\"]").textContent = estudiante.cedula ?? "";
     element.querySelector("[data-field=\"correoPersonal\"]").textContent = estudiante.correoPersonal ?? "—";
@@ -48,7 +49,7 @@ const render = (context, estudiantes = []) => {
 const renderLoading = (context) => {
   context.dom.tableBody.innerHTML = `
 <tr>
-<td colspan="6" class="text-center text-muted py-4">
+<td colspan="7" class="text-center text-muted py-4">
 Cargando estudiantes...
 </td>
 </tr>

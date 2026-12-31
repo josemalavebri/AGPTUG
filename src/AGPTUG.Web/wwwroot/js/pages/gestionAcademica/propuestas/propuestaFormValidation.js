@@ -12,6 +12,8 @@ const validate = (request) => {
     add("propuestaPilotoAntecedenteId", rules.positiveId(request.propuestaPilotoAntecedenteId, "El piloto"));
   add("sublineaInvestigacionId", rules.positiveId(request.sublineaInvestigacionId, "La sublínea de investigación"));
   add("docenteAuspicia", rules.text(request.docenteAuspicia, "El docente auspiciante", 150, { required: request.tieneDocenteAuspiciante }));
+  if (request.tieneDocenteAuspiciante && /\p{Nd}/u.test(request.docenteAuspicia ?? ""))
+    errors.docenteAuspicia = "El nombre del docente auspiciante no puede contener números.";
   add("nombreFci", rules.text(request.nombreFci, "El nombre FCI", 200, { required: request.esProyectoFci }));
   add("titulo", rules.text(request.titulo, "El título", 250));
   if (!request.objetivoGeneral) errors.objetivoGeneral = "El objetivo general es obligatorio.";

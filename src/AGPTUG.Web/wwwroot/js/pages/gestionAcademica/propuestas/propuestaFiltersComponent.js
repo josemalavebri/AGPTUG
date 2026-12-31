@@ -19,7 +19,7 @@ const createOptions = ({ onChange } = {}) => {
 // ======================================================
 
 const validateDom = (dom) => {
-  return Boolean(dom && dom.searchInput && dom.vigenciaFilter && dom.resetFiltersButton);
+  return Boolean(dom && dom.searchInput && dom.vigenciaFilter && dom.antecedenteFilter && dom.resetFiltersButton);
 };
 // ======================================================
 // HELPERS INTERNOS
@@ -28,7 +28,8 @@ const validateDom = (dom) => {
 const getFilters = (context) => {
   return {
     buscar: context.dom.searchInput.value.trim().toLowerCase(),
-    vigente: context.dom.vigenciaFilter.value
+    vigente: context.dom.vigenciaFilter.value,
+    antecedente: context.dom.antecedenteFilter.value
   };
 };
 
@@ -40,6 +41,7 @@ const notifyChanges = (context) => {
 const clearFilters = (context) => {
   context.dom.searchInput.value = "";
   context.dom.vigenciaFilter.value = "";
+  context.dom.antecedenteFilter.value = "";
   notifyChanges(context);
   return true;
 };
@@ -78,6 +80,11 @@ const initVigenciaFilterChangeEvent = (context) => {
   return true;
 };
 
+const initAntecedenteFilterChangeEvent = (context) => {
+  context.dom.antecedenteFilter.addEventListener("change", handleSearchInput.bind(null, context));
+  return true;
+};
+
 const initResetFiltersButtonClickEvent = (context) => {
   context.dom.resetFiltersButton.addEventListener("click", handleResetFiltersClick.bind(null, context));
   return true;
@@ -87,11 +94,12 @@ const initResetFiltersButtonClickEvent = (context) => {
 // ======================================================
 
 const initializeComponent = (context) => {
-  if (!context.dom.searchInput || !context.dom.vigenciaFilter || !context.dom.resetFiltersButton) {
+  if (!validateDom(context.dom)) {
     return null;
   }
   initSearchInputEvent(context);
   initVigenciaFilterChangeEvent(context);
+  initAntecedenteFilterChangeEvent(context);
   initResetFiltersButtonClickEvent(context);
   return true;
 };

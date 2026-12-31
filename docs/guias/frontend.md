@@ -14,7 +14,7 @@ Para paleta, jerarquía y ejemplos de componentes, consulta la [guía visual](..
 
 ## JavaScript y datos
 
-Las etiquetas asociadas a campos editables mediante `for` muestran «(obligatorio)» cuando el control tiene `required` y «(opcional)» en los demás casos, también fuera de un elemento `<form>`. El inicio de sesión y los buscadores no muestran indicador; los demás filtros muestran «(opcional)». En grupos opcionales marcados con `data-requirement-group`, indica la condición solo en el título del grupo. Usa `data-hide-requirement` en una etiqueta cuando el indicador no aporta información, como en controles de consulta que siempre tienen una opción inicial. El indicador compartido sigue los cambios dinámicos de `required`; conserva el atributo HTML sincronizado con las reglas del formulario.
+Las etiquetas asociadas a campos editables mediante `for` muestran «(obligatorio)» cuando el control tiene `required` y «(opcional)» en los demás casos, también fuera de un elemento `<form>`. El inicio de sesión, los buscadores y los filtros no muestran indicador. En grupos opcionales marcados con `data-requirement-group`, indica la condición solo en el título del grupo. Usa `data-hide-requirement` en una etiqueta cuando el indicador no aporta información, como en controles de consulta que siempre tienen una opción inicial. El indicador compartido sigue los cambios dinámicos de `required`; conserva el atributo HTML sincronizado con las reglas del formulario.
 
 Los formularios y listados de estudiantes, usuarios y perfil de usuario usan `correoInstitucional` en las peticiones y respuestas, con la etiqueta «Correo institucional».
 

@@ -59,6 +59,7 @@ export const API_ROUTES = {
   // Estudiantes
   estudiante: {
     getAll: "/Estudiantes",
+    getParaSelector: "/Estudiantes/selector",
     getById: (id) => `/Estudiantes/${id}`,
     create: "/Estudiantes",
     update: (id) => `/Estudiantes/${id}`,

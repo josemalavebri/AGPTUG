@@ -89,6 +89,32 @@ test('validadores de formularios: aplican reglas propias y comunes sin depender 
   }
 });
 
+test('propuestaFormValidation: rechaza números en el docente auspiciante', async () => {
+  const { default: validation } = await loadJavaScript('pages/gestionAcademica/propuestas/propuestaFormValidation.js');
+  const request = {
+    estudiantesIds: [1], propuestaPilotoAntecedenteId: null, sublineaInvestigacionId: 1,
+    tieneDocenteAuspiciante: true, docenteAuspicia: 'María Pérez', esProyectoFci: false,
+    nombreFci: null, titulo: 'Propuesta', objetivoGeneral: 'Objetivo',
+    objetivosEspecificos: 'Objetivos', alcance: 'Alcance', documento: null
+  };
+  assert.equal(Object.keys(validation.validate(request)).length, 0);
+  for (const docenteAuspicia of ['María Pérez 2', 'María Pérez ٢'])
+    assert.equal(validation.validate({ ...request, docenteAuspicia }).docenteAuspicia,
+      'El nombre del docente auspiciante no puede contener números.');
+});
+
+test('formulario de propuesta: elimina números al escribir o pegar el docente auspiciante', async () => {
+  const fixture = await createPageFixture(path.join(root, 'pages/gestionAcademica/propuestas/crearPropuestaPage.js'));
+  assert.equal(fixture.result.success, true);
+  const input = fixture.document.querySelector('#docenteAuspicia');
+  input.value = 'María 2 Pérez ٢';
+  await input.emit('input');
+  assert.equal(input.value, 'María  Pérez ');
+  input.value = 'Ana 3';
+  await input.emit('change');
+  assert.equal(input.value, 'Ana ');
+});
+
 test('perfilUsuarioFormValidation: valida confirmación y campos académicos solo cuando corresponden', async () => {
   const { default: validation } = await loadJavaScript('pages/gestionUsuarios/perfilUsuario/perfilUsuarioFormValidation.js');
   assert.deepEqual(Object.keys(validation.validatePassword({
@@ -285,7 +311,7 @@ for (const [kind, buttonId, inputId, resultsId, selectId, service] of [
 ]) {
   test('selector de ' + kind + ': busca y entrega el registro elegido al formulario', async () => {
     const timer = fakeTimers(), responses = {}, fixture = await createPageFixture(pageFile('crearPropuestaPage'), { responses, runtime: timer.runtime });
-    const key = 'services/gestionAcademica/' + service + ':getAll';
+    const key = 'services/gestionAcademica/' + service + ':' + (kind === 'estudiante' ? 'getParaSelector' : 'getAll');
     responses[key] = [{ ...sample, id: 4, titulo: 'Piloto elegido', estadoVigencia: 'Vigente', nombres: 'Estudiante', apellidos: 'Elegido' }];
     await fixture.document.querySelector(buttonId).emit('click');
     const input = fixture.document.getElementById(inputId);
@@ -301,7 +327,11 @@ for (const [kind, buttonId, inputId, resultsId, selectId, service] of [
   test('selector de ' + kind + ': descarta errores anteriores al cierre del modal', async () => {
     const timer = fakeTimers(), responses = {}, fixture = await createPageFixture(pageFile('crearPropuestaPage'), { responses, runtime: timer.runtime });
     let rejectRequest;
-    responses['services/gestionAcademica/' + service + ':getAll'] = () => new Promise((_resolve, reject) => { rejectRequest = reject; });
+    let requests = 0;
+    responses['services/gestionAcademica/' + service + ':' + (kind === 'estudiante' ? 'getParaSelector' : 'getAll')] = () => {
+      if (kind === 'estudiante' && ++requests === 1) return [];
+      return new Promise((_resolve, reject) => { rejectRequest = reject; });
+    };
     await fixture.document.querySelector(buttonId).emit('click');
     const input = fixture.document.getElementById(inputId);
     input.value = 'Prueba';
@@ -313,6 +343,24 @@ for (const [kind, buttonId, inputId, resultsId, selectId, service] of [
     assert.equal(fixture.errors.length, 0);
   });
 }
+
+test('selector de estudiante: al abrir y limpiar muestra primero los registros recientes', async () => {
+  const service = 'services/gestionAcademica/estudianteService.js';
+  const responses = { [service + ':getParaSelector']: [{ ...sample, id: 9, nombres: 'Estudiante', apellidos: 'Reciente' }] };
+  const fixture = await createPageFixture(pageFile('crearPropuestaPage'), { responses });
+  const results = fixture.document.getElementById('estudianteSearchResults');
+  await fixture.document.querySelector('[data-estudiante-target="estudiante1"]').emit('click');
+  const initialCall = fixture.calls.filter(call => call.service === service && call.method === 'getParaSelector').at(-1);
+  assert.equal(initialCall.args[0], '');
+  assert.ok(results.querySelector('button'));
+  const searchInput = fixture.document.getElementById('buscarEstudiante');
+  searchInput.value = 'Ana';
+  await fixture.document.getElementById('limpiarBusquedaEstudiante').emit('click');
+  assert.equal(searchInput.value, '');
+  const clearCall = fixture.calls.filter(call => call.service === service && call.method === 'getParaSelector').at(-1);
+  assert.equal(clearCall.args[0], '');
+  assert.ok(results.querySelector('button'));
+});
 
 test('crearPropuestaPage: un piloto nuevo no envía un antecedente seleccionado', async () => {
   const fixture = await createPageFixture(pageFile('crearPropuestaPage'));
@@ -388,6 +436,35 @@ test('propuestas: elimina una fila y libera el bloqueo de eliminación', async (
   assert.equal(fixture.calls.filter(call => call.method === 'delete').length, 1);
   assert.equal(fixture.errors.length, 0);
   assert.equal(container.querySelector('[data-action="delete"]'), null);
+});
+
+test('propuestas: filtra por antecedente y Limpiar restaura ambas opciones', async () => {
+  const responses = {
+    'services/gestionAcademica/propuestaService.js:getAll': [
+      { ...sample, id: 1, tieneAntecedentePiloto: true, vigente: true },
+      { ...sample, id: 2, tieneAntecedentePiloto: false, vigente: false }
+    ]
+  };
+  const fixture = await createPageFixture(pageFile('propuestasPage'), { responses });
+  const document = fixture.document;
+  const container = document.getElementById('propuestasContainer');
+  const antecedente = document.getElementById('antecedenteFilter');
+  const vigencia = document.getElementById('vigenciaFilter');
+  const ids = () => container.querySelectorAll('.propuesta-item').map(item => item.dataset.propuestaId);
+  assert.deepEqual(ids(), [1, 2]);
+  antecedente.value = 'true';
+  await antecedente.emit('change');
+  assert.deepEqual(ids(), [1]);
+  antecedente.value = 'false';
+  await antecedente.emit('change');
+  assert.deepEqual(ids(), [2]);
+  vigencia.value = 'true';
+  await vigencia.emit('change');
+  assert.deepEqual(ids(), []);
+  await document.getElementById('resetFiltersButton').emit('click');
+  assert.equal(antecedente.value, '');
+  assert.equal(vigencia.value, '');
+  assert.deepEqual(ids(), [1, 2]);
 });
 
 test('editarUsuarioPage: funciona sin el campo de contraseña que Razor omite en edición', async () => {
@@ -1224,7 +1301,7 @@ for (const [kind, inputId, loadingId, errorId, service] of [
 ]) {
   test('selector de ' + kind + ': un fallo retira la carga y permite volver a buscar', async () => {
     const timer = fakeTimers(), responses = {}, fixture = await createPageFixture(pageFile('crearPropuestaPage'), { responses, runtime: timer.runtime });
-    const key = 'services/gestionAcademica/' + service + ':getAll';
+    const key = 'services/gestionAcademica/' + service + ':' + (kind === 'estudiante' ? 'getParaSelector' : 'getAll');
     responses[key] = () => { throw new Error('Detalle privado'); };
     const input = fixture.document.getElementById(inputId);
     input.value = 'Prueba';

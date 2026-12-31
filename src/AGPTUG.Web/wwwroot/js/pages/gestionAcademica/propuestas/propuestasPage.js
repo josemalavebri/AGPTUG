@@ -93,7 +93,9 @@ const filterPropuestas = (context, filtros) => {
     );
     const matchesVigencia =
       !filtros.vigente || String(propuesta.vigente) === filtros.vigente;
-    return matchesText && matchesVigencia;
+    const matchesAntecedente =
+      !filtros.antecedente || String(propuesta.tieneAntecedentePiloto) === filtros.antecedente;
+    return matchesText && matchesVigencia && matchesAntecedente;
   });
 };
 // ======================================================

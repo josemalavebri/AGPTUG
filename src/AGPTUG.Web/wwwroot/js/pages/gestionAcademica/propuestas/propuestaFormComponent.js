@@ -128,6 +128,18 @@ const validateChangedField = (context, field) => {
   return !validation[field];
 };
 
+const removeDocenteDigits = (input) => {
+  const value = input.value;
+  const cleaned = value.replace(/\p{Nd}/gu, "");
+  if (cleaned === value) return;
+  const cursor = input.selectionStart;
+  input.value = cleaned;
+  if (cursor !== null && cursor !== undefined && input.setSelectionRange) {
+    const position = value.slice(0, cursor).replace(/\p{Nd}/gu, "").length;
+    input.setSelectionRange(position, position);
+  }
+};
+
 const getFormData = (context) => {
   const estudiantesIds = [
     getSelectValue(context, context.dom.estudiante1),
@@ -438,7 +450,10 @@ const initEvents = (context) => {
   Object.entries(getValidationFields(context)).forEach(([field, input]) => {
     for (const eventName of ["input", "change"]) {
       input.addEventListener(eventName, async () => {
-        try { return validateChangedField(context, field); }
+        try {
+          if (field === "docenteAuspicia") removeDocenteDigits(input);
+          return validateChangedField(context, field);
+        }
         catch (error) { return context.onError(errors.normalizeClientError(error)); }
       });
     }

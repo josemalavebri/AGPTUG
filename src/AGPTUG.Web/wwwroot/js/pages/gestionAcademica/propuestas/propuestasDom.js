@@ -66,6 +66,7 @@ const initPropuestaFiltersComponentDom = (root) => {
   const dom = {};
   dom.searchInput = root.querySelector("#searchInput");
   dom.vigenciaFilter = root.querySelector("#vigenciaFilter");
+  dom.antecedenteFilter = root.querySelector("#antecedenteFilter");
   dom.resetFiltersButton = root.querySelector("#resetFiltersButton");
   return dom;
 };

@@ -22,6 +22,12 @@ public class EstudiantesService : IEstudiantesService
         return await _estudianteRepository.GetAllAsync(query);
     }
 
+    public async Task<List<EstudianteListResponseDto>> GetParaSelectorAsync(
+        string? buscar)
+    {
+        return await _estudianteRepository.GetParaSelectorAsync(buscar);
+    }
+
     public async Task<EstudianteDetailResponseDto?> GetByIdAsync(
         int id)
     {

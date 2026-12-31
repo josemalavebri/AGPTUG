@@ -2,7 +2,7 @@
 
   <div class="row g-2 align-items-end">
 
-    <div class="col-12 col-lg-5">
+    <div class="col-12 col-lg-4">
       <label for="searchInput" class="form-label mb-1">
         Buscar propuestas
       </label>
@@ -17,7 +17,7 @@
       </div>
     </div>
 
-    <div class="col-7 col-lg-3">
+    <div class="col-6 col-lg-2">
       <label for="vigenciaFilter" class="form-label mb-1">
         Vigencia
       </label>
@@ -26,6 +26,15 @@
         <option value="">Todas</option>
         <option value="true">Vigentes</option>
         <option value="false">No vigentes</option>
+      </select>
+    </div>
+
+    <div class="col-6 col-lg-2">
+      <label for="antecedenteFilter" class="form-label mb-1">Antecedente</label>
+      <select id="antecedenteFilter" class="form-select form-select-sm">
+        <option value="">Todos</option>
+        <option value="true">Con piloto</option>
+        <option value="false">Sin piloto</option>
       </select>
     </div>
 

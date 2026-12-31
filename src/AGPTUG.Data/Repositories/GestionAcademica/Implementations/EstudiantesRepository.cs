@@ -16,6 +16,23 @@ public class EstudiantesRepository : IEstudiantesRepository
     public async Task<List<EstudianteListResponseDto>> GetAllAsync(
         EstudianteQueryDto query)
     {
+        return await ConsultarAsync(query, null);
+    }
+
+    public async Task<List<EstudianteListResponseDto>> GetParaSelectorAsync(
+        string? buscar)
+    {
+        return await ConsultarAsync(new EstudianteQueryDto
+        {
+            Buscar = buscar,
+            Activo = true
+        }, 5);
+    }
+
+    private async Task<List<EstudianteListResponseDto>> ConsultarAsync(
+        EstudianteQueryDto query,
+        int? limite)
+    {
         return await _persistenceService.ExecuteAsync(async () =>
         {
             var consulta = _context.Estudiantes
@@ -41,8 +58,11 @@ public class EstudiantesRepository : IEstudiantesRepository
                     e.Persona.Carrera.Nombre.Contains(termino));
             }
 
+            consulta = consulta.OrderByDirection(query.Orden, e => e.Id);
+            if (limite.HasValue)
+                consulta = consulta.Take(limite.Value);
+
             return await consulta
-                .OrderByDirection(query.Orden, e => e.Id)
                 .Select(e => new EstudianteListResponseDto
                 {
                     Id = e.Id,
