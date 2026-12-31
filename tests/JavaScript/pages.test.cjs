@@ -362,6 +362,21 @@ test('selector de estudiante: al abrir y limpiar muestra primero los registros r
   assert.ok(results.querySelector('button'));
 });
 
+test('estudianteService: el selector envía el término a su endpoint específico', async () => {
+  const calls = [];
+  const { default: service } = await loadJavaScript('services/gestionAcademica/estudianteService.js', {
+    stubs: { 'infrastructure/apiClient.js': { default: {
+      getParams: async (route, params) => {
+        calls.push({ route, params });
+        return { data: [] };
+      }
+    } } }
+  });
+  assert.equal((await service.getParaSelector('Ana')).length, 0);
+  assert.equal(calls[0].route, '/Estudiantes/selector');
+  assert.equal(calls[0].params.buscar, 'Ana');
+});
+
 test('crearPropuestaPage: un piloto nuevo no envía un antecedente seleccionado', async () => {
   const fixture = await createPageFixture(pageFile('crearPropuestaPage'));
   const form = fixture.document.getElementById('propuestaForm');

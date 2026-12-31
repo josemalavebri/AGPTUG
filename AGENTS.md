@@ -1,5 +1,20 @@
 # Guía de trabajo de AGPTUG
 
+## Uso eficiente del contexto y formato de respuesta
+
+- Prioriza el ahorro de tokens. Antes de responder, revisa solo la documentación y los archivos relevantes dentro de `docs/`; usa primero los archivos del proyecto como fuente de verdad y no repitas contenido ya documentado.
+- Si falta información, indica exactamente qué archivo o dato necesitas. Resume el contexto en pocas líneas antes de proponer cambios; en tareas simples, responde directamente con la solución.
+- No muestres archivos completos: usa fragmentos y diffs mínimos. No expliques conceptos básicos salvo que se solicite.
+- En cambios de código, modifica solo lo necesario y menciona los archivos afectados. Pregunta primero si la tarea es ambigua o puede causar cambios importantes.
+- Estructura la respuesta como: **Diagnóstico breve**, **Acción realizada o código necesario**, **Archivos modificados** y **Verificación mínima**.
+
+## Pruebas y consumo de tokens
+
+- No ejecutes la suite completa por defecto. Ejecuta solo las pruebas relacionadas con los archivos modificados y prioriza las unitarias rápidas.
+- Ejecuta pruebas de integración o end-to-end únicamente cuando sean necesarias. Antes de ejecutar pruebas costosas, solicita confirmación.
+- Muestra solo errores, fallos y un resumen breve. No repitas pruebas que ya pasaron sin cambios relevantes.
+- Si detectas pruebas duplicadas, lentas o irrelevantes, repórtalas en lugar de ejecutarlas todas.
+
 Aplica estas instrucciones desde la raíz de la solución .NET 10. Antes de editar, lee la guía correspondiente al comportamiento que vas a cambiar. En `AGPTUG.Web` conviven ambas partes. Consulta el [índice de documentación](docs/README.md) para localizar las demás guías. Antes de decidir si un cambio requiere documentación y dónde registrarlo, lee la [guía de documentación](docs/guia-documentacion.md).
 
 | Trabajo | Guía |
@@ -46,7 +61,7 @@ Por ejemplo, en Áreas de Conocimiento la vista se sirve desde `AreaConocimiento
 ## Verificación y entrega
 
 - Para cambios en C# o Razor, ejecuta `dotnet build AGPTUG.slnx` desde la raíz. Verifica por separado los cambios en JavaScript, CSS y Python.
-- Ejecuta `dotnet test tests/AGPTUG.Tests/AGPTUG.Tests.csproj` para los cambios cubiertos por .NET. Usa la [guía de pruebas](docs/operacion/pruebas.md) para elegir las pruebas HTTP, de persistencia y de JavaScript que correspondan. Para integración de persistencia, usa SQL Server o LocalDB con una base aislada de pruebas.
+- Para los cambios cubiertos por .NET, ejecuta las pruebas relacionadas de `tests/AGPTUG.Tests/AGPTUG.Tests.csproj` con un filtro adecuado. Usa la [guía de pruebas](docs/operacion/pruebas.md) para elegir las pruebas HTTP, de persistencia y de JavaScript que correspondan. Para integración de persistencia, usa SQL Server o LocalDB con una base aislada de pruebas.
 - Para cambios de Razor, estilos o navegación, comprueba también el flujo en navegador. Para cambios en Python, ejecuta el flujo afectado con una entrada conocida.
 - Comprueba el caso correcto y al menos un fallo relevante según la guía. Usa datos de prueba. Mantén credenciales, conexiones privadas y datos personales fuera de los cambios y de los informes.
 - Resume el comportamiento modificado, las comprobaciones ejecutadas y cualquier limitación. Distingue una revisión estática de una prueba ejecutada.
