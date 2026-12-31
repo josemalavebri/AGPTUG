@@ -102,6 +102,8 @@ public class PerfilDocenteRepository : IPerfilDocenteRepository
                     !perfiles.Any(pd =>
                         pd.PersonaId == p.Id &&
                         pd.Activo))
+                .OrderByDescending(p => p.Usuario!.FechaCreacion)
+                .ThenByDescending(p => p.Usuario!.Id)
                 .Select(p => new PersonaDisponibleResponseDto
                 {
                     Id = p.Id,

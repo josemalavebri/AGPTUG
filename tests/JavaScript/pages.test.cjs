@@ -372,7 +372,7 @@ for (const [kind, buttonId, inputId, resultsId, selectId, service] of [
     let rejectRequest;
     let requests = 0;
     responses['services/gestionAcademica/' + service + ':' + (kind === 'estudiante' ? 'getParaSelector' : 'getAll')] = () => {
-      if (kind === 'estudiante' && ++requests === 1) return [];
+      if (++requests === 1) return [];
       return new Promise((_resolve, reject) => { rejectRequest = reject; });
     };
     await fixture.document.querySelector(buttonId).emit('click');
@@ -1445,4 +1445,50 @@ test('propuestasHistoricasPage cancela la búsqueda pendiente al limpiar filtros
   assert.equal(searches.length, 2);
   assert.equal(searches.at(-1).args[0].search, '');
   assert.equal(fixture.errors.length, 0);
+});
+
+for (const config of [
+  { kind: 'estudiante', page: 'crearPropuestaPage', open: '[data-estudiante-target="estudiante1"]', input: 'buscarEstudiante', clear: 'limpiarBusquedaEstudiante', results: 'estudianteSearchResults', key: 'services/gestionAcademica/estudianteService.js:getParaSelector' },
+  { kind: 'piloto', page: 'crearPropuestaPage', open: '#buscarPilotoButton', input: 'buscarPiloto', clear: 'limpiarBusquedaPiloto', results: 'pilotoSearchResults', key: 'services/gestionAcademica/pilotoService.js:getAll' },
+  { kind: 'usuario', page: 'crearPerfilDocentePage', open: '#buscarPersonaButton', input: 'buscarUsuario', clear: 'limpiarBusquedaUsuario', results: 'usuarioSearchResults', key: 'services/gestionUsuarios/perfilDocenteService.js:getPersonasDisponibles' }
+]) {
+  test('selector de ' + config.kind + ': limita a cinco al abrir, buscar, limpiar y escribir un carácter', async () => {
+    const timer = fakeTimers();
+    const records = Array.from({ length: 8 }, (_, index) => ({ ...sample, id: 8 - index, nombres: 'Coincide', apellidos: String(index), titulo: 'Coincide ' + index, estadoVigencia: 'Vigente' }));
+    const responses = { [config.key]: config.kind === 'piloto' ? [{ ...sample, activo: false }, { ...sample, estadoVigencia: 'Vencido' }, ...records] : records };
+    const fixture = await createPageFixture(pageFile(config.page), { responses, runtime: timer.runtime });
+    await fixture.document.querySelector(config.open).emit('click');
+    const results = fixture.document.getElementById(config.results);
+    assert.equal(results.children.length, 5);
+    assert.ok(results.textContent.includes('Coincide 0'));
+    assert.ok(!results.textContent.includes('Coincide 5'));
+    const input = fixture.document.getElementById(config.input);
+    input.value = 'Coincide';
+    await input.emit('input');
+    await timer.flush();
+    assert.equal(results.children.length, 5);
+    input.value = 'C';
+    await input.emit('input');
+    assert.equal(results.children.length, 5);
+    if (config.kind !== 'usuario') {
+      const lastCall = fixture.calls.filter(call => call.service + ':' + call.method === config.key).at(-1);
+      assert.equal(config.kind === 'piloto' ? lastCall.args[0].buscar : lastCall.args[0], '');
+    }
+    input.value = 'Pendiente';
+    await input.emit('input');
+    await fixture.document.getElementById(config.clear).emit('click');
+    await timer.flush();
+    assert.equal(input.value, '');
+    assert.equal(results.children.length, 5);
+    assert.equal(fixture.errors.length, 0);
+  });
+}
+
+test('selector de estudiante: conserva deshabilitado al elegido en el otro campo', async () => {
+  const fixture = await createPageFixture(pageFile('crearPropuestaPage'), { responses: {
+    'services/gestionAcademica/estudianteService.js:getParaSelector': [{ ...sample, id: 4 }]
+  } });
+  fixture.document.getElementById('estudiante2').value = '4';
+  await fixture.document.querySelector('[data-estudiante-target="estudiante1"]').emit('click');
+  assert.equal(fixture.document.getElementById('estudianteSearchResults').children[0].disabled, true);
 });

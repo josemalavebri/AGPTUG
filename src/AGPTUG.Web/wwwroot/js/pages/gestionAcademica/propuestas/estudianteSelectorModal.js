@@ -1,105 +1,6 @@
-// ======================================================
-// IMPORTACIONES
-// ======================================================
+import selector from "../../../components/ui/forms/searchSelectorModal.js";
 
-import debounce from "../../../utils/interaction/debounce.js";
-import errors from "../../../infrastructure/errors.js";
-// ======================================================
-// DEPENDENCIAS Y ESTADO
-// ======================================================
-
-const createContext = (dom, dependencies, onError, options = {}) => {
-  return { dom, dependencies, onError, options, state: {}, components: {} };
-};
-
-const createOptions = ({ onSelect }) => {
-  return { onSelect };
-};
-
-const initializeState = (context) => {
-  context.state.modal = context.dependencies.bootstrap.Modal.getOrCreateInstance(context.dom.modalElement);
-  context.state.targetSelect = null;
-  context.state.scheduleSearch = debounce(handleStudentSearchTimeout.bind(null, context), 350);
-  context.state.requestId = 0;
-  return true;
-};
-// ======================================================
-// VALIDACIÓN DEL DOM
-// ======================================================
-
-const validateDom = (dom) => {
-  return Boolean(dom && dom.modalElement && dom.searchInput && dom.clearButton && dom.loading && dom.initial && dom.results && dom.empty && dom.error);
-};
-// ======================================================
-// HELPERS INTERNOS
-// ======================================================
-
-const reset = (context) => {
-  context.state.scheduleSearch.cancel();
-  context.state.requestId++;
-  context.dom.searchInput.value = "";
-  clearResults(context);
-  showState(context, "initial");
-  return true;
-};
-
-const search = async (context, term) => {
-  const currentRequestId = ++context.state.requestId;
-  showState(context, "loading");
-  clearResults(context);
-  try {
-    const estudiantes = await context.dependencies.estudianteService.getParaSelector(term);
-    if (currentRequestId !== context.state.requestId)
-      return false;
-    if (estudiantes.length === 0) {
-      showState(context, "empty");
-      return false;
-    }
-    estudiantes.forEach((estudiante) => {
-      const button = createResult(context, estudiante);
-      const otherSelect = context.state.targetSelect?.id === "estudiante1" ? context.dom.estudiante2Element : context.dom.estudiante1Element;
-      if (otherSelect?.value && Number(otherSelect.value) === estudiante.id) {
-        button.disabled = true;
-        button.title = "Este estudiante ya está seleccionado.";
-      }
-      context.dom.results.appendChild(button);
-    });
-    showState(context, "results");
-  }
-  catch (exception) {
-    if (currentRequestId !== context.state.requestId)
-      return { success: false, reason: "superseded" };
-    showState(context, "error");
-    return context.onError(exception);
-  }
-  return true;
-};
-
-const showState = (context, state) => {
-  context.dom.loading.classList.toggle("d-none", state !== "loading");
-  context.dom.initial.classList.toggle("d-none", state !== "initial");
-  context.dom.empty.classList.toggle("d-none", state !== "empty");
-  context.dom.error.classList.toggle("d-none", state !== "error");
-  context.dom.results.classList.toggle("d-none", state !== "results");
-  return true;
-};
-
-const clearResults = (context) => {
-  context.dom.results.replaceChildren();
-  return true;
-};
-// ======================================================
-// ACCIONES Y MANEJADORES
-// ======================================================
-
-const open = async (context, select) => {
-  context.state.targetSelect = select;
-  reset(context);
-  context.state.modal.show();
-  context.dom.searchInput.focus();
-  return await search(context, "");
-};
-
+// Presentación y reglas propias del selector.
 const createResult = (context, estudiante) => {
   const button = context.dependencies.root.createElement("button");
   button.type = "button";
@@ -120,155 +21,41 @@ const createResult = (context, estudiante) => {
   information.append(name, details);
   content.append(information, icon);
   button.appendChild(content);
-  initSelectStudentEvent(context, button, estudiante);
+  const other = context.state.targetSelect?.id === "estudiante1" ? context.dom.estudiante2Element : context.dom.estudiante1Element;
+  if (other?.value && Number(other.value) === estudiante.id) {
+    button.disabled = true;
+    button.title = "Este estudiante ya está seleccionado.";
+  }
   return button;
 };
 
-const handleSearch = (context) => {
-  context.state.scheduleSearch.cancel();
-  const term = context.dom.searchInput.value.trim();
-  context.state.requestId++;
-  clearResults(context);
-  if (term.length < 2) {
-    return search(context, "");
-  }
-  context.state.scheduleSearch(term);
-  return true;
+const loadItems = (context, term) => context.dependencies.estudianteService.getParaSelector(term);
+const onSelect = (context, estudiante) => context.options.onSelect?.({ select: context.state.targetSelect, estudiante });
+const handleOpen = (context, button) => {
+  const select = context.dom.bySelector['#' + button.dataset.estudianteTarget];
+  if (!select) return false;
+  return open(context, select);
 };
 
-const handleClear = async (context) => {
-  reset(context);
-  context.dom.searchInput.focus();
-  return await search(context, "");
+const validateDom = (dom) => selector.validateDom(dom);
+const open = (context, select) => {
+  context.state.targetSelect = select;
+  return selector.open(context.components.selector);
 };
-
-const handleSelectStudent = async (context, estudiante) => {
-  try {
-    if (!context.state.targetSelect)
-      return false;
-    await context.options.onSelect?.({
-      select: context.state.targetSelect,
-      estudiante
-    });
-    context.state.modal.hide();
-    return true;
-  }
-  catch (error) {
-    return context.onError(errors.normalizeClientError(error));
-  }
-};
-
-const handleStudentSearchTimeout = async (context, term) => {
-  try {
-    return await search(context, term);
-  }
-  catch (error) {
-    return context.onError(errors.normalizeClientError(error));
-  }
-};
-
-const handleSearchInput = async (context, ...args) => {
-  try {
-    return await handleSearch(context, ...args);
-  }
-  catch (error) {
-    return context.onError(errors.normalizeClientError(error));
-  }
-};
-
-const handleClearClick = async (context, ...args) => {
-  try {
-    return await handleClear(context, ...args);
-  }
-  catch (error) {
-    return context.onError(errors.normalizeClientError(error));
-  }
-};
-
-const handleModalElementHiddenBsModal = async (context, ...args) => {
-  try {
-    return await reset(context, ...args);
-  }
-  catch (error) {
-    return context.onError(errors.normalizeClientError(error));
-  }
-};
-
-const handleOpenStudentSelector = async (context, button) => {
-  try {
-    const targetId = button.dataset.estudianteTarget;
-    const select = context.dom.bySelector[`#${targetId}`];
-    if (!select)
-      return false;
-    await open(context, select);
-    return true;
-  }
-  catch (error) {
-    return context.onError(errors.normalizeClientError(error));
-  }
-};
-// ======================================================
-// REGISTRO DE EVENTOS
-// ======================================================
-
-const initOpenStudentSelectorEvent = (context, button) => {
-  button.addEventListener("click", handleOpenStudentSelector.bind(null, context, button));
-  return true;
-};
-
-const initEvents = (context) => {
-  initSearchInputEvent(context);
-  initClearButtonClickEvent(context);
-  initModalElementHiddenBsModalEvent(context);
-  context.dom.dataEstudianteTargetElement.forEach((button) => {
-    initOpenStudentSelectorEvent(context, button);
-  });
-  return true;
-};
-
-const initSelectStudentEvent = (context, button, estudiante) => {
-  button.addEventListener("click", handleSelectStudent.bind(null, context, estudiante));
-  return true;
-};
-
-const initSearchInputEvent = (context) => {
-  context.dom.searchInput.addEventListener("input", handleSearchInput.bind(null, context));
-  return true;
-};
-
-const initClearButtonClickEvent = (context) => {
-  context.dom.clearButton.addEventListener("click", handleClearClick.bind(null, context));
-  return true;
-};
-
-const initModalElementHiddenBsModalEvent = (context) => {
-  context.dom.modalElement.addEventListener("hidden.bs.modal", handleModalElementHiddenBsModal.bind(null, context));
-  return true;
-};
-// ======================================================
-// PREPARACIÓN DEL MÓDULO
-// ======================================================
-
-const initializeComponent = (context) => {
-  if (!context.dom.modalElement) {
-    return null;
-  }
-  initEvents(context);
-  return true;
-};
-// ======================================================
-// INICIALIZACIÓN DEL MÓDULO
-// ======================================================
+const reset = (context) => selector.reset(context.components.selector);
 
 const init = (dom, dependencies, onError, options = {}) => {
-  if (!validateDom(dom))
-    return null;
-  if (typeof onError !== "function")
-    return null;
-  const context = createContext(dom, dependencies, onError, createOptions(options));
-  initializeState(context);
-  if (!initializeComponent(context))
-    return null;
+  if (!validateDom(dom)) return null;
+  const context = { dom, dependencies, onError, options, state: {}, components: {} };
+  context.components.selector = selector.init(dom, dependencies, onError, {
+    loadItems: loadItems.bind(null, context),
+    createResult: createResult.bind(null, context),
+    onSelect: onSelect.bind(null, context)
+  });
+  if (!context.components.selector) return null;
+  dom.dataEstudianteTargetElement.forEach((button) => {
+    button.addEventListener("click", handleOpen.bind(null, context, button));
+  });
   return context;
 };
 

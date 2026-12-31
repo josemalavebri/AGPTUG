@@ -1,21 +1,6 @@
-import debounce from "../../../utils/interaction/debounce.js";
-import errors from "../../../infrastructure/errors.js";
+import selector from "../../../components/ui/forms/searchSelectorModal.js";
 
-const validateDom = (dom) => Boolean(dom?.modalElement && dom.openButton && dom.personaSelect &&
-  dom.searchInput && dom.clearButton && dom.loading && dom.initial && dom.results && dom.empty && dom.error);
-
-const showState = (context, state) => {
-  for (const name of ["loading", "initial", "results", "empty", "error"])
-    context.dom[name].classList.toggle("d-none", name !== state);
-};
-
-const reset = (context) => {
-  context.state.scheduleSearch.cancel();
-  context.dom.searchInput.value = "";
-  context.dom.results.replaceChildren();
-  showState(context, "initial");
-};
-
+// Presentación y reglas propias del selector.
 const createResult = (context, persona) => {
   const document = context.dependencies.root;
   const button = document.createElement("button");
@@ -35,61 +20,37 @@ const createResult = (context, persona) => {
   information.append(name, details);
   content.append(information, icon);
   button.append(content);
-  button.addEventListener("click", () => {
-    context.dom.personaSelect.value = String(persona.id);
-    context.dom.personaSelect.dispatchEvent(new Event("change", { bubbles: true }));
-    context.state.modal.hide();
-  });
   return button;
 };
 
-const search = (context, term) => {
-  try {
-    showState(context, "loading");
-    const personas = context.options.getPersonas();
-    if (!Array.isArray(personas)) throw new Error("El catálogo de usuarios no es válido.");
-    const normalizedTerm = term.toLocaleLowerCase("es");
-    const matches = personas.filter((persona) =>
-      [`${persona.nombres ?? ""} ${persona.apellidos ?? ""}`, persona.cedula, persona.correo]
-        .some((value) => String(value ?? "").toLocaleLowerCase("es").includes(normalizedTerm)));
-    context.dom.results.replaceChildren(...matches.map((persona) => createResult(context, persona)));
-    showState(context, matches.length ? "results" : "empty");
-  } catch (error) {
-    showState(context, "error");
-    context.onError(errors.normalizeClientError(error));
-  }
+const loadItems = (context, term) => {
+  const personas = context.options.getPersonas();
+  if (!Array.isArray(personas)) throw new Error("El catálogo de usuarios no es válido.");
+  const normalizedTerm = term.toLocaleLowerCase("es");
+  return personas.filter((persona) =>
+    [(persona.nombres ?? "") + " " + (persona.apellidos ?? ""), persona.cedula, persona.correo]
+      .some((value) => String(value ?? "").toLocaleLowerCase("es").includes(normalizedTerm)));
+};
+const onSelect = (context, persona) => {
+  context.dom.personaSelect.value = String(persona.id);
+  context.dom.personaSelect.dispatchEvent(new Event("change", { bubbles: true }));
 };
 
-const handleSearch = (context) => {
-  context.state.scheduleSearch.cancel();
-  context.dom.results.replaceChildren();
-  const term = context.dom.searchInput.value.trim();
-  if (term.length < 2) return showState(context, "initial");
-  context.state.scheduleSearch(term);
-};
+const validateDom = (dom) => Boolean(dom?.openButton && dom.personaSelect && selector.validateDom(dom));
+const open = (context) => selector.open(context.components.selector);
+const reset = (context) => selector.reset(context.components.selector);
 
-const initEvents = (context) => {
-  context.dom.openButton.addEventListener("click", () => {
-    reset(context);
-    context.state.modal.show();
-    context.dom.searchInput.focus();
+const init = (dom, dependencies, onError, options = {}) => {
+  if (!validateDom(dom) || typeof options.getPersonas !== "function") return null;
+  const context = { dom, dependencies, onError, options, state: {}, components: {} };
+  context.components.selector = selector.init(dom, dependencies, onError, {
+    loadItems: loadItems.bind(null, context),
+    createResult: createResult.bind(null, context),
+    onSelect: onSelect.bind(null, context)
   });
-  context.dom.searchInput.addEventListener("input", () => handleSearch(context));
-  context.dom.clearButton.addEventListener("click", () => {
-    reset(context);
-    context.dom.searchInput.focus();
-  });
-  context.dom.modalElement.addEventListener("hidden.bs.modal", () => reset(context));
-};
-
-const init = (dom, dependencies, onError, options) => {
-  if (!validateDom(dom) || !dependencies.bootstrap?.Modal ||
-      typeof onError !== "function" || typeof options?.getPersonas !== "function") return null;
-  const context = { dom, dependencies, onError, options, state: {} };
-  context.state.modal = dependencies.bootstrap.Modal.getOrCreateInstance(dom.modalElement);
-  context.state.scheduleSearch = debounce((term) => search(context, term), 350);
-  initEvents(context);
+  if (!context.components.selector) return null;
+  dom.openButton.addEventListener("click", open.bind(null, context));
   return context;
 };
 
-export default { init, validateDom };
+export default { init, open, reset, validateDom };

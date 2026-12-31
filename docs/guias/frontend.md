@@ -58,6 +58,12 @@ En formularios con validación inmediata, los eventos `input` y `change` actuali
 | `components/ui/` | Compartir alertas, indicadores de carga, estados vacíos y controles reutilizables. |
 | `services/<dominio>/*Service.js` | Construir la petición con `API_ROUTES` y `infrastructure/apiClient.js`. Devolver a la página los datos que consume. |
 
+### Selectores modales de formularios
+
+Estudiantes, piloto anterior y usuario para crear un perfil docente comparten `components/ui/forms/searchSelectorModal.js`. Al abrir, limpiar o escribir menos de dos caracteres muestran hasta cinco candidatos recientes; desde dos caracteres buscan con una espera de 350 ms. El límite es de cinco resultados, sin paginación. El componente comparte carga, vacío, error, selección y descarte de respuestas atrasadas, también al cerrar.
+
+Cada selector proporciona la consulta o filtrado del catálogo, la presentación de filas y la aplicación de la selección al formulario. Conserva sus reglas de elegibilidad antes de limitar resultados y el orden reciente de su origen. El catálogo de usuarios disponibles se ordena por fecha de creación del usuario e ID como desempate; se conserva completo para los demás consumidores del formulario.
+
 ### Patrón de inicialización de páginas
 
 Las páginas de `pages` y la página de similitud de `hub` usan inicialización explícita. Áreas de Conocimiento sigue siendo la referencia para un catálogo pequeño:
