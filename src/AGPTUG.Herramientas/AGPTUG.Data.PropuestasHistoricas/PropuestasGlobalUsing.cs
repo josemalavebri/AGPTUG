@@ -16,4 +16,5 @@ global using AGPTUG.Data.PropuestasHistoricas.Implementations;
 
 // AGPTUG - Models
 global using AGPTUG.Models.Common.Api;
+global using AGPTUG.Models.Common.Query;
 global using AGPTUG.Models.Herramientas.PropuestasHistoricas;

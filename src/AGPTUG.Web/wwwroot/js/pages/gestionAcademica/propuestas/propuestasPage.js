@@ -11,6 +11,7 @@ import alertUI from "../../../components/ui/feedback/alert.js";
 import { MESSAGES } from "../../../constants/messages.js";
 import pageDom from "./propuestasDom.js";
 import errors from "../../../infrastructure/errors.js";
+import sorting from "../../../components/data/sorting.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
 // ======================================================
@@ -128,7 +129,7 @@ const loadPropuestas = async (context) => {
       context.components.propuestaList,
       "Cargando propuestas...",
     );
-    const propuestas = await context.dependencies.propuestaService.getAll();
+    const propuestas = await context.dependencies.propuestaService.getAll({ orden: sorting.getDirection(context.sorting) });
     if (!Array.isArray(propuestas))
       throw errors.createClientError(
         new Error("La respuesta del listado no es válida."),
@@ -244,6 +245,8 @@ const initializePage = async (context) => {
   ) {
     return false;
   }
+  context.sorting = sorting.initPage(context.dependencies.root, loadPropuestas.bind(null, context), "#resetFiltersButton");
+  if (!context.sorting) return false;
   initEvents(context);
   return await loadPropuestas(context);
 };

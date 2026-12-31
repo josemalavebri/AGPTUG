@@ -3,7 +3,7 @@ import { API_ROUTES } from "../../constants/apiRoutes.js";
 const getAll = async (params = {}) => {
   const response = await apiClient.getParams(
     API_ROUTES.piloto.getAllCoordinacion,
-    params,
+    { orden: "Desc", ...params },
   );
 
   return response.data;

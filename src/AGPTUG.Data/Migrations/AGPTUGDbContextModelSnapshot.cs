@@ -478,6 +478,7 @@ namespace AGPTUG.Data.Migrations
                         {
                             Id = 1,
                             Activo = true,
+                            Descripcion = "Diseño, construcción y mantenimiento de aplicaciones informáticas para resolver necesidades mediante procesos y herramientas de desarrollo.",
                             LineaInvestigacionId = 1,
                             Nombre = "Desarrollo de Software"
                         },
@@ -485,6 +486,7 @@ namespace AGPTUG.Data.Migrations
                         {
                             Id = 2,
                             Activo = true,
+                            Descripcion = "Estudio y aplicación de técnicas para aprender de datos, reconocer patrones y apoyar la toma de decisiones.",
                             LineaInvestigacionId = 2,
                             Nombre = "Inteligencia Artificial"
                         },
@@ -492,6 +494,7 @@ namespace AGPTUG.Data.Migrations
                         {
                             Id = 3,
                             Activo = true,
+                            Descripcion = "Diseño, almacenamiento, consulta y administración de datos para asegurar su integridad, disponibilidad y uso eficiente.",
                             LineaInvestigacionId = 1,
                             Nombre = "Bases de Datos"
                         },
@@ -499,6 +502,7 @@ namespace AGPTUG.Data.Migrations
                         {
                             Id = 4,
                             Activo = true,
+                            Descripcion = "Diseño y evaluación de redes, protocolos y servicios para intercambiar información de forma segura y confiable.",
                             LineaInvestigacionId = 1,
                             Nombre = "Redes y Telecomunicaciones"
                         },
@@ -506,6 +510,7 @@ namespace AGPTUG.Data.Migrations
                         {
                             Id = 5,
                             Activo = true,
+                            Descripcion = "Métodos y prácticas para especificar, desarrollar, probar y mantener software de calidad.",
                             LineaInvestigacionId = 1,
                             Nombre = "Ingeniería de Software"
                         },
@@ -513,6 +518,7 @@ namespace AGPTUG.Data.Migrations
                         {
                             Id = 6,
                             Activo = true,
+                            Descripcion = "Protección de sistemas, redes y datos mediante análisis de riesgos, controles de acceso y prevención de vulnerabilidades.",
                             LineaInvestigacionId = 1,
                             Nombre = "Seguridad Informática"
                         });

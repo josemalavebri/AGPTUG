@@ -8,6 +8,7 @@ import asignacionService from "../../../services/revisionAcademica/asignacionSer
 import alertUI from "../../../components/ui/feedback/alert.js";
 import pageDom from "./asignacionesDom.js";
 import errors from "../../../infrastructure/errors.js";
+import sorting from "../../../components/data/sorting.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
 // ======================================================
@@ -52,7 +53,7 @@ const loadData = async (context) => {
   try {
     const [propuestas, asignaciones] = await Promise.all([
       context.dependencies.propuestaService.getAll(),
-      context.dependencies.asignacionService.getAll(),
+      context.dependencies.asignacionService.getAll({ orden: sorting.getDirection(context.sorting) }),
     ]);
     asignacionesListComponent.setData(context.components.asignacionList, propuestas ?? [], asignaciones ?? []);
   }
@@ -80,6 +81,8 @@ const initComponents = (context) => {
 // ======================================================
 
 const initializePage = async (context) => {
+  context.sorting = sorting.initPage(context.dependencies.root, loadData.bind(null, context));
+  if (!context.sorting) return false;
   return await loadData(context);
 };
 // ======================================================

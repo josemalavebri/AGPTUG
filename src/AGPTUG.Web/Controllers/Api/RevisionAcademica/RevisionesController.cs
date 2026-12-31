@@ -32,16 +32,17 @@ public class RevisionesController : BaseApiController
         var revisiones = await _revisionService.GetAllAsync(
             query, PropietarioRequeridoId);
 
-        return Success(revisiones);
+        return Success(OrderList(revisiones, query.Orden, revision => revision.Fecha, revision => revision.Id));
     }
 
     [HttpGet("usuarios")]
-    public async Task<IActionResult> GetAllUsuariosRevisiones()
+    public async Task<IActionResult> GetAllUsuariosRevisiones(
+        [FromQuery] EOrderDirection orden = EOrderDirection.Desc)
     {
         var revisiones = await _revisionService
             .GetAllByUsuarioAsync(_authenticatedUser.Usuario.Id);
 
-        return Success(revisiones);
+        return Success(OrderList(revisiones, orden, revision => revision.FechaAsignacion, revision => revision.Id));
     }
 
     [HttpGet("asignaciones/{asignacionId:int}/detalle")]

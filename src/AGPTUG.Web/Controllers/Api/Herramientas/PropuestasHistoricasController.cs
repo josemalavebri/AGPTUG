@@ -16,11 +16,12 @@ public class PropuestasHistoricasController : BaseApiController
     public async Task<IActionResult> GetAll(
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 10,
-        [FromQuery] string? search = null)
+        [FromQuery] string? search = null,
+        [FromQuery] EOrderDirection orden = EOrderDirection.Desc)
     {
         var propuestas = await _propuestasService.GetAllAsync(page,
             pageSize,
-            search);
+            search, orden);
 
         return Success(propuestas);
     }

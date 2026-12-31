@@ -1,14 +1,16 @@
 <template id="sublineasSectionTemplate">
-  <section class="bg-body-tertiary p-3">
-    <div class="mb-3">
+  <section class="bg-primary-subtle border-start border-3 border-primary p-3">
+    <div class="d-flex align-items-start gap-2 mb-3">
+      <span class="text-primary" aria-hidden="true"><i class="bi bi-diagram-3 fs-5"></i></span>
       <div>
-        <h2 class="h6 mb-0">Sublíneas de <span data-field="lineaNombre"></span></h2>
-        <small class="text-muted">Cada sublínea pertenece a esta línea.</small>
+        <span class="small fw-semibold text-primary">Sublíneas de investigación</span>
+        <h2 class="h6 fw-semibold mb-1" data-field="lineaNombre"></h2>
+        <p class="small text-body-secondary mb-0">Temas específicos que pertenecen a esta línea.</p>
       </div>
     </div>
-    <div class="table-responsive">
+    <div class="table-responsive bg-body rounded border">
       <table class="table table-sm table-hover align-middle mb-0">
-        <thead>
+        <thead class="table-light">
           <tr>
             <th>Sublínea</th>
             <th>Descripción</th>

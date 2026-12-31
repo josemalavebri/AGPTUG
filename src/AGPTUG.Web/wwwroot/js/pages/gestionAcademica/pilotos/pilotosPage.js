@@ -3,6 +3,7 @@
 // ======================================================
 
 import pilotoFilter from "./pilotosFilterComponent.js";
+import sorting from "../../../components/data/sorting.js";
 import pilotoList from "./pilotosListComponent.js";
 import pilotoDetail from "./pilotoDetailComponent.js";
 import pilotoService from "../../../services/gestionAcademica/pilotoService.js";
@@ -62,7 +63,7 @@ const handleModuleError = (context, error, options = {}) => {
 };
 
 const loadPilotos = async (context) => {
-  const pilotos = await context.dependencies.pilotoService.getAll();
+  const pilotos = await context.dependencies.pilotoService.getAll({ orden: sorting.getDirection(context.sorting) });
   if (!Array.isArray(pilotos))
     throw errors.createClientError(new Error("La respuesta del listado no es válida."));
   context.state.pilotos = pilotos;
@@ -113,6 +114,8 @@ const initComponents = (context) => {
 // ======================================================
 
 const initializePage = async (context) => {
+  context.sorting = sorting.initPage(context.dependencies.root, () => loadPilotos(context).catch(context.onError), "#resetFiltersButton");
+  if (!context.sorting) return false;
   initEvents(context);
   return await loadPilotos(context);
 };

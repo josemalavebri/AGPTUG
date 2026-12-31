@@ -10,6 +10,7 @@ import alertUI from "../../../components/ui/feedback/alert.js";
 import { MESSAGES } from "../../../constants/messages.js";
 import pageDom from "./propuestasHistoricasDom.js";
 import errors from "../../../infrastructure/errors.js";
+import sorting from "../../../components/data/sorting.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
 // ======================================================
@@ -63,7 +64,8 @@ const loadPropuestas = async (context) => {
     const result = await context.dependencies.propuestasHistoricasService.getAll({
       page: context.state.currentPage,
       pageSize: context.state.pageSize,
-      search: context.state.search
+      search: context.state.search,
+      orden: sorting.getDirection(context.sorting)
     });
     if (currentRequest !== context.state.requestId)
       return false;
@@ -102,6 +104,7 @@ const handlePageChange = async (context, page) => {
 };
 
 const handleReset = async (context) => {
+  sorting.reset(context.sorting);
   context.state.search = "";
   context.state.currentPage = 1;
   context.state.pageSize = 10;
@@ -140,6 +143,11 @@ const initComponents = (context) => {
 // ======================================================
 
 const initializePage = async (context) => {
+  context.sorting = sorting.initPage(context.dependencies.root, () => {
+    context.state.currentPage = 1;
+    return loadPropuestas(context);
+  });
+  if (!context.sorting) return false;
   initEvents(context);
   return await loadPropuestas(context);
 };

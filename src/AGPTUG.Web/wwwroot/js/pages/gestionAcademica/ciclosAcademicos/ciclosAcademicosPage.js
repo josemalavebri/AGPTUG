@@ -3,6 +3,7 @@
 // ======================================================
 
 import cicloFilter from "./ciclosAcademicosFilterComponent.js";
+import sorting from "../../../components/data/sorting.js";
 import cicloList from "./ciclosAcademicosListComponent.js";
 import cicloForm from "./cicloAcademicoFormComponent.js";
 import cicloAcademicoService from "../../../services/gestionAcademica/cicloAcademicoService.js";
@@ -70,7 +71,7 @@ const handleModuleError = (context, error, options = {}) => {
 
 const loadCiclos = async (context) => {
   try {
-    const ciclos = await context.dependencies.cicloAcademicoService.getAll();
+    const ciclos = await context.dependencies.cicloAcademicoService.getAll({ orden: sorting.getDirection(context.sorting) });
     if (!Array.isArray(ciclos))
       throw errors.createClientError(new Error("La respuesta del listado no es válida."));
     context.state.ciclos = ciclos;
@@ -208,6 +209,8 @@ const initComponents = (context) => {
 // ======================================================
 
 const initializePage = async (context) => {
+  context.sorting = sorting.initPage(context.dependencies.root, loadCiclos.bind(null, context), "#resetFiltersButton");
+  if (!context.sorting) return false;
   initEvents(context);
   await loadEstados(context);
   return await loadCiclos(context);

@@ -13,11 +13,11 @@ public class RevisoresController : BaseApiController
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetAll()
+    public async Task<IActionResult> GetAll([FromQuery] EOrderDirection orden = EOrderDirection.Desc)
     {
         var revisores = await _revisorService.GetAllAsync();
 
-        return Success(revisores);
+        return Success(OrderList(revisores, orden, revisor => revisor.Id, revisor => revisor.Id));
     }
 
     [HttpGet("{id:int}")]

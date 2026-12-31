@@ -17,7 +17,7 @@ public class PropuestasController : BaseApiController
     {
         var propuestas = await _propuestaService.GetAllAsync(query);
 
-        return Success(propuestas);
+        return Success(OrderList(propuestas, query.Orden, propuesta => propuesta.FechaRegistro, propuesta => propuesta.Id));
     }
 
     [HttpGet("{id:int}")]

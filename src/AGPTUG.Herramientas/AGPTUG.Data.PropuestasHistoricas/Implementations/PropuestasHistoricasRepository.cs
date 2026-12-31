@@ -13,7 +13,8 @@ public class PropuestasHistoricasRepository : IPropuestasHistoricasRepository
     public async Task<PagedResult<PropuestaHistoricaDto>> GetAllAsync(
         int page,
         int pageSize,
-        string? search)
+        string? search,
+        EOrderDirection orden = EOrderDirection.Desc)
     {
         if (page < 1)
             throw new ArgumentOutOfRangeException(nameof(page));
@@ -40,8 +41,10 @@ public class PropuestasHistoricasRepository : IPropuestasHistoricasRepository
 
         var totalRecords = await query.CountAsync();
 
-        var items = await query
-            .OrderBy(p => p.Id)
+        var ordenados = orden == EOrderDirection.Asc
+            ? query.OrderBy(p => p.Id)
+            : query.OrderByDescending(p => p.Id);
+        var items = await ordenados
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
             .Select(p => new PropuestaHistoricaDto

@@ -731,6 +731,33 @@ test('usuariosPage: al navegar conserva los criterios y envía la página', asyn
   assert.deepEqual({ ...calls.at(-1).args[0] }, { ordenFechaCreacion: 'Desc', tienePerfilDocente: 'false', page: 2 });
 });
 
+for (const [pageName, serviceName] of [
+  ['areasConocimientoPage', 'areasConocimientoService.js'],
+  ['lineasInvestigacionPage', 'lineasInvestigacionService.js'],
+  ['perfilesDocentesPage', 'perfilDocenteService.js'],
+  ['estudiantesPage', 'estudianteService.js'],
+  ['ciclosAcademicosPage', 'cicloAcademicoService.js'],
+  ['pilotosPage', 'pilotoService.js'],
+  ['propuestasPage', 'propuestaService.js'],
+  ['asignacionesPage', 'asignacionService.js'],
+  ['revisionesPage', 'revisionService.js'],
+  ['revisoresPage', 'revisorService.js'],
+  ['propuestasHistoricasPage', 'propuestasHistoricasService.js']
+]) {
+  test(`${pageName}: el selector consulta el orden ascendente`, async () => {
+    const file = pageName === 'areasConocimientoPage'
+      ? path.join(root, 'pages/gestionInvestigacion/areasConocimiento/areasConocimientoPage.js')
+      : pageFile(pageName);
+    const fixture = await createPageFixture(file);
+    const select = fixture.document.getElementById('sortFilter');
+    assert.ok(select);
+    select.value = 'Asc';
+    await select.emit('change');
+    const calls = fixture.calls.filter(call => call.service.endsWith(serviceName) && call.method === 'getAll');
+    assert.equal(calls.at(-1).args[0].orden, 'Asc');
+  });
+}
+
 test('usuariosPage: edita y desactiva solo perfiles existentes y ofrece el alta separada', async () => {
   const responses = { 'services/gestionUsuarios/usuarioService.js:getAll': [
     { ...sample, id: 1, personaId: 11, perfilDocenteId: null },

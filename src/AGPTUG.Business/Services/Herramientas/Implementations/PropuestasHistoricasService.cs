@@ -13,12 +13,13 @@ public class PropuestasHistoricasService : IPropuestasHistoricasService
     public async Task<PagedResult<PropuestaHistoricaDto>> GetAllAsync(
         int page,
         int pageSize,
-        string? search)
+        string? search,
+        EOrderDirection orden = EOrderDirection.Desc)
     {
         return await _propuestasHistoricasRepository.GetAllAsync(
             page,
             pageSize,
-            search);
+            search, orden);
     }
 
     public async Task<PropuestaHistoricaDto?> GetByIdAsync(

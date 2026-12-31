@@ -1,5 +1,3 @@
-using AGPTUG.Models.Common.Query;
-
 namespace AGPTUG.Models.GestionUsuarios.Usuarios.Request;
 
 public class UsuarioQueryDto

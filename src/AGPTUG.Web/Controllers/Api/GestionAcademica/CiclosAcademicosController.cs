@@ -18,7 +18,7 @@ public class CiclosAcademicosController : BaseApiController
     {
         var ciclos = await _cicloService.GetAllAsync(query);
 
-        return Success(ciclos);
+        return Success(OrderList(ciclos, query.Orden, ciclo => ciclo.FechaInicio, ciclo => ciclo.Id));
     }
 
     [HttpGet("{id:int}")]

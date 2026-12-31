@@ -12,6 +12,7 @@ import { initDom, validateDom } from "./areasConocimientoDom.js";
 import areasFilter from "./areasConocimientoFilterComponent.js";
 import areasList from "./areasConocimientoListComponent.js";
 import areaForm from "./areaConocimientoFormComponent.js";
+import sorting from "../../../components/data/sorting.js";
 
 // ======================================================
 // DEPENDENCIAS Y ESTADO
@@ -57,7 +58,7 @@ const renderAreas = (context) => {
 
 const loadAreas = async (context) => {
   try {
-    const areas = await context.dependencies.service.getAll();
+    const areas = await context.dependencies.service.getAll({ orden: sorting.getDirection(context.sorting) });
     if (!Array.isArray(areas)) {
       throw errors.createClientError(new Error("La respuesta de áreas debe ser una lista."));
     }
@@ -198,6 +199,8 @@ const initializePageFlow = async (dependencies) => {
 
   const context = createPageContext(dom, dependencies);
   if (!initComponents(context)) return { success: false, reason: "invalid" };
+  context.sorting = sorting.initPage(dependencies.root, loadAreas.bind(null, context), "#resetAreasFiltersButton");
+  if (!context.sorting) return { success: false, reason: "dom" };
   if (!initEvent(context)) return { success: false, reason: "invalid" };
 
   return await loadAreas(context);

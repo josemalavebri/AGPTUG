@@ -4,7 +4,8 @@ public interface IPropuestasHistoricasService
 {
     Task<PagedResult<PropuestaHistoricaDto>> GetAllAsync(int page,
         int pageSize,
-        string? search);
+        string? search,
+        EOrderDirection orden = EOrderDirection.Desc);
 
     Task<PropuestaHistoricaDto?> GetByIdAsync(int id);
 }

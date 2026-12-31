@@ -9,6 +9,7 @@ import revisorDetail from "./revisorDetailComponent.js";
 import revisorService from "../../../services/revisionAcademica/revisorService.js";
 import pageDom from "./revisoresDom.js";
 import errors from "../../../infrastructure/errors.js";
+import sorting from "../../../components/data/sorting.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
 // ======================================================
@@ -107,7 +108,7 @@ const handleModuleError = (context, error, options = {}) => {
 const loadRevisores = async (context) => {
   revisorTable.renderLoading(context.components.revisorTable);
   try {
-    const revisores = await context.dependencies.revisorService.getAll();
+    const revisores = await context.dependencies.revisorService.getAll({ orden: sorting.getDirection(context.sorting) });
     if (!Array.isArray(revisores))
       throw errors.createClientError(new Error("La respuesta del listado no es válida."));
     context.state.revisores = revisores;
@@ -210,6 +211,8 @@ const initComponents = (context) => {
 
 const initializePage = async (context) => {
   initializeModal(context);
+  context.sorting = sorting.initPage(context.dependencies.root, loadRevisores.bind(null, context));
+  if (!context.sorting) return false;
   initEvents(context);
   return await loadRevisores(context);
 };

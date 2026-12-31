@@ -7,6 +7,10 @@
 3. Compara DTO y consumidor. Revisa nombres JSON, campos opcionales, nulabilidad, paginación y estados HTTP. Una respuesta 204 carece de cuerpo.
 4. Comprueba las respuestas de éxito y error. El filtro de validación y el middleware centralizan el contrato de error. Para la validación HTTP 400, `error.validationErrors` agrupa los mensajes por campo JSON. Véanse los helpers y reglas en [Backend](backend.md).
 
+En consultas paginadas, comprueba el objeto de parámetros y los valores iniciales que aplica el servidor cuando se omiten. Verifica si la respuesta envuelve un `PagedResult<T>` dentro de `data` o si entrega metadatos de paginación separados; el servicio JavaScript debe conservar la forma completa que consume la página. Si los filtros necesitan catálogos de opciones, revisa los permisos de esos endpoints junto con los del listado.
+
+Los listados de gestión envían siempre `orden` como parámetro de consulta: `Desc` para «Más reciente» (valor inicial) o `Asc` para «Más antiguo». El servidor aplica el mismo valor inicial si se omite el parámetro y usa un desempate estable por identificador. En recursos sin fecha de creación, el identificador determina el orden. En consultas paginadas, el orden se aplica antes de seleccionar la página. El control «Limpiar» restaura `Desc` junto con los demás criterios.
+
 Las reglas de negocio que detectan valores repetidos en campos de una solicitud usan el mismo `error.validationErrors`, para que el cliente presente cada error junto al campo correspondiente.
 Cuando ambos tipos de validación se ejecutan para una solicitud, la respuesta 400 reúne todos los campos detectados en un solo `error.validationErrors`.
 En objetos anidados, las claves usan la ruta JSON completa en camelCase, por ejemplo `perfilDocente.tituloTercerNivel`.

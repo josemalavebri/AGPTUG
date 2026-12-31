@@ -14,16 +14,19 @@ Para paleta, jerarquía y ejemplos de componentes, consulta la [guía visual](..
 
 ## JavaScript y datos
 
-Las etiquetas asociadas a campos editables mediante `for` muestran «(obligatorio)» cuando el control tiene `required` y «(opcional)» en los demás casos, también fuera de un elemento `<form>`. El inicio de sesión y los buscadores no muestran indicador; los demás filtros muestran «(opcional)». En grupos opcionales marcados con `data-requirement-group`, indica la condición solo en el título del grupo. El indicador compartido sigue los cambios dinámicos de `required`; conserva el atributo HTML sincronizado con las reglas del formulario.
-Los controles de filtros, orden y paginación de Usuarios usan `data-hide-requirement` en sus etiquetas para omitir el indicador de obligatoriedad.
+Las etiquetas asociadas a campos editables mediante `for` muestran «(obligatorio)» cuando el control tiene `required` y «(opcional)» en los demás casos, también fuera de un elemento `<form>`. El inicio de sesión y los buscadores no muestran indicador; los demás filtros muestran «(opcional)». En grupos opcionales marcados con `data-requirement-group`, indica la condición solo en el título del grupo. Usa `data-hide-requirement` en una etiqueta cuando el indicador no aporta información, como en controles de consulta que siempre tienen una opción inicial. El indicador compartido sigue los cambios dinámicos de `required`; conserva el atributo HTML sincronizado con las reglas del formulario.
 
 Los formularios y listados de estudiantes, usuarios y perfil de usuario usan `correoInstitucional` en las peticiones y respuestas, con la etiqueta «Correo institucional».
 
 Los campos `<select multiple>` se presentan como casillas mediante `multiSelectChoices`. El componente conserva el select como fuente de los valores y sus eventos `change`, para que el formulario y sus validaciones sigan leyendo los identificadores seleccionados.
 
-Los listados que ofrecen orden por fecha sitúan el selector a la derecha de los filtros. `components/data/sorting.js` gestiona las opciones «Más reciente» (inicial) y «Más antiguo»; la página envía el criterio al servicio para ordenar en el servidor. `components/data/pagination.js` representa los metadatos de `PagedResult<T>`. La acción «Limpiar» restablece también el orden y la paginación iniciales, y recarga el listado.
+### Listados con consulta en el servidor
 
-En listados paginados, la página construye un objeto plano de consulta para `apiClient.getParams`. Omite los filtros y valores de paginación iniciales, pero envía siempre el criterio de orden. Al cambiar búsqueda, filtros, orden o tamaño de página, vuelve a la primera página; al navegar conserva los criterios.
+Sitúa el orden a la derecha de los filtros. `components/data/sorting.js` conserva el criterio seleccionado y permite restaurar el inicial. `components/data/pagination.js` representa los metadatos de `PagedResult<T>` y comunica los cambios de página a la página que coordina el listado.
+
+La página reúne búsqueda, filtros, orden y paginación en un objeto plano y lo pasa al servicio JavaScript. El servicio usa `apiClient.getParams` para enviarlo como parámetros de consulta. Omite los criterios que están en su valor inicial, salvo el orden, que viaja en todas las peticiones. La respuesta paginada contiene los elementos de la página y sus metadatos; comprueba ambos antes de reemplazar la lista visible.
+
+Al cambiar búsqueda, filtros, orden o tamaño de página, vuelve a la primera página. Al navegar, conserva los demás criterios. «Limpiar» restablece todos los controles y la paginación inicial, cancela una búsqueda diferida pendiente y realiza una sola consulta. Descarta las respuestas de peticiones anteriores para que una consulta lenta no reemplace un resultado más reciente.
 
 Desde `wwwroot/js/`, usa nombres camelCase, importaciones relativas con extensión `.js` y la indentación local de dos espacios.
 

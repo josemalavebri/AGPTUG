@@ -13,11 +13,11 @@ public class LineasInvestigacionController : BaseApiController
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetAll()
+    public async Task<IActionResult> GetAll([FromQuery] EOrderDirection orden = EOrderDirection.Desc)
     {
         var lineas = await _lineaService.GetAllAsync();
 
-        return Success(lineas);
+        return Success(OrderList(lineas, orden, linea => linea.Id, linea => linea.Id));
     }
 
     [HttpGet("sublineas")]

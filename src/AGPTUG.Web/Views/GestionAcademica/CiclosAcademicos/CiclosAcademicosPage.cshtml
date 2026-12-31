@@ -22,7 +22,7 @@
       <div class="row g-2">
 
         <!-- BÚSQUEDA -->
-        <div class="col-12 col-lg-6">
+        <div class="col-12 col-lg-4">
 
           <label for="searchInput" class="form-label small fw-semibold mb-1">
             Buscar ciclo académico
@@ -50,6 +50,8 @@
           </select>
 
         </div>
+
+        <partial name="~/Views/Shared/_SortFilter.cshtml" />
 
         <!-- REINICIAR -->
         <div class="col-5 col-lg-2 d-flex align-items-end">
@@ -82,11 +84,9 @@
           <thead class="table-light">
             <tr>
 
-              <th scope="col" class="ps-4">
-                Ciclo académico
-              </th>
+              <th scope="col" class="ps-4">ID</th>
 
-              <th scope="col">ID</th>
+              <th scope="col">Ciclo académico</th>
 
               <th scope="col">
                 Fecha de inicio
@@ -217,14 +217,12 @@
 
   <tr class="ciclo-item">
 
+    <td class="ps-4 text-nowrap ciclo-id"></td>
+
     <!-- CICLO ACADÉMICO -->
-    <td class="ps-4">
-
+    <td>
       <span class="fw-semibold ciclo-name"></span>
-
     </td>
-
-    <td class="text-nowrap ciclo-id"></td>
 
     <!-- FECHA DE INICIO -->
     <td>

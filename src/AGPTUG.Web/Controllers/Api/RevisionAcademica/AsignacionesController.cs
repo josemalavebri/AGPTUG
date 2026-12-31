@@ -18,7 +18,7 @@ public class AsignacionesController : BaseApiController
     {
         var asignaciones = await _asignacionService.GetAllAsync(query);
 
-        return Success(asignaciones);
+        return Success(OrderList(asignaciones, query.Orden, asignacion => asignacion.FechaAsignacion, asignacion => asignacion.Id));
     }
 
     [HttpGet("{id:int}")]

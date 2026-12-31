@@ -18,6 +18,7 @@ En C# sigue los espacios de nombres de archivo, cuatro espacios de indentación,
 | --- | --- |
 | Consulta con datos | `Success(data)` |
 | Lista paginada | `SuccessPagination(data, pagination)` |
+| Resultado `PagedResult<T>` como dato de respuesta | `Success(data)` |
 | Alta | `SuccessCreate(data)` o `SuccessCreate()` según contrato |
 | Operación sin cuerpo | `SuccessNoContent()` |
 
@@ -37,6 +38,12 @@ Para comprobaciones directas en servicios, `BusinessValidationExtensions` ofrece
 - En lecturas usa `AsNoTracking()`, filtros y proyección con `Select` antes de materializar. Ordena de forma estable antes de paginar. Reutiliza `ExecuteAsync` y `SaveChangesAsync` del servicio de persistencia donde el repositorio los emplea.
 - En entidades con `Activo` booleano, comprueba el filtro global y las reglas de baja lógica. Limita `IgnoreQueryFilters()` a consultas que realmente deban incluir registros ocultos. Verifica relaciones e índices únicos antes de desactivar o reutilizar nombres.
 - Si cambia el esquema, revisa la migración y el snapshot del contexto correcto junto con índices, claves, datos iniciales y reversión. Mantén separadas la generación de la migración y su aplicación a una base de datos.
+
+### Consultas de listados
+
+Para un listado que combina búsqueda, filtros, orden y paginación, define un DTO de consulta del módulo con propiedades planas. Reutiliza los tipos comunes para criterios transversales, valida los valores recibidos en Web y deja los valores iniciales en el DTO para que una petición que los omita tenga un resultado definido. El controlador pasa el mismo objeto a Business y Data.
+
+En el repositorio aplica búsqueda y filtros sobre `IQueryable` antes de contar los resultados. Ordena por el criterio admitido y añade un desempate estable; después aplica `Skip` y `Take` y proyecta solo la página solicitada. Devuelve `PagedResult<T>` con `Items`, página, tamaño, total de registros filtrados y total de páginas. Sus propiedades `HasPreviousPage` y `HasNextPage` se derivan de esos metadatos. Comprueba que los filtros sobre relaciones respeten su estado activo y los filtros globales de EF Core.
 
 ## Integraciones y pruebas
 

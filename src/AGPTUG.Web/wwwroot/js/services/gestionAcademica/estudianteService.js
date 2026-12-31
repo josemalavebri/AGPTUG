@@ -4,7 +4,7 @@ import { API_ROUTES } from "../../constants/apiRoutes.js";
 const getAll = async (filtros = {}) => {
   const response = await apiClient.getParams(
     API_ROUTES.estudiante.getAll,
-    filtros,
+    { orden: "Desc", ...filtros },
   );
 
   return response.data;

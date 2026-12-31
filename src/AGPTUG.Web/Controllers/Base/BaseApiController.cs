@@ -5,6 +5,15 @@ namespace AGPTUG.Web.Controllers.Base;
 [ServiceFilter(typeof(ValidationModelFilter))]
 public abstract class BaseApiController : ControllerBase
 {
+    protected static List<T> OrderList<T, TKey>(
+        IEnumerable<T> items, EOrderDirection direction,
+        Func<T, TKey> key, Func<T, int> id)
+    {
+        return direction == EOrderDirection.Asc
+            ? items.OrderBy(key).ThenBy(id).ToList()
+            : items.OrderByDescending(key).ThenByDescending(id).ToList();
+    }
+
     // 204: operación exitosa sin contenido.
     protected IActionResult SuccessNoContent()
     {

@@ -3,6 +3,7 @@
 // ======================================================
 
 import perfilDocenteFilter from "./perfilesDocentesFilterComponent.js";
+import sorting from "../../../components/data/sorting.js";
 import perfilDocenteList from "./perfilesDocentesListComponent.js";
 import perfilDocenteService from "../../../services/gestionUsuarios/perfilDocenteService.js";
 import alertUI from "../../../components/ui/feedback/alert.js";
@@ -65,7 +66,7 @@ const handleModuleError = (context, error, options = {}) => {
 
 const loadPerfilesDocentes = async (context) => {
   try {
-    const perfilesDocentes = await context.dependencies.perfilDocenteService.getAll();
+    const perfilesDocentes = await context.dependencies.perfilDocenteService.getAll({ orden: sorting.getDirection(context.sorting) });
     if (!Array.isArray(perfilesDocentes))
       throw errors.createClientError(new Error("La respuesta del listado no es válida."));
     context.state.perfilesDocentes = perfilesDocentes;
@@ -144,6 +145,8 @@ const initComponents = (context) => {
 // ======================================================
 
 const initializePage = async (context) => {
+  context.sorting = sorting.initPage(context.dependencies.root, loadPerfilesDocentes.bind(null, context), "#resetFiltersButton");
+  if (!context.sorting) return false;
   initEvents(context);
   return await loadPerfilesDocentes(context);
 };

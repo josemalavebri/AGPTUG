@@ -5,6 +5,7 @@
 import estudiantesListComponent from "./estudiantesListComponent.js";
 import estudianteFormComponent from "./estudianteFormComponent.js";
 import estudiantesFilterComponent from "./estudiantesFilterComponent.js";
+import sorting from "../../../components/data/sorting.js";
 import estudianteService from "../../../services/gestionAcademica/estudianteService.js";
 import showValidationErrors from "../../../components/ui/forms/validationErrors.js";
 import alertUI from "../../../components/ui/feedback/alert.js";
@@ -86,7 +87,7 @@ const handleModuleError = (context, error, options = {}) => {
 const loadEstudiantes = async (context) => {
   try {
     estudiantesListComponent.renderLoading(context.components.estudianteList);
-    const estudiantes = (await context.dependencies.estudianteService.getAll()) ?? [];
+    const estudiantes = (await context.dependencies.estudianteService.getAll({ orden: sorting.getDirection(context.sorting) })) ?? [];
     if (!Array.isArray(estudiantes))
       throw errors.createClientError(new Error("La respuesta del listado no es válida."));
     context.state.estudiantes = estudiantes;
@@ -260,6 +261,8 @@ const initComponents = (context) => {
 
 const initializePage = async (context) => {
   estudianteFormComponent.setCarreras(context.components.estudianteForm, context.state.carreras);
+  context.sorting = sorting.initPage(context.dependencies.root, loadEstudiantes.bind(null, context), "#resetFiltersButton");
+  if (!context.sorting) return false;
   initEvents(context);
   return await loadEstudiantes(context);
 };

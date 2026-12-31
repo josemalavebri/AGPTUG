@@ -40,6 +40,7 @@ public class SublineaInvestigacionConfiguracion
             {
                 Id = 1,
                 Nombre = "Desarrollo de Software",
+                Descripcion = "Diseño y desarrollo de aplicaciones informáticas.",
                 LineaInvestigacionId = 1,
                 Activo = true
             },
@@ -47,6 +48,7 @@ public class SublineaInvestigacionConfiguracion
             {
                 Id = 2,
                 Nombre = "Inteligencia Artificial",
+                Descripcion = "Aplicación de técnicas para analizar datos y reconocer patrones.",
                 LineaInvestigacionId = 2,
                 Activo = true
             },
@@ -54,6 +56,7 @@ public class SublineaInvestigacionConfiguracion
             {
                 Id = 3,
                 Nombre = "Bases de Datos",
+                Descripcion = "Diseño y administración de sistemas de datos.",
                 LineaInvestigacionId = 1,
                 Activo = true
             },
@@ -61,6 +64,7 @@ public class SublineaInvestigacionConfiguracion
             {
                 Id = 4,
                 Nombre = "Redes y Telecomunicaciones",
+                Descripcion = "Diseño de redes y servicios de comunicación.",
                 LineaInvestigacionId = 1,
                 Activo = true
             },
@@ -68,6 +72,7 @@ public class SublineaInvestigacionConfiguracion
             {
                 Id = 5,
                 Nombre = "Ingeniería de Software",
+                Descripcion = "Métodos para desarrollar y mantener software de calidad.",
                 LineaInvestigacionId = 1,
                 Activo = true
             },
@@ -75,6 +80,7 @@ public class SublineaInvestigacionConfiguracion
             {
                 Id = 6,
                 Nombre = "Seguridad Informática",
+                Descripcion = "Protección de sistemas, redes y datos.",
                 LineaInvestigacionId = 1,
                 Activo = true
             }

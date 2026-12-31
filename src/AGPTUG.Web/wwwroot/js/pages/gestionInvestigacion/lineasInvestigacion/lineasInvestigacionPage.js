@@ -3,6 +3,7 @@
 // ======================================================
 
 import lineasFilter from "./lineasInvestigacionFilterComponent.js";
+import sorting from "../../../components/data/sorting.js";
 import lineasList from "./lineasInvestigacionListComponent.js";
 import lineaForm from "./lineaInvestigacionFormComponent.js";
 import sublineaForm from "./sublineaInvestigacionFormComponent.js";
@@ -71,7 +72,7 @@ const handleModuleError = (context, error, options = {}) => {
 
 const loadLineas = async (context) => {
   try {
-    const lineas = await context.dependencies.lineasService.getAll();
+    const lineas = await context.dependencies.lineasService.getAll({ orden: sorting.getDirection(context.sorting) });
     if (!Array.isArray(lineas))
       throw errors.createClientError(new Error("La respuesta del listado no es válida."));
     context.state.lineas = lineas;
@@ -324,6 +325,8 @@ const initializePage = async (context) => {
   if (!context.dom.lineasTableBodyElement || !context.dom.lineaFormElement || !context.dom.sublineaFormElement) {
     return false;
   }
+  context.sorting = sorting.initPage(context.dependencies.root, loadLineas.bind(null, context), "#resetLineasFiltersButton");
+  if (!context.sorting) return false;
   initEvents(context);
   return await loadLineas(context);
 };

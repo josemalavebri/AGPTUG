@@ -124,7 +124,11 @@ public sealed class PerfilUsuarioServiceDouble : IPerfilUsuarioService
 public sealed class AreasServiceDouble : IAreasConocimientoService
 {
     public int Writes { get; private set; }
-    public Task<List<AreaConocimientoResponseDto>> GetAllAsync() => Task.FromResult(new List<AreaConocimientoResponseDto>());
+    public Task<List<AreaConocimientoResponseDto>> GetAllAsync() => Task.FromResult(new List<AreaConocimientoResponseDto>
+    {
+        new() { Id = 2, Nombre = "Segunda" },
+        new() { Id = 1, Nombre = "Primera" }
+    });
     public Task<AreaConocimientoResponseDto?> GetByIdAsync(int id) => Task.FromResult<AreaConocimientoResponseDto?>(new() { Id = id, Nombre = "Área de prueba" });
     public Task<AreaConocimientoResponseDto> CreateAsync(AreaConocimientoCreateRequestDto request)
     {

@@ -16,7 +16,7 @@ public class EstudiantesController : BaseApiController
     {
         var estudiantes = await _estudianteService.GetAllAsync(query);
 
-        return Success(estudiantes);
+        return Success(OrderList(estudiantes, query.Orden, estudiante => estudiante.Id, estudiante => estudiante.Id));
     }
 
     [HttpGet("{id:int}")]

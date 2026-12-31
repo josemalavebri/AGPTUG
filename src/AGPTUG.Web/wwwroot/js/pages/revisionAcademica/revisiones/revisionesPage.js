@@ -10,6 +10,7 @@ import showValidationErrors from "../../../components/ui/forms/validationErrors.
 import { MESSAGES } from "../../../constants/messages.js";
 import pageDom from "./revisionesDom.js";
 import errors from "../../../infrastructure/errors.js";
+import sorting from "../../../components/data/sorting.js";
 // ======================================================
 // DEPENDENCIAS Y ESTADO
 // ======================================================
@@ -197,7 +198,7 @@ const openApprovalVersionModal = (context, revision) => {
 
 const loadRevisiones = async (context) => {
   try {
-    const revisiones = await context.dependencies.revisionService.getAll();
+    const revisiones = await context.dependencies.revisionService.getAll({ orden: sorting.getDirection(context.sorting) });
     if (!Array.isArray(revisiones))
       throw errors.createClientError(new Error("La respuesta del listado no es válida."));
     context.state.revisiones = revisiones;
@@ -335,6 +336,8 @@ const initComponents = (context) => {
 const initializePage = async (context) => {
   if (!context.dom.app)
     return false;
+  context.sorting = sorting.initPage(context.dependencies.root, loadRevisiones.bind(null, context), "#resetFiltersButton");
+  if (!context.sorting) return false;
   initEvents(context);
   return await loadRevisiones(context);
 };

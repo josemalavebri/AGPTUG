@@ -2,8 +2,8 @@ import apiClient from "../../infrastructure/apiClient.js";
 import { API_ROUTES } from "../../constants/apiRoutes.js";
 import areasConocimientoService from "../gestionInvestigacion/areasConocimientoService.js";
 
-const getAll = async () => {
-  const response = await apiClient.get(API_ROUTES.perfilDocente.getAll);
+const getAll = async (params = {}) => {
+  const response = await apiClient.getParams(API_ROUTES.perfilDocente.getAll, { orden: "Desc", ...params });
   return response.data;
 };
 
