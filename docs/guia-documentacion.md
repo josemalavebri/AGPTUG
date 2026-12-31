@@ -18,6 +18,7 @@ La [estructura de carpetas](README.md#estructura-de-carpetas) separa el mapa del
 | [backend.md](guias/backend.md) | Convenciones de API, servicios, repositorios, validación, EF Core y persistencia. | Cuando cambia un patrón técnico compartido del backend. |
 | [contratos-y-seguridad.md](guias/contratos-y-seguridad.md) | Cómo revisar contratos HTTP, DTO, respuestas, permisos y alcance. | Cuando cambia una convención transversal de contratos o autorización. |
 | [desarrollo-local.md](operacion/desarrollo-local.md) | Requisitos, arranque local, configuración y migraciones. | Cuando cambia un comando o paso necesario para trabajar localmente. |
+| [pendientes.md](operacion/pendientes.md) | Diferencias aceptadas y verificaciones abiertas, agrupadas por tema. | Al registrar, resolver o precisar un pendiente. |
 | [pruebas.md](operacion/pruebas.md) | Tipos de pruebas, entorno de ejecución y comandos de comprobación. | Cuando cambia la organización, infraestructura o forma de ejecutar pruebas. |
 | [integraciones.md](guias/integraciones.md) | Servicios externos, documentos, similitud y propuestas históricas. | Cuando cambia una integración o su proceso operativo. |
 | [estandarizacion/02-estandares.md](estandarizacion/02-estandares.md) | Decisiones y ejemplos de la fase de estandarización. | Solo al corregir o completar el registro de esa fase. |

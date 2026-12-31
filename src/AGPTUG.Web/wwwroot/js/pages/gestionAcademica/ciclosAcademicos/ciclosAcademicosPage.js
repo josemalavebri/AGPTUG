@@ -2,6 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
+import pagination from "../../../components/data/localPagination.js";
 import cicloFilter from "./ciclosAcademicosFilterComponent.js";
 import sorting from "../../../components/data/sorting.js";
 import cicloList from "./ciclosAcademicosListComponent.js";
@@ -57,7 +58,7 @@ const validateDom = (dom) => {
 
 const renderCiclos = (context) => {
   const filteredCiclos = cicloFilter.filterCiclos(context.components.cicloFilter, context.state.ciclos);
-  cicloList.renderCiclos(context.components.cicloList, filteredCiclos);
+  pagination.render(context, filteredCiclos, cicloList.renderCiclos.bind(null, context.components.cicloList));
 };
 
 

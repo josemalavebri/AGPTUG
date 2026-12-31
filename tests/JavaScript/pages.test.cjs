@@ -329,7 +329,7 @@ for (const obsoleteFails of [false, true]) {
     const responses = {}, fixture = await createPageFixture(pageFile('propuestasHistoricasPage'), { responses });
     const pending = [];
     responses['services/herramientas/propuestasHistoricasService.js:getAll'] = () => new Promise((resolve, reject) => pending.push({ resolve, reject }));
-    const select = fixture.document.getElementById('pageSizeSelect');
+    const select = fixture.document.querySelector('[data-pagination-size]');
     select.value = '20';
     const first = select.emit('change');
     select.value = '50';

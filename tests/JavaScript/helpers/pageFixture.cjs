@@ -35,14 +35,14 @@ async function createPageFixture(file, { failure = null, records = false, rootDo
             const key = relative + ':' + String(method);
             if (Object.hasOwn(responses, key)) {
               const value = typeof responses[key] === 'function' ? responses[key](...args) : responses[key];
-              if (name === 'usuariosPage' && method === 'getAll' && Array.isArray(value))
+              if (['usuariosPage', 'asignarRevisorPage'].includes(name) && method === 'getAll' && Array.isArray(value))
                 return { items: value, totalRecords: value.length, totalPages: value.length ? 1 : 0, page: 1, pageSize: 10 };
               return value;
             }
             if (method === 'getEstados' || method === 'getByLineaId')
               return [];
             if (method === 'getAll')
-              if (name === 'usuariosPage' && relative.includes('usuarioService'))
+              if (['usuariosPage', 'asignarRevisorPage'].includes(name) && relative.includes('usuarioService'))
                 return { items: records ? [sample] : [], totalRecords: records ? 1 : 0, totalPages: records ? 1 : 0, page: 1, pageSize: 10 };
             if (method === 'getAll')
               return relative.includes('propuestasHistoricas') ? { items: records ? [sample] : [], totalRecords: records ? 1 : 0, totalPages: records ? 1 : 0, page: 1, pageSize: 10 } : records ? [sample] : [];

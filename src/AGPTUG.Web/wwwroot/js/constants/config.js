@@ -1,12 +1,12 @@
 const isLocal =
-  window.location.hostname === "localhost" ||
-  window.location.hostname === "127.0.0.1";
+  globalThis.window?.location.hostname === "localhost" ||
+  globalThis.window?.location.hostname === "127.0.0.1";
 
 const ENV = isLocal ? "development" : "production";
 
 const CONFIG = {
   development: {
-    API_BASE_URL: `${window.location.origin}/api`,
+    API_BASE_URL: `${globalThis.window?.location.origin}/api`,
     TIMEOUT: 5000,
     ENABLE_LOGS: true,
   },

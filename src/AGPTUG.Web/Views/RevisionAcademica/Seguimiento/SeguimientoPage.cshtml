@@ -79,6 +79,9 @@
               <tbody id="revisionesTableBody"></tbody>
             </table>
           </div>
+          <div id="revisionesPagination">
+            <partial name="~/Views/Shared/_Pagination.cshtml" model='@("Páginas de revisiones del seguimiento")' />
+          </div>
 
           <div id="revisionesEmptyState" class="text-center text-muted py-4 d-none">
             <i class="bi bi-clipboard2-x fs-3 d-block mb-2"></i>
@@ -114,6 +117,9 @@
 
               <tbody id="revisoresTableBody"></tbody>
             </table>
+          </div>
+          <div id="revisoresPagination">
+            <partial name="~/Views/Shared/_Pagination.cshtml" model='@("Páginas de revisores del seguimiento")' />
           </div>
 
           <div id="revisoresEmptyState" class="text-center text-muted py-4 d-none">

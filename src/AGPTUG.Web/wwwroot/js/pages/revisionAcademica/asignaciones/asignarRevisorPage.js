@@ -2,6 +2,8 @@
 // IMPORTACIONES
 // ======================================================
 
+
+import pagination from "../../../components/data/localPagination.js";
 import { normalizeSearchText } from "../../../utils/presentation/text.js";
 import { setText as writeText } from "../../../utils/interaction/dom.js";
 import propuestaService from "../../../services/gestionAcademica/propuestaService.js";
@@ -218,7 +220,7 @@ const getReviewerDetail = (context, reviewer) => {
 const selectRevisor = (context, revisor) => {
   context.state.revisorSeleccionado = context.state.revisorSeleccionado?.usuario.id === revisor.usuario.id ? null : revisor;
   renderSelectedRevisor(context);
-  renderRevisores(context);
+  renderRevisores(context, false);
   return true;
 };
 
@@ -303,10 +305,11 @@ const renderSelectedRevisor = (context) => {
   context.dom.elements.assignButton.disabled = false;
 };
 
-const renderRevisores = (context) => {
+const renderRevisores = (context, reset = true) => {
   const visibleReviewers = context.state.revisores.filter(matchesFilters.bind(null, context));
-  const rows = visibleReviewers.map(renderReviewer.bind(null, context));
-  context.dom.elements.tableBody.replaceChildren(...rows);
+  pagination.render(context, visibleReviewers, items => {
+    context.dom.elements.tableBody.replaceChildren(...items.map(renderReviewer.bind(null, context)));
+  }, { reset });
   context.dom.elements.total.textContent = `${visibleReviewers.length} de ${context.state.revisores.length} revisores`;
   context.dom.elements.emptyState.classList.toggle("d-none", visibleReviewers.length > 0);
 };
@@ -326,10 +329,23 @@ const createTextElement = (context, tagName, text, className = "") => {
   return element;
 };
 
+const loadCandidateUsers = async (context) => {
+  const users = new Map();
+  for (let page = 1; ; page++) {
+    const result = await context.dependencies.usuarioService.getAll({ page, pageSize: 100, tienePerfilDocente: true });
+    if (!result || !Array.isArray(result.items) || !Number.isInteger(result.totalPages) || result.page !== page)
+      throw errors.createClientError(new Error("La respuesta de usuarios candidatos no es válida."));
+    for (const user of result.items)
+      users.set(user.id, user);
+    if (page >= result.totalPages)
+      return [...users.values()];
+  }
+};
+
 const loadAssignmentPageData = async (context, id) => {
   const [proposal, users, profiles, assignments] = await Promise.all([
     context.dependencies.propuestaService.getById(id),
-    context.dependencies.usuarioService.getAll(),
+    loadCandidateUsers(context),
     context.dependencies.perfilDocenteService.getAll(),
     context.dependencies.asignacionService.getAll(),
   ]);
@@ -429,7 +445,7 @@ const handleSelectClick = async (context, reviewer) => {
 
 const handleSearchInput = async (context, ...args) => {
   try {
-    return await renderRevisores(context, ...args);
+    return await renderRevisores(context);
   }
   catch (error) {
     return context.onError(errors.normalizeClientError(error));

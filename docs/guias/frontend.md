@@ -24,11 +24,25 @@ Los campos `<select multiple>` se presentan como casillas mediante `multiSelectC
 
 Sitúa «Ordenar por» a la derecha de los filtros y reutiliza `Views/Shared/_SortFilter.cshtml`. El control ofrece `Desc` («Más reciente», inicial) y `Asc` («Más antiguo»). `components/data/sorting.js` lee la dirección, la restablece a `Desc` y permite descartar respuestas anteriores. El servicio JavaScript envía `orden` en todas las consultas de listado mediante `apiClient.getParams`.
 
-En los listados **sin paginación**, el servidor entrega todos los registros ya ordenados y la página aplica la búsqueda y los demás filtros visibles sobre esa lista en memoria. «Limpiar» restablece los filtros locales y el orden antes de representar el resultado; si el orden cambió, hace una sola consulta nueva. Una respuesta de un orden anterior no debe reemplazar la lista vigente.
+### Pie y estado de paginación
 
-En los listados **paginados**, búsqueda, filtros y tamaño de página viajan al servidor junto con `orden`. Usuarios construye un objeto de consulta plano y omite los criterios en su valor inicial salvo `orden`; Propuestas Históricas envía también sus valores iniciales de página, tamaño y búsqueda. `components/data/pagination.js` representa los metadatos de `PagedResult<T>`. Al cambiar un criterio vuelve a la primera página; al navegar conserva los demás. «Limpiar» restablece controles y paginación, cancela la búsqueda diferida si existe y hace una sola consulta. Comprueba elementos y metadatos antes de reemplazar la lista y descarta respuestas anteriores.
+Usa `Views/Shared/_Pagination.cshtml` con una etiqueta accesible propia y selectores relativos a `data-pagination`. El tamaño inicial es 10, con opciones 10, 20 y 50. `ViewData["PaginationAllow100"]` habilita 100 para Históricas.
 
-Usa `Views/Shared/_Pagination.cshtml` para el pie compartido y proporciona una etiqueta accesible para la navegación. Busca sus controles dentro de `data-pagination`. Conserva el selector de tamaño visible y oculta la navegación cuando haya menos de dos páginas. Si el total deja la página fuera de rango, vuelve a consultar la última válida.
+`components/data/pagination.js` representa rango, total filtrado y botones Anterior, Siguiente y números. Marca la página activa con `aria-current="page"`. Para muchas páginas muestra la primera, la última y hasta dos vecinas a cada lado, con puntos suspensivos. El vacío muestra «0 registros». El selector permanece visible y la navegación se oculta con menos de dos páginas.
+
+Búsqueda, filtros, orden y tamaño vuelven a la página 1. Navegar conserva los criterios. «Limpiar» restablece los controles y cancela la búsqueda diferida cuando exista. Las colecciones auxiliares de formularios y los indicadores conservan todos sus datos.
+
+| Modalidad | Uso actual | Responsabilidad |
+| --- | --- | --- |
+| Servidor | Usuarios y Propuestas Históricas | Enviar criterios, página y tamaño. SQL filtra, cuenta, ordena y aplica Skip/Take. Validar metadatos antes de sustituir filas, descartar respuestas atrasadas y consultar la última página válida si disminuye el total. |
+| Local | Áreas, Ciclos, Estudiantes, Perfiles Docentes, Propuestas, Pilotos, Asignaciones, Revisiones y Revisores | Filtrar la colección completa antes de pasarla a `components/data/localPagination.js`. El componente calcula total y páginas y entrega las filas visibles al renderizador existente. |
+| Varias tablas | Seguimiento | Cada tabla tiene contenedor y estado propios. Los indicadores usan la respuesta completa. |
+| Selección | Asignar revisor | Cargar todas las páginas de usuarios con perfil docente en lotes de 100, aplicar la elegibilidad existente y paginar los candidatos en memoria. Conservar la selección al navegar. |
+| Resultados progresivos | Similitud | Paginar en memoria y conservar página y tamaño durante las actualizaciones. Reiniciar la página al comenzar otra búsqueda. |
+
+La adopción excluye Líneas y Sublíneas de Investigación, fichas de detalle, participantes y tablas de modales. El historial de detalle tampoco se incorporó a esta entrega.
+
+El renderizado local usa `reset: true` por defecto. `reset: false` permite conservar y ajustar la página a la última válida. La diferencia aceptada tras bajas y las comprobaciones abiertas están en [Pendientes, sección Paginación](../operacion/pendientes.md#paginación).
 
 Desde `wwwroot/js/`, usa nombres camelCase, importaciones relativas con extensión `.js` y la indentación local de dos espacios.
 

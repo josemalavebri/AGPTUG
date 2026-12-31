@@ -5,6 +5,8 @@
 
 export const initDom = (root) => {
   return {
+    sortSelect: root.querySelector("#sortFilter"),
+    pagination: root.querySelector("[data-pagination]"),
     app: root.querySelector('#app[data-page="areasConocimientoPage"]'),
     createButton: root.querySelector('button#createAreaButton'),
     searchInput: root.querySelector('input#areaSearchInput'),

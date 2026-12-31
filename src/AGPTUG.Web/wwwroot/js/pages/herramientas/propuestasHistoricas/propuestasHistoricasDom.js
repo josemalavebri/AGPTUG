@@ -5,7 +5,7 @@
 const initPropuestasHistoricasFilterComponentDom = (root) => {
   const dom = {};
   dom.searchInput = root.getElementById("searchInput");
-  dom.pageSizeSelect = root.getElementById("pageSizeSelect");
+  dom.pageSizeSelect = root.querySelector("[data-pagination-size]");
   dom.resetFiltersButton = root.getElementById("resetFiltersButton");
   return dom;
 };
@@ -15,7 +15,6 @@ const initPropuestasHistoricasListComponentDom = (root) => {
   dom.container = root.getElementById("propuestasHistoricasContainer");
   dom.emptyState = root.getElementById("emptyState");
   dom.loadingState = root.getElementById("loadingState");
-  dom.resultsCount = root.getElementById("resultsCount");
   return dom;
 };
 
@@ -28,8 +27,9 @@ const initPropuestasHistoricasPageDom = (root) => {
 
 const initPropuestasHistoricasPaginationComponentDom = (root) => {
   const dom = {};
-  dom.container = root.getElementById("paginationContainer");
-  dom.paginationInfo = root.getElementById("paginationInfo");
+  dom.container = root.querySelector("[data-pagination-list]");
+  dom.paginationInfo = root.querySelector("[data-pagination-summary]");
+  dom.navigation = root.querySelector("[data-pagination-nav]");
   return dom;
 };
 

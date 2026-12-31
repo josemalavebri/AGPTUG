@@ -72,13 +72,16 @@ async function loadModule(relativeFile = 'pages/gestionInvestigacion/areasConoci
 
 async function createFixture() {
   const selectors = [
-    '#app[data-page="areasConocimientoPage"]', 'button#createAreaButton',
+    '#app[data-page="areasConocimientoPage"]', '#sortFilter', 'button#createAreaButton',
     'input#areaSearchInput', 'button#resetAreasFiltersButton', 'tbody#areasTableBody',
     'template#areaRowTemplate', '#areasEmptyState', 'form#areaForm',
     '#areaFormModal', '#areaFormModalTitle', 'input#areaId', 'input#areaNombre',
     '#areaForm .invalid-feedback', 'button#saveAreaButton',
   ];
   const nodes = new Map(selectors.map(selector => [selector, new Element()]));
+  const { readView } = require('./helpers/viewDom.cjs');
+  const footer = readView('areasConocimientoPage').querySelector('[data-pagination]');
+  nodes.set('[data-pagination]', footer);
   nodes.get('template#areaRowTemplate').content = { firstElementChild: new AreaRow() };
   const calls = { reads: 0, creates: [], updates: [], deletes: [], errors: [], successes: [], hidden: 0, shown: 0 };
   const state = { areas: [], failRead: false, failSave: false, failDelete: false, confirmed: true };

@@ -2,6 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
+import pagination from "../../../components/data/localPagination.js";
 import pilotoFilter from "./pilotosFilterComponent.js";
 import sorting from "../../../components/data/sorting.js";
 import pilotoList from "./pilotosListComponent.js";
@@ -52,7 +53,7 @@ const validateDom = (dom) => {
 
 const renderPilotos = (context) => {
   const filteredPilotos = pilotoFilter.filterPilotos(context.components.pilotoFilter, context.state.pilotos);
-  pilotoList.renderPilotos(context.components.pilotoList, filteredPilotos);
+  pagination.render(context, filteredPilotos, pilotoList.renderPilotos.bind(null, context.components.pilotoList));
 };
 // ======================================================
 // ACCIONES Y MANEJADORES

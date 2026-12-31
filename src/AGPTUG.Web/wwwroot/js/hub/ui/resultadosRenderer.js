@@ -1,8 +1,9 @@
+import pagination from "../../components/data/localPagination.js";
 import { escapeHtml } from "../../utils/presentation/text.js";
 import errors from "../../infrastructure/errors.js";
 // HELPERS Y RENDERIZADO
 
-const TAMANO_PAGINA = 10;
+
 
 const obtenerUrlSegura = (context, valor) => {
   try {
@@ -55,73 +56,16 @@ const renderSinResultados = (context) => {
  `;
 };
 
-const renderPaginacion = (context, totalPaginas) => {
-  if (totalPaginas <= 1) {
-    return "";
-  }
-  let botones = "";
-  for (let pagina = 1; pagina <= totalPaginas; pagina++) {
-    botones += `
-  <li class="page-item ${pagina === context.state.paginaActual ? "active" : ""}">
-  <button
-   type="button"
-   class="page-link"
-   data-pagina="${pagina}"
-   ${pagina === context.state.paginaActual ? 'aria-current="page"' : ""}>
-   ${pagina}
-  </button>
-  </li>
- `;
-  }
-  return `
- <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 mt-3">
-
-  <span class="text-muted small">
-  Página ${context.state.paginaActual} de ${totalPaginas}
-  </span>
-
-  <nav aria-label="Paginación de resultados">
-  <ul class="pagination pagination-sm mb-0">
-
-   <li class="page-item ${context.state.paginaActual === 1 ? "disabled" : ""}">
-   <button
-    type="button"
-    class="page-link"
-    data-pagina="${context.state.paginaActual - 1}"
-    ${context.state.paginaActual === 1 ? "disabled" : ""}>
-    Anterior
-   </button>
-   </li>
-
-   ${botones}
-
-   <li class="page-item ${context.state.paginaActual === totalPaginas ? "disabled" : ""}">
-   <button
-    type="button"
-    class="page-link"
-    data-pagina="${context.state.paginaActual + 1}"
-    ${context.state.paginaActual === totalPaginas ? "disabled" : ""}>
-    Siguiente
-   </button>
-   </li>
-
-  </ul>
-  </nav>
-
- </div>
- `;
+const renderResultados = (context) => {
+  pagination.render(context, context.state.resultadosActuales ?? [], (items, start) => renderPage(context, items, start), { reset: context.resetPagination ?? false });
+  context.resetPagination = false;
 };
 
-const renderResultados = (context) => {
+const renderPage = (context, resultadosPagina, inicio) => {
   if (!context.state.resultadosActuales || context.state.resultadosActuales.length === 0) {
     renderSinResultados(context);
     return;
   }
-  const totalResultados = context.state.resultadosActuales.length;
-  const totalPaginas = Math.ceil(totalResultados / TAMANO_PAGINA);
-  context.state.paginaActual = Math.min(context.state.paginaActual, totalPaginas);
-  const inicio = (context.state.paginaActual - 1) * TAMANO_PAGINA;
-  const resultadosPagina = context.state.resultadosActuales.slice(inicio, inicio + TAMANO_PAGINA);
   const filas = resultadosPagina
     .map((tesis, index) => {
     const nombre = escapeHtml(tesis.nombre);
@@ -174,9 +118,7 @@ const renderResultados = (context) => {
   ${context.state.buscando ? "Mejores coincidencias actuales" : "Resultados encontrados"}
   </span>
 
-  <span class="badge text-bg-secondary">
-  ${totalResultados} registros
-  </span>
+
  </div>
 
  <div class="table-responsive">
@@ -198,11 +140,12 @@ const renderResultados = (context) => {
   </table>
  </div>
 
- ${renderPaginacion(context, totalPaginas)}
+
  `;
 };
 
 const iniciarBusqueda = (context) => {
+  context.resetPagination = true;
   clearTimeout(context.state.timeoutRender);
   context.state.resultadosActuales = [];
   context.state.paginaActual = 1;
@@ -226,13 +169,6 @@ const finalizarBusqueda = (context, resultados = context.state.resultadosActuale
 
 const programarRender = (context, resultados) => {
   context.state.resultadosActuales = resultados ?? [];
-  const totalPaginas = Math.ceil(context.state.resultadosActuales.length / TAMANO_PAGINA);
-  if (totalPaginas > 0) {
-    context.state.paginaActual = Math.min(context.state.paginaActual, totalPaginas);
-  }
-  else {
-    context.state.paginaActual = 1;
-  }
   clearTimeout(context.state.timeoutRender);
   context.state.timeoutRender = setTimeout(() => {
     try {
@@ -246,36 +182,13 @@ const programarRender = (context, resultados) => {
 };
 // EVENTOS
 
-const handlePagination = async (context, event) => {
-  try {
-    const boton = event.target.closest("[data-pagina]");
-    if (!boton || boton.disabled) {
-      return;
-    }
-    const nuevaPagina = Number(boton.dataset.pagina);
-    if (!Number.isInteger(nuevaPagina)) {
-      return;
-    }
-    const totalPaginas = Math.ceil(context.state.resultadosActuales.length / TAMANO_PAGINA);
-    if (nuevaPagina < 1 || nuevaPagina > totalPaginas) {
-      return;
-    }
-    context.state.paginaActual = nuevaPagina;
-    renderResultados(context);
-  }
-  catch (error) {
-    return context.onError(errors.createClientError(error));
-  }
-};
-
-const initEvent = (context) => { context.dom.contenedor.addEventListener("click", handlePagination.bind(null, context)); return true; };
 // INICIALIZACIÓN
 
 const init = (dom, dependencies, onError) => {
   if (!dom?.contenedor)
     return null;
   const context = { dom, dependencies, onError, state: { resultadosActuales: [], paginaActual: 1, buscando: false, cancelando: false, timeoutRender: null } };
-  initEvent(context);
+
   return context;
 };
 // ======================================================

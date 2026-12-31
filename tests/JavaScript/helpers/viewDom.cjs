@@ -183,7 +183,7 @@ function readView(name) {
   if (!file)
     throw new Error('Vista ausente: ' + name);
   function expand(file, seen = new Set()) { if (seen.has(file))
-    return ''; seen.add(file); return fs.readFileSync(file, 'utf8').replace(/<partial\s+name="~\/Views\/([^"]+)"[^>]*\/>/g, (_match, relative) => expand(path.join(root, relative), seen)).replace(/@await\s+Html\.PartialAsync\("~\/Views\/([^"]+)"\)/g, (_match, relative) => expand(path.join(root, relative), seen)); }
+    return ''; seen.add(file); return fs.readFileSync(file, 'utf8').replace(/<partial\s+name="~\/Views\/([^"]+)"[^>]*\/>/g, (_match, relative) => expand(path.join(root, relative), new Set(seen))).replace(/@await\s+Html\.PartialAsync\("~\/Views\/([^"]+)"\)/g, (_match, relative) => expand(path.join(root, relative), seen)); }
   return new ViewDocument(expand(file));
 }
 module.exports = { ViewDocument, ViewElement, readView };

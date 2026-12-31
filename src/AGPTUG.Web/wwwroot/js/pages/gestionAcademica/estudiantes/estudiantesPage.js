@@ -2,6 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
+import pagination from "../../../components/data/localPagination.js";
 import estudiantesListComponent from "./estudiantesListComponent.js";
 import estudianteFormComponent from "./estudianteFormComponent.js";
 import estudiantesFilterComponent from "./estudiantesFilterComponent.js";
@@ -74,7 +75,7 @@ const editEstudiante = async (context, id) => {
 // ======================================================
 
 const renderEstudiantes = (context, data = context.state.estudiantes) => {
-  estudiantesListComponent.render(context.components.estudianteList, data);
+  pagination.render(context, data, estudiantesListComponent.render.bind(null, context.components.estudianteList));
 };
 // ======================================================
 // ACCIONES Y MANEJADORES

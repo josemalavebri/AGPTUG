@@ -2,6 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
+import pagination from "../../../components/data/localPagination.js";
 import { normalizeSearchText } from "../../../utils/presentation/text.js";
 import propuestasListComponent from "./propuestasListComponent.js";
 import propuestaFiltersComponent from "./propuestaFiltersComponent.js";
@@ -108,11 +109,7 @@ const renderPropuestas = (context, filtros = { buscar: "", vigente: "" }) => {
     context.state.propuestas.length === 0
       ? "No hay propuestas registradas."
       : "No hay propuestas que coincidan con los filtros.";
-  propuestasListComponent.render(
-    context.components.propuestaList,
-    resultados,
-    emptyMessage,
-  );
+  pagination.render(context, resultados, items => propuestasListComponent.render(context.components.propuestaList, items, emptyMessage));
 };
 // ======================================================
 // ACCIONES Y MANEJADORES

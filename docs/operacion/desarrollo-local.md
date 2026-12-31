@@ -40,3 +40,5 @@ El contexto histórico tiene su propia factoría y migraciones. Consulta [Integr
 ## Datos de desarrollo
 
 Tras aplicar las migraciones en una base local nueva, ejecuta primero `database/data-inserts-usuario-dev.sql` y después `database/data-inserts-flujos-academicos-dev.sql`. El segundo script crea estudiantes, un piloto anterior, propuestas del ciclo vigente, asignaciones y revisiones de prueba. Ambos usan datos ficticios y transacciones. Revisa la base de destino antes de ejecutarlos; el script de usuarios no renumera registros de cargas anteriores.
+
+Para probar listados con más volumen, ejecuta opcionalmente [data-inserts-propuestas.sql](../../database/data-inserts-propuestas.sql). Requiere migraciones, un ciclo vigente, una carrera y una sublínea activa. Crea 20 propuestas identificadas con DEV-P20, con participantes ficticios propios, fechas, sublíneas, pilotos, auspicio docente y FCI variados. La ejecución repetida conserva los escenarios existentes del mismo ciclo. Una colisión de identidades o un cambio de ciclo cancela la carga mediante la transacción.

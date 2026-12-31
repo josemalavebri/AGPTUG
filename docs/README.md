@@ -36,6 +36,8 @@ Sigue el módulo en el [mapa de módulos](sistema/modulos.md) y consulta las gu�
 | Rutas, DTO, respuestas, permisos y alcance | [Contratos y seguridad](guias/contratos-y-seguridad.md) |
 | Similitud, documentos y propuestas históricas | [Integraciones](guias/integraciones.md) |
 
+Los [pendientes de paginación](operacion/pendientes.md#paginación) registran la diferencia aceptada tras bajas y la comprobación visual abierta. El estándar está en [Frontend](guias/frontend.md#pie-y-estado-de-paginación).
+
 ## Para mantener la documentación
 
 La [guía de documentación](guia-documentacion.md) indica qué corresponde a cada archivo y cuándo actualizarlo. Las instrucciones de trabajo están en [AGENTS.md](../AGENTS.md).

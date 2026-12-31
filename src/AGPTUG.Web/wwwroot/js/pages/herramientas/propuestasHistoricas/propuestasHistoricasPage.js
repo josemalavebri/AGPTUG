@@ -69,8 +69,14 @@ const loadPropuestas = async (context) => {
     });
     if (currentRequest !== context.state.requestId)
       return false;
+    if (!paginationComponent.validateResult(result))
+      throw errors.createClientError(new Error("Respuesta paginada inválida."));
+    const lastPage = Math.max(1, result.totalPages);
+    if (context.state.currentPage > lastPage) {
+      context.state.currentPage = lastPage;
+      return await loadPropuestas(context);
+    }
     listComponent.renderPropuestas(context.components.listComponent, result.items);
-    listComponent.renderCount(context.components.listComponent, result.totalRecords);
     paginationComponent.renderPagination(context.components.paginationComponent, result, handlePageChange.bind(null, context));
   }
   catch (error) {

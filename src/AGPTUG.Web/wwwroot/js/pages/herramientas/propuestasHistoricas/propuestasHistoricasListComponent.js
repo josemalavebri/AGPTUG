@@ -15,7 +15,7 @@ const createContext = (dom, dependencies, onError) => {
 // ======================================================
 
 const validateDom = (dom) => {
-  return Boolean(dom && dom.container && dom.emptyState && dom.loadingState && dom.resultsCount);
+  return Boolean(dom && dom.container && dom.emptyState && dom.loadingState);
 };
 // ======================================================
 // HELPERS INTERNOS
@@ -64,9 +64,6 @@ const renderPropuestas = (context, propuestas) => {
 `).join("");
 };
 
-const renderCount = (context, totalRecords) => {
-  context.dom.resultsCount.textContent = `${totalRecords} ${totalRecords === 1 ? "registro" : "registros"}`;
-};
 
 const showLoading = (context, loading) => {
   context.dom.loadingState.classList.toggle("d-none", !loading);
@@ -91,4 +88,4 @@ const init = (dom, dependencies, onError) => {
   return context;
 };
 
-export default { init, renderPropuestas, renderCount, showLoading, renderEmpty, validateDom };
+export default { init, renderPropuestas, showLoading, renderEmpty, validateDom };

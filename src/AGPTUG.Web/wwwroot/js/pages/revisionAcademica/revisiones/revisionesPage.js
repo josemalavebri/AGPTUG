@@ -2,6 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
+import pagination from "../../../components/data/localPagination.js";
 import revisionesFilterComponent from "./revisionesFilterComponent.js";
 import revisionesListComponent from "./revisionesListComponent.js";
 import revisionService from "../../../services/revisionAcademica/revisionService.js";
@@ -150,7 +151,7 @@ const clearModal = (context) => {
 
 const renderRevisions = (context) => {
   const revisionesFiltradas = revisionesFilterComponent.filterRevisions(context.components.revisionFilter, context.state.revisiones);
-  revisionesListComponent.render(context.components.revisionList, revisionesFiltradas);
+  pagination.render(context, revisionesFiltradas, revisionesListComponent.render.bind(null, context.components.revisionList));
 };
 // ======================================================
 // ACCIONES Y MANEJADORES

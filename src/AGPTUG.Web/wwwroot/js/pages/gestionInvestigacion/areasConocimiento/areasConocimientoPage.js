@@ -2,6 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
+import pagination from "../../../components/data/localPagination.js";
 import alertUI from "../../../components/ui/feedback/alert.js";
 import emptyStateUI from "../../../components/ui/feedback/emptyState.js";
 import showValidationErrors from "../../../components/ui/forms/validationErrors.js";
@@ -49,7 +50,7 @@ const createPageContext = (dom, dependencies) => {
 // ======================================================
 
 const renderAreas = (context) => {
-  areasList.renderAreas(context.list, areasFilter.filterAreas(context.filters, context.state.areas));
+  pagination.render(context, areasFilter.filterAreas(context.filters, context.state.areas), areasList.renderAreas.bind(null, context.list));
 };
 
 // ======================================================

@@ -2,6 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
+import pagination from "../../../components/data/localPagination.js";
 import { normalizeSearchText } from "../../../utils/presentation/text.js";
 import revisorTable from "./revisoresTableComponent.js";
 import revisorSummary from "./revisorSummaryComponent.js";
@@ -95,7 +96,7 @@ const initializeModal = (context) => {
 
 const renderRevisores = (context) => {
   const filteredRevisores = filterRevisores(context);
-  revisorTable.render(context.components.revisorTable, filteredRevisores);
+  pagination.render(context, filteredRevisores, revisorTable.render.bind(null, context.components.revisorTable));
 };
 // ======================================================
 // ACCIONES Y MANEJADORES

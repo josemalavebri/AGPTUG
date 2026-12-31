@@ -2,6 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
+import pagination from "../../../components/data/localPagination.js";
 import perfilDocenteFilter from "./perfilesDocentesFilterComponent.js";
 import sorting from "../../../components/data/sorting.js";
 import perfilDocenteList from "./perfilesDocentesListComponent.js";
@@ -54,7 +55,7 @@ const validateDom = (dom) => {
 
 const renderPerfilesDocentes = (context) => {
   const filteredPerfiles = perfilDocenteFilter.filterPerfilesDocentes(context.components.perfilDocenteFilter, context.state.perfilesDocentes);
-  perfilDocenteList.renderPerfilesDocentes(context.components.perfilDocenteList, filteredPerfiles);
+  pagination.render(context, filteredPerfiles, perfilDocenteList.renderPerfilesDocentes.bind(null, context.components.perfilDocenteList));
 };
 // ======================================================
 // ACCIONES Y MANEJADORES

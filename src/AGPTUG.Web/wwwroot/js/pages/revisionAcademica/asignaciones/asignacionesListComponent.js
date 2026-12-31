@@ -2,6 +2,7 @@
 // IMPORTACIONES
 // ======================================================
 
+import pagination from "../../../components/data/localPagination.js";
 import { getReviewProgressClass } from "../../../constants/reviewStatus.js";
 import { normalizeSearchText } from "../../../utils/presentation/text.js";
 import { formatLocalizedDate } from "../../../utils/presentation/date.js";
@@ -96,9 +97,8 @@ const render = (context) => {
     ].filter(Boolean).join(" ").toLowerCase();
     return contenido.includes(search);
   });
-  context.dom.tableBody.replaceChildren();
-  filteredPropuestas.forEach((propuesta) => {
-    context.dom.tableBody.append(renderRow(context, propuesta));
+  pagination.render(context, filteredPropuestas, items => {
+    context.dom.tableBody.replaceChildren(...items.map(renderRow.bind(null, context)));
   });
   context.dom.emptyState?.classList.toggle("d-none", filteredPropuestas.length > 0);
 };

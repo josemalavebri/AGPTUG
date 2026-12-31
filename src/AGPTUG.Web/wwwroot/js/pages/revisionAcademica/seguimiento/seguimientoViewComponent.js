@@ -1,3 +1,4 @@
+import pagination from "../../../components/data/localPagination.js";
 import { getReviewProgressClass } from "../../../constants/reviewStatus.js";
 import { formatLocalizedDate } from "../../../utils/presentation/date.js";
 import { setText } from "../../../utils/interaction/dom.js";
@@ -148,8 +149,12 @@ const renderSeguimiento = (context, data) => {
   const revisiones = data.revisiones ?? [];
   const revisores = data.revisores ?? [];
   renderNovedades(context, novedades);
-  renderRevisiones(context, revisiones);
-  renderRevisores(context, revisores);
+  pagination.render(context, revisiones, renderRevisiones.bind(null, context), {
+    selector: "#revisionesPagination [data-pagination]"
+  });
+  pagination.render(context, revisores, renderRevisores.bind(null, context), {
+    selector: "#revisoresPagination [data-pagination]"
+  });
 };
 // ======================================================
 // ACCIONES Y MANEJADORES
