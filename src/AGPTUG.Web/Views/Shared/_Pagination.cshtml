@@ -1,12 +1,18 @@
-<div id="paginationContainer"
-     class="pagination-container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
-  <small id="paginationSummary" class="text-muted pagination-summary fw-medium">
-    No se encontraron registros
-  </small>
+@model string
 
-  <nav id="paginationNav" aria-label="Paginación de tickets">
-    <ul id="paginationList" class="pagination pagination-sm mb-0">
-      <!-- Renderizado dinámico desde JS -->
-    </ul>
+<div data-pagination class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3">
+  <div class="d-flex align-items-center flex-wrap gap-2">
+    <label class="d-flex align-items-center gap-2 small mb-0" data-hide-requirement>
+      Registros por página
+      <select data-pagination-size class="form-select form-select-sm w-auto">
+        <option value="10" selected>10</option>
+        <option value="20">20</option>
+        <option value="50">50</option>
+      </select>
+    </label>
+    <span data-pagination-summary class="small text-muted" role="status"></span>
+  </div>
+  <nav data-pagination-nav aria-label="@Model" hidden>
+    <ul data-pagination-list class="pagination pagination-sm flex-wrap mb-0"></ul>
   </nav>
 </div>

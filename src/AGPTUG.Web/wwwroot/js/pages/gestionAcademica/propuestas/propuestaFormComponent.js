@@ -24,6 +24,7 @@ const createContext = (dom, dependencies, onError) => {
 
 const initializeState = (context) => {
   context.state.documento = null;
+  context.state.sublineas = [];
   context.state.pilotReadonly = false;
   context.state.defaultButtonHtml = context.dom.saveButton.innerHTML;
   return true;
@@ -41,6 +42,7 @@ const validateDom = (dom) => {
       dom.esProyectoFci &&
       dom.form &&
       dom.estudiante2 &&
+      dom.lineaInvestigacion &&
       dom.sublineaInvestigacion &&
       dom.propuestaTitulo &&
       dom.objetivoGeneral &&
@@ -78,13 +80,15 @@ const populateSelect = (select, items, placeholder) => {
 const validate = (context) => {
   updateConditionalFields(context);
   const validation = propuestaFormValidation.validate(getFormData(context));
+  renderFieldState(context, "lineaInvestigacion", context.dom.lineaInvestigacion,
+    context.dom.lineaInvestigacion.value ? null : "Seleccione una línea de investigación.");
   Object.entries(getValidationFields(context)).forEach(([field, input]) => {
     const message = field === "estudiante2" && input.value && input.value === context.dom.estudiante1.value
       ? "No se permiten estudiantes duplicados."
       : validation[field];
     renderFieldState(context, field, input, message);
   });
-  return Object.keys(validation).length === 0;
+  return Boolean(context.dom.lineaInvestigacion.value) && Object.keys(validation).length === 0;
 };
 
 const getValidationFields = (context) => ({
@@ -181,16 +185,28 @@ const reset = (context) => {
   estudianteSelectorModal.reset(context.components.estudianteSelector);
   pilotoSelectorModal.reset(context.components.pilotoSelector);
   updateConditionalFields(context);
+  updateSublineas(context);
   updateStudentOptions(context);
   return true;
 };
 
-const setSublineas = (context, sublineas = []) => {
+const updateSublineas = (context) => {
+  const lineaId = Number(context.dom.lineaInvestigacion.value);
   populateSelect(
     context.dom.sublineaInvestigacion,
-    sublineas,
-    "Seleccione una sublínea",
+    context.state.sublineas.filter((sublinea) => sublinea.lineaInvestigacionId === lineaId),
+    lineaId ? "Seleccione una sublínea" : "Seleccione primero una línea",
   );
+  context.dom.sublineaInvestigacion.value = "";
+  context.dom.sublineaInvestigacion.disabled = !lineaId;
+  context.dom.sublineaInvestigacion.classList.remove("is-valid", "is-invalid");
+  return true;
+};
+
+const setLineasYSublineas = (context, lineas = [], sublineas = []) => {
+  context.state.sublineas = sublineas;
+  populateSelect(context.dom.lineaInvestigacion, lineas, "Seleccione una línea");
+  updateSublineas(context);
   return true;
 };
 
@@ -234,9 +250,10 @@ const setData = (context, propuesta) => {
       select.value = id ? String(id) : "";
     },
   );
-  context.dom.sublineaInvestigacion.value = String(
-    version.sublineaInvestigacionId ?? "",
-  );
+  const sublinea = context.state.sublineas.find((item) => item.id === version.sublineaInvestigacionId);
+  context.dom.lineaInvestigacion.value = String(sublinea?.lineaInvestigacionId ?? "");
+  updateSublineas(context);
+  context.dom.sublineaInvestigacion.value = String(version.sublineaInvestigacionId ?? "");
   context.dom.propuestaTitulo.value = version.titulo ?? "";
   context.dom.objetivoGeneral.value = version.objetivoGeneral ?? "";
   context.dom.objetivosEspecificos.value = version.objetivosEspecificos ?? "";
@@ -419,6 +436,7 @@ const handleResetFormFields = async (context) => {
     estudianteSelectorModal.reset(context.components.estudianteSelector);
     pilotoSelectorModal.reset(context.components.pilotoSelector);
     updateConditionalFields(context);
+    updateSublineas(context);
     updateStudentOptions(context);
     context.dom.form.classList.remove("was-validated");
     clearFormValidation(context.dom.form);
@@ -442,6 +460,11 @@ const handleFormReset = async (context) => {
 // ======================================================
 
 const initEvents = (context) => {
+  context.dom.lineaInvestigacion.addEventListener("change", () => {
+    updateSublineas(context);
+    renderFieldState(context, "lineaInvestigacion", context.dom.lineaInvestigacion,
+      context.dom.lineaInvestigacion.value ? null : "Seleccione una línea de investigación.");
+  });
   initEstudiante1ChangeEvent(context);
   initTieneDocenteAuspicianteChangeEvent(context);
   initEsPilotoChangeEvent(context);
@@ -559,7 +582,7 @@ export default {
   getFormData,
   setData,
   setPilotReadonly,
-  setSublineas,
+  setLineasYSublineas,
   setStudents,
   setSubmitting,
   validateDom,

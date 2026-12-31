@@ -119,16 +119,7 @@
     </div>
 
   </div>
-  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3">
-    <div class="d-flex align-items-center gap-2">
-      <label for="pageSizeSelect" class="small mb-0" data-hide-requirement>Registros por página</label>
-      <select id="pageSizeSelect" class="form-select form-select-sm w-auto">
-        <option value="10">10</option><option value="20">20</option><option value="50">50</option>
-      </select>
-      <span id="paginationInfo" class="small text-muted"></span>
-    </div>
-    <nav aria-label="Páginas de usuarios"><ul id="paginationContainer" class="pagination pagination-sm mb-0"></ul></nav>
-  </div>
+  <partial name="~/Views/Shared/_Pagination.cshtml" model='@("Páginas de usuarios")' />
 </div>
 
 <partial name="~/Views/GestionUsuarios/Usuarios/Partials/_UsuarioItem.cshtml" />

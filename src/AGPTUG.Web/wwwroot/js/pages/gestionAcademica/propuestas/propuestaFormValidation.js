@@ -10,7 +10,7 @@ const validate = (request) => {
     errors.estudiantesIds = "Se permiten como máximo dos estudiantes.";
   if (request.propuestaPilotoAntecedenteId !== null)
     add("propuestaPilotoAntecedenteId", rules.positiveId(request.propuestaPilotoAntecedenteId, "El piloto"));
-  add("sublineaInvestigacionId", rules.positiveId(request.sublineaInvestigacionId, "La sublínea de investigación"));
+  add("sublineaInvestigacionId", request.sublineaInvestigacionId > 0 ? null : "La sublínea de investigación es obligatoria.");
   add("docenteAuspicia", rules.text(request.docenteAuspicia, "El docente auspiciante", 150, { required: request.tieneDocenteAuspiciante }));
   if (request.tieneDocenteAuspiciante && /\p{Nd}/u.test(request.docenteAuspicia ?? ""))
     errors.docenteAuspicia = "El nombre del docente auspiciante no puede contener números.";

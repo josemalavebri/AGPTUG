@@ -22,20 +22,36 @@ const validateDom = (dom) => {
 // ======================================================
 
 const clearPagination = (context) => {
-  context.dom.container.innerHTML = "";
-  context.dom.paginationInfo.textContent = "Mostrando 0 registros";
+  const { container, paginationInfo, navigation } = context.dom;
+  container.innerHTML = "";
+  paginationInfo.textContent = "0 registros";
+  if (navigation)
+    navigation.hidden = true;
   return true;
 };
+
+const validateResult = (result) => Boolean(result &&
+  Array.isArray(result.items) &&
+  Number.isInteger(result.page) && result.page > 0 &&
+  Number.isInteger(result.pageSize) && result.pageSize > 0 &&
+  Number.isInteger(result.totalRecords) && result.totalRecords >= 0 &&
+  result.totalPages === Math.ceil(result.totalRecords / result.pageSize));
 // ======================================================
 // RENDERIZADO
 // ======================================================
 
 const renderPagination = (context, result, onPageChange) => {
   const { page, totalPages, totalRecords, pageSize, hasPreviousPage, hasNextPage, } = result;
-  const start = totalRecords === 0 ? 0 : (page - 1) * pageSize + 1;
+  if (totalRecords === 0 || page > totalPages) {
+    clearPagination(context);
+    return;
+  }
+  const start = (page - 1) * pageSize + 1;
   const end = Math.min(page * pageSize, totalRecords);
-  context.dom.paginationInfo.textContent = `Mostrando ${start} - ${end} de ${totalRecords} registros`;
+  context.dom.paginationInfo.textContent = `Mostrando ${start}–${end} de ${totalRecords} registros`;
   context.dom.container.innerHTML = "";
+  if (context.dom.navigation)
+    context.dom.navigation.hidden = totalPages <= 1;
   if (totalPages <= 1)
     return;
   const createButton = (label, targetPage, disabled, active = false) => {
@@ -46,6 +62,8 @@ const renderPagination = (context, result, onPageChange) => {
     button.className = "page-link";
     button.textContent = label;
     button.disabled = disabled;
+    if (active)
+      button.setAttribute("aria-current", "page");
     initPageChangeEvent(context, button, onPageChange, targetPage);
     item.appendChild(button);
     return item;
@@ -109,5 +127,5 @@ const init = (dom, dependencies, onError) => {
   return context;
 };
 
-export default { init, renderPagination, clearPagination, validateDom };
+export default { init, renderPagination, clearPagination, validateDom, validateResult };
 

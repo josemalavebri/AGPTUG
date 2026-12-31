@@ -115,6 +115,49 @@ test('formulario de propuesta: elimina números al escribir o pegar el docente a
   assert.equal(input.value, 'Ana ');
 });
 
+test('formulario de propuesta: filtra sublíneas según la línea seleccionada', async () => {
+  const responses = {
+    'services/gestionInvestigacion/lineasInvestigacionService.js:getAll': [
+      { id: 1, nombre: 'Línea A' }, { id: 2, nombre: 'Línea B' }
+    ],
+    'services/gestionInvestigacion/sublineasInvestigacionService.js:getAll': [
+      { id: 11, nombre: 'Sublínea A', lineaInvestigacionId: 1 },
+      { id: 22, nombre: 'Sublínea B', lineaInvestigacionId: 2 }
+    ]
+  };
+  const fixture = await createPageFixture(pageFile('crearPropuestaPage'), { responses });
+  const linea = fixture.document.getElementById('lineaInvestigacion');
+  const sublinea = fixture.document.getElementById('sublineaInvestigacion');
+  assert.equal(sublinea.disabled, true);
+  linea.value = '1';
+  await linea.emit('change');
+  assert.equal(sublinea.disabled, false);
+  assert.deepEqual(Array.from(sublinea.options, option => option.value), ['', '11']);
+  sublinea.value = '11';
+  linea.value = '2';
+  await linea.emit('change');
+  assert.equal(sublinea.value, '');
+  assert.deepEqual(Array.from(sublinea.options, option => option.value), ['', '22']);
+  linea.value = '';
+  await linea.emit('change');
+  assert.equal(sublinea.disabled, true);
+});
+
+test('editar propuesta: conserva la línea correspondiente a la sublínea actual', async () => {
+  const responses = {
+    'services/gestionInvestigacion/lineasInvestigacionService.js:getAll': [{ id: 2, nombre: 'Línea B' }],
+    'services/gestionInvestigacion/sublineasInvestigacionService.js:getAll': [
+      { id: 22, nombre: 'Sublínea B', lineaInvestigacionId: 2 }
+    ],
+    'services/gestionAcademica/propuestaService.js:getById': {
+      ...sample, versionActual: { ...sample.versionActual, sublineaInvestigacionId: 22 }
+    }
+  };
+  const fixture = await createPageFixture(pageFile('editarPropuestaPage'), { responses });
+  assert.equal(fixture.document.getElementById('lineaInvestigacion').value, '2');
+  assert.equal(fixture.document.getElementById('sublineaInvestigacion').value, '22');
+});
+
 test('perfilUsuarioFormValidation: valida confirmación y campos académicos solo cuando corresponden', async () => {
   const { default: validation } = await loadJavaScript('pages/gestionUsuarios/perfilUsuario/perfilUsuarioFormValidation.js');
   assert.deepEqual(Object.keys(validation.validatePassword({
@@ -799,8 +842,9 @@ test('usuariosPage: envía filtros, orden y paginación; Limpiar restaura la con
   await fixture.document.getElementById('perfilDocenteFilter').emit('change');
   fixture.document.getElementById('rolFilter').value = '2';
   await fixture.document.getElementById('rolFilter').emit('change');
-  fixture.document.getElementById('pageSizeSelect').value = '20';
-  await fixture.document.getElementById('pageSizeSelect').emit('change');
+  const pageSize = fixture.document.querySelector('[data-pagination-size]');
+  pageSize.value = '20';
+  await pageSize.emit('change');
   fixture.document.getElementById('sortFilter').value = 'Asc';
   await fixture.document.getElementById('sortFilter').emit('change');
   assert.deepEqual({ ...queries().at(-1) }, { orden: 'Asc', tienePerfilDocente: 'true', rolId: '2', pageSize: 20 });
@@ -817,10 +861,29 @@ test('usuariosPage: al navegar conserva los criterios y envía la página', asyn
   } });
   fixture.document.getElementById('perfilDocenteFilter').value = 'false';
   await fixture.document.getElementById('perfilDocenteFilter').emit('change');
-  const next = fixture.document.getElementById('paginationContainer').querySelectorAll('button').at(-1);
+  const next = fixture.document.querySelector('[data-pagination-list]').querySelectorAll('button').at(-1);
   await next.emit('click');
   const calls = fixture.calls.filter(x => x.method === 'getAll' && x.service.includes('usuarioService'));
   assert.deepEqual({ ...calls.at(-1).args[0] }, { orden: 'Desc', tienePerfilDocente: 'false', page: 2 });
+  assert.equal(fixture.document.querySelector('[data-pagination-summary]').textContent, 'Mostrando 11–11 de 11 registros');
+  assert.equal(fixture.document.querySelector('[aria-current="page"]').textContent, '2');
+});
+
+test('usuariosPage: recupera la primera página si el listado queda vacío', async () => {
+  let total = 11;
+  const fixture = await createPageFixture(pageFile('usuariosPage'), { responses: {
+    'services/gestionUsuarios/usuarioService.js:getAll': ({ page = 1 }) => ({
+      items: [], page, pageSize: 10, totalRecords: total, totalPages: Math.ceil(total / 10),
+      hasPreviousPage: page > 1, hasNextPage: page * 10 < total
+    })
+  } });
+  const next = fixture.document.querySelector('[data-pagination-list]').querySelectorAll('button').at(-1);
+  total = 0;
+  await next.emit('click');
+  const queries = fixture.calls.filter(x => x.method === 'getAll').map(x => x.args[0]);
+  assert.deepEqual(queries.map(query => query.page ?? 1), [1, 2, 1]);
+  assert.equal(fixture.document.querySelector('[data-pagination-summary]').textContent, '0 registros');
+  assert.equal(fixture.document.querySelector('[data-pagination-nav]').hidden, true);
 });
 
 for (const [pageName, serviceName] of [

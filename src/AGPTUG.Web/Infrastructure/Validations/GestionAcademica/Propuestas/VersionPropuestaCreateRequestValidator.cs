@@ -4,7 +4,8 @@ public sealed class VersionPropuestaCreateRequestValidator : AbstractValidator<V
 {
     public VersionPropuestaCreateRequestValidator()
     {
-        RuleFor(x => x.SublineaInvestigacionId).PositiveId("La sublínea de investigación");
+        RuleFor(x => x.SublineaInvestigacionId).GreaterThan(0)
+            .WithMessage("La sublínea de investigación es obligatoria.");
         RuleFor(x => x.Titulo).RequiredText("El título", 250);
         RuleFor(x => x.ObjetivoGeneral).NotEmpty().WithMessage("El objetivo general es obligatorio.");
         RuleFor(x => x.ObjetivosEspecificos).NotEmpty().WithMessage("Los objetivos específicos son obligatorios.");

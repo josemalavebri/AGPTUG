@@ -47,14 +47,14 @@ const initUsuarioPerfilDocenteComponentDom = (root) => ({
   areasConocimientoSelect: root.querySelector("#usuarioAreasConocimientoSelect")
 });
 
-const initUsuariosFilterComponentDom = (root) => {
+const initUsuariosFilterComponentDom = (root, pagination) => {
   const dom = {};
   dom.searchInput = root.querySelector("#searchInput");
   dom.resetFiltersButton = root.querySelector("#resetFiltersButton");
   dom.sortSelect = root.querySelector("#sortFilter");
   dom.perfilDocenteSelect = root.querySelector("#perfilDocenteFilter");
   dom.rolSelect = root.querySelector("#rolFilter");
-  dom.pageSizeSelect = root.querySelector("#pageSizeSelect");
+  dom.pageSizeSelect = pagination?.querySelector("[data-pagination-size]");
   return dom;
 };
 
@@ -69,9 +69,14 @@ const initUsuariosListComponentDom = (root) => {
 const initUsuariosPageDom = (root) => {
   const dom = {};
   dom.appRoot = root.querySelector("#app[data-page=\"usuariosPage\"]");
+  const pagination = dom.appRoot?.querySelector("[data-pagination]");
   dom.components = {
-    usuarioFilter: initUsuariosFilterComponentDom(root),
-    pagination: { container: root.querySelector("#paginationContainer"), paginationInfo: root.querySelector("#paginationInfo") },
+    usuarioFilter: initUsuariosFilterComponentDom(root, pagination),
+    pagination: {
+      container: pagination?.querySelector("[data-pagination-list]"),
+      paginationInfo: pagination?.querySelector("[data-pagination-summary]"),
+      navigation: pagination?.querySelector("[data-pagination-nav]")
+    },
     usuarioList: initUsuariosListComponentDom(root),
     usuarioDetalle: {
       modalElement: root.querySelector("#usuarioDetalleModal"),

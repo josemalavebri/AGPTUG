@@ -83,12 +83,20 @@
       <div class="row g-3">
 
         <div class="col-12">
+          <label for="lineaInvestigacion" class="form-label">Línea de investigación</label>
+          <select id="lineaInvestigacion" class="form-select" required>
+            <option value="">Seleccione una línea</option>
+          </select>
+          <div class="invalid-feedback">Seleccione una línea de investigación.</div>
+        </div>
+
+        <div class="col-12">
           <label for="sublineaInvestigacion" class="form-label">
             Sublínea de investigación
           </label>
 
-          <select id="sublineaInvestigacion" class="form-select" required>
-            <option value="">Seleccione una sublínea</option>
+          <select id="sublineaInvestigacion" class="form-select" required disabled>
+            <option value="">Seleccione primero una línea</option>
           </select>
 
           <div class="invalid-feedback">

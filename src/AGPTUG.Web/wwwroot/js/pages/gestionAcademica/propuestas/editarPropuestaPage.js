@@ -6,6 +6,7 @@ import propuestaFormComponent from "./propuestaFormComponent.js";
 import estudianteService from "../../../services/gestionAcademica/estudianteService.js";
 import propuestaService from "../../../services/gestionAcademica/propuestaService.js";
 import sublineasService from "../../../services/gestionInvestigacion/sublineasInvestigacionService.js";
+import lineasService from "../../../services/gestionInvestigacion/lineasInvestigacionService.js";
 import pilotoService from "../../../services/gestionAcademica/pilotoService.js";
 import showValidationErrors from "../../../components/ui/forms/validationErrors.js";
 import alertUI from "../../../components/ui/feedback/alert.js";
@@ -26,6 +27,7 @@ const getDependencies = (options) => {
     estudianteService: options.estudianteService ?? estudianteService,
     propuestaService: options.propuestaService ?? propuestaService,
     sublineasService: options.sublineasService ?? sublineasService,
+    lineasService: options.lineasService ?? lineasService,
     pilotoService: options.pilotoService ?? pilotoService,
     showValidationErrors: options.showValidationErrors ?? showValidationErrors,
     alertUI: options.alertUI ?? alertUI,
@@ -88,9 +90,13 @@ const loadEstudiantes = async (context) => {
 };
 
 const loadSublineas = async (context) => {
-  const sublineas = await context.dependencies.sublineasService.getAll();
-  propuestaFormComponent.setSublineas(
+  const [lineas, sublineas] = await Promise.all([
+    context.dependencies.lineasService.getAll(),
+    context.dependencies.sublineasService.getAll(),
+  ]);
+  propuestaFormComponent.setLineasYSublineas(
     context.components.propuestaForm,
+    lineas,
     sublineas,
   );
   return { success: true };

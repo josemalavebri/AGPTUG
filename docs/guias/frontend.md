@@ -28,6 +28,8 @@ En los listados **sin paginación**, el servidor entrega todos los registros ya 
 
 En los listados **paginados**, búsqueda, filtros y tamaño de página viajan al servidor junto con `orden`. Usuarios construye un objeto de consulta plano y omite los criterios en su valor inicial salvo `orden`; Propuestas Históricas envía también sus valores iniciales de página, tamaño y búsqueda. `components/data/pagination.js` representa los metadatos de `PagedResult<T>`. Al cambiar un criterio vuelve a la primera página; al navegar conserva los demás. «Limpiar» restablece controles y paginación, cancela la búsqueda diferida si existe y hace una sola consulta. Comprueba elementos y metadatos antes de reemplazar la lista y descarta respuestas anteriores.
 
+Usa `Views/Shared/_Pagination.cshtml` para el pie compartido y proporciona una etiqueta accesible para la navegación. Busca sus controles dentro de `data-pagination`. Conserva el selector de tamaño visible y oculta la navegación cuando haya menos de dos páginas. Si el total deja la página fuera de rango, vuelve a consultar la última válida.
+
 Desde `wwwroot/js/`, usa nombres camelCase, importaciones relativas con extensión `.js` y la indentación local de dos espacios.
 
 Para formularios con varias reglas, ubica las reglas básicas reutilizables en `components/ui/forms/` y la composición de campos en un archivo `*FormValidation.js` del módulo. El componente del formulario conserva el DOM, los eventos y la presentación de errores. Las comprobaciones del cliente orientan al usuario; el backend valida el envío completo.

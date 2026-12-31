@@ -76,6 +76,7 @@ const initPropuestaFormComponentDom = (root) => {
   dom.form = root.querySelector("#propuestaForm");
   dom.estudiante1 = dom.form?.querySelector("#estudiante1");
   dom.estudiante2 = dom.form?.querySelector("#estudiante2");
+  dom.lineaInvestigacion = dom.form?.querySelector("#lineaInvestigacion");
   dom.sublineaInvestigacion = dom.form?.querySelector("#sublineaInvestigacion");
   dom.propuestaTitulo = dom.form?.querySelector("#propuestaTitulo");
   dom.objetivoGeneral = dom.form?.querySelector("#objetivoGeneral");

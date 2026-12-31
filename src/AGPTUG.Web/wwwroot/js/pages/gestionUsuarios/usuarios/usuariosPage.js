@@ -76,10 +76,11 @@ const loadUsuarios = async (context) => {
     const result = await context.dependencies.usuarioService.getAll(usuarioFilter.getQuery(context.components.usuarioFilter, context.state.currentPage));
     if (requestId !== context.state.listRequestId)
       return { success: true };
-    if (!result || !Array.isArray(result.items) || !Number.isInteger(result.totalRecords))
+    if (!paginationComponent.validateResult(result) || result.page !== context.state.currentPage)
       throw errors.createClientError(new Error("La respuesta del listado no es válida."));
-    if (result.totalPages > 0 && context.state.currentPage > result.totalPages) {
-      context.state.currentPage = result.totalPages;
+    const lastPage = Math.max(1, result.totalPages);
+    if (context.state.currentPage > lastPage) {
+      context.state.currentPage = lastPage;
       return await loadUsuarios(context);
     }
     context.state.usuarios = result.items;
