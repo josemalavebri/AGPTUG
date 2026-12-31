@@ -1,6 +1,7 @@
+// IMPORTACIONES
 import selector from "../../../components/ui/forms/searchSelectorModal.js";
 
-// Presentación y reglas propias del selector.
+// RENDERIZADO
 const createResult = (context, persona) => {
   const document = context.dependencies.root;
   const button = document.createElement("button");
@@ -23,6 +24,7 @@ const createResult = (context, persona) => {
   return button;
 };
 
+// CONSULTA Y SELECCIÓN
 const loadItems = (context, term) => {
   const personas = context.options.getPersonas();
   if (!Array.isArray(personas)) throw new Error("El catálogo de usuarios no es válido.");
@@ -36,10 +38,19 @@ const onSelect = (context, persona) => {
   context.dom.personaSelect.dispatchEvent(new Event("change", { bubbles: true }));
 };
 
+// VALIDACIÓN DEL DOM
 const validateDom = (dom) => Boolean(dom?.openButton && dom.personaSelect && selector.validateDom(dom));
+
+// ACCIONES
 const open = (context) => selector.open(context.components.selector);
 const reset = (context) => selector.reset(context.components.selector);
 
+// REGISTRO DE EVENTOS
+const initEvent = (context) => {
+  context.dom.openButton.addEventListener("click", open.bind(null, context));
+};
+
+// INICIALIZACIÓN
 const init = (dom, dependencies, onError, options = {}) => {
   if (!validateDom(dom) || typeof options.getPersonas !== "function") return null;
   const context = { dom, dependencies, onError, options, state: {}, components: {} };
@@ -49,7 +60,7 @@ const init = (dom, dependencies, onError, options = {}) => {
     onSelect: onSelect.bind(null, context)
   });
   if (!context.components.selector) return null;
-  dom.openButton.addEventListener("click", open.bind(null, context));
+  initEvent(context);
   return context;
 };
 

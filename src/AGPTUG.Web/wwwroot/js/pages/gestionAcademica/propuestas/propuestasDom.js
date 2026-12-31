@@ -50,13 +50,13 @@ const initPilotoSelectorModalDom = (root) => {
   dom.modalElement = root.querySelector("#pilotoSelectorModal");
   dom.searchInput = dom.modalElement?.querySelector("#buscarPiloto");
   dom.clearButton = dom.modalElement?.querySelector("#limpiarBusquedaPiloto");
-  dom.initialState = dom.modalElement?.querySelector("#pilotoSearchInitial");
-  dom.loadingState = dom.modalElement?.querySelector("#pilotoSearchLoading");
-  dom.resultsContainer = dom.modalElement?.querySelector(
+  dom.initial = dom.modalElement?.querySelector("#pilotoSearchInitial");
+  dom.loading = dom.modalElement?.querySelector("#pilotoSearchLoading");
+  dom.results = dom.modalElement?.querySelector(
     "#pilotoSearchResults",
   );
-  dom.emptyState = dom.modalElement?.querySelector("#pilotoSearchEmpty");
-  dom.errorState = dom.modalElement?.querySelector("#pilotoSearchError");
+  dom.empty = dom.modalElement?.querySelector("#pilotoSearchEmpty");
+  dom.error = dom.modalElement?.querySelector("#pilotoSearchError");
   dom.pilotoAnterior = root.querySelector("#pilotoAnterior");
   dom.buscarPilotoButtonElement = root.querySelector("#buscarPilotoButton");
   return dom;

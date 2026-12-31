@@ -1492,3 +1492,58 @@ test('selector de estudiante: conserva deshabilitado al elegido en el otro campo
   await fixture.document.querySelector('[data-estudiante-target="estudiante1"]').emit('click');
   assert.equal(fixture.document.getElementById('estudianteSearchResults').children[0].disabled, true);
 });
+
+
+test('selector de estudiante: rechaza referencias propias incompletas antes de inicializar', async () => {
+  const { default: domModule } = await loadJavaScript('pages/gestionAcademica/propuestas/propuestasDom.js');
+  const { default: selector } = await loadJavaScript('pages/gestionAcademica/propuestas/estudianteSelectorModal.js');
+  const document = readView('crearPropuestaPage');
+  const validDom = domModule.initEstudianteSelectorModalDom(document);
+  assert.equal(selector.validateDom(validDom), true);
+  for (const missing of ['estudiante1Element', 'estudiante2Element', 'bySelector', 'dataEstudianteTargetElement']) {
+    const dom = { ...validDom, [missing]: null };
+    assert.equal(selector.validateDom(dom), false, missing);
+    assert.equal(selector.init(dom, {}, () => {}), null, missing);
+  }
+  assert.equal(selector.validateDom({ ...validDom, dataEstudianteTargetElement: [] }), false);
+  assert.equal(selector.validateDom({ ...validDom, bySelector: {} }), false);
+});
+
+for (const acceptedResult of [true, undefined]) {
+  test('selector compartido: conserva el modal al rechazar y permite reintentar con ' + String(acceptedResult), async () => {
+    const { default: domModule } = await loadJavaScript('pages/gestionAcademica/propuestas/propuestasDom.js');
+    const { default: selector } = await loadJavaScript('components/ui/forms/searchSelectorModal.js', {
+      globals: { setTimeout, clearTimeout }
+    });
+    const document = readView('crearPropuestaPage');
+    const dom = domModule.initEstudianteSelectorModalDom(document);
+    let result = false;
+    let attempts = 0;
+    const errors = [];
+    const item = { id: 4 };
+    const modal = {
+      show: () => dom.modalElement.classList.add('show'),
+      hide: () => dom.modalElement.classList.remove('show')
+    };
+    const context = selector.init(dom, { bootstrap: { Modal: { getOrCreateInstance: () => modal } } },
+      error => errors.push(error), {
+        loadItems: async () => [item],
+        createResult: () => document.createElement('button'),
+        onSelect: async selected => {
+          assert.equal(selected, item);
+          attempts++;
+          return result;
+        }
+      });
+    await selector.open(context);
+    const button = dom.results.children[0];
+    assert.equal((await button.emit('click'))[0], false);
+    assert.equal(dom.modalElement.classList.contains('show'), true);
+    assert.equal(dom.results.children[0], button);
+    result = acceptedResult;
+    assert.equal((await button.emit('click'))[0], true);
+    assert.equal(dom.modalElement.classList.contains('show'), false);
+    assert.equal(attempts, 2);
+    assert.equal(errors.length, 0);
+  });
+}

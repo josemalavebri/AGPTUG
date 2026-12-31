@@ -1,15 +1,18 @@
+// IMPORTACIONES
 import debounce from "../../../utils/interaction/debounce.js";
 import errors from "../../../infrastructure/errors.js";
 
-// Ciclo de búsqueda compartido; cada selector conserva su consulta y elegibilidad.
+// VALIDACIÓN DEL DOM
 const validateDom = (dom) => Boolean(dom?.modalElement && dom.searchInput &&
   dom.clearButton && dom.loading && dom.initial && dom.results && dom.empty && dom.error);
 
+// RENDERIZADO
 const showState = (context, state) => {
   for (const name of ["loading", "initial", "results", "empty", "error"])
     context.dom[name].classList.toggle("d-none", name !== state);
 };
 
+// ACCIONES Y MANEJADORES
 const reset = (context) => {
   context.state.scheduleSearch.cancel();
   context.state.requestId++;
@@ -23,7 +26,8 @@ const select = async (context, item) => {
   if (context.state.selecting) return false;
   context.state.selecting = true;
   try {
-    await context.options.onSelect(item);
+    const selected = await context.options.onSelect(item);
+    if (selected === false) return false;
     context.state.modal.hide();
     return true;
   }
@@ -94,13 +98,31 @@ const show = (context) => {
 
 const open = (context) => handleEvent(context, show);
 
-const initEvents = (context) => {
+// REGISTRO DE EVENTOS
+const initSearchEvent = (context) => {
   context.dom.searchInput.addEventListener("input", handleEvent.bind(null, context, handleSearch));
+};
+
+const initClearEvent = (context) => {
   context.dom.clearButton.addEventListener("click", handleEvent.bind(null, context, handleClear));
+};
+
+const initShownEvent = (context) => {
   context.dom.modalElement.addEventListener("shown.bs.modal", handleEvent.bind(null, context, focusSearch));
+};
+
+const initHiddenEvent = (context) => {
   context.dom.modalElement.addEventListener("hidden.bs.modal", handleEvent.bind(null, context, reset));
 };
 
+const initEvents = (context) => {
+  initSearchEvent(context);
+  initClearEvent(context);
+  initShownEvent(context);
+  initHiddenEvent(context);
+};
+
+// INICIALIZACIÓN
 const init = (dom, dependencies, onError, options) => {
   if (!validateDom(dom) || !dependencies.bootstrap?.Modal || typeof onError !== "function" ||
       typeof options?.loadItems !== "function" || typeof options?.createResult !== "function" ||

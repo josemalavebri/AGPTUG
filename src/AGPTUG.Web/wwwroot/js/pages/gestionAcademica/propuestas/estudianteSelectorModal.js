@@ -1,6 +1,7 @@
+// IMPORTACIONES
 import selector from "../../../components/ui/forms/searchSelectorModal.js";
 
-// Presentación y reglas propias del selector.
+// RENDERIZADO
 const createResult = (context, estudiante) => {
   const button = context.dependencies.root.createElement("button");
   button.type = "button";
@@ -29,21 +30,41 @@ const createResult = (context, estudiante) => {
   return button;
 };
 
+// CONSULTA Y SELECCIÓN
 const loadItems = (context, term) => context.dependencies.estudianteService.getParaSelector(term);
 const onSelect = (context, estudiante) => context.options.onSelect?.({ select: context.state.targetSelect, estudiante });
 const handleOpen = (context, button) => {
-  const select = context.dom.bySelector['#' + button.dataset.estudianteTarget];
+  const select = context.dom.bySelector["#" + button.dataset.estudianteTarget];
   if (!select) return false;
   return open(context, select);
 };
 
-const validateDom = (dom) => selector.validateDom(dom);
+// VALIDACIÓN DEL DOM
+const validateDom = (dom) => Boolean(selector.validateDom(dom) &&
+  dom.estudiante1Element && dom.estudiante2Element &&
+  dom.bySelector?.["#estudiante1"] === dom.estudiante1Element &&
+  dom.bySelector?.["#estudiante2"] === dom.estudiante2Element &&
+  dom.dataEstudianteTargetElement?.length &&
+  Array.from(dom.dataEstudianteTargetElement).every((button) =>
+    dom.bySelector["#" + button.dataset.estudianteTarget]));
+
+// ACCIONES
 const open = (context, select) => {
   context.state.targetSelect = select;
   return selector.open(context.components.selector);
 };
 const reset = (context) => selector.reset(context.components.selector);
 
+// REGISTRO DE EVENTOS
+const initOpenEvent = (context, button) => {
+  button.addEventListener("click", handleOpen.bind(null, context, button));
+};
+
+const initEvents = (context) => {
+  context.dom.dataEstudianteTargetElement.forEach(initOpenEvent.bind(null, context));
+};
+
+// INICIALIZACIÓN
 const init = (dom, dependencies, onError, options = {}) => {
   if (!validateDom(dom)) return null;
   const context = { dom, dependencies, onError, options, state: {}, components: {} };
@@ -53,9 +74,7 @@ const init = (dom, dependencies, onError, options = {}) => {
     onSelect: onSelect.bind(null, context)
   });
   if (!context.components.selector) return null;
-  dom.dataEstudianteTargetElement.forEach((button) => {
-    button.addEventListener("click", handleOpen.bind(null, context, button));
-  });
+  initEvents(context);
   return context;
 };
 
