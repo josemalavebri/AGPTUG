@@ -221,7 +221,7 @@ const setStudents = (context, estudiantes = []) => {
   return true;
 };
 
-const setData = (context, propuesta) => {
+const setData = (context, propuesta, pilotoAntecedente) => {
   const version =
     propuesta.versionActual ??
     propuesta.versiones?.find((item) => item.esActual) ??
@@ -234,20 +234,9 @@ const setData = (context, propuesta) => {
         participante?.estudianteId ??
         participante?.id ??
         propuesta.estudiantesIds?.[index];
-      if (
-        id &&
-        !Array.from(select.options).some(
-          (option) => Number(option.value) === Number(id),
-        )
-      ) {
-        const option = createOption(
-          context.dependencies.root,
-          String(id),
-          `${participante?.nombres ?? "Estudiante"} ${participante?.apellidos ?? ""}`.trim(),
-        );
-        select.appendChild(option);
-      }
-      select.value = id ? String(id) : "";
+      select.value = Array.from(select.options).some(
+        (option) => Number(option.value) === Number(id),
+      ) ? String(id) : "";
     },
   );
   const sublinea = context.state.sublineas.find((item) => item.id === version.sublineaInvestigacionId);
@@ -266,22 +255,22 @@ const setData = (context, propuesta) => {
   context.dom.nombreFci.value = version.nombreFci ?? "";
   context.dom.esPiloto.checked = propuesta.esPiloto === true;
   if (
-    propuesta.propuestaPilotoAntecedenteId &&
+    pilotoAntecedente &&
     !Array.from(context.dom.pilotoAnterior.options).some(
       (option) =>
-        Number(option.value) === propuesta.propuestaPilotoAntecedenteId,
+        Number(option.value) === pilotoAntecedente.id,
     )
   ) {
     context.dom.pilotoAnterior.appendChild(
       createOption(
         context.dependencies.root,
-        String(propuesta.propuestaPilotoAntecedenteId),
-        `Piloto #${propuesta.propuestaPilotoAntecedenteId}`,
+        String(pilotoAntecedente.id),
+        `Piloto #${pilotoAntecedente.id}`,
       ),
     );
   }
   context.dom.pilotoAnterior.value = String(
-    propuesta.propuestaPilotoAntecedenteId ?? "",
+    pilotoAntecedente?.id ?? "",
   );
   context.state.documento = version.documento ?? propuesta.documento ?? null;
   updateConditionalFields(context);

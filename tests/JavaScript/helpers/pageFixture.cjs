@@ -21,6 +21,8 @@ class Modal {
 async function createPageFixture(file, { failure = null, records = false, rootDocument = null, responses = {}, dependencies = {}, runtime = {} } = {}) {
   const name = path.basename(file, '.js');
   const document = rootDocument ?? readView(name);
+  if (!rootDocument && name === 'detallePropuestaPage')
+    document.getElementById('app').dataset.propuestaId = '1';
   const calls = [], errors = [], successes = [];
   const browser = { document, bootstrap: { Modal }, location: { search: '?propuestaId=1', pathname: '/', href: '', origin: 'http://test.local' }, matchMedia: () => ({ matches: false, addEventListener() { } }) };
   document.defaultView = browser;

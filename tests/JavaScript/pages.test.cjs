@@ -33,6 +33,23 @@ for (const file of pageFiles) {
   }
 }
 
+test('detallePropuestaPage: repite la ficha para el piloto antecedente sin habilitar descargas', async () => {
+  const fixture = await createPageFixture(pageFile('detallePropuestaPage'), { responses: {
+    'services/gestionAcademica/propuestaService.js:getById': (id) => id === 1
+      ? { ...sample, propuestaPilotoAntecedenteId: 2 }
+      : { ...sample, id: 2, versionActual: { titulo: 'Piloto de origen', alcance: 'Alcance del piloto' } },
+    'services/gestionAcademica/pilotoService.js:getDetail': {
+      cicloInicio: 'Ciclo de inicio de prueba', estadoVigencia: 'Vigente', activo: false,
+    },
+  } });
+  assert.equal(fixture.result.success, true);
+  const content = fixture.document.getElementById('detallePropuestaContenido');
+  assert.deepEqual(content.querySelectorAll('h2').map((item) => item.textContent), ['Propuesta', 'Piloto antecedente']);
+  assert.match(content.textContent, /Piloto de origen.*Alcance del piloto.*Ciclo de inicio de prueba/s);
+  assert.doesNotMatch(content.textContent, /Inactivo/);
+  assert.equal(content.querySelectorAll('button[disabled]').length, 2);
+});
+
 test('todos los módulos de pages pueden importarse sin documento ni bootstrap global', async () => {
   const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(x => x.isDirectory() ? walk(path.join(dir, x.name)) : x.name.endsWith('.js') ? [path.join(dir, x.name)] : []);
   for (const file of walk(path.join(root, 'pages')))
@@ -439,13 +456,27 @@ test('crearPropuestaPage: un piloto nuevo no envía un antecedente seleccionado'
 });
 
 test('editarPropuestaPage: distingue piloto propio de antecedente y bloquea ambos campos', async () => {
-  const responses = { 'services/gestionAcademica/propuestaService.js:getById': { ...sample, esPiloto: false, propuestaPilotoAntecedenteId: 4 } };
+  const responses = {
+    'services/gestionAcademica/propuestaService.js:getById': { ...sample, esPiloto: false, propuestaPilotoAntecedenteId: 4 },
+    'services/gestionAcademica/pilotoService.js:getDetail': { id: 4, activo: true },
+  };
   const fixture = await createPageFixture(pageFile('editarPropuestaPage'), { responses });
   assert.equal(fixture.result.success, true);
   assert.equal(fixture.document.getElementById('esPiloto').checked, false);
   assert.equal(fixture.document.getElementById('esPiloto').disabled, true);
   assert.equal(fixture.document.getElementById('pilotoAnterior').value, '4');
   assert.equal(fixture.document.getElementById('pilotoAnterior').disabled, true);
+});
+
+test('editarPropuestaPage: no muestra un antecedente inactivo y bloquea el guardado', async () => {
+  const responses = {
+    'services/gestionAcademica/propuestaService.js:getById': { ...sample, esPiloto: false, propuestaPilotoAntecedenteId: 4 },
+    'services/gestionAcademica/pilotoService.js:getDetail': () => null,
+  };
+  const fixture = await createPageFixture(pageFile('editarPropuestaPage'), { responses });
+  assert.equal(fixture.result.success, true);
+  assert.equal(fixture.document.getElementById('pilotoAnterior').value, '');
+  assert.equal(fixture.document.getElementById('guardarPropuestaButton').disabled, true);
 });
 
 test('editarPropuestaPage: muestra el indicador de piloto devuelto por la API', async () => {

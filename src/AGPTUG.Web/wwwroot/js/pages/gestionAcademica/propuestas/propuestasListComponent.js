@@ -137,6 +137,10 @@ const createPropuestaElement = (context, propuesta) => {
   const propuestaElement = clone.querySelector(".propuesta-item");
   if (!propuestaElement) return null;
   propuestaElement.dataset.propuestaId = propuesta.id;
+  const detalleLink = clone.querySelector(".propuesta-detalle");
+  if (detalleLink) {
+    detalleLink.href = `${detalleLink.getAttribute("href")}/${encodeURIComponent(propuesta.id)}`;
+  }
   setTextIn(clone, ".propuesta-title", propuesta.titulo);
   setTextIn(clone, ".propuesta-id", String(propuesta.id));
   setTextIn(clone, ".propuesta-ciclo", propuesta.cicloAcademico);

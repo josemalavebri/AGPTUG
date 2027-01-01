@@ -64,8 +64,8 @@ const validateDom = (dom) => {
 // HELPERS INTERNOS
 // ======================================================
 
-const populateForm = (context, propuesta) => {
-  propuestaFormComponent.setData(context.components.propuestaForm, propuesta);
+const populateForm = (context, propuesta, pilotoAntecedente) => {
+  propuestaFormComponent.setData(context.components.propuestaForm, propuesta, pilotoAntecedente);
   propuestaFormComponent.setPilotReadonly(context.components.propuestaForm);
   return true;
 };
@@ -103,14 +103,29 @@ const loadSublineas = async (context) => {
 };
 
 const loadPropuesta = async (context) => {
-  context.state.propuestaActual =
+  const propuesta =
     await context.dependencies.propuestaService.getById(
       context.state.propuestaId,
     );
-  if (!context.state.propuestaActual) {
+  if (!propuesta) {
     throw new Error("No se encontró la propuesta solicitada.");
   }
-  populateForm(context, context.state.propuestaActual);
+  const antecedenteId = propuesta.propuestaPilotoAntecedenteId;
+  const pilotoAntecedente = antecedenteId
+    ? await context.dependencies.pilotoService.getDetail(antecedenteId)
+    : null;
+  context.state.antecedenteNoDisponible = Boolean(
+    antecedenteId && (pilotoAntecedente?.activo !== true || pilotoAntecedente.id !== antecedenteId),
+  );
+  populateForm(context, propuesta,
+    context.state.antecedenteNoDisponible ? null : pilotoAntecedente);
+  context.state.propuestaActual = propuesta;
+  if (context.state.antecedenteNoDisponible) {
+    const saveButton = context.components.propuestaForm.dom.saveButton;
+    saveButton.disabled = true;
+    saveButton.textContent = "El piloto antecedente no está activo";
+    return { success: true };
+  }
   if ((context.state.propuestaActual.versionActual?.numeroVersion ?? 0) >= 2) {
     const saveButton = context.components.propuestaForm.dom.saveButton;
     saveButton.disabled = true;
@@ -120,7 +135,8 @@ const loadPropuesta = async (context) => {
 };
 
 const handleSubmit = async (context) => {
-  if ((context.state.propuestaActual?.versionActual?.numeroVersion ?? 0) >= 2)
+  if (!context.state.propuestaActual || context.state.antecedenteNoDisponible ||
+    (context.state.propuestaActual.versionActual?.numeroVersion ?? 0) >= 2)
     return { success: false, reason: "version-limit" };
   if (!propuestaFormComponent.validate(context.components.propuestaForm))
     return false;

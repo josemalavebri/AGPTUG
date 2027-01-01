@@ -56,6 +56,8 @@ const pages = {
     import("../pages/gestionAcademica/propuestas/propuestasPage.js"),
   crearPropuestaPage: () =>
     import("../pages/gestionAcademica/propuestas/crearPropuestaPage.js"),
+  detallePropuestaPage: () =>
+    import("../pages/gestionAcademica/propuestas/detallePropuestaPage.js"),
   editarPropuestaPage: () =>
     import("../pages/gestionAcademica/propuestas/editarPropuestaPage.js"),
 

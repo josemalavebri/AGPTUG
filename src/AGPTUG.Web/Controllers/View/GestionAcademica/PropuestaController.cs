@@ -13,6 +13,13 @@ public class PropuestaController : BaseViewController
         return View("~/Views/GestionAcademica/Propuestas/CrearPropuestaPage.cshtml");
     }
 
+    public IActionResult DetallePropuesta(int id)
+    {
+        ViewBag.PropuestaId = id;
+
+        return View("~/Views/GestionAcademica/Propuestas/DetallePropuestaPage.cshtml");
+    }
+
     public IActionResult EditarPropuesta(int id)
     {
         ViewBag.PropuestaId = id;

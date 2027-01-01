@@ -91,6 +91,12 @@ public class PropuestasService : IPropuestasService
 
         _validator.ValidateExists(propuesta);
         _validator.ValidatePilotIdentityUnchanged(propuesta!, request);
+        if (propuesta!.PropuestaPilotoAntecedenteId is int antecedenteId)
+        {
+            _validator.ValidatePilotoAntecedente(
+                await _propuestaRepository.GetEsPilotoAsync(antecedenteId));
+        }
+
         (propuesta!.VersionActual is not null && propuesta.VersionActual.NumeroVersion < 2)
             .RequireCondition(ErrorCode.Conflict, "La propuesta ya alcanzó el máximo de dos versiones.");
         _validator.ValidateSublineaExists(
