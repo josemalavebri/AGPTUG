@@ -23,7 +23,7 @@ const createResult = (context, estudiante) => {
   content.append(information, icon);
   button.appendChild(content);
   const other = context.state.targetSelect?.id === "estudiante1" ? context.dom.estudiante2Element : context.dom.estudiante1Element;
-  if (other?.value && Number(other.value) === estudiante.id) {
+  if (Number(other?.dataset.selectionId) === Number(estudiante.id)) {
     button.disabled = true;
     button.title = "Este estudiante ya está seleccionado.";
   }

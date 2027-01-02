@@ -232,8 +232,13 @@ for (const [name, formId, method] of [
   });
 }
 function fillForm(form, document) {
+  const estudiante = form.querySelector('#estudiante1');
+  if (estudiante && !estudiante.dataset.selectionId) {
+    estudiante.dataset.selectionId = '1';
+    estudiante.value = 'Persona Prueba';
+  }
   for (const input of form.elements) {
-    if (input.tagName === 'BUTTON')
+    if (input.tagName === 'BUTTON' || input.getAttribute('readonly') != null)
       continue;
     const type = input.getAttribute('type');
     if (type === 'hidden')
@@ -254,6 +259,10 @@ function fillForm(form, document) {
     const key = (input.id ?? '').toLowerCase();
     input.value = type === 'date' ? (key.includes('fin') ? '2026-12-31' : '2026-01-01') : key.includes('correo') ? 'prueba@example.test' : key.includes('cedula') ? '0102030405' : key.includes('telefono') ? '0999999999' : key.includes('contrasena') ? 'Prueba2026!' : 'Prueba';
   }
+}
+async function selectDocente(fixture) {
+  await fixture.document.getElementById('buscarPersonaButton').emit('click');
+  await fixture.document.getElementById('usuarioSearchResults').children[0].emit('click');
 }
 for (const prefijo of ['linea', 'sublinea']) {
   test("lineasInvestigacionPage: exige descripción en " + prefijo, async () => {
@@ -283,11 +292,14 @@ for (const [name, formId, serviceName, method] of formCases) {
     const key = 'services/' + String(service).replaceAll('\\', '/') + ':' + method;
     const failure = { code: 'Validation', status: 400, validationErrors: { nombre: ['Revisa los datos enviados.'] } };
     const responses = { [key]: () => { throw failure; } };
+    if (name === 'crearPerfilDocentePage')
+      responses['services/gestionUsuarios/perfilDocenteService.js:getPersonasDisponibles'] = [sample];
     const fixture = await createPageFixture(file, { responses });
     assert.equal(fixture.result.success, true, JSON.stringify(fixture.errors));
     const form = fixture.document.getElementById(formId);
     assert.ok(form, 'Formulario ausente: ' + formId);
     fillForm(form, fixture.document);
+    if (name === 'crearPerfilDocentePage') await selectDocente(fixture);
     await form.emit('submit');
     const writes = fixture.calls.filter(call => call.method === method);
     assert.equal(writes.length, 1, JSON.stringify({ calls: fixture.calls.map(x => x.method), text: form.textContent.slice(-300) }));
@@ -305,9 +317,12 @@ for (const [name, formId, serviceName, method] of formCases) {
     const key = 'services/' + String(service).replaceAll('\\', '/') + ':' + method;
     let finish;
     const responses = { [key]: () => new Promise(resolve => { finish = resolve; }) };
+    if (name === 'crearPerfilDocentePage')
+      responses['services/gestionUsuarios/perfilDocenteService.js:getPersonasDisponibles'] = [sample];
     const fixture = await createPageFixture(file, { responses });
     const form = fixture.document.getElementById(formId);
     fillForm(form, fixture.document);
+    if (name === 'crearPerfilDocentePage') await selectDocente(fixture);
     const pending = form.emit('submit');
     assert.equal(typeof finish, 'function');
     const blocked = (await form.emit('submit'))[0];
@@ -402,7 +417,16 @@ for (const [kind, buttonId, inputId, resultsId, selectId, service] of [
     const button = fixture.document.getElementById(resultsId).querySelector('button');
     assert.ok(button, 'Falta resultado de búsqueda');
     await button.emit('click');
-    assert.equal(fixture.document.getElementById(selectId).value, '4');
+    const field = fixture.document.getElementById(selectId);
+    assert.equal(field.tagName, 'INPUT');
+    assert.notEqual(field.getAttribute('readonly'), null);
+    assert.equal(field.dataset.selectionId, '4');
+    assert.match(field.value, /elegido/i);
+    if (kind === 'piloto') {
+      await fixture.document.getElementById('quitarPilotoButton').emit('click');
+      assert.equal(field.dataset.selectionId, '');
+      assert.equal(field.value, '');
+    }
     assert.equal(fixture.errors.length, 0);
   });
   test('selector de ' + kind + ': descarta errores anteriores al cierre del modal', async () => {
@@ -463,17 +487,36 @@ test('crearPropuestaPage: un piloto nuevo no envía un antecedente seleccionado'
   const form = fixture.document.getElementById('propuestaForm');
   fillForm(form, fixture.document);
   const antecedente = fixture.document.getElementById('pilotoAnterior');
-  antecedente.value = '1';
+  antecedente.dataset.selectionId = '1';
+  antecedente.value = 'Piloto previo';
   const esPiloto = fixture.document.getElementById('esPiloto');
   esPiloto.checked = true;
   await esPiloto.emit('change');
   assert.equal(antecedente.value, '');
+  assert.equal(antecedente.dataset.selectionId, '');
   assert.equal(antecedente.disabled, true);
   assert.equal(fixture.document.getElementById('buscarPilotoButton').disabled, true);
   await form.emit('submit');
   const write = fixture.calls.find(call => call.method === 'create');
   assert.equal(write.args[0].esPiloto, true);
   assert.equal(write.args[0].propuestaPilotoAntecedenteId, null);
+});
+
+test('editarPropuestaPage: muestra los participantes activos sin consultar el catálogo', async () => {
+  const fixture = await createPageFixture(pageFile('editarPropuestaPage'), { responses: {
+    'services/gestionAcademica/propuestaService.js:getById': {
+      ...sample, participantes: [{ estudianteId: 4 }, { estudianteId: 5 }]
+    },
+    'services/gestionAcademica/estudianteService.js:getById': (id) => ({
+      ...sample, id, activo: id === 4
+    })
+  } });
+  assert.equal(fixture.result.success, true);
+  assert.equal(fixture.document.getElementById('estudiante1').value, 'Persona Prueba - 0000000000');
+  assert.equal(fixture.document.getElementById('estudiante1').dataset.selectionId, '4');
+  assert.equal(fixture.document.getElementById('estudiante2').value, '');
+  assert.deepEqual(fixture.calls.filter(call => call.service.endsWith('/estudianteService.js'))
+    .map(call => [call.method, ...call.args]), [['getById', 4], ['getById', 5]]);
 });
 
 test('editarPropuestaPage: distingue piloto propio de antecedente y bloquea ambos campos', async () => {
@@ -485,7 +528,8 @@ test('editarPropuestaPage: distingue piloto propio de antecedente y bloquea ambo
   assert.equal(fixture.result.success, true);
   assert.equal(fixture.document.getElementById('esPiloto').checked, false);
   assert.equal(fixture.document.getElementById('esPiloto').disabled, true);
-  assert.equal(fixture.document.getElementById('pilotoAnterior').value, '4');
+  assert.equal(fixture.document.getElementById('pilotoAnterior').value, 'Piloto #4');
+  assert.equal(fixture.document.getElementById('pilotoAnterior').dataset.selectionId, '4');
   assert.equal(fixture.document.getElementById('pilotoAnterior').disabled, true);
 });
 
@@ -1277,9 +1321,12 @@ test('crearUsuarioPage: un fallo de catálogos desactiva el toggle sin perder el
 
 test('las pantallas de perfil docente regresan al listado de usuarios', async () => {
   for (const name of ['crearPerfilDocentePage', 'editarPerfilDocentePage']) {
-    const fixture = await createPageFixture(pageFile(name));
+    const fixture = await createPageFixture(pageFile(name), {
+      responses: { 'services/gestionUsuarios/perfilDocenteService.js:getPersonasDisponibles': [sample] }
+    });
     const form = fixture.document.getElementById('perfilDocenteForm');
     fillForm(form, fixture.document);
+    if (name === 'crearPerfilDocentePage') await selectDocente(fixture);
     await form.emit('submit');
     assert.equal(fixture.browser.location.href, '/Usuario');
     assert.equal(fixture.document.querySelectorAll('a[asp-controller="Usuario"][asp-action="Index"]').length, 2);
@@ -1342,7 +1389,7 @@ test('crearPerfilDocentePage: preselecciona el usuario enviado desde la lista', 
     ] }
   });
   assert.equal(fixture.result.success, true);
-  assert.equal(document.getElementById('personaSelect').value, '22');
+  assert.equal(document.getElementById('personaSeleccionada').value, 'Ana Pérez - 0912345678');
 });
 
 test('crearPerfilDocentePage: busca un usuario en el modal y lo selecciona', async () => {
@@ -1355,6 +1402,15 @@ test('crearPerfilDocentePage: busca un usuario en el modal y lo selecciona', asy
     ] }
   });
   assert.equal(fixture.result.success, true);
+  const field = document.getElementById('personaSeleccionada');
+  const form = document.getElementById('perfilDocenteForm');
+  assert.equal(field.tagName, 'INPUT');
+  assert.notEqual(field.getAttribute('readonly'), null);
+  assert.equal(field.value, '');
+  fillForm(form, document);
+  await form.emit('submit');
+  assert.equal(fixture.calls.some(call => call.method === 'create'), false);
+  assert.equal(field.classList.contains('is-invalid'), true);
   await document.getElementById('buscarPersonaButton').emit('click');
   assert.equal(document.getElementById('usuarioSelectorModal').classList.contains('show'), true);
   const search = document.getElementById('buscarUsuario');
@@ -1365,9 +1421,11 @@ test('crearPerfilDocentePage: busca un usuario en el modal y lo selecciona', asy
   assert.equal(results.children.length, 1);
   assert.match(results.textContent, /Ana Pérez/);
   await results.children[0].emit('click');
-  assert.equal(document.getElementById('personaSelect').value, '22');
+  assert.equal(field.value, 'Ana Pérez - 0912345678');
   assert.equal(document.getElementById('usuarioSelectorModal').classList.contains('show'), false);
   assert.equal(fixture.errors.length, 0);
+  await form.emit('submit');
+  assert.equal(fixture.calls.find(call => call.method === 'create').args[0].personaId, 22);
 });
 
 test('crearPerfilDocentePage: indica cuando la búsqueda no encuentra usuarios', async () => {
@@ -1400,12 +1458,10 @@ test('crearPerfilDocentePage: reactiva desde el modal y vuelve a usuarios solo s
     } }
   });
   assert.equal(fixture.result.success, true);
-  const select = document.getElementById('personaSelect');
   const notice = document.getElementById('perfilInactivoNotice');
   const button = document.getElementById('savePerfilDocenteButton');
   const form = document.getElementById('perfilDocenteForm');
   fillForm(form, document);
-  select.value = '22';
   assert.equal(notice.classList.contains('d-none'), false);
   assert.match(notice.textContent, /elige «Reactivar perfil»/);
   assert.match(button.textContent, /Crear perfil docente/);
@@ -1425,8 +1481,8 @@ test('crearPerfilDocentePage: reactiva desde el modal y vuelve a usuarios solo s
   assert.equal(fixture.calls.some(call => call.method === 'create'), false);
   assert.equal(fixture.options.browser.location.href, '/Usuario');
   assert.equal(document.getElementById('usuarioSelectorModal').classList.contains('show'), false);
-  select.value = '23';
-  await select.emit('change');
+  await document.getElementById('buscarPersonaButton').emit('click');
+  await document.getElementById('usuarioSearchResults').children[1].emit('click');
   assert.equal(notice.classList.contains('d-none'), true);
   assert.match(button.textContent, /Crear perfil docente/);
 });
@@ -1585,9 +1641,14 @@ test('selector de estudiante: conserva deshabilitado al elegido en el otro campo
   const fixture = await createPageFixture(pageFile('crearPropuestaPage'), { responses: {
     'services/gestionAcademica/estudianteService.js:getParaSelector': [{ ...sample, id: 4 }]
   } });
-  fixture.document.getElementById('estudiante2').value = '4';
+  await fixture.document.querySelector('[data-estudiante-target="estudiante2"]').emit('click');
+  await fixture.document.getElementById('estudianteSearchResults').children[0].emit('click');
+  assert.equal(fixture.document.getElementById('estudiante2').dataset.selectionId, '4');
   await fixture.document.querySelector('[data-estudiante-target="estudiante1"]').emit('click');
   assert.equal(fixture.document.getElementById('estudianteSearchResults').children[0].disabled, true);
+  await fixture.document.getElementById('quitarEstudiante2Button').emit('click');
+  assert.equal(fixture.document.getElementById('estudiante2').value, '');
+  assert.equal(fixture.document.getElementById('estudiante2').dataset.selectionId, '');
 });
 
 

@@ -21,6 +21,8 @@ const findInput = (form, field, fields) => {
 
 const findFeedback = (input) => {
   const anchor = input.closest(".input-group") ?? input;
+  const groupFeedback = anchor !== input ? anchor.querySelector(".invalid-feedback") : null;
+  if (groupFeedback) return groupFeedback;
   const sibling = anchor.nextElementSibling;
   if (sibling?.classList.contains("invalid-feedback")) return sibling;
   if (sibling?.classList.contains("form-text") &&

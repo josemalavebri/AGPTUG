@@ -94,6 +94,8 @@ const initPropuestaFormComponentDom = (root) => {
   dom.nombreFciGroup = dom.form?.querySelector("#nombreFciGroup");
   dom.esPiloto = dom.form?.querySelector("#esPiloto");
   dom.pilotoAnterior = dom.form?.querySelector("#pilotoAnterior");
+  dom.quitarEstudiante2Button = dom.form?.querySelector("#quitarEstudiante2Button");
+  dom.quitarPilotoButton = dom.form?.querySelector("#quitarPilotoButton");
   dom.pilotoAntecedenteGroup = dom.form?.querySelector(
     "#pilotoAntecedenteGroup",
   );

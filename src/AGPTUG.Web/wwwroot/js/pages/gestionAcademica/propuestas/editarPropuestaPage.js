@@ -64,8 +64,8 @@ const validateDom = (dom) => {
 // HELPERS INTERNOS
 // ======================================================
 
-const populateForm = (context, propuesta, pilotoAntecedente) => {
-  propuestaFormComponent.setData(context.components.propuestaForm, propuesta, pilotoAntecedente);
+const populateForm = (context, propuesta, pilotoAntecedente, estudiantes) => {
+  propuestaFormComponent.setData(context.components.propuestaForm, propuesta, pilotoAntecedente, estudiantes);
   propuestaFormComponent.setPilotReadonly(context.components.propuestaForm);
   return true;
 };
@@ -80,13 +80,20 @@ const handleModuleError = (context, error, options = {}) => {
   );
 };
 
-const loadEstudiantes = async (context) => {
-  const estudiantes = await context.dependencies.estudianteService.getAll();
-  propuestaFormComponent.setStudents(
-    context.components.propuestaForm,
-    estudiantes.filter((estudiante) => estudiante.activo === true),
-  );
-  return { success: true };
+const loadEstudiantes = async (context, propuesta) => {
+  const participantes = propuesta.participantes ?? [];
+  return Promise.all([0, 1].map(async (index) => {
+    const participante = participantes[index];
+    const id = participante?.estudianteId ?? participante?.id ?? propuesta.estudiantesIds?.[index];
+    if (!id) return null;
+    try {
+      const estudiante = await context.dependencies.estudianteService.getById(id);
+      return estudiante?.activo === true ? estudiante : null;
+    } catch (error) {
+      if (error.status === 404) return null;
+      throw error;
+    }
+  }));
 };
 
 const loadSublineas = async (context) => {
@@ -117,8 +124,9 @@ const loadPropuesta = async (context) => {
   context.state.antecedenteNoDisponible = Boolean(
     antecedenteId && (pilotoAntecedente?.activo !== true || pilotoAntecedente.id !== antecedenteId),
   );
+  const estudiantes = await loadEstudiantes(context, propuesta);
   populateForm(context, propuesta,
-    context.state.antecedenteNoDisponible ? null : pilotoAntecedente);
+    context.state.antecedenteNoDisponible ? null : pilotoAntecedente, estudiantes);
   context.state.propuestaActual = propuesta;
   if (context.state.antecedenteNoDisponible) {
     const saveButton = context.components.propuestaForm.dom.saveButton;
@@ -230,7 +238,6 @@ const initializePage = async (context) => {
   }
   initEvent(context);
   await loadSublineas(context);
-  await loadEstudiantes(context);
   return await loadPropuesta(context);
 };
 // ======================================================

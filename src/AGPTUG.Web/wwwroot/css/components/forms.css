@@ -244,3 +244,31 @@
   opacity: 0;
   pointer-events: none;
 }
+
+.perfil-docente-create-form .input-group .form-control[readonly] {
+  background-color: var(--color-bg);
+}
+
+.perfil-docente-create-form .input-group .form-control.is-invalid,
+.perfil-docente-create-form .multi-select-choices:has(+ select.is-invalid) {
+  border-color: var(--color-danger);
+}
+
+.perfil-docente-create-form .multi-select-choices:not(:has(+ select.is-invalid)),
+.perfil-docente-create-form .multi-select-choices__summary {
+  border-color: var(--color-border-strong);
+}
+
+.perfil-docente-create-form .multi-select-choices__summary {
+  color: var(--color-text-secondary);
+}
+
+.perfil-docente-create-form .multi-select-choices__item:has(input:checked) {
+  background-color: var(--color-info-bg);
+  color: var(--color-brand-active);
+}
+
+.perfil-docente-create-form .multi-select-choices__item:hover,
+.perfil-docente-create-form .multi-select-choices__item:focus-within {
+  outline-color: var(--color-brand);
+}

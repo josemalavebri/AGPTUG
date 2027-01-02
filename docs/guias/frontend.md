@@ -64,6 +64,8 @@ Estudiantes, piloto anterior y usuario para crear un perfil docente comparten `c
 
 Cada selector proporciona la consulta o filtrado del catálogo, la presentación de filas y la aplicación de la selección al formulario. Conserva sus reglas de elegibilidad antes de limitar resultados y el orden reciente de su origen. El catálogo de usuarios disponibles se ordena por fecha de creación del usuario e ID como desempate; se conserva completo para los demás consumidores del formulario.
 
+Cuando el modal es la vía de selección, el campo del formulario es de solo lectura y muestra únicamente la selección actual. El formulario envía el identificador, no la etiqueta visible. Si la selección es opcional y editable, incluye una acción para quitarla.
+
 Los selectores usan las referencias DOM `initial`, `loading`, `results`, `empty` y `error`, preparadas en el archivo `*Dom.js`. Presentan un buscador etiquetado con máximo de 100 caracteres, «Limpiar», un indicador de carga pequeño con texto accesible, error con `role="alert"` y «Cerrar» como acción secundaria de borde neutro. Cada adaptador valida también sus controles y destinos de selección antes de registrar eventos.
 
 ### Patrón de inicialización de páginas

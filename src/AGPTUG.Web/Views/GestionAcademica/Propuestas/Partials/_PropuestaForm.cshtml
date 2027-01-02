@@ -17,15 +17,13 @@
 
         <div class="col-md-6">
 
-          <label for="estudiante1" class="form-label">
-            Estudiante principal
+          <label for="estudiante1" class="form-label" data-hide-requirement>
+            Estudiante principal (obligatorio)
           </label>
 
           <div class="input-group">
 
-            <select id="estudiante1" class="form-select" required>
-              <option value="">Seleccione un estudiante</option>
-            </select>
+            <input type="text" id="estudiante1" class="form-control" placeholder="Ningún estudiante seleccionado" aria-describedby="estudiante1Error" readonly />
 
             <button type="button" class="btn btn-outline-primary" data-estudiante-target="estudiante1"
                     aria-label="Buscar estudiante principal">
@@ -34,7 +32,7 @@
 
           </div>
 
-          <div class="invalid-feedback">
+          <div id="estudiante1Error" class="invalid-feedback">
             Seleccione el estudiante principal.
           </div>
 
@@ -42,25 +40,26 @@
 
         <div class="col-md-6">
 
-          <label for="estudiante2" class="form-label">
+          <label for="estudiante2" class="form-label" data-hide-requirement>
             Segundo estudiante
             <span class="text-muted">(opcional)</span>
           </label>
 
           <div class="input-group">
 
-            <select id="estudiante2" class="form-select">
-              <option value="">Sin segundo estudiante</option>
-            </select>
+            <input type="text" id="estudiante2" class="form-control" placeholder="Sin segundo estudiante" aria-describedby="estudiante2Error" readonly />
 
             <button type="button" class="btn btn-outline-primary" data-estudiante-target="estudiante2"
                     aria-label="Buscar segundo estudiante">
               <i class="bi bi-search"></i>
             </button>
+            <button type="button" class="btn btn-outline-secondary" id="quitarEstudiante2Button" aria-label="Quitar segundo estudiante" disabled>
+              <i class="bi bi-x-lg" aria-hidden="true"></i>
+            </button>
 
           </div>
 
-          <div class="invalid-feedback"></div>
+          <div id="estudiante2Error" class="invalid-feedback"></div>
 
         </div>
 
@@ -274,13 +273,14 @@
             </label>
 
             <div class="input-group">
-              <select id="pilotoAnterior" class="form-select">
-                <option value="">Sin antecedente de piloto</option>
-              </select>
+              <input type="text" id="pilotoAnterior" class="form-control" placeholder="Sin antecedente de piloto" aria-describedby="pilotoAnteriorError" readonly />
 
               <button type="button" class="btn btn-outline-primary" id="buscarPilotoButton"
                       aria-label="Buscar piloto antecedente">
                 <i class="bi bi-search"></i>
+              </button>
+              <button type="button" class="btn btn-outline-secondary" id="quitarPilotoButton" aria-label="Quitar piloto antecedente" disabled>
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
               </button>
             </div>
 
@@ -288,7 +288,7 @@
               Seleccione el piloto del que deriva esta propuesta, si corresponde.
             </div>
 
-            <div class="invalid-feedback"></div>
+            <div id="pilotoAnteriorError" class="invalid-feedback"></div>
 
           </div>
         </div>

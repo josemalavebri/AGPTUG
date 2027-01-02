@@ -21,10 +21,23 @@ Los DTO de estudiantes, usuarios y perfil de usuario exponen `correoInstituciona
 
 Todos los formularios y DTO de actualización omiten el campo `activo`. Las operaciones de edición se aplican a registros activos y conservan su estado. La baja lógica se realiza exclusivamente mediante `DELETE`.
 
-## Revisar permisos
+## Autenticación y autorización HTTP
 
-Declara los permisos HTTP con `[Authorize]` y las políticas registradas de ASP.NET Core. Usa una política en el controlador para el acceso común y políticas adicionales en las acciones que requieren un permiso más restrictivo. No dupliques la misma regla de roles en filtros MVC. Las comprobaciones sobre el registro concreto siguen aplicándose donde corresponda.
+La cookie de sesión identifica al usuario. En [Program.cs](../../src/AGPTUG.Web/Program.cs), `UseAuthentication()` se ejecuta antes de `UseAuthorization()`. Los nombres de política se definen en [AppPolicies.cs](../../src/AGPTUG.Shared/Constants/AppPolicies.cs) y los roles de cada política se registran en [WebDependencyInjection.cs](../../src/AGPTUG.Web/WebDependencyInjection.cs).
 
-Inspecciona los atributos del controlador y la acción, las políticas registradas en `WebDependencyInjection.cs` y las comprobaciones de alcance en servicios. Revisa también el hub cuando cambie similitud. El menú y los botones reflejan permisos para la interfaz. La decisión de acceso se comprueba en el servidor.
+- Declara el permiso HTTP con `[Authorize(Policy = AppPolicies.…)]`. La política del controlador y la de la acción, cuando existen ambas, **deben cumplirse las dos**. Usa la primera para el acceso común y añade una segunda solo cuando la acción requiera mayor restricción. No dupliques la decisión de roles en un filtro MVC.
+- Distingue el permiso para ejecutar la acción del acceso al registro concreto. Conserva las comprobaciones de alcance en el servidor. El menú y los botones reflejan los permisos; ocultarlos no sustituye la autorización del endpoint.
+- Usa `RolInstitucional` cuando la operación está reservada a los roles institucionales registrados y `UsuarioAutenticado` cuando basta una sesión válida. No deduzcas los roles solo del nombre de una política: `SoloAdministrador` también incluye a Dev.
 
-Prueba el acceso directo con identidades anónima, permitida y autenticada sin permiso, según el flujo. Considera el alcance sobre el recurso y verifica que una solicitud rechazada no produzca cambios. Usa las [pruebas HTTP](../operacion/pruebas.md) como referencia para autenticación por cookies y contrato de errores.
+### Sesión ausente o acceso denegado
+
+| Resultado de autorización | API bajo `/api` | Vistas MVC |
+| --- | --- | --- |
+| No hay una sesión válida | `401 Unauthorized`, sin redirección | Redirige a `/Auth` |
+| Hay sesión, pero la política no se cumple | `403 Forbidden`, sin redirección | Redirige a `/Auth/AccessDenied` |
+
+Los eventos de autenticación por cookie aplican esta diferencia en [WebDependencyInjection.cs](../../src/AGPTUG.Web/WebDependencyInjection.cs). [ApiAuthorizationMiddlewareResultHandler.cs](../../src/AGPTUG.Web/Infrastructure/Authorization/ApiAuthorizationMiddlewareResultHandler.cs) contiene una implementación alternativa que escribiría errores JSON, pero **no está registrada**; no asumas que los rechazos de política llevan un cuerpo JSON.
+
+### Verificación de acceso
+
+Prueba el acceso directo con una petición anónima, una identidad permitida y una identidad autenticada sin permiso. Comprueba también que una petición rechazada no llegue a la escritura y que el alcance sobre el recurso se conserve. Revisa el hub cuando cambie similitud. Los ejemplos de autorización por cookie están en [AuthorizationTests.cs](../../tests/AGPTUG.Tests.Integration/Api/AuthorizationTests.cs) y las instrucciones para ejecutarlos en [Pruebas](../operacion/pruebas.md).

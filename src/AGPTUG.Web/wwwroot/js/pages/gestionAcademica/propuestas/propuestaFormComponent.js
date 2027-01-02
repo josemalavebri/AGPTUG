@@ -3,7 +3,6 @@
 // ======================================================
 
 import {
-  createOption,
   renderOptions,
   renderBusyButtonHtml,
   renderFieldError,
@@ -54,6 +53,8 @@ const validateDom = (dom) => {
       dom.pilotoAnterior &&
       dom.pilotoAntecedenteGroup &&
       dom.buscarPilotoButton &&
+      dom.quitarPilotoButton &&
+      dom.quitarEstudiante2Button &&
       dom.saveButton,
     ) &&
     estudianteSelectorModal.validateDom(
@@ -70,6 +71,19 @@ const getSelectValue = (context, select) => {
   return select?.value ? Number(select.value) : null;
 };
 
+const getSelectionId = (input) => Number(input.dataset.selectionId) || null;
+
+const setSelection = (input, id, label = "") => {
+  input.dataset.selectionId = id == null ? "" : String(id);
+  input.value = label;
+};
+
+const resetSelections = (context) => {
+  setSelection(context.dom.estudiante1, null);
+  setSelection(context.dom.estudiante2, null);
+  setSelection(context.dom.pilotoAnterior, null);
+};
+
 const populateSelect = (select, items, placeholder) => {
   const options = items.map(({ id, nombre }) => ({ value: id, label: nombre }));
   return renderOptions(select, options, {
@@ -83,7 +97,7 @@ const validate = (context) => {
   renderFieldState(context, "lineaInvestigacion", context.dom.lineaInvestigacion,
     context.dom.lineaInvestigacion.value ? null : "Seleccione una línea de investigación.");
   Object.entries(getValidationFields(context)).forEach(([field, input]) => {
-    const message = field === "estudiante2" && input.value && input.value === context.dom.estudiante1.value
+    const message = field === "estudiante2" && getSelectionId(input) && getSelectionId(input) === getSelectionId(context.dom.estudiante1)
       ? "No se permiten estudiantes duplicados."
       : validation[field];
     renderFieldState(context, field, input, message);
@@ -146,15 +160,15 @@ const removeDocenteDigits = (input) => {
 
 const getFormData = (context) => {
   const estudiantesIds = [
-    getSelectValue(context, context.dom.estudiante1),
-    getSelectValue(context, context.dom.estudiante2),
+    getSelectionId(context.dom.estudiante1),
+    getSelectionId(context.dom.estudiante2),
   ].filter((id) => id !== null);
   return {
     estudiantesIds,
     esPiloto: context.dom.esPiloto.checked,
     propuestaPilotoAntecedenteId: context.dom.esPiloto.checked
       ? null
-      : getSelectValue(context, context.dom.pilotoAnterior),
+      : getSelectionId(context.dom.pilotoAnterior),
     sublineaInvestigacionId: getSelectValue(
       context,
       context.dom.sublineaInvestigacion,
@@ -178,6 +192,7 @@ const getFormData = (context) => {
 const reset = (context) => {
   context.state.documento = null;
   context.dom.form.reset();
+  resetSelections(context);
   context.dom.form.classList.remove("was-validated");
   clearFormValidation(context.dom.form);
   context.dom.form.querySelectorAll(".invalid-feedback.d-block").forEach((feedback) => feedback.classList.remove("d-block"));
@@ -186,7 +201,6 @@ const reset = (context) => {
   pilotoSelectorModal.reset(context.components.pilotoSelector);
   updateConditionalFields(context);
   updateSublineas(context);
-  updateStudentOptions(context);
   return true;
 };
 
@@ -210,35 +224,20 @@ const setLineasYSublineas = (context, lineas = [], sublineas = []) => {
   return true;
 };
 
-const setStudents = (context, estudiantes = []) => {
-  const options = estudiantes.map((estudiante) => ({
-    id: estudiante.id,
-    nombre:
-      `${estudiante.nombres ?? ""} ${estudiante.apellidos ?? ""} - ${estudiante.cedula ?? ""}`.trim(),
-  }));
-  populateSelect(context.dom.estudiante1, options, "Seleccione un estudiante");
-  populateSelect(context.dom.estudiante2, options, "Seleccione un estudiante");
-  return true;
+const setStudent = (input, estudiante) => {
+  const label = estudiante
+    ? `${estudiante.nombres ?? ""} ${estudiante.apellidos ?? ""} - ${estudiante.cedula ?? ""}`.trim()
+    : "";
+  setSelection(input, estudiante?.id, label);
 };
 
-const setData = (context, propuesta, pilotoAntecedente) => {
+const setData = (context, propuesta, pilotoAntecedente, estudiantes) => {
   const version =
     propuesta.versionActual ??
     propuesta.versiones?.find((item) => item.esActual) ??
     propuesta;
-  const participantes = propuesta.participantes ?? [];
-  [context.dom.estudiante1, context.dom.estudiante2].forEach(
-    (select, index) => {
-      const participante = participantes[index];
-      const id =
-        participante?.estudianteId ??
-        participante?.id ??
-        propuesta.estudiantesIds?.[index];
-      select.value = Array.from(select.options).some(
-        (option) => Number(option.value) === Number(id),
-      ) ? String(id) : "";
-    },
-  );
+  setStudent(context.dom.estudiante1, estudiantes[0]);
+  setStudent(context.dom.estudiante2, estudiantes[1]);
   const sublinea = context.state.sublineas.find((item) => item.id === version.sublineaInvestigacionId);
   context.dom.lineaInvestigacion.value = String(sublinea?.lineaInvestigacionId ?? "");
   updateSublineas(context);
@@ -254,27 +253,10 @@ const setData = (context, propuesta, pilotoAntecedente) => {
   context.dom.esProyectoFci.checked = Boolean(version.esProyectoFci);
   context.dom.nombreFci.value = version.nombreFci ?? "";
   context.dom.esPiloto.checked = propuesta.esPiloto === true;
-  if (
-    pilotoAntecedente &&
-    !Array.from(context.dom.pilotoAnterior.options).some(
-      (option) =>
-        Number(option.value) === pilotoAntecedente.id,
-    )
-  ) {
-    context.dom.pilotoAnterior.appendChild(
-      createOption(
-        context.dependencies.root,
-        String(pilotoAntecedente.id),
-        `Piloto #${pilotoAntecedente.id}`,
-      ),
-    );
-  }
-  context.dom.pilotoAnterior.value = String(
-    pilotoAntecedente?.id ?? "",
-  );
+  setSelection(context.dom.pilotoAnterior, pilotoAntecedente?.id,
+    pilotoAntecedente ? pilotoAntecedente.titulo || `Piloto #${pilotoAntecedente.id}` : "");
   context.state.documento = version.documento ?? propuesta.documento ?? null;
   updateConditionalFields(context);
-  updateStudentOptions(context);
   return true;
 };
 
@@ -308,19 +290,6 @@ const setSubmitting = (context, isSubmitting) => {
 // ACCIONES Y MANEJADORES
 // ======================================================
 
-const updateStudentOptions = (context) => {
-  if (!context.dom.estudiante1 || !context.dom.estudiante2) return false;
-  const selectedStudentId = context.dom.estudiante1.value;
-  Array.from(context.dom.estudiante2.options).forEach((option) => {
-    if (!option.value) return;
-    option.disabled = option.value === selectedStudentId;
-  });
-  if (context.dom.estudiante2.value === selectedStudentId) {
-    context.dom.estudiante2.value = "";
-  }
-  return true;
-};
-
 const updateConditionalFields = (context) => {
   const hasSponsor = context.dom.tieneDocenteAuspiciante.checked;
   const isFciProject = context.dom.esProyectoFci.checked;
@@ -337,7 +306,8 @@ const updateConditionalFields = (context) => {
     context.dom.nombreFci.classList.remove("is-valid", "is-invalid");
   }
   const isPilot = context.dom.esPiloto.checked;
-  if (isPilot) context.dom.pilotoAnterior.value = "";
+  if (isPilot) setSelection(context.dom.pilotoAnterior, null);
+  context.dom.quitarEstudiante2Button.disabled = !getSelectionId(context.dom.estudiante2);
   context.dom.pilotoAnterior.disabled = isPilot || context.state.pilotReadonly;
   if (context.dom.pilotoAnterior.disabled) {
     context.dom.pilotoAnterior.classList.remove("is-valid", "is-invalid");
@@ -347,6 +317,7 @@ const updateConditionalFields = (context) => {
   }
   context.dom.buscarPilotoButton.disabled =
     isPilot || context.state.pilotReadonly;
+  context.dom.quitarPilotoButton.disabled = context.dom.pilotoAnterior.disabled || !getSelectionId(context.dom.pilotoAnterior);
   context.dom.pilotoAntecedenteGroup.classList.toggle("opacity-50", isPilot);
   return true;
 };
@@ -359,52 +330,25 @@ const setPilotReadonly = (context) => {
 };
 
 const handleStudentSelection = (context, { select, estudiante }) => {
-  const otherSelect =
-    select === context.dom.estudiante1
-      ? context.dom.estudiante2
-      : context.dom.estudiante1;
-  if (otherSelect.value && Number(otherSelect.value) === estudiante.id) {
-    return false;
-  }
-  const nombre =
-    `${estudiante.nombres ?? ""} ${estudiante.apellidos ?? ""}`.trim();
-  const option = createOption(
-    context.dependencies.root,
-    estudiante.id,
-    `${nombre} - ${estudiante.cedula ?? ""}`,
-  );
-  select.replaceChildren(select.options[0], option);
-  select.value = String(estudiante.id);
+  const other = select === context.dom.estudiante1 ? context.dom.estudiante2 : context.dom.estudiante1;
+  if (getSelectionId(other) === Number(estudiante.id)) return false;
+  setStudent(select, estudiante);
+  updateConditionalFields(context);
   select.dispatchEvent(new Event("change", { bubbles: true }));
-  updateStudentOptions(context);
   return true;
 };
 
 const handlePilotoSelection = (context, piloto) => {
-  if (!context.dom.pilotoAnterior) return false;
-  const option = createOption(
-    context.dependencies.root,
-    piloto.id,
-    piloto.titulo,
-  );
-  context.dom.pilotoAnterior.replaceChildren(
-    context.dom.pilotoAnterior.options[0],
-    option,
-  );
-  context.dom.pilotoAnterior.value = String(piloto.id);
-  context.dom.pilotoAnterior.dispatchEvent(
-    new Event("change", { bubbles: true }),
-  );
+  setSelection(context.dom.pilotoAnterior, piloto.id, piloto.titulo);
+  updateConditionalFields(context);
+  context.dom.pilotoAnterior.dispatchEvent(new Event("change", { bubbles: true }));
   return true;
 };
 
-const handleEstudiante1Change = async (context, ...args) => {
-  try {
-    updateStudentOptions(context, ...args);
-    return validateChangedField(context, "estudiantesIds");
-  } catch (error) {
-    return context.onError(errors.normalizeClientError(error));
-  }
+const clearSelection = (context, input) => {
+  setSelection(input, null);
+  updateConditionalFields(context);
+  input.dispatchEvent(new Event("change", { bubbles: true }));
 };
 
 const handleTieneDocenteAuspicianteChange = async (context, ...args) => {
@@ -422,11 +366,11 @@ const handleTieneDocenteAuspicianteChange = async (context, ...args) => {
 
 const handleResetFormFields = async (context) => {
   try {
+    resetSelections(context);
     estudianteSelectorModal.reset(context.components.estudianteSelector);
     pilotoSelectorModal.reset(context.components.pilotoSelector);
     updateConditionalFields(context);
     updateSublineas(context);
-    updateStudentOptions(context);
     context.dom.form.classList.remove("was-validated");
     clearFormValidation(context.dom.form);
     context.dom.form.querySelectorAll(".invalid-feedback.d-block").forEach((feedback) => feedback.classList.remove("d-block"));
@@ -454,7 +398,8 @@ const initEvents = (context) => {
     renderFieldState(context, "lineaInvestigacion", context.dom.lineaInvestigacion,
       context.dom.lineaInvestigacion.value ? null : "Seleccione una línea de investigación.");
   });
-  initEstudiante1ChangeEvent(context);
+  context.dom.quitarEstudiante2Button.addEventListener("click", clearSelection.bind(null, context, context.dom.estudiante2));
+  context.dom.quitarPilotoButton.addEventListener("click", clearSelection.bind(null, context, context.dom.pilotoAnterior));
   initTieneDocenteAuspicianteChangeEvent(context);
   initEsPilotoChangeEvent(context);
   initEsProyectoFciChangeEvent(context);
@@ -477,14 +422,6 @@ const initEsPilotoChangeEvent = (context) => {
   context.dom.esPiloto.addEventListener(
     "change",
     handleTieneDocenteAuspicianteChange.bind(null, context),
-  );
-  return true;
-};
-
-const initEstudiante1ChangeEvent = (context) => {
-  context.dom.estudiante1?.addEventListener(
-    "change",
-    handleEstudiante1Change.bind(null, context),
   );
   return true;
 };
@@ -572,7 +509,6 @@ export default {
   setData,
   setPilotReadonly,
   setLineasYSublineas,
-  setStudents,
   setSubmitting,
   validateDom,
 };

@@ -7,29 +7,28 @@
   <!-- PERSONA -->
   <div class="col-md-6">
 
-    <label for="personaSelect" class="form-label">
+    <label for="personaSeleccionada" class="form-label" data-hide-requirement>
       Docente
+      @if (Model)
+      {
+        <span class="field-requirement--required">(obligatorio)</span>
+      }
     </label>
 
     @if (Model)
     {
-      <div class="input-group">
-        <select id="personaSelect" class="form-select" required>
-          <option value="">Seleccione un docente usuario</option>
-        </select>
+      <div class="input-group has-validation">
+        <input type="text" id="personaSeleccionada" class="form-control" placeholder="Ningún usuario seleccionado" aria-describedby="personaSeleccionadaError" readonly />
         <button type="button" id="buscarPersonaButton" class="btn btn-outline-primary" aria-label="Buscar usuario">
-          <i class="bi bi-search"></i>
+          <i class="bi bi-search" aria-hidden="true"></i>
         </button>
+        <div id="personaSeleccionadaError" class="invalid-feedback"></div>
       </div>
     }
     else
     {
-      <select id="personaSelect" class="form-select" required disabled>
-        <option value="">Seleccione un docente usuario</option>
-      </select>
+      <input type="text" id="personaSeleccionada" class="form-control" readonly disabled />
     }
-
-    <div class="invalid-feedback"></div>
 
     @if (!Model)
     {
@@ -88,16 +87,19 @@
   <!-- ÁREAS DE CONOCIMIENTO -->
   <div class="col-12">
 
-    <label for="areasConocimientoSelect" class="form-label">
-      Áreas de conocimiento
+    <label for="areasConocimientoSelect" class="form-label" data-hide-requirement>
+      Áreas de conocimiento <span class="field-requirement--required">(obligatorio)</span>
     </label>
 
     <select id="areasConocimientoSelect" class="form-select" multiple required>
     </select>
 
-    <div class="form-text">
-      Puedes seleccionar varias áreas de conocimiento.
-    </div>
+    @if (!Model)
+    {
+      <div class="form-text">
+        Puedes seleccionar varias áreas de conocimiento.
+      </div>
+    }
 
     <div class="invalid-feedback"></div>
 

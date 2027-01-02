@@ -78,9 +78,7 @@ const handlePersonaSelection = async (context, persona) => {
     }
   }
 
-  const select = context.dom.components.perfilDocenteForm.personaSelect;
-  select.value = String(persona.id);
-  select.dispatchEvent(new Event("change", { bubbles: true }));
+  perfilDocenteForm.setPersona(context.components.perfilDocenteForm, persona);
 };
 // ======================================================
 // REGISTRO DE EVENTOS
@@ -118,9 +116,11 @@ const initializePage = async (context) => {
     personas: true
   });
   const personaId = Number(new URLSearchParams(context.dependencies.browser.location?.search ?? "").get("personaId"));
-  if (Number.isInteger(personaId) && personaId > 0)
-    context.dom.components.perfilDocenteForm.personaSelect.value = String(personaId);
-  perfilDocenteForm.renderCreateMode(context.components.perfilDocenteForm);
+  if (Number.isInteger(personaId) && personaId > 0) {
+    const form = context.components.perfilDocenteForm;
+    const persona = form.state.personasDisponibles.find(item => Number(item.id) === personaId);
+    if (persona) perfilDocenteForm.setPersona(form, persona);
+  }
   return result;
 };
 // ======================================================

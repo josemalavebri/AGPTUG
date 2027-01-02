@@ -143,6 +143,11 @@
     .guide .form-control, .guide .form-select, .guide .input-group-text { color: var(--g-ink); background-color: var(--g-surface); border-color: var(--g-border-strong); border-radius: var(--g-radius-md); }
     .guide .form-control:focus, .guide .form-select:focus { border-color: var(--g-brand); box-shadow: var(--g-focus-shadow); }
     .guide .form-control:disabled { background: var(--g-surface-strong); color: var(--g-subtle); }
+    .guide__choices { border: 1px solid var(--g-border-strong); border-radius: var(--g-radius-md); overflow: hidden; }
+    .guide__choices-summary { color: var(--g-subtle); border-bottom: 1px solid var(--g-border-strong); font-size: var(--g-font-xs); }
+    .guide__choices-item { border-radius: var(--g-radius-sm); cursor: pointer; }
+    .guide__choices-item:has(input:checked) { background: var(--g-info-soft); color: var(--g-brand-active); }
+    .guide__choices-item:hover, .guide__choices-item:focus-within { outline: 1px solid var(--g-brand); }
     .guide .form-check-input { border-color: var(--g-border-strong); }
     .guide .form-check-input:checked { background-color: var(--g-brand); border-color: var(--g-brand); }
     .guide .form-check-input:focus { box-shadow: var(--g-focus-shadow); }
@@ -337,6 +342,32 @@
                 <div class="col-md-4"><label class="guide__field-label form-label" for="fieldDisabled">Campo deshabilitado</label><input class="form-control" id="fieldDisabled" value="No editable" disabled></div>
                 <div class="col-md-6"><label class="guide__field-label form-label" for="fieldNote">Observación</label><textarea class="form-control" id="fieldNote" rows="2" placeholder="Escribe una observación"></textarea></div>
                 <div class="col-md-6"><span class="guide__field-label d-block mb-2">Opciones</span><div class="form-check mb-2"><input class="form-check-input" id="fieldCheck" type="checkbox" checked><label class="form-check-label" for="fieldCheck">Enviar notificación</label></div><div class="form-check form-switch mb-2"><input class="form-check-input" id="fieldSwitch" type="checkbox" role="switch" checked><label class="form-check-label" for="fieldSwitch">Cuenta activa</label></div><div class="form-check"><input class="form-check-input" id="fieldRadio" type="radio" name="guideOption" checked><label class="form-check-label" for="fieldRadio">Opción principal</label></div></div>
+                <fieldset class="col-12">
+                  <legend class="guide__field-label mb-2">Áreas de conocimiento (obligatorio)</legend>
+                  <div class="guide__choices" id="guideKnowledgeChoices">
+                    <div class="guide__choices-summary px-3 py-2" id="guideKnowledgeSummary" role="status">Selecciona una o varias opciones</div>
+                    <div class="row row-cols-1 row-cols-md-3 g-1 m-0 p-1">
+                      <div class="col"><label class="guide__choices-item d-flex align-items-center gap-2 px-2 py-1"><input class="form-check-input" type="checkbox">Sistemas</label></div>
+                      <div class="col"><label class="guide__choices-item d-flex align-items-center gap-2 px-2 py-1"><input class="form-check-input" type="checkbox">Matemática</label></div>
+                      <div class="col"><label class="guide__choices-item d-flex align-items-center gap-2 px-2 py-1"><input class="form-check-input" type="checkbox">Educación</label></div>
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+            <div class="guide__surface p-4 mt-3">
+              <h3 class="guide__h4 mb-2">Selección desde un buscador</h3>
+              <p class="guide__secondary mb-3">Une el campo de solo lectura y la lupa en un solo grupo. Los resultados se muestran en el modal, no en un desplegable del formulario.</p>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="guide__field-label form-label" for="guideSelectedTeacher">Docente (obligatorio)</label>
+                  <div class="input-group">
+                    <input class="form-control" id="guideSelectedTeacher" type="text" placeholder="Ningún usuario seleccionado" readonly>
+                    <button class="btn btn-outline-primary" type="button" aria-label="Buscar usuario" data-bs-toggle="modal" data-bs-target="#guideTeacherModal">
+                      <i class="bi bi-search" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
           </section>
@@ -478,6 +509,58 @@
       </div>
     </div>
   </div>
+  <div class="modal fade guide__modal" id="guideTeacherModal" tabindex="-1" aria-labelledby="guideTeacherTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="guide__h4 modal-title" id="guideTeacherTitle">Seleccionar usuario</h2>
+          <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <label class="guide__field-label form-label" for="guideTeacherSearch">Buscar usuario</label>
+          <input class="form-control mb-3" id="guideTeacherSearch" type="search" placeholder="Nombre o cédula" autocomplete="off">
+          <div class="list-group">
+            <button class="list-group-item list-group-item-action" id="guideTeacherResult" type="button" data-bs-dismiss="modal">María Torres - 0900000001</button>
+          </div>
+          <p class="guide__secondary mb-0" id="guideTeacherEmpty" role="status" hidden>No se encontraron usuarios.</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn guide__btn guide__btn--secondary" type="button" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
   <script src="../../src/AGPTUG.Web/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const teacherModal = document.getElementById("guideTeacherModal");
+    const teacherSearch = document.getElementById("guideTeacherSearch");
+    const teacherResult = document.getElementById("guideTeacherResult");
+    const teacherEmpty = document.getElementById("guideTeacherEmpty");
+    const selectedTeacher = document.getElementById("guideSelectedTeacher");
+    const knowledgeChoices = document.getElementById("guideKnowledgeChoices");
+    const knowledgeSummary = document.getElementById("guideKnowledgeSummary");
+
+    knowledgeChoices.addEventListener("change", () => {
+      const count = knowledgeChoices.querySelectorAll("input:checked").length;
+      knowledgeSummary.textContent = count === 0
+        ? "Selecciona una o varias opciones"
+        : `${count} ${count === 1 ? "opción seleccionada" : "opciones seleccionadas"}`;
+    });
+
+    teacherSearch.addEventListener("input", () => {
+      const term = teacherSearch.value.trim().toLocaleLowerCase("es");
+      const matches = teacherResult.textContent.toLocaleLowerCase("es").includes(term);
+      teacherResult.classList.toggle("d-none", !matches);
+      teacherEmpty.hidden = matches;
+    });
+    teacherModal.addEventListener("shown.bs.modal", () => teacherSearch.focus());
+    teacherModal.addEventListener("hidden.bs.modal", () => {
+      teacherSearch.value = "";
+      teacherSearch.dispatchEvent(new Event("input"));
+    });
+    teacherResult.addEventListener("click", () => {
+      selectedTeacher.value = teacherResult.textContent;
+    });
+  </script>
 </body>
 </html>
