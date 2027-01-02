@@ -133,7 +133,10 @@
     .guide__btn--danger { background: var(--g-danger); color: var(--g-surface); border: 1px solid var(--g-danger); }
     .guide__btn--danger:hover { background: var(--g-ink); color: var(--g-surface); border-color: var(--g-ink); }
     .guide__btn--icon { color: var(--g-brand-active); background: var(--g-info-soft); border: 1px solid var(--g-info-soft); border-radius: var(--g-radius-sm); }
-    .guide__btn--icon:hover { background: var(--g-surface-strong); color: var(--g-brand); border-color: var(--g-surface-strong); }
+    .guide__btn--icon:hover:not(:disabled) { background: var(--g-surface-strong); color: var(--g-brand-active); border-color: var(--g-brand-active); }
+    .guide__btn--icon-danger { color: var(--g-danger); background: var(--g-danger-soft); border-color: var(--g-danger-soft); }
+    .guide__btn--icon.guide__btn--icon-danger:hover:not(:disabled) { color: var(--g-surface); background: var(--g-danger); border-color: var(--g-danger); }
+    .guide__nested-panel { background: var(--g-info-soft); border-left: 3px solid var(--g-brand); }
     .guide__btn:disabled { opacity: .55; }
     .guide__field-label { color: var(--g-ink); font-size: var(--g-font-sm); font-weight: var(--g-weight-semibold); }
     .guide__field-help { color: var(--g-subtle); font-size: var(--g-font-xs); }
@@ -147,9 +150,9 @@
     .guide .invalid-feedback { color: var(--g-danger); }
     .guide__filter-bar { background: var(--g-surface-soft); border: 1px solid transparent; border-radius: var(--g-radius-md); }
     .guide__table { --bs-table-bg: var(--g-surface); --bs-table-color: var(--g-ink); --bs-table-border-color: var(--g-border); }
-    .guide__table thead th { background: var(--g-surface-soft); color: var(--g-muted); font-size: var(--g-font-xs); font-weight: var(--g-weight-semibold); letter-spacing: var(--g-tracking-label); white-space: nowrap; }
-    .guide__table tbody td { vertical-align: middle; }
-    .guide__table tbody tr:hover td { background: var(--g-surface-soft); }
+    .guide__table > thead > tr > th { background: var(--g-surface-soft); color: var(--g-muted); font-size: var(--g-font-xs); font-weight: var(--g-weight-semibold); letter-spacing: var(--g-tracking-label); white-space: nowrap; }
+    .guide__table > tbody > tr > td { vertical-align: middle; }
+    .guide__table > tbody > tr:hover > td { background: var(--g-surface-soft); }
     .guide__person-mark { background: var(--g-surface-strong); border-radius: 50%; color: var(--g-brand); font-size: var(--g-font-xs); font-weight: var(--g-weight-bold); }
     .guide__badge { border: 1px solid var(--g-border); border-radius: var(--g-radius-pill); font-size: var(--g-font-xs); font-weight: var(--g-weight-semibold); }
     .guide__badge--neutral { background: var(--g-surface-strong); border-color: var(--g-surface-strong); color: var(--g-muted); }
@@ -340,12 +343,89 @@
 
           <section id="datos" class="mb-5" aria-labelledby="datos-title">
             <div class="guide__section-title pb-2 mb-3"><div class="guide__eyebrow">05 / Datos</div><h2 id="datos-title" class="guide__h3 mb-0">Tabla y detalle</h2></div>
-            <p class="guide__secondary mb-3">En los listados, acciones, filtros, tabla y paginación forman una sola superficie. Da más espacio al contenido largo y compacta los identificadores y las acciones. En Usuarios, ID y cédula tienen columnas propias. Separa los indicadores del listado cuando ayuden a tomar una decisión distinta. Usa un icono con nombre accesible para abrir el detalle.</p>
+            <p class="guide__secondary mb-3">En los listados, acciones, filtros, tabla y paginación forman una sola superficie. Da más espacio al contenido largo y compacta los identificadores y las acciones. En Usuarios, ID y cédula tienen columnas propias. Separa los indicadores del listado cuando ayuden a tomar una decisión distinta. Muestra Eliminar como una papelera con fondo rojo suave en Acciones. Reserva una columna propia para Detalle y usa el icono de ojo. Ambos controles llevan nombre accesible.</p>
+            <p class="guide__secondary mb-3">Al pasar el puntero sobre una acción de fila, resalta el botón: fondo gris y borde azul para las acciones normales, y fondo rojo con icono blanco para Eliminar. Los botones deshabilitados no cambian.</p>
             <div class="guide__surface overflow-hidden">
               <div class="guide__surface-header d-flex flex-wrap align-items-center gap-2 px-3 py-3"><button class="btn guide__btn guide__btn--primary btn-sm" type="button"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Nuevo usuario</button><span class="guide__secondary">Acción de creación alineada a la izquierda.</span></div>
-              <div class="guide__filter-bar p-3"><div class="row g-2 align-items-end"><div class="col-md-10"><label class="guide__field-label form-label" for="guideUserSearch">Buscar usuario</label><input class="form-control form-control-sm" id="guideUserSearch" type="search" autocomplete="off" placeholder="Buscar por cédula, nombres, correo o rol"></div><div class="col-md-2"><button class="btn guide__btn guide__btn--secondary btn-sm w-100" type="button">Limpiar</button></div></div></div>
-              <div class="table-responsive"><table class="table table-sm guide__table mb-0"><caption class="visually-hidden">Ejemplo de listado de usuarios con roles y acciones</caption><thead><tr><th scope="col" class="ps-3">ID</th><th scope="col">Cédula</th><th scope="col">Nombres</th><th scope="col">Perfil docente</th><th scope="col">Correo personal</th><th scope="col">Roles</th><th scope="col" class="text-end">Acciones usuario</th><th scope="col" class="text-end">Acciones perfil docente</th><th scope="col" class="text-end pe-3">Detalle</th></tr></thead><tbody><tr><td class="ps-3">104</td><td>0900000001</td><td class="fw-semibold">María Torres</td><td><span class="guide__badge guide__badge--success px-2 py-1">Sí</span></td><td>maria.torres@example.test</td><td><div class="d-flex flex-wrap gap-1"><span class="guide__badge guide__role--administrador px-2 py-1">Administrador</span><span class="guide__badge guide__role--coordinador px-2 py-1">Coordinador</span></div></td><td class="text-end text-nowrap"><button class="btn btn-sm guide__btn--icon" type="button" aria-label="Editar usuario"><i class="bi bi-pencil" aria-hidden="true"></i></button></td><td class="text-end text-nowrap"><button class="btn btn-sm guide__btn--icon" type="button" aria-label="Editar perfil docente"><i class="bi bi-pencil" aria-hidden="true"></i></button></td><td class="text-end pe-3"><button class="btn btn-sm guide__btn--icon" type="button" data-bs-toggle="modal" data-bs-target="#guideDetailModal" title="Ver detalle" aria-label="Ver detalle del usuario"><i class="bi bi-eye" aria-hidden="true"></i></button></td></tr><tr><td class="ps-3">105</td><td>0900000002</td><td class="fw-semibold">Jorge Pérez</td><td><span class="guide__badge guide__badge--neutral px-2 py-1">No</span></td><td>jorge.perez@example.test</td><td><div class="d-flex flex-wrap gap-1"><span class="guide__badge guide__role--revisor px-2 py-1">Revisor</span><span class="guide__badge guide__role--dev px-2 py-1">Dev</span></div></td><td class="text-end text-nowrap"><button class="btn btn-sm guide__btn--icon" type="button" aria-label="Editar usuario"><i class="bi bi-pencil" aria-hidden="true"></i></button></td><td class="text-end text-nowrap"><button class="btn btn-sm guide__btn--icon" type="button" disabled aria-label="Editar perfil docente no disponible"><i class="bi bi-pencil" aria-hidden="true"></i></button></td><td class="text-end pe-3"><button class="btn btn-sm guide__btn--icon" type="button" data-bs-toggle="modal" data-bs-target="#guideDetailModal" title="Ver detalle" aria-label="Ver detalle del usuario"><i class="bi bi-eye" aria-hidden="true"></i></button></td></tr></tbody></table></div>
+              <form class="guide__filter-bar p-3" aria-label="Filtros de usuarios">
+                <div class="row g-2 align-items-end">
+                  <div class="col-12 col-lg-4">
+                    <label class="guide__field-label form-label mb-1" for="guideUserSearch">Buscar usuario</label>
+                    <input class="form-control form-control-sm" id="guideUserSearch" type="search" autocomplete="off" placeholder="Buscar por cédula, nombres, correo o rol">
+                  </div>
+                  <div class="col-12 col-lg-2">
+                    <label class="guide__field-label form-label mb-1" for="guideUserProfile">Perfil docente</label>
+                    <select class="form-select form-select-sm" id="guideUserProfile"><option>Todos</option><option>Con perfil</option><option>Sin perfil</option></select>
+                  </div>
+                  <div class="col-12 col-lg-2">
+                    <label class="guide__field-label form-label mb-1" for="guideUserRole">Rol</label>
+                    <select class="form-select form-select-sm" id="guideUserRole"><option>Todos</option><option>Administrador</option><option>Coordinador</option><option>Revisor</option><option>Dev</option></select>
+                  </div>
+                  <div class="col-12 col-lg-2">
+                    <label class="guide__field-label form-label mb-1" for="guideUserSort">Ordenar por</label>
+                    <select class="form-select form-select-sm" id="guideUserSort"><option>Más reciente</option><option>Más antiguo</option></select>
+                  </div>
+                  <div class="col-12 col-lg-2"><button class="btn guide__btn guide__btn--secondary btn-sm w-100" type="reset">Limpiar</button></div>
+                </div>
+              </form>
+              <div class="table-responsive"><table class="table table-sm guide__table mb-0"><caption class="visually-hidden">Ejemplo de listado de usuarios con roles y acciones</caption><thead><tr><th scope="col" class="ps-3">ID</th><th scope="col">Cédula</th><th scope="col">Nombres</th><th scope="col">Perfil docente</th><th scope="col">Correo personal</th><th scope="col">Roles</th><th scope="col" class="text-end">Acciones usuario</th><th scope="col" class="text-end">Acciones perfil docente</th><th scope="col" class="text-end pe-3">Detalle</th></tr></thead><tbody><tr><td class="ps-3">104</td><td>0900000001</td><td class="fw-semibold">María Torres</td><td><span class="guide__badge guide__badge--success px-2 py-1">Sí</span></td><td>maria.torres@example.test</td><td><div class="d-flex flex-wrap gap-1"><span class="guide__badge guide__role--administrador px-2 py-1">Administrador</span><span class="guide__badge guide__role--coordinador px-2 py-1">Coordinador</span></div></td><td class="text-end text-nowrap"><button class="btn btn-sm guide__btn--icon" type="button" aria-label="Editar usuario"><i class="bi bi-pencil" aria-hidden="true"></i></button> <button class="btn btn-sm guide__btn--icon guide__btn--icon-danger" type="button" aria-label="Eliminar usuario" title="Eliminar usuario"><i class="bi bi-trash" aria-hidden="true"></i></button></td><td class="text-end text-nowrap"><button class="btn btn-sm guide__btn--icon" type="button" aria-label="Editar perfil docente"><i class="bi bi-pencil" aria-hidden="true"></i></button></td><td class="text-end pe-3"><button class="btn btn-sm guide__btn--icon" type="button" data-bs-toggle="modal" data-bs-target="#guideDetailModal" title="Ver detalle" aria-label="Ver detalle del usuario"><i class="bi bi-eye" aria-hidden="true"></i></button></td></tr><tr><td class="ps-3">105</td><td>0900000002</td><td class="fw-semibold">Jorge Pérez</td><td><span class="guide__badge guide__badge--neutral px-2 py-1">No</span></td><td>jorge.perez@example.test</td><td><div class="d-flex flex-wrap gap-1"><span class="guide__badge guide__role--revisor px-2 py-1">Revisor</span><span class="guide__badge guide__role--dev px-2 py-1">Dev</span></div></td><td class="text-end text-nowrap"><button class="btn btn-sm guide__btn--icon" type="button" aria-label="Editar usuario"><i class="bi bi-pencil" aria-hidden="true"></i></button> <button class="btn btn-sm guide__btn--icon guide__btn--icon-danger" type="button" aria-label="Eliminar usuario" title="Eliminar usuario"><i class="bi bi-trash" aria-hidden="true"></i></button></td><td class="text-end text-nowrap"><button class="btn btn-sm guide__btn--icon" type="button" disabled aria-label="Editar perfil docente no disponible"><i class="bi bi-pencil" aria-hidden="true"></i></button></td><td class="text-end pe-3"><button class="btn btn-sm guide__btn--icon" type="button" data-bs-toggle="modal" data-bs-target="#guideDetailModal" title="Ver detalle" aria-label="Ver detalle del usuario"><i class="bi bi-eye" aria-hidden="true"></i></button></td></tr></tbody></table></div>
               <div class="guide__surface-footer d-flex flex-wrap justify-content-between align-items-center gap-2 px-3 py-2"><span class="guide__caption">2 usuarios de ejemplo</span><span class="guide__caption">Los datos extensos permanecen dentro de una tabla desplazable.</span></div>
+            </div>
+            <h3 class="guide__h4 mt-4 mb-2">Tabla dentro de una tabla</h3>
+            <p class="guide__secondary mb-3">En Líneas de investigación, «Sublíneas» despliega una fila de ancho completo debajo de su línea. La tabla hija tiene cabeceras y acciones propias, dentro de un panel azul suave con borde lateral.</p>
+            <div class="guide__surface overflow-hidden">
+              <div class="table-responsive">
+                <table class="table table-sm guide__table mb-0">
+                  <caption class="visually-hidden">Líneas de investigación con sublíneas desplegables</caption>
+                  <thead><tr><th scope="col" class="ps-3">ID</th><th scope="col">Línea</th><th scope="col">Descripción</th><th scope="col">Sublíneas</th><th scope="col" class="text-end pe-3">Acciones</th></tr></thead>
+                  <tbody>
+                    <tr>
+                      <td class="ps-3">12</td>
+                      <td class="fw-semibold">Tecnologías educativas</td>
+                      <td>Herramientas digitales para el aprendizaje.</td>
+                      <td class="text-nowrap">
+                        <button class="btn btn-sm guide__btn--icon" type="button" data-bs-toggle="collapse" data-bs-target="#guideSublineas" aria-expanded="true" aria-controls="guideSublineas"><i class="bi bi-diagram-3 me-1" aria-hidden="true"></i>Sublíneas</button>
+                        <span class="badge rounded-pill text-bg-primary">1</span>
+                      </td>
+                      <td class="text-end text-nowrap pe-3">
+                        <button class="btn btn-sm guide__btn--icon" type="button" aria-label="Editar línea"><i class="bi bi-pencil" aria-hidden="true"></i></button>
+                        <button class="btn btn-sm guide__btn--icon guide__btn--icon-danger" type="button" aria-label="Eliminar línea"><i class="bi bi-trash" aria-hidden="true"></i></button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td colspan="5" class="p-0 border-0">
+                        <div class="collapse show" id="guideSublineas">
+                          <section class="guide__nested-panel p-3" aria-labelledby="guideSublineasTitle">
+                            <div class="d-flex gap-2 mb-3">
+                              <i class="bi bi-diagram-3 text-primary fs-5" aria-hidden="true"></i>
+                              <div>
+                                <div class="small fw-semibold text-primary">Sublíneas de investigación</div>
+                                <h4 class="h6 fw-semibold mb-0" id="guideSublineasTitle">Tecnologías educativas</h4>
+                              </div>
+                            </div>
+                            <div class="table-responsive rounded border">
+                              <table class="table table-sm guide__table mb-0">
+                                <caption class="visually-hidden">Sublíneas de Tecnologías educativas</caption>
+                                <thead><tr><th scope="col">Sublínea</th><th scope="col">Descripción</th><th scope="col" class="text-end">Acciones</th></tr></thead>
+                                <tbody>
+                                  <tr>
+                                    <td class="fw-semibold">Aprendizaje adaptativo</td>
+                                    <td>Diseño de recursos que se ajustan al progreso del estudiante.</td>
+                                    <td class="text-end text-nowrap">
+                                      <button class="btn btn-sm guide__btn--icon" type="button" aria-label="Editar sublínea"><i class="bi bi-pencil" aria-hidden="true"></i></button>
+                                      <button class="btn btn-sm guide__btn--icon guide__btn--icon-danger" type="button" aria-label="Eliminar sublínea"><i class="bi bi-trash" aria-hidden="true"></i></button>
+                                    </td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </div>
+                          </section>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </section>
 

@@ -109,7 +109,7 @@ Consulta [Pruebas](../operacion/pruebas.md#javascript-navegador-y-python) para e
 
 En páginas de detalle y formularios, presenta la acción de regreso antes del contenido, alineada a la izquierda, con el icono `bi-arrow-left` y el texto «Volver». En los modales con una acción de regreso, colócala al inicio del pie y conserva las demás acciones a la derecha.
 
-Usa `btn-primary` para la acción principal, botones de borde neutro para acciones secundarias y `btn-ghost btn-ghost--row` con fondo azul suave para las acciones compactas de tabla. Añade `btn-ghost--danger` con fondo rojo suave a las acciones destructivas de fila y reserva `btn-danger` para la confirmación explícita.
+Usa `btn-primary` para la acción principal, botones de borde neutro para acciones secundarias y `btn-ghost btn-ghost--row` con fondo azul suave para las acciones compactas de tabla. Al pasar el puntero, estas acciones muestran fondo gris y borde azul. Añade `btn-ghost--danger` a las acciones destructivas de fila: fondo rojo suave en reposo y fondo rojo con icono o texto blanco al pasar el puntero. Reserva `btn-danger` para la confirmación explícita.
 
 Reutiliza utilidades Bootstrap y variables de `wwwroot/css/base/variables.css`. Ubica estilos por alcance en `base`, `layout`, `components` o `pages`. Comprueba los imports de `site.css` y la sección `Styles` del layout para cargar cada hoja una sola vez. Limita los selectores específicos al módulo.
 

@@ -16,9 +16,8 @@ SELECT * FROM [Roles];
 SELECT * FROM [Usuarios];
 SELECT * FROM [UsuariosRoles];
 
--- Propuestas y pilotos
+-- Propuestas (incluye las propuestas piloto)
 SELECT * FROM [ParticipacionesPropuestas];
-SELECT * FROM [Pilotos];
 SELECT * FROM [Propuestas];
 SELECT * FROM [VersionesPropuestas];
 
