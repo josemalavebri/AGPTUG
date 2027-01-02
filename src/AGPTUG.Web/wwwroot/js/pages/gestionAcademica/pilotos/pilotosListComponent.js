@@ -77,8 +77,9 @@ const renderPilotos = (context, pilotos = []) => {
 // ======================================================
 
 const createPilotoElement = (context, piloto) => {
-  if (!context.dom.pilotoTemplate)
+  if (!context.dom.pilotoTemplate) {
     return null;
+  }
   const clone = context.dom.pilotoTemplate.content.cloneNode(true);
   const row = clone.querySelector(".piloto-item");
   row.dataset.pilotoId = piloto.id;
@@ -106,7 +107,8 @@ const handlePilotoContainerClick = async (context, onDetail, event) => {
     return true;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 // ======================================================
@@ -126,13 +128,16 @@ const initPilotoContainerClickEvent = (context, onDetail) => {
 // INICIALIZACIÓN DEL MÓDULO
 // ======================================================
 
-const init = (dom, dependencies, onError) => {
-  if (!validateDom(dom))
+const init = (dom, dependencies, onError, actions) => {
+  if (!validateDom(dom)) {
     return null;
-  if (typeof onError !== "function")
+  }
+  if (typeof onError !== "function") {
     return null;
+  }
   const context = createContext(dom, dependencies, onError);
+  initEvent(context, actions);
   return context;
 };
 
-export default { init, renderPilotos, initEvent, validateDom };
+export default { init, renderPilotos, validateDom };

@@ -153,10 +153,12 @@ const close = (context) => {
 
 const handleFormHiddenBsModal = async (context, ...args) => {
   try {
-    return await reset(context, ...args);
+    const result = await reset(context, ...args);
+    return result;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 // ======================================================
@@ -191,14 +193,17 @@ const initEvent = (context) => {
 // ======================================================
 
 const init = (dom, dependencies, onError) => {
-  if (!validateDom(dom))
+  if (!validateDom(dom)) {
     return null;
-  if (typeof onError !== "function")
+  }
+  if (typeof onError !== "function") {
     return null;
+  }
   const context = createContext(dom, dependencies, onError);
   initializeState(context);
-  if (!initEvent(context))
+  if (!initEvent(context)) {
     return null;
+  }
   return context;
 };
 

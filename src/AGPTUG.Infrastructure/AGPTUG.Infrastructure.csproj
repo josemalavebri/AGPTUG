@@ -24,9 +24,4 @@
   </ItemGroup>
 
 
-  <ItemGroup>
-    <ProjectReference Include="..\AGPTUG.Shared\AGPTUG.Shared.csproj" />
-    <ProjectReference Include="..\AGPTUG.Models\AGPTUG.Models.csproj" />
-  </ItemGroup>
-
 </Project>

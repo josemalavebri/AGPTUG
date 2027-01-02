@@ -83,7 +83,8 @@ const focusSearch = (context) => context.dom.searchInput.focus();
 
 const handleEvent = async (context, action) => {
   try {
-    return await action(context);
+    const result = await action(context);
+    return result;
   }
   catch (error) {
     return context.onError(errors.normalizeClientError(error));

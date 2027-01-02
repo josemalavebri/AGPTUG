@@ -13,6 +13,7 @@ Aprender con un recorrido guiado.
 Completar una tarea.
 
 - [Cambiar el frontend](como-hacer/cambiar-frontend.md)
+- [Escribir JavaScript](como-hacer/escribir-javascript.md)
 - [Cambiar el backend](como-hacer/cambiar-backend.md)
 - [Trabajar con integraciones](como-hacer/trabajar-con-integraciones.md)
 - [Verificar cambios](como-hacer/verificar-cambios.md)

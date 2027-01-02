@@ -59,7 +59,8 @@ const handleAreaAction = async (context, event) => {
     if (selected.action === "delete") return await context.actions.onDelete(selected.id);
     return { success: false, reason: "invalid" };
   } catch (error) {
-    return context.onError(errors.createClientError(error));
+    const result = context.onError(errors.createClientError(error));
+    return result;
   }
 };
 
@@ -76,11 +77,11 @@ const createContext = (dom, emptyStateUI, actions, onError) => {
   return { dom, emptyStateUI, actions, onError };
 };
 
-const init = (dom, emptyStateUI, actions, onError) => {
+const init = (dom, dependencies, onError, actions) => {
   if (!validateDom(dom)) return null;
   if (typeof onError !== "function") return null;
 
-  const context = createContext(dom, emptyStateUI, actions, onError);
+  const context = createContext(dom, dependencies.emptyState, actions, onError);
   if (!initEvent(context)) return null;
 
   return context;

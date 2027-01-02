@@ -442,7 +442,20 @@ public sealed class AcademicaRepositoryTests(SqlServerFixture database)
         var data = await db.PropuestaAsync(piloto: true);
         var repo = db.Repository<PilotosRepository>();
         Assert.True(await repo.ExistsAsync(data.Propuesta));
-        Assert.NotNull(await repo.GetDetailAsync(data.Propuesta));
+        var usuario = await db.UsuarioAsync();
+        var asignacion = await db.Repository<AsignacionesRepository>()
+            .CreateAsync(new() { PropuestaId = data.Propuesta, UsuarioId = usuario.Id });
+        Assert.NotNull(asignacion);
+
+        var detalle = await repo.GetDetailAsync(data.Propuesta);
+        Assert.NotNull(detalle);
+        var version = Assert.Single(detalle.PropuestaOriginal.Versiones);
+        Assert.Equal(data.Version, version.Id);
+        var revision = Assert.Single(version.Revisiones);
+        Assert.Equal(asignacion.Id, revision.AsignacionId);
+        Assert.Equal($"{usuario.Persona.Nombres} {usuario.Persona.Apellidos}", revision.Revisor);
+        Assert.Equal("Se comienza el proceso de revisión", Assert.Single(revision.Observaciones).Contenido);
+        Assert.Null(await repo.GetDetailAsync(int.MaxValue));
         Assert.Contains(await repo.GetAllAsync(new()), x => x.Id == data.Propuesta);
         var titulo = await db.VersionesPropuestas
             .Where(x => x.Id == data.Version)

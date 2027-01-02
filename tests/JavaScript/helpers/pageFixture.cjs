@@ -24,7 +24,12 @@ async function createPageFixture(file, { failure = null, records = false, rootDo
   if (!rootDocument && name === 'detallePropuestaPage')
     document.getElementById('app').dataset.propuestaId = '1';
   const calls = [], errors = [], successes = [];
-  const browser = { document, bootstrap: { Modal }, location: { search: '?propuestaId=1', pathname: '/', href: '', origin: 'http://test.local' }, matchMedia: () => ({ matches: false, addEventListener() { } }) };
+  const browser = Object.assign(new EventTarget(), {
+    document,
+    bootstrap: { Modal },
+    location: { search: '?propuestaId=1', pathname: '/', href: '', origin: 'http://test.local', hash: '' },
+    matchMedia: () => ({ matches: false, addEventListener() { } }),
+  });
   document.defaultView = browser;
   const stubs = {};
   for (const service of walk(path.join(root, 'services'))) {

@@ -179,15 +179,14 @@ const initEvent = (context) => {
 // ======================================================
 
 const initComponents = (context) => {
-  context.form = areaForm.init(context.dom, {
-    modalFactory: context.dependencies.modalFactory,
-    validationErrors: context.dependencies.validationErrors,
-  }, handleSubmitArea.bind(null, context), handleComponentError.bind(null, context));
-  context.filters = areasFilter.init(context.dom, renderAreas.bind(null, context), handleComponentError.bind(null, context));
-  context.list = areasList.init(context.dom, context.dependencies.emptyState, {
+  const { dom, dependencies } = context;
+  const onError = handleComponentError.bind(null, context);
+  context.form = areaForm.init(dom, dependencies, onError, handleSubmitArea.bind(null, context));
+  context.filters = areasFilter.init(dom, dependencies, onError, renderAreas.bind(null, context));
+  context.list = areasList.init(dom, dependencies, onError, {
     onEdit: handleEditArea.bind(null, context),
     onDelete: handleDeleteArea.bind(null, context),
-  }, handleComponentError.bind(null, context));
+  });
   return Boolean(context.form && context.filters && context.list);
 };
 

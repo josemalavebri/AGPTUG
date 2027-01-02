@@ -33,21 +33,66 @@ for (const file of pageFiles) {
   }
 }
 
-test('detallePropuestaPage: repite la ficha para el piloto antecedente sin habilitar descargas', async () => {
+test('detallePropuestaPage: navega entre las fichas y sus versiones sin habilitar descargas', async () => {
   const fixture = await createPageFixture(pageFile('detallePropuestaPage'), { responses: {
     'services/gestionAcademica/propuestaService.js:getById': (id) => id === 1
       ? { ...sample, propuestaPilotoAntecedenteId: 2 }
-      : { ...sample, id: 2, versionActual: { titulo: 'Piloto de origen', alcance: 'Alcance del piloto' } },
+      : { ...sample, id: 2, esPiloto: true, cicloAcademico: 'Ciclo de inicio de prueba',
+          versiones: [{ numeroVersion: 1, titulo: 'Piloto de origen', alcance: 'Alcance del piloto' }] },
     'services/gestionAcademica/pilotoService.js:getDetail': {
       cicloInicio: 'Ciclo de inicio de prueba', estadoVigencia: 'Vigente', activo: false,
     },
   } });
   assert.equal(fixture.result.success, true);
-  const content = fixture.document.getElementById('detallePropuestaContenido');
-  assert.deepEqual(content.querySelectorAll('h2').map((item) => item.textContent), ['Propuesta', 'Piloto antecedente']);
-  assert.match(content.textContent, /Piloto de origen.*Alcance del piloto.*Ciclo de inicio de prueba/s);
-  assert.doesNotMatch(content.textContent, /Inactivo/);
-  assert.equal(content.querySelectorAll('button[disabled]').length, 2);
+  const principal = fixture.document.getElementById('detallePropuestaPrincipal');
+  const antecedente = fixture.document.getElementById('detallePropuestaAntecedente');
+  const heading = antecedente.querySelector('[data-ficha-encabezado]');
+  assert.equal(principal.hidden, false);
+  assert.equal(antecedente.hidden, true);
+  assert.match(antecedente.textContent, /Ciclo de inicio de prueba.*Piloto de origen.*Alcance del piloto/s);
+  assert.doesNotMatch(antecedente.textContent, /Inactivo|Descargar/);
+  assert.equal(antecedente.querySelectorAll('button').length, 1);
+
+  fixture.browser.location.hash = principal.querySelector('[data-ficha-enlace]').href;
+  fixture.browser.dispatchEvent(new Event('hashchange'));
+  assert.equal(principal.hidden, true);
+  assert.equal(antecedente.hidden, false);
+  assert.equal(fixture.document.activeElement, heading);
+
+  fixture.browser.location.hash = antecedente.querySelector('[data-ficha-enlace]').href;
+  fixture.browser.dispatchEvent(new Event('hashchange'));
+  assert.equal(principal.hidden, false);
+  assert.equal(antecedente.hidden, true);
+  assert.equal(fixture.errors.length, 0);
+});
+
+test('detallePropuestaPage: rechaza una plantilla incompleta antes de consultar servicios', async () => {
+  const document = readView('detallePropuestaPage');
+  document.getElementById('app').dataset.propuestaId = '1';
+  document.getElementById('detallePropuestaVersion').content.querySelector('[data-field="alcance"]').remove();
+
+  const fixture = await createPageFixture(pageFile('detallePropuestaPage'), { rootDocument: document });
+
+  assert.equal(fixture.result.reason, 'dom');
+  assert.equal(fixture.calls.length, 0);
+  assert.equal(fixture.errors.length, 0);
+});
+
+test('detallePropuestaPage: conserva la ficha principal si falla la consulta del antecedente', async () => {
+  const fixture = await createPageFixture(pageFile('detallePropuestaPage'), {
+    responses: {
+      'services/gestionAcademica/propuestaService.js:getById': (id) => {
+        if (id === 2) throw { code: 'Network' };
+        return { ...sample, propuestaPilotoAntecedenteId: 2 };
+      },
+    },
+  });
+
+  assert.equal(fixture.result.success, true);
+  assert.equal(fixture.document.getElementById('detallePropuestaPrincipal').hidden, false);
+  assert.equal(fixture.document.getElementById('detallePropuestaAntecedente'), null);
+  assert.match(fixture.document.getElementById('detallePropuestaEstado').textContent, /No se pudo cargar el piloto antecedente/);
+  assert.equal(fixture.errors.length, 0);
 });
 
 test('todos los módulos de pages pueden importarse sin documento ni bootstrap global', async () => {

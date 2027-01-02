@@ -57,12 +57,14 @@ const renderPerfilesDocentes = (context, perfiles = []) => {
 // ======================================================
 
 const createPerfilDocenteElement = (context, perfil) => {
-  if (!context.dom.perfilDocenteTemplate)
+  if (!context.dom.perfilDocenteTemplate) {
     return null;
+  }
   const clone = context.dom.perfilDocenteTemplate.content.cloneNode(true);
   const perfilElement = clone.querySelector(".perfil-docente-item");
-  if (!perfilElement)
+  if (!perfilElement) {
     return null;
+  }
   perfilElement.dataset.perfilDocenteId = perfil.id;
   const nombreCompleto = `${perfil.nombres ?? ""} ${perfil.apellidos ?? ""}`.trim();
   setTextIn(clone, ".perfil-docente-name", nombreCompleto);
@@ -95,7 +97,8 @@ const handlePerfilDocenteContainerClick = async (context, onEdit, onDelete, even
     return true;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 // ======================================================
@@ -117,13 +120,16 @@ const initPerfilDocenteContainerClickEvent = (context, onEdit, onDelete) => {
 // INICIALIZACIÓN DEL MÓDULO
 // ======================================================
 
-const init = (dom, dependencies, onError) => {
-  if (!validateDom(dom))
+const init = (dom, dependencies, onError, actions) => {
+  if (!validateDom(dom)) {
     return null;
-  if (typeof onError !== "function")
+  }
+  if (typeof onError !== "function") {
     return null;
+  }
   const context = createContext(dom, dependencies, onError);
+  initEvent(context, actions);
   return context;
 };
 
-export default { init, renderPerfilesDocentes, initEvent, validateDom };
+export default { init, renderPerfilesDocentes, validateDom };

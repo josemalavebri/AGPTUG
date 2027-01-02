@@ -190,19 +190,23 @@ const createActionButton = (context, propuesta, asignacion) => {
 
 const handleAssignReviewer = async (context, propuesta) => {
   try {
-    return await context.options.onAssign(propuesta);
+    const result = await context.options.onAssign(propuesta);
+    return result;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 
 const handleSearchInput = async (context, ...args) => {
   try {
-    return await render(context, ...args);
+    const result = await render(context, ...args);
+    return result;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 // ======================================================
@@ -233,14 +237,17 @@ const initEvent = (context) => {
 // ======================================================
 
 const init = (dom, dependencies, onError, options = {}) => {
-  if (!validateDom(dom))
+  if (!validateDom(dom)) {
     return null;
-  if (typeof onError !== "function")
+  }
+  if (typeof onError !== "function") {
     return null;
+  }
   const context = createContext(dom, dependencies, onError, createOptions(options));
   initializeState(context);
-  if (!initEvent(context))
+  if (!initEvent(context)) {
     return null;
+  }
   return context;
 };
 

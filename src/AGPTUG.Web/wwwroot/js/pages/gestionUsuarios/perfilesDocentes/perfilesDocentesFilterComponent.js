@@ -60,19 +60,23 @@ const reset = (context, onFilter) => {
 
 const handleDebouncedFilter = async (context, onFilter, ...args) => {
   try {
-    return await onFilter(...args);
+    const result = await onFilter(...args);
+    return result;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 
 const handleSearchInput = async (context, debouncedFilter, ...args) => {
   try {
-    return await debouncedFilter(...args);
+    const result = await debouncedFilter(...args);
+    return result;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 
@@ -82,7 +86,8 @@ const handleResetFiltersClick = async (context, onFilter) => {
     return true;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 // ======================================================
@@ -109,13 +114,16 @@ const initResetFiltersButtonClickEvent = (context, onFilter) => {
 // INICIALIZACIÓN DEL MÓDULO
 // ======================================================
 
-const init = (dom, dependencies, onError) => {
-  if (!validateDom(dom))
+const init = (dom, dependencies, onError, onFilter) => {
+  if (!validateDom(dom)) {
     return null;
-  if (typeof onError !== "function")
+  }
+  if (typeof onError !== "function") {
     return null;
+  }
   const context = createContext(dom, dependencies, onError);
+  initEvents(context, onFilter);
   return context;
 };
 
-export default { init, filterPerfilesDocentes, initEvents, validateDom };
+export default { init, filterPerfilesDocentes, validateDom };

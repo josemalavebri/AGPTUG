@@ -72,8 +72,9 @@ const renderCiclos = (context, ciclos = []) => {
 // ======================================================
 
 const createCicloElement = (context, ciclo) => {
-  if (!context.dom.cicloTemplate)
+  if (!context.dom.cicloTemplate) {
     return null;
+  }
   const clone = context.dom.cicloTemplate.content.cloneNode(true);
   const cicloElement = clone.querySelector(".ciclo-item");
   if (cicloElement) {
@@ -111,7 +112,8 @@ const handleCicloContainerClick = async (context, onEdit, onDelete, event) => {
     return true;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 // ======================================================
@@ -131,13 +133,16 @@ const initCicloContainerClickEvent = (context, onEdit, onDelete) => {
 // INICIALIZACIÓN DEL MÓDULO
 // ======================================================
 
-const init = (dom, dependencies, onError) => {
-  if (!validateDom(dom))
+const init = (dom, dependencies, onError, actions) => {
+  if (!validateDom(dom)) {
     return null;
-  if (typeof onError !== "function")
+  }
+  if (typeof onError !== "function") {
     return null;
+  }
   const context = createContext(dom, dependencies, onError);
+  initEvent(context, actions);
   return context;
 };
 
-export default { init, renderCiclos, initEvent, validateDom };
+export default { init, renderCiclos, validateDom };

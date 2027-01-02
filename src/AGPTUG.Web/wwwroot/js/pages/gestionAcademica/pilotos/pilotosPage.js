@@ -88,11 +88,7 @@ const handleDetail = async (context, id) => {
 // REGISTRO DE EVENTOS
 // ======================================================
 
-const initEvents = (context) => {
-  pilotoFilter.initEvents(context.components.pilotoFilter, renderPilotos.bind(null, context));
-  pilotoList.initEvent(context.components.pilotoList, {
-    onDetail: handleDetail.bind(null, context)
-  });
+const initEvent = (context) => {
   pilotoDetail.initializeModal(context.components.pilotoDetail);
   return true;
 };
@@ -101,10 +97,22 @@ const initEvents = (context) => {
 // ======================================================
 
 const initComponents = (context) => {
-  context.components.pilotoFilter = pilotoFilter.init(context.dom.components.pilotoFilter, context.dependencies, context.onError);
+  context.components.pilotoFilter = pilotoFilter.init(
+    context.dom.components.pilotoFilter,
+    context.dependencies,
+    context.onError,
+    renderPilotos.bind(null, context),
+  );
   if (!context.components.pilotoFilter)
     return false;
-  context.components.pilotoList = pilotoList.init(context.dom.components.pilotoList, context.dependencies, context.onError);
+  context.components.pilotoList = pilotoList.init(
+    context.dom.components.pilotoList,
+    context.dependencies,
+    context.onError,
+    {
+      onDetail: handleDetail.bind(null, context)
+    },
+  );
   if (!context.components.pilotoList)
     return false;
   context.components.pilotoDetail = pilotoDetail.init(context.dom.components.pilotoDetail, context.dependencies, context.onError);
@@ -119,7 +127,7 @@ const initComponents = (context) => {
 const initializePage = async (context) => {
   context.sorting = sorting.initPage(context.dependencies.root, () => loadPilotos(context).catch(context.onError), "#resetFiltersButton");
   if (!context.sorting) return false;
-  initEvents(context);
+  initEvent(context);
   return await loadPilotos(context);
 };
 // ======================================================

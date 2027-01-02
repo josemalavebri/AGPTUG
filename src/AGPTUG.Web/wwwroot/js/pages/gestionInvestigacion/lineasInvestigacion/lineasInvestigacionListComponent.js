@@ -117,7 +117,8 @@ const handleTableBodyClick = async (context, onToggleSublineas, onEdit, onDelete
     return true;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 // ======================================================
@@ -147,15 +148,19 @@ const initComponents = (context) => {
 // INICIALIZACIÓN DEL MÓDULO
 // ======================================================
 
-const init = (dom, dependencies, onError) => {
-  if (!validateDom(dom))
+const init = (dom, dependencies, onError, actions) => {
+  if (!validateDom(dom)) {
     return null;
-  if (typeof onError !== "function")
+  }
+  if (typeof onError !== "function") {
     return null;
+  }
   const context = createContext(dom, dependencies, onError);
-  if (!initComponents(context))
+  if (!initComponents(context)) {
     return null;
+  }
+  initEvent(context, actions);
   return context;
 };
 
-export default { init, renderLineas, renderSublineas, initEvent, validateDom };
+export default { init, renderLineas, renderSublineas, validateDom };

@@ -141,7 +141,8 @@ const handleInput = async (context, field, input) => {
     return true;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 
@@ -156,10 +157,12 @@ const handleFormSubmit = async (context, onSubmit, event) => {
     if (!validateForm(context))
       return false;
     const { id, request } = getFormData(context);
-    return await onSubmit?.({ id, request });
+    const result = await onSubmit?.({ id, request });
+    return result;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
   finally {
     context.state.pendingSubmissions.delete("handleFormSubmit");
@@ -203,14 +206,17 @@ const initFormSubmitEvent = (context, onSubmit) => {
 // INICIALIZACIÓN DEL MÓDULO
 // ======================================================
 
-const init = (dom, dependencies, onError) => {
-  if (!validateDom(dom))
+const init = (dom, dependencies, onError, onSubmit) => {
+  if (!validateDom(dom)) {
     return null;
-  if (typeof onError !== "function")
+  }
+  if (typeof onError !== "function") {
     return null;
+  }
   const context = createContext(dom, dependencies, onError);
   initializeState(context);
+  initEvents(context, onSubmit);
   return context;
 };
 
-export default { init, initEvents, openCreate, openEdit, close, setLoading, showServerErrors, validateDom };
+export default { init, openCreate, openEdit, close, setLoading, showServerErrors, validateDom };

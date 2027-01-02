@@ -61,28 +61,34 @@ const reset = (context, onFilter) => {
 
 const handleDebouncedFilter = async (context, onFilter, ...args) => {
   try {
-    return await onFilter(...args);
+    const result = await onFilter(...args);
+    return result;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 
 const handleSearchInput = async (context, debouncedFilter, ...args) => {
   try {
-    return await debouncedFilter(...args);
+    const result = await debouncedFilter(...args);
+    return result;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 
 const handleResetFiltersClick = async (context, onFilter) => {
   try {
-    return await reset(context, onFilter);
+    const result = await reset(context, onFilter);
+    return result;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 // ======================================================
@@ -115,19 +121,23 @@ const initResetFiltersButtonClickEvent = (context, onFilter) => {
 // INICIALIZACIÓN DEL MÓDULO
 // ======================================================
 
-const init = (dom, dependencies, onError, onSortChange) => {
-  if (!validateDom(dom))
+const init = (dom, dependencies, onError, onSortChange, onFilter) => {
+  if (!validateDom(dom)) {
     return null;
-  if (typeof onError !== "function")
+  }
+  if (typeof onError !== "function") {
     return null;
+  }
   const context = createContext(dom, dependencies, onError);
   dom.pageSizeSelect.value = "10";
   dom.perfilDocenteSelect.value = "";
   dom.rolSelect.value = "";
   context.components.sorting = sorting.init(dom, onSortChange);
-  if (!context.components.sorting)
+  if (!context.components.sorting) {
     return null;
+  }
+  initEvents(context, onFilter);
   return context;
 };
 
-export default { init, initEvents, validateDom, getQuery, renderRoles };
+export default { init, validateDom, getQuery, renderRoles };

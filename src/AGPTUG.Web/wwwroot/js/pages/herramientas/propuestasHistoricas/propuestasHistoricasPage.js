@@ -121,11 +121,6 @@ const handleReset = async (context) => {
 // ======================================================
 
 const initEvents = (context) => {
-  filterComponent.initEvents(context.components.filterComponent, {
-    onSearch: handleSearch.bind(null, context),
-    onPageSizeChange: handlePageSizeChange.bind(null, context),
-    onReset: handleReset.bind(null, context)
-  });
   return true;
 };
 // ======================================================
@@ -133,7 +128,16 @@ const initEvents = (context) => {
 // ======================================================
 
 const initComponents = (context) => {
-  context.components.filterComponent = filterComponent.init(context.dom.components.filterComponent, context.dependencies, context.onError);
+  context.components.filterComponent = filterComponent.init(
+    context.dom.components.filterComponent,
+    context.dependencies,
+    context.onError,
+    {
+      onSearch: handleSearch.bind(null, context),
+      onPageSizeChange: handlePageSizeChange.bind(null, context),
+      onReset: handleReset.bind(null, context)
+    },
+  );
   if (!context.components.filterComponent)
     return false;
   context.components.listComponent = listComponent.init(context.dom.components.listComponent, context.dependencies, context.onError);
@@ -154,7 +158,6 @@ const initializePage = async (context) => {
     return loadPropuestas(context);
   });
   if (!context.sorting) return false;
-  initEvents(context);
   return await loadPropuestas(context);
 };
 // ======================================================

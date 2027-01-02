@@ -16,16 +16,30 @@ async function createFixture({ startError = null, sendError = null, cancelError 
     async invoke(method) { calls.push({ method }); if (cancelError)
       throw cancelError; },
   };
+  const signalR = {
+    HubConnectionBuilder: class {
+      withUrl(url) {
+        assert.equal(url, '/hubs/propuestas');
+        return this;
+      }
+      withAutomaticReconnect() {
+        return this;
+      }
+      build() {
+        return connection;
+      }
+    },
+  };
   const alerts = { error: async (message) => errors.push(message) };
   const { default: handler } = await loadJavaScript('components/ui/feedback/errorHandlerComponent.js', { stubs: { 'components/ui/feedback/alert.js': { default: alerts } } });
-  const { default: page } = await loadJavaScript('hub/pages/similitudPage.js', { globals: { URL, setTimeout: callback => { timers.push(callback); return timers.length; }, clearTimeout() { } } });
-  const result = await page.init({ root: document, connection, handleError: handler.init({ alerts }) });
+  const { default: page } = await loadJavaScript('pages/herramientas/similitud/similitudPage.js', { globals: { URL, setTimeout: callback => { timers.push(callback); return timers.length; }, clearTimeout() { } } });
+  const result = await page.init({ root: document, signalR, handleError: handler.init({ alerts }) });
   return { document, handlers, errors, calls, result, connection, flush: () => { while (timers.length)
       timers.shift()(); } };
 }
 
 test('similitud: importa sin crear conexión ni consultar el DOM; inicializa una vez', async () => {
-  await loadJavaScript('hub/pages/similitudPage.js');
+  await loadJavaScript('pages/herramientas/similitud/similitudPage.js');
   const fixture = await createFixture();
   assert.equal(fixture.result.success, true);
   assert.deepEqual(fixture.calls, ['start']);

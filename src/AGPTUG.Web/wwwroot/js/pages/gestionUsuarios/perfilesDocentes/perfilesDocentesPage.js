@@ -123,11 +123,6 @@ const handleDelete = async (context, id) => {
 // ======================================================
 
 const initEvents = (context) => {
-  perfilDocenteFilter.initEvents(context.components.perfilDocenteFilter, renderPerfilesDocentes.bind(null, context));
-  perfilDocenteList.initEvent(context.components.perfilDocenteList, {
-    onEdit: handleEdit.bind(null, context),
-    onDelete: handleDelete.bind(null, context)
-  });
   return true;
 };
 // ======================================================
@@ -135,10 +130,23 @@ const initEvents = (context) => {
 // ======================================================
 
 const initComponents = (context) => {
-  context.components.perfilDocenteFilter = perfilDocenteFilter.init(context.dom.components.perfilDocenteFilter, context.dependencies, context.onError);
+  context.components.perfilDocenteFilter = perfilDocenteFilter.init(
+    context.dom.components.perfilDocenteFilter,
+    context.dependencies,
+    context.onError,
+    renderPerfilesDocentes.bind(null, context),
+  );
   if (!context.components.perfilDocenteFilter)
     return false;
-  context.components.perfilDocenteList = perfilDocenteList.init(context.dom.components.perfilDocenteList, context.dependencies, context.onError);
+  context.components.perfilDocenteList = perfilDocenteList.init(
+    context.dom.components.perfilDocenteList,
+    context.dependencies,
+    context.onError,
+    {
+      onEdit: handleEdit.bind(null, context),
+      onDelete: handleDelete.bind(null, context)
+    },
+  );
   if (!context.components.perfilDocenteList)
     return false;
   return true;
@@ -150,7 +158,6 @@ const initComponents = (context) => {
 const initializePage = async (context) => {
   context.sorting = sorting.initPage(context.dependencies.root, loadPerfilesDocentes.bind(null, context), "#resetFiltersButton");
   if (!context.sorting) return false;
-  initEvents(context);
   return await loadPerfilesDocentes(context);
 };
 // ======================================================

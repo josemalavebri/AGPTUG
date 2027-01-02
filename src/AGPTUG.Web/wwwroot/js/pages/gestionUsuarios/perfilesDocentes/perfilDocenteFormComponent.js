@@ -192,16 +192,19 @@ const handleInput = async (context, field) => {
     return !message;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 
 const handleAreasConocimientoSelectChange = async (context, ...args) => {
   try {
-    return await validateAreas(context, ...args);
+    const result = await validateAreas(context, ...args);
+    return result;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 
@@ -220,10 +223,12 @@ const handleFormSubmit = async (context, onSubmit, event) => {
     }
     if (!validate(context))
       return false;
-    return await onSubmit?.(request);
+    const result = await onSubmit?.(request);
+    return result;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
   finally {
     context.state.pendingSubmissions.delete("handleFormSubmit");
@@ -274,14 +279,17 @@ const initFormSubmitEvent = (context, onSubmit) => {
 // INICIALIZACIÓN DEL MÓDULO
 // ======================================================
 
-const init = (dom, dependencies, onError) => {
-  if (!validateDom(dom))
+const init = (dom, dependencies, onError, onSubmit) => {
+  if (!validateDom(dom)) {
     return null;
-  if (typeof onError !== "function")
+  }
+  if (typeof onError !== "function") {
     return null;
+  }
   const context = createContext(dom, dependencies, onError);
   initializeState(context);
+  initEvents(context, onSubmit);
   return context;
 };
 
-export default { init, initEvents, loadCatalogs, getData, setData, setPersona, renderTiposTrabajo, renderAreasConocimiento, setLoading, reset, validate, showServerErrors, validateDom };
+export default { init, loadCatalogs, getData, setData, setPersona, renderTiposTrabajo, renderAreasConocimiento, setLoading, reset, validate, showServerErrors, validateDom };

@@ -2,10 +2,10 @@
 // OBTENCIÓN Y VALIDACIÓN DEL DOM
 // ======================================================
 
-const initDom = (root) => {
+const initSimilitudDom = (root) => {
   return {
     app: root.querySelector('#app[data-page="similitudPage"]'),
-    contenedor: root.getElementById("resultadosPropuestas"),
+    resultados: { contenedor: root.getElementById("resultadosPropuestas") },
     input: root.getElementById("txtPropuestas"),
     btnBuscar: root.getElementById("btnBuscar"),
     btnCancelar: root.getElementById("btnCancelar"),
@@ -13,6 +13,6 @@ const initDom = (root) => {
   };
 };
 
-const validateDom = (dom) => Object.values(dom).every(Boolean);
+const validateDom = (dom) => Object.values(dom).every(Boolean) && Boolean(dom.resultados.contenedor);
 
-export default { initDom, validateDom };
+export default { initSimilitudDom, validateDom };

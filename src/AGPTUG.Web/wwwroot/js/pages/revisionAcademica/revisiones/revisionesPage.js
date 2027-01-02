@@ -292,7 +292,6 @@ const initResetRevisionModalEvent = (context) => {
 };
 
 const initEvents = (context) => {
-  revisionesFilterComponent.initEvents(context.components.revisionFilter, renderRevisions.bind(null, context));
   initRevisionTableBodyClickEvent(context);
   initObservationInputEvent(context);
   initConfirmButtonClickEvent(context);
@@ -324,7 +323,12 @@ const initConfirmButtonClickEvent = (context) => {
 // ======================================================
 
 const initComponents = (context) => {
-  context.components.revisionFilter = revisionesFilterComponent.init(context.dom.components.revisionesFilterComponent, context.dependencies, context.onError);
+  context.components.revisionFilter = revisionesFilterComponent.init(
+    context.dom.components.revisionesFilterComponent,
+    context.dependencies,
+    context.onError,
+    renderRevisions.bind(null, context),
+  );
   if (!context.components.revisionFilter)
     return false;
   context.components.revisionList = revisionesListComponent.init(context.dom.components.revisionesListComponent, context.dependencies, context.onError);

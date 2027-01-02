@@ -32,19 +32,23 @@ const getSearch = (context) => {
 
 const handleSearchTimeout = async (context, onSearch) => {
   try {
-    return await onSearch(context.dom.searchInput.value.trim());
+    const result = await onSearch(context.dom.searchInput.value.trim());
+    return result;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 
 const handlePageSizeSelectChange = async (context, onPageSizeChange) => {
   try {
-    return await onPageSizeChange(Number(context.dom.pageSizeSelect.value));
+    const result = await onPageSizeChange(Number(context.dom.pageSizeSelect.value));
+    return result;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 
@@ -53,10 +57,12 @@ const handleResetFiltersClick = async (context, onReset, scheduleSearch) => {
     scheduleSearch.cancel();
     context.dom.searchInput.value = "";
     context.dom.pageSizeSelect.value = "10";
-    return await onReset();
+    const result = await onReset();
+    return result;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 // ======================================================
@@ -89,13 +95,16 @@ const initResetFiltersButtonClickEvent = (context, onReset, scheduleSearch) => {
 // INICIALIZACIÓN DEL MÓDULO
 // ======================================================
 
-const init = (dom, dependencies, onError) => {
-  if (!validateDom(dom))
+const init = (dom, dependencies, onError, options) => {
+  if (!validateDom(dom)) {
     return null;
-  if (typeof onError !== "function")
+  }
+  if (typeof onError !== "function") {
     return null;
+  }
   const context = createContext(dom, dependencies, onError);
+  initEvents(context, options);
   return context;
 };
 
-export default { init, initEvents, getSearch, validateDom };
+export default { init, getSearch, validateDom };

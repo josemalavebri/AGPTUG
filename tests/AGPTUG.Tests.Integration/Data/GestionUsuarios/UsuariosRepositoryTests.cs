@@ -59,6 +59,26 @@ public sealed class UsuariosRepositoryTests(SqlServerFixture database)
     }
 
     [Fact]
+    public async Task GetAllAsync_ExcluyeVinculoActivoConRolInactivo()
+    {
+        await using var db = database.CrearContexto();
+        await using var transaction = await db.Database.BeginTransactionAsync();
+        var usuario = await db.UsuarioAsync();
+        var repo = db.Repository<UsuariosRepository>();
+        var query = new UsuarioQueryDto { Buscar = usuario.Persona.Cedula, RolId = 1 };
+
+        Assert.Equal(usuario.Id, Assert.Single((await repo.GetAllAsync(query)).Items).Id);
+
+        var rol = await db.Roles.SingleAsync(r => r.Id == query.RolId);
+        rol.Activo = false;
+        await db.SaveChangesAsync();
+
+        var resultado = await repo.GetAllAsync(query);
+        Assert.Empty(resultado.Items);
+        Assert.Equal(0, resultado.TotalRecords);
+    }
+
+    [Fact]
     public async Task CrearUsuario_ConPerfilDocente_GuardaAmbosYLasAreas()
     {
         await using var db = database.CrearContexto();

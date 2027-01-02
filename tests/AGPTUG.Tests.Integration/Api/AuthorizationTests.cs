@@ -8,7 +8,7 @@ public sealed class AuthorizationTests
     [Fact]
     public async Task Get_Sesion_SoloEntregaVigenciaConCookieValida()
     {
-        await using var factory = new ApiFactory();
+        await using var factory = new ApiF();
         using var client = factory.CrearCliente();
 
         using var unauthorized = await client.GetAsync("/api/Auth/session");

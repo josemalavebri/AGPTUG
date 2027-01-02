@@ -9,8 +9,9 @@ const validateDom = (dom) => Boolean(dom?.modalElement && dom.perfilSection &&
   dom.modalElement.querySelector('[data-detail="usuarioId"]'));
 
 const init = (dom, dependencies) => {
-  if (!validateDom(dom) || !dependencies.bootstrap?.Modal)
+  if (!validateDom(dom) || !dependencies.bootstrap?.Modal) {
     return null;
+  }
   return {
     dom,
     state: { modal: dependencies.bootstrap.Modal.getOrCreateInstance(dom.modalElement) }

@@ -77,7 +77,8 @@ const handleTableBodyClick = async (context, onEdit, onDelete, event) => {
     return true;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 // ======================================================
@@ -107,15 +108,19 @@ const initializeComponent = (context) => {
 // INICIALIZACIÓN DEL MÓDULO
 // ======================================================
 
-const init = (dom, dependencies, onError) => {
-  if (!validateDom(dom))
+const init = (dom, dependencies, onError, onEdit, onDelete) => {
+  if (!validateDom(dom)) {
     return null;
-  if (typeof onError !== "function")
+  }
+  if (typeof onError !== "function") {
     return null;
+  }
   const context = createContext(dom, dependencies, onError);
-  if (!initializeComponent(context))
+  if (!initializeComponent(context)) {
     return null;
+  }
+  initEvent(context, onEdit, onDelete);
   return context;
 };
 
-export default { init, render, initEvent, renderLoading, validateDom };
+export default { init, render, renderLoading, validateDom };

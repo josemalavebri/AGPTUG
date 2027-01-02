@@ -40,10 +40,12 @@ const render = (context, revisores) => {
 // ======================================================
 
 const init = (dom, dependencies, onError) => {
-  if (!validateDom(dom))
+  if (!validateDom(dom)) {
     return null;
-  if (typeof onError !== "function")
+  }
+  if (typeof onError !== "function") {
     return null;
+  }
   const context = createContext(dom, dependencies, onError);
   return context;
 };

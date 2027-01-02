@@ -194,15 +194,9 @@ const handleRefreshClick = async (context, ...args) => {
 // REGISTRO DE EVENTOS
 // ======================================================
 
-const initEvents = (context) => {
+const initEvent = (context) => {
   const refreshButton = context.dom.refreshPropuestasButtonElement;
   initRefreshButtonClickEvent(context, refreshButton);
-  propuestasListComponent.initEvent(context.components.propuestaList, {
-    onEdit: (id) => {
-      context.dependencies.browser.location.href = `/Propuesta/EditarPropuesta/${id}`;
-    },
-    onDelete: handleDelete.bind(null, context),
-  });
   return true;
 };
 
@@ -222,6 +216,12 @@ const initComponents = (context) => {
     context.dom.components.propuestasListComponent,
     context.dependencies,
     context.onError,
+    {
+      onEdit: (id) => {
+        context.dependencies.browser.location.href = `/Propuesta/EditarPropuesta/${id}`;
+      },
+      onDelete: handleDelete.bind(null, context),
+    },
   );
   if (!context.components.propuestaList) return false;
   context.components.propuestaFilters = propuestaFiltersComponent.init(
@@ -248,7 +248,7 @@ const initializePage = async (context) => {
   }
   context.sorting = sorting.initPage(context.dependencies.root, loadPropuestas.bind(null, context), "#resetFiltersButton");
   if (!context.sorting) return false;
-  initEvents(context);
+  initEvent(context);
   return await loadPropuestas(context);
 };
 // ======================================================

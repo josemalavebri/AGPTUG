@@ -51,19 +51,23 @@ const clearFilters = (context) => {
 
 const handleSearchInput = async (context, ...args) => {
   try {
-    return await notifyChanges(context, ...args);
+    const result = await notifyChanges(context, ...args);
+    return result;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 
 const handleResetFiltersClick = async (context, ...args) => {
   try {
-    return await clearFilters(context, ...args);
+    const result = await clearFilters(context, ...args);
+    return result;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 // ======================================================
@@ -108,13 +112,16 @@ const initializeComponent = (context) => {
 // ======================================================
 
 const init = (dom, dependencies, onError, options = {}) => {
-  if (!validateDom(dom))
+  if (!validateDom(dom)) {
     return null;
-  if (typeof onError !== "function")
+  }
+  if (typeof onError !== "function") {
     return null;
+  }
   const context = createContext(dom, dependencies, onError, createOptions(options));
-  if (!initializeComponent(context))
+  if (!initializeComponent(context)) {
     return null;
+  }
   return context;
 };
 

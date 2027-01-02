@@ -44,10 +44,12 @@ const filterRevisions = (context, revisiones) => {
 
 const handleSearchInput = async (context, onFilter, ...args) => {
   try {
-    return await onFilter(...args);
+    const result = await onFilter(...args);
+    return result;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 
@@ -57,10 +59,12 @@ const handleResetFiltersClick = async (context, onFilter) => {
       context.dom.searchInput.value = "";
     if (context.dom.estadoFilter)
       context.dom.estadoFilter.value = "";
-    return await onFilter();
+    const result = await onFilter();
+    return result;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 // ======================================================
@@ -92,13 +96,16 @@ const initResetFiltersButtonClickEvent = (context, onFilter) => {
 // INICIALIZACIÓN DEL MÓDULO
 // ======================================================
 
-const init = (dom, dependencies, onError) => {
-  if (!validateDom(dom))
+const init = (dom, dependencies, onError, onFilter) => {
+  if (!validateDom(dom)) {
     return null;
-  if (typeof onError !== "function")
+  }
+  if (typeof onError !== "function") {
     return null;
+  }
   const context = createContext(dom, dependencies, onError);
+  initEvents(context, onFilter);
   return context;
 };
 
-export default { init, filterRevisions, initEvents, validateDom };
+export default { init, filterRevisions, validateDom };

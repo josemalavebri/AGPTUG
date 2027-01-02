@@ -89,6 +89,7 @@ async function runMain({ init, importError, globalError, pageName = 'examplePage
       'components/ui/feedback/alert.js': { default: { error: async message => errors.push(message) } },
       'components/ui/feedback/loader.js': { default: { init() { if (globalError) throw globalError; } } },
       'components/ui/navigation/sidebar.js': { initSidebar() {} },
+      'components/ui/forms/fieldRequirement.js': { default: { init() {} } },
       'auth/sessionWatcher.js': { default: { init() {} } },
       'app/routes.js': { publicPages: ['errorPage', 'notFoundPage', 'accessDeniedPage'], pages: { examplePage: async () => {
         if (importError) throw importError;

@@ -78,12 +78,14 @@ const renderUsers = (context, users = []) => {
 // ======================================================
 
 const createUsuarioElement = (context, usuario) => {
-  if (!context.dom.usuarioTemplate)
+  if (!context.dom.usuarioTemplate) {
     return null;
+  }
   const clone = context.dom.usuarioTemplate.content.cloneNode(true);
   const usuarioElement = clone.querySelector(".usuario-item");
-  if (!usuarioElement)
+  if (!usuarioElement) {
     return null;
+  }
   usuarioElement.dataset.usuarioId = usuario.id;
   usuarioElement.dataset.personaId = usuario.personaId;
   usuarioElement.dataset.perfilDocenteId = usuario.perfilDocenteId ?? "";
@@ -154,7 +156,8 @@ const handleUsuarioContainerClick = async (context, actions, event) => {
     return true;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 // ======================================================
@@ -176,13 +179,16 @@ const initUsuarioContainerClickEvent = (context, actions) => {
 // INICIALIZACIÓN DEL MÓDULO
 // ======================================================
 
-const init = (dom, dependencies, onError) => {
-  if (!validateDom(dom))
+const init = (dom, dependencies, onError, actions) => {
+  if (!validateDom(dom)) {
     return null;
-  if (typeof onError !== "function")
+  }
+  if (typeof onError !== "function") {
     return null;
+  }
   const context = createContext(dom, dependencies, onError);
+  initEvent(context, actions);
   return context;
 };
 
-export default { init, renderUsers, initEvent, validateDom };
+export default { init, renderUsers, validateDom };

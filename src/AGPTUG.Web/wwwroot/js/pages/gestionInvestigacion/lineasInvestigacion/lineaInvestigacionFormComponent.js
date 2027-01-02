@@ -99,19 +99,23 @@ const close = (context) => {
 
 const handleNombreInput = async (context, ...args) => {
   try {
-    return await validateName(context, ...args);
+    const result = await validateName(context, ...args);
+    return result;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 
 const handleDescripcionInput = async (context, ...args) => {
   try {
-    return await validateDescription(context, ...args);
+    const result = await validateDescription(context, ...args);
+    return result;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 
@@ -127,10 +131,12 @@ const handleFormSubmit = async (context, onSubmit, event) => {
     const validDescription = validateDescription(context);
     if (!validName || !validDescription)
       return false;
-    return await onSubmit?.(getFormData(context));
+    const result = await onSubmit?.(getFormData(context));
+    return result;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
   finally {
     context.state.pendingSubmissions.delete("handleFormSubmit");
@@ -179,14 +185,17 @@ const initFormSubmitEvent = (context, onSubmit) => {
 // INICIALIZACIÓN DEL MÓDULO
 // ======================================================
 
-const init = (dom, dependencies, onError) => {
-  if (!validateDom(dom))
+const init = (dom, dependencies, onError, onSubmit) => {
+  if (!validateDom(dom)) {
     return null;
-  if (typeof onError !== "function")
+  }
+  if (typeof onError !== "function") {
     return null;
+  }
   const context = createContext(dom, dependencies, onError);
   initializeState(context);
+  initEvents(context, onSubmit);
   return context;
 };
 
-export default { init, initEvents, openCreate, openEdit, close, setLoading, showServerErrors, validateDom };
+export default { init, openCreate, openEdit, close, setLoading, showServerErrors, validateDom };

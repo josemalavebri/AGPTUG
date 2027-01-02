@@ -9,6 +9,12 @@
 | Media | Completar la sección de [importación histórica](docs/como-hacer/trabajar-con-integraciones.md#propuestas-históricas) con el contrato de entrada y el tratamiento de datos. | Contrastar hojas y columnas admitidas, filas inválidas y comportamiento al repetir la importación con el importador; dejar una comprobación reproducible con un archivo ficticio y una base aislada. |
 | Media | Documentar las reglas de líneas y sublíneas que afectan la selección en propuestas. | Confirmar en código y pruebas la relación con áreas, qué registros son elegibles y qué ocurre al dar de baja un catálogo referenciado. Enlazar desde el [mapa de módulos](docs/referencia/modulos.md) sin duplicar contratos HTTP. |
 
+## Verificación del backend
+
+| Prioridad | Acción | Criterio de cierre |
+| --- | --- | --- |
+| Media | Resolver el error de compilación de `AuthorizationTests` en la referencia al tipo `ApiF`. | Ejecutar `dotnet build AGPTUG.slnx` sin excluir archivos de pruebas. |
+
 ## Paginación
 
 Consulta el [comportamiento vigente](docs/como-hacer/cambiar-frontend.md#pie-y-estado-de-paginación).
@@ -25,10 +31,4 @@ Al revisar este pendiente, distinguir cambios de criterios y recargas posteriore
 
 **Pendiente.** Falta recorrer los listados con sesión autenticada y datos de prueba.
 
-Comprobar navegación numérica, tamaños, cero coincidencias, limpieza, teclado y ancho móvil. En Seguimiento, navegar cada tabla por separado y comprobar los indicadores. En Asignar revisor, verificar candidatos de varias páginas y conservación de la selección. En Similitud, comprobar actualizaciones progresivas, numeración y comienzo de otra búsqueda. Revisar consola y red.
-
-## Detalle de propuesta
-
-- Alinear la prueba de la ficha del piloto antecedente con el marcado y el contrato vigentes. La prueba ya fallaba antes del refactor. Cerrar cuando compruebe las versiones que consume la vista, los enlaces entre fichas y la ausencia de acciones de descarga.
-- Separar la lectura del ID del aviso de validación y hacer explícita la presentación de la ficha. Cerrar cuando los métodos de lectura no escriban en el DOM, las operaciones de renderizado nombren las partes de la ficha y la carga conserve el comportamiento ante un ID inválido o un fallo del antecedente.
-- Dar nombre a los datos que devuelve la consulta del antecedente. Cerrar cuando el consumidor reciba un objeto con `propuesta` y `piloto`, igual que en el detalle principal, sin depender del orden del arreglo.
+Comprobar navegación numérica, tamaños, cero coincidencias, limpieza, teclado y ancho móvil. En Seguimiento, navegar cada tabla por separado y comprobar los indicadores. En Asignar revisor, verificar candidatos de varias páginas y conservación de la selección. En Similitud, comprobar con SignalR real que llegan resultados progresivos, que la cancelación conserva los resultados y que la siguiente búsqueda reinicia la numeración. Revisar consola y red.

@@ -32,7 +32,8 @@ public class UsuariosRepository : IUsuariosRepository
             usuarios = usuarios.Where(u => (u.Persona.PerfilDocente != null &&
                 u.Persona.PerfilDocente.Activo) == query.TienePerfilDocente.Value);
         if (query.RolId.HasValue)
-            usuarios = usuarios.Where(u => u.UsuariosRoles.Any(ur => ur.Activo && ur.RolId == query.RolId.Value));
+            usuarios = usuarios.Where(u => u.UsuariosRoles.Any(ur =>
+                ur.Activo && ur.RolId == query.RolId.Value && ur.Rol.Activo));
 
         var ordenados = query.Orden == EOrderDirection.Asc
             ? usuarios.OrderBy(u => u.FechaCreacion).ThenBy(u => u.Id)

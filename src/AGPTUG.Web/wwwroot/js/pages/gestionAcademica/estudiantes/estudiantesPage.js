@@ -239,8 +239,6 @@ const initEvents = (context) => {
   initCreateEstudianteButtonClickEvent(context);
   initResetFiltersButtonClickEvent(context);
   initFormSubmitEvent(context);
-  estudiantesListComponent.initEvent(context.components.estudianteList, editEstudiante.bind(null, context), deleteEstudiante.bind(null, context));
-  estudiantesFilterComponent.initEvent(context.components.estudianteFilter, () => context.state.estudiantes);
   return true;
 };
 // ======================================================
@@ -248,13 +246,23 @@ const initEvents = (context) => {
 // ======================================================
 
 const initComponents = (context) => {
-  context.components.estudianteList = estudiantesListComponent.init(context.dom.components.estudiantesListComponent, context.dependencies, context.onError);
+  context.components.estudianteList = estudiantesListComponent.init(
+    context.dom.components.estudiantesListComponent,
+    context.dependencies,
+    context.onError,
+    editEstudiante.bind(null, context), deleteEstudiante.bind(null, context),
+  );
   if (!context.components.estudianteList)
     return false;
   context.components.estudianteForm = estudianteFormComponent.init(context.dom.components.estudianteFormComponent, context.dependencies, context.onError);
   if (!context.components.estudianteForm)
     return false;
-  context.components.estudianteFilter = estudiantesFilterComponent.init(context.dom.components.estudiantesFilterComponent, context.dependencies, context.onError, renderEstudiantes.bind(null, context));
+  context.components.estudianteFilter = estudiantesFilterComponent.init(
+    context.dom.components.estudiantesFilterComponent,
+    context.dependencies,
+    context.onError, renderEstudiantes.bind(null, context),
+    () => context.state.estudiantes,
+  );
   if (!context.components.estudianteFilter)
     return false;
   return true;

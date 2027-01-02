@@ -176,13 +176,7 @@ const handleCreateCicloClick = async (context, ...args) => {
 // REGISTRO DE EVENTOS
 // ======================================================
 
-const initEvents = (context) => {
-  cicloFilter.initEvents(context.components.cicloFilter, renderCiclos.bind(null, context));
-  cicloList.initEvent(context.components.cicloList, {
-    onEdit: handleEdit.bind(null, context),
-    onDelete: handleDelete.bind(null, context)
-  });
-  cicloForm.initEvents(context.components.cicloForm, handleSubmit.bind(null, context));
+const initEvent = (context) => {
   initCreateCicloButtonClickEvent(context);
   return true;
 };
@@ -196,13 +190,31 @@ const initCreateCicloButtonClickEvent = (context) => {
 // ======================================================
 
 const initComponents = (context) => {
-  context.components.cicloFilter = cicloFilter.init(context.dom.components.cicloFilter, context.dependencies, context.onError);
+  context.components.cicloFilter = cicloFilter.init(
+    context.dom.components.cicloFilter,
+    context.dependencies,
+    context.onError,
+    renderCiclos.bind(null, context),
+  );
   if (!context.components.cicloFilter)
     return false;
-  context.components.cicloList = cicloList.init(context.dom.components.cicloList, context.dependencies, context.onError);
+  context.components.cicloList = cicloList.init(
+    context.dom.components.cicloList,
+    context.dependencies,
+    context.onError,
+    {
+      onEdit: handleEdit.bind(null, context),
+      onDelete: handleDelete.bind(null, context)
+    },
+  );
   if (!context.components.cicloList)
     return false;
-  context.components.cicloForm = cicloForm.init(context.dom.components.cicloForm, context.dependencies, context.onError);
+  context.components.cicloForm = cicloForm.init(
+    context.dom.components.cicloForm,
+    context.dependencies,
+    context.onError,
+    handleSubmit.bind(null, context),
+  );
   if (!context.components.cicloForm)
     return false;
   return true;
@@ -214,7 +226,7 @@ const initComponents = (context) => {
 const initializePage = async (context) => {
   context.sorting = sorting.initPage(context.dependencies.root, loadCiclos.bind(null, context), "#resetFiltersButton");
   if (!context.sorting) return false;
-  initEvents(context);
+  initEvent(context);
   await loadEstados(context);
   return await loadCiclos(context);
 };

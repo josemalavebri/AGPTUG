@@ -360,7 +360,8 @@ const handleTieneDocenteAuspicianteChange = async (context, ...args) => {
       validateChangedField(context, "nombreFci");
     return true;
   } catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 
@@ -376,7 +377,8 @@ const handleResetFormFields = async (context) => {
     context.dom.form.querySelectorAll(".invalid-feedback.d-block").forEach((feedback) => feedback.classList.remove("d-block"));
     return true;
   } catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 
@@ -385,7 +387,8 @@ const handleFormReset = async (context) => {
     requestAnimationFrame(handleResetFormFields.bind(null, context));
     return true;
   } catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 // ======================================================

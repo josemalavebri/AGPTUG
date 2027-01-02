@@ -3,12 +3,18 @@ const DEFAULT_ORDER = "Desc";
 const validateDom = (dom) => Boolean(dom?.sortSelect);
 
 const init = (dom, onChange) => {
-  if (!validateDom(dom) || typeof onChange !== "function")
+  if (!validateDom(dom) || typeof onChange !== "function") {
     return null;
+  }
+
   const context = { dom, onChange };
   dom.sortSelect.value = DEFAULT_ORDER;
-  dom.sortSelect.addEventListener("change", () => onChange(getDirection(context)));
+  initChangeEvent(context);
   return context;
+};
+
+const initChangeEvent = (context) => {
+  context.dom.sortSelect.addEventListener("change", () => context.onChange(getDirection(context)));
 };
 
 const getDirection = (context) => context.dom.sortSelect.value === "Asc" ? "Asc" : DEFAULT_ORDER;
@@ -31,15 +37,28 @@ const latest = async (context, request) => {
 };
 
 const initPage = (root, onChange, resetSelector) => {
-  const context = init({ sortSelect: root.querySelector("#sortFilter") }, onChange);
-  if (context && resetSelector) {
-    root.querySelector(resetSelector)?.addEventListener("click", () => {
-      const changed = getDirection(context) === "Asc";
-      reset(context);
-      if (changed) return onChange();
-    }, { capture: true });
+  const dom = {
+    sortSelect: root.querySelector("#sortFilter"),
+    resetButton: resetSelector ? root.querySelector(resetSelector) : null,
+  };
+  const context = init(dom, onChange);
+  if (context) {
+    initResetEvent(context);
   }
   return context;
+};
+
+const initResetEvent = (context) => {
+  context.dom.resetButton?.addEventListener("click", handleReset.bind(null, context), { capture: true });
+};
+
+const handleReset = (context) => {
+  const changed = getDirection(context) === "Asc";
+  reset(context);
+  if (changed) {
+    const result = context.onChange();
+    return result;
+  }
 };
 
 export default { init, initPage, getDirection, reset, latest, validateDom };

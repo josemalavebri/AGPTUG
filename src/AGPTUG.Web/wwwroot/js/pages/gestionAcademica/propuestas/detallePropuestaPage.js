@@ -14,6 +14,7 @@ const init = async (options = {}) => {
 
   const id = readPropuestaId(context.dom);
   if (id === null) {
+    showInvalidPropuestaId(context.dom);
     return { success: false, handled: true };
   }
 
@@ -45,15 +46,18 @@ const loadDetalle = async (context, id) => {
 };
 
 const loadAntecedente = async ({ dom, dependencies }, card, id, cicloVigente) => {
+  let detalle;
   try {
-    const [propuesta, piloto] = await fetchAntecedente(dependencies, id);
-    populateCard(card, propuesta, piloto, cicloVigente, dom.versionTemplate);
-    dom.content.append(card);
-    initFichaNavigation(dom.browser, dom.principal, card);
+    detalle = await fetchAntecedente(dependencies, id);
   } catch {
     dom.status.hidden = false;
     dom.status.textContent = "No se pudo cargar el piloto antecedente.";
+    return;
   }
+
+  populateCard(card, detalle.propuesta, detalle.piloto, cicloVigente, dom.versionTemplate);
+  dom.content.append(card);
+  initFichaNavigation({ dom, dependencies }, card);
 };
 
 // Dependencias y validación del DOM
@@ -61,17 +65,16 @@ const loadAntecedente = async ({ dom, dependencies }, card, id, cicloVigente) =>
 const preparePageContext = (options) => {
   const dependencies = getDependencies(options);
   const dom = propuestasDom.initDetallePropuestaPageDom(dependencies.root);
-  if (!validateDom(dom)) {
+  if (!propuestasDom.validateDetallePropuestaPageDom(dom)) {
     return null;
   }
 
   return { dom, dependencies };
 };
 
-const readPropuestaId = ({ app, status }) => {
+const readPropuestaId = ({ app }) => {
   const id = Number(app.dataset.propuestaId);
   if (!isValidId(id)) {
-    status.textContent = "El identificador de la propuesta no es válido.";
     return null;
   }
 
@@ -86,11 +89,6 @@ const getDependencies = (options) => ({
   handleError: options.handleError,
 });
 
-const validateDom = ({ status, content, principal, fichaTemplate, versionTemplate }) => {
-  const isComplete = Boolean(status && content && principal && fichaTemplate?.content && versionTemplate?.content);
-  return isComplete;
-};
-
 // Servicios
 
 const fetchDetalle = async ({ propuestaService, pilotoService, cicloAcademicoService }, id) => {
@@ -103,20 +101,21 @@ const fetchDetalle = async ({ propuestaService, pilotoService, cicloAcademicoSer
 };
 
 const fetchAntecedente = async ({ propuestaService, pilotoService }, id) => {
-  const result = await Promise.all([
+  const [propuesta, piloto] = await Promise.all([
     propuestaService.getById(id),
     pilotoService.getDetail(id),
   ]);
-  return result;
+  return { propuesta, piloto };
 };
 
 // Navegación del navegador
 
-const initFichaNavigation = (browser, principal, antecedente) => {
+const initFichaNavigation = (context, antecedente) => {
+  const { browser, principal } = context.dom;
   configureFichaLink(principal, antecedente, "Ver piloto antecedente →");
   configureFichaLink(antecedente, principal, "Propuesta derivada →");
-  browser.addEventListener("hashchange", () => showFicha(browser, principal, antecedente, true));
   showFicha(browser, principal, antecedente);
+  initEvent(context, antecedente);
 };
 
 const configureFichaLink = (card, target, text) => {
@@ -140,30 +139,61 @@ const showFicha = (browser, principal, antecedente, moveFocus = false) => {
   heading.focus();
 };
 
+// Eventos
+
+const initEvent = (context, antecedente) => {
+  context.dom.browser.addEventListener("hashchange", () => handleFichaHashChange(context, antecedente));
+};
+
+const handleFichaHashChange = async ({ dom, dependencies }, antecedente) => {
+  try {
+    showFicha(dom.browser, dom.principal, antecedente, true);
+  } catch (error) {
+    const clientError = errors.createClientError(error);
+    await dependencies.handleError(clientError);
+  }
+};
+
 // Renderizado
 
-const populateCard = (card, propuesta, piloto, cicloVigente, versionTemplate) => {
-  const label = card.querySelector("[data-ficha-etiqueta]");
-  const relation = propuesta.esPiloto ? "Piloto"
-    : propuesta.propuestaPilotoAntecedenteId ? "Con piloto antecedente" : "";
-  label.querySelector("span").textContent = relation;
-  label.hidden = !relation;
+const showInvalidPropuestaId = ({ status }) => {
+  status.textContent = "El identificador de la propuesta no es válido.";
+};
 
+const populateCard = (card, propuesta, piloto, cicloVigente, versionTemplate) => {
+  renderFichaRelation(card, propuesta);
   setField(card, "ciclo", propuesta.cicloAcademico);
   setField(card, "registro", formatDate(propuesta.fechaRegistro));
-  const vigenciaPropuesta = cicloVigente?.id === propuesta.cicloAcademicoId ? "Vigente" : "No vigente";
-  setField(card, "vigencia", piloto ? piloto.estadoVigencia : vigenciaPropuesta);
-  if (piloto) {
-    card.querySelector("[data-vigencia-etiqueta]").textContent = "Vigencia del piloto";
-  }
-  setField(card, "participantes", (propuesta.participantes ?? [])
-    .map(({ nombres, apellidos }) => [nombres, apellidos].filter(Boolean).join(" "))
-    .join("\n"));
+  renderFichaVigencia(card, propuesta, piloto, cicloVigente);
+  renderFichaParticipantes(card, propuesta.participantes);
 
   card.querySelector("[data-versiones-titulo]").textContent = propuesta.esPiloto
     ? "Versiones del piloto" : "Versiones de la propuesta";
   renderVersions(card, propuesta.versiones, versionTemplate);
   card.hidden = false;
+};
+
+const renderFichaRelation = (card, propuesta) => {
+  const label = card.querySelector("[data-ficha-etiqueta]");
+  const relation = propuesta.esPiloto ? "Piloto"
+    : propuesta.propuestaPilotoAntecedenteId ? "Con piloto antecedente" : "";
+  label.querySelector("span").textContent = relation;
+  label.hidden = !relation;
+};
+
+const renderFichaVigencia = (card, propuesta, piloto, cicloVigente) => {
+  const vigenciaPropuesta = cicloVigente?.id === propuesta.cicloAcademicoId ? "Vigente" : "No vigente";
+  setField(card, "vigencia", piloto ? piloto.estadoVigencia : vigenciaPropuesta);
+  if (piloto) {
+    card.querySelector("[data-vigencia-etiqueta]").textContent = "Vigencia del piloto";
+  }
+};
+
+const renderFichaParticipantes = (card, participantes) => {
+  const nombresParticipantes = (participantes ?? [])
+    .map(({ nombres, apellidos }) => [nombres, apellidos].filter(Boolean).join(" "))
+    .join("\n");
+  setField(card, "participantes", nombresParticipantes);
 };
 
 const renderVersions = (card, versions, template) => {

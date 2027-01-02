@@ -172,7 +172,8 @@ const handlePropuestasContainerClick = async (
     }
     return true;
   } catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 // ======================================================
@@ -196,11 +197,12 @@ const initPropuestasContainerClickEvent = (context, onEdit, onDelete) => {
 // INICIALIZACIÓN DEL MÓDULO
 // ======================================================
 
-const init = (dom, dependencies, onError) => {
+const init = (dom, dependencies, onError, actions) => {
   if (!validateDom(dom)) return null;
   if (typeof onError !== "function") return null;
   const context = createContext(dom, dependencies, onError);
+  initEvent(context, actions);
   return context;
 };
 
-export default { init, render, showMessage, initEvent, validateDom };
+export default { init, render, showMessage, validateDom };

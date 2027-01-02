@@ -84,7 +84,6 @@ const handleSubmit = async (context, request) => {
 // ======================================================
 
 const initEvents = (context) => {
-  perfilDocenteForm.initEvents(context.components.perfilDocenteForm, handleSubmit.bind(null, context));
   return true;
 };
 // ======================================================
@@ -92,7 +91,12 @@ const initEvents = (context) => {
 // ======================================================
 
 const initComponents = (context) => {
-  context.components.perfilDocenteForm = perfilDocenteForm.init(context.dom.components.perfilDocenteForm, context.dependencies, context.onError);
+  context.components.perfilDocenteForm = perfilDocenteForm.init(
+    context.dom.components.perfilDocenteForm,
+    context.dependencies,
+    context.onError,
+    handleSubmit.bind(null, context),
+  );
   if (!context.components.perfilDocenteForm)
     return false;
   return true;
@@ -102,7 +106,6 @@ const initComponents = (context) => {
 // ======================================================
 
 const initializePage = async (context) => {
-  initEvents(context);
   await perfilDocenteForm.loadCatalogs(context.components.perfilDocenteForm);
   return await loadPerfilDocente(context);
 };

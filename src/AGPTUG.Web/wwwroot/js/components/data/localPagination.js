@@ -4,8 +4,8 @@ import errors from "../../infrastructure/errors.js";
 const footers = new WeakMap();
 
 const renderPage = (context, page) => {
-  const { items, renderRows, size } = context;
-  const pageSize = Number(size.value);
+  const { items, renderRows, dom } = context;
+  const pageSize = Number(dom.size.value);
   const totalRecords = items.length;
   const totalPages = Math.ceil(totalRecords / pageSize);
   context.page = Math.max(1, Math.min(page, totalPages));
@@ -21,29 +21,45 @@ const renderPage = (context, page) => {
   }, renderPage.bind(null, context));
 };
 
-const init = (owner, footer) => {
-  const size = footer.querySelector("[data-pagination-size]");
-  const dom = {
+const initFooterDom = (footer) => {
+  return {
+    size: footer.querySelector("[data-pagination-size]"),
     container: footer.querySelector("[data-pagination-list]"),
     paginationInfo: footer.querySelector("[data-pagination-summary]"),
     navigation: footer.querySelector("[data-pagination-nav]")
   };
+};
+
+const init = (owner, footer) => {
+  const dom = initFooterDom(footer);
+  if (!dom.size || !pagination.validateDom(dom)) {
+    throw errors.createClientError(new Error("El pie de paginación está incompleto."));
+  }
+
   const onError = owner.onError ?? owner.dependencies.handleError;
   const component = pagination.init(dom, owner.dependencies, onError);
-  if (!size || !component)
+  if (!component) {
     throw errors.createClientError(new Error("El pie de paginación está incompleto."));
-  const context = { pagination: component, size, page: 1 };
-  size.value = "10";
-  size.addEventListener("change", () => {
-    try {
-      renderPage(context, 1);
-    }
-    catch (error) {
-      return onError(errors.normalizeClientError(error));
-    }
-  });
+  }
+
+  const context = { dom, pagination: component, onError, page: 1 };
+  dom.size.value = "10";
+  initEvent(context);
   footers.set(footer, context);
   return context;
+};
+
+const initEvent = (context) => {
+  context.dom.size.addEventListener("change", handleSizeChange.bind(null, context));
+};
+
+const handleSizeChange = async (context) => {
+  try {
+    renderPage(context, 1);
+  } catch (error) {
+    const result = await context.onError(errors.createClientError(error));
+    return result;
+  }
 };
 
 const render = (owner, items, renderRows, {

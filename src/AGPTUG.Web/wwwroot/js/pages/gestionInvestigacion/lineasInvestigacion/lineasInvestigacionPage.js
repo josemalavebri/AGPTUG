@@ -286,16 +286,6 @@ const initCreateSublineaButtonClickEvent = (context) => {
 };
 
 const initEvents = (context) => {
-  lineasFilter.initEvents(context.components.lineasFilter, renderLineas.bind(null, context));
-  lineasList.initEvent(context.components.lineasList, {
-    onToggleSublineas: handleToggleSublineas.bind(null, context),
-    onEdit: handleEditLinea.bind(null, context),
-    onDelete: handleDeleteLinea.bind(null, context),
-    onEditSublinea: handleEditSublinea.bind(null, context),
-    onDeleteSublinea: handleDeleteSublinea.bind(null, context)
-  });
-  lineaForm.initEvents(context.components.lineaForm, handleSaveLinea.bind(null, context));
-  sublineaForm.initEvents(context.components.sublineaForm, handleSaveSublinea.bind(null, context));
   initCreateLineaButtonClickEvent(context);
   initCreateSublineaButtonClickEvent(context);
   return true;
@@ -305,16 +295,42 @@ const initEvents = (context) => {
 // ======================================================
 
 const initComponents = (context) => {
-  context.components.lineasFilter = lineasFilter.init(context.dom.components.lineasFilter, context.dependencies, context.onError);
+  context.components.lineasFilter = lineasFilter.init(
+    context.dom.components.lineasFilter,
+    context.dependencies,
+    context.onError,
+    renderLineas.bind(null, context),
+  );
   if (!context.components.lineasFilter)
     return false;
-  context.components.lineasList = lineasList.init(context.dom.components.lineasList, context.dependencies, context.onError);
+  context.components.lineasList = lineasList.init(
+    context.dom.components.lineasList,
+    context.dependencies,
+    context.onError,
+    {
+      onToggleSublineas: handleToggleSublineas.bind(null, context),
+      onEdit: handleEditLinea.bind(null, context),
+      onDelete: handleDeleteLinea.bind(null, context),
+      onEditSublinea: handleEditSublinea.bind(null, context),
+      onDeleteSublinea: handleDeleteSublinea.bind(null, context)
+    },
+  );
   if (!context.components.lineasList)
     return false;
-  context.components.lineaForm = lineaForm.init(context.dom.components.lineaForm, context.dependencies, context.onError);
+  context.components.lineaForm = lineaForm.init(
+    context.dom.components.lineaForm,
+    context.dependencies,
+    context.onError,
+    handleSaveLinea.bind(null, context),
+  );
   if (!context.components.lineaForm)
     return false;
-  context.components.sublineaForm = sublineaForm.init(context.dom.components.sublineaForm, context.dependencies, context.onError);
+  context.components.sublineaForm = sublineaForm.init(
+    context.dom.components.sublineaForm,
+    context.dependencies,
+    context.onError,
+    handleSaveSublinea.bind(null, context),
+  );
   if (!context.components.sublineaForm)
     return false;
   return true;

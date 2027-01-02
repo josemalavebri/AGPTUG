@@ -1,27 +1,19 @@
-const loader = (() => {
-  let element = null;
+// El transporte y el arranque comparten un único indicador por documento.
+let element = null;
 
-  const init = () => {
-    element = document.getElementById("globalLoader");
+const init = (root = document) => {
+  element = root.getElementById("globalLoader");
+  if (!element) {
+    throw new Error("Loader no encontrado");
+  }
+};
 
-    if (!element) {
-      throw new Error("Loader no encontrado");
-    }
-  };
+const show = () => {
+  element.classList.remove("d-none");
+};
 
-  const show = () => {
-    element.classList.remove("d-none");
-  };
+const hide = () => {
+  element.classList.add("d-none");
+};
 
-  const hide = () => {
-    element.classList.add("d-none");
-  };
-
-  return {
-    init,
-    show,
-    hide,
-  };
-})();
-
-export default loader;
+export default { init, show, hide };

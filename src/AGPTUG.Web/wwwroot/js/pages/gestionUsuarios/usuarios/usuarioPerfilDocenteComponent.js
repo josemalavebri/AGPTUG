@@ -10,10 +10,13 @@ const validateDom = (dom) => Boolean(dom?.toggle && dom.fields &&
   dom.tituloTercerNivelInput && dom.tituloCuartoNivelInput &&
   dom.tipoTrabajoSelect && dom.areasConocimientoSelect);
 
-const init = (dom, onError) => {
-  if (!validateDom(dom) || typeof onError !== "function")
+const init = (dom, _dependencies, onError, loadCatalogs) => {
+  if (!validateDom(dom) || typeof onError !== "function") {
     return null;
-  return { dom, onError, state: { catalogsLoaded: false } };
+  }
+  const context = { dom, onError, state: { catalogsLoaded: false } };
+  initEvents(context, loadCatalogs);
+  return context;
 };
 
 // ======================================================
@@ -29,8 +32,9 @@ const getValidationFields = (context) => ({
 });
 
 const getData = (context) => {
-  if (!context.dom.toggle.checked)
+  if (!context.dom.toggle.checked) {
     return null;
+  }
   return {
     tituloTercerNivel: context.dom.tituloTercerNivelInput.value.trim(),
     tituloCuartoNivel: context.dom.tituloCuartoNivelInput.value.trim() || null,
@@ -100,7 +104,8 @@ const handleToggle = async (context, loadCatalogs) => {
   catch (error) {
     context.dom.toggle.checked = false;
     renderEnabled(context);
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 
@@ -112,7 +117,8 @@ const handleInput = (context, field, input) => {
     renderFieldState(input, validation[field]);
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 
@@ -128,4 +134,4 @@ const initEvents = (context, loadCatalogs) => {
   return true;
 };
 
-export default { init, validateDom, initEvents, getData, getValidationFields, renderCatalogs, validate };
+export default { init, validateDom, getData, getValidationFields, renderCatalogs, validate };

@@ -90,8 +90,9 @@ const renderDashboard = (context, data) => {
 // ======================================================
 
 const init = (dom, dependencies, onError) => {
-  if (!dom?.appRoot)
+  if (!dom?.appRoot) {
     return null;
+  }
   const context = createContext(dom, dependencies, onError);
   initializeState(context);
   return context;

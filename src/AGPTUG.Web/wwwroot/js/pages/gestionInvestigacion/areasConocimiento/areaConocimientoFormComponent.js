@@ -129,9 +129,11 @@ const handleSubmit = async (context, event) => {
     if (Object.keys(fieldErrors).length) return { success: false, reason: "invalid" };
 
     renderLoading(context, true);
-    return await context.onSubmit(data);
+    const result = await context.onSubmit(data);
+    return result;
   } catch (error) {
-    return context.onError(errors.createClientError(error));
+    const result = context.onError(errors.createClientError(error));
+    return result;
   } finally {
     renderLoading(context, false);
   }
@@ -142,7 +144,8 @@ const handleFieldInput = (context, field) => {
     const fieldErrors = areaConocimientoFormValidation.validate(getFormData(context).request);
     renderValidation(context, field, fieldErrors[field]);
   } catch (error) {
-    return context.onError(errors.createClientError(error));
+    const result = context.onError(errors.createClientError(error));
+    return result;
   }
 };
 
@@ -167,10 +170,11 @@ const initEvents = (context) => {
 // INICIALIZACIÓN DEL COMPONENTE
 // ======================================================
 
-const init = (dom, dependencies, onSubmit, onError) => {
+const init = (dom, dependencies, onError, onSubmit) => {
   if (!validateDom(dom)) return null;
-  if (!dependencies.modalFactory || typeof onError !== "function")
+  if (!dependencies.modalFactory || typeof onError !== "function") {
     return null;
+  }
 
   const context = createContext(dom, dependencies, onSubmit, onError);
   if (!initEvents(context)) return null;

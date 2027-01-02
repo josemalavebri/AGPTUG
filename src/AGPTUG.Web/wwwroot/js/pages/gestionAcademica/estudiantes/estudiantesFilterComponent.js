@@ -55,10 +55,12 @@ const handleSearchInput = async (context, estudiantesProvider) => {
   try {
     const estudiantes = estudiantesProvider();
     const filtered = filter(context, estudiantes, context.dom.searchInput.value);
-    return await context.options.onFilter(filtered);
+    const result = await context.options.onFilter(filtered);
+    return result;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 // ======================================================
@@ -78,13 +80,16 @@ const initSearchInputEvent = (context, estudiantesProvider) => {
 // INICIALIZACIÓN DEL MÓDULO
 // ======================================================
 
-const init = (dom, dependencies, onError, onFilter) => {
-  if (!validateDom(dom))
+const init = (dom, dependencies, onError, onFilter, estudiantesProvider) => {
+  if (!validateDom(dom)) {
     return null;
-  if (typeof onError !== "function")
+  }
+  if (typeof onError !== "function") {
     return null;
+  }
   const context = createContext(dom, dependencies, onError, createOptions(onFilter));
+  initEvent(context, estudiantesProvider);
   return context;
 };
 
-export default { init, initEvent, reset, filter, validateDom };
+export default { init, reset, filter, validateDom };

@@ -86,9 +86,6 @@ const handleSubmit = async (context, request) => {
 // ======================================================
 
 const initEvents = (context) => {
-  usuarioFormulario.initEvents(context.components.usuarioFormulario, handleSubmit.bind(null, context), {
-    requirePassword: false
-  });
   return true;
 };
 // ======================================================
@@ -96,7 +93,14 @@ const initEvents = (context) => {
 // ======================================================
 
 const initComponents = (context) => {
-  context.components.usuarioFormulario = usuarioFormulario.init(context.dom.components.usuarioFormulario, context.dependencies, context.onError);
+  context.components.usuarioFormulario = usuarioFormulario.init(
+    context.dom.components.usuarioFormulario,
+    context.dependencies,
+    context.onError,
+    handleSubmit.bind(null, context), {
+      requirePassword: false
+    },
+  );
   if (!context.components.usuarioFormulario)
     return false;
   return true;
@@ -106,7 +110,6 @@ const initComponents = (context) => {
 // ======================================================
 
 const initializePage = async (context) => {
-  initEvents(context);
   return await loadData(context);
 };
 // ======================================================

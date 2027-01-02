@@ -226,15 +226,6 @@ const handleDelete = async (context, id) => {
 // ======================================================
 
 const initEvents = (context) => {
-  usuarioFilter.initEvents(context.components.usuarioFilter, handleCriteriaChange.bind(null, context));
-  usuarioList.initEvent(context.components.usuarioList, {
-    onEdit: handleEdit.bind(null, context),
-    onDelete: handleDelete.bind(null, context),
-    onProfileEdit: handleProfileEdit.bind(null, context),
-    onProfileDelete: handleProfileDelete.bind(null, context),
-    onProfileReactivate: handleProfileReactivate.bind(null, context),
-    onDetail: handleDetail.bind(null, context)
-  });
   return true;
 };
 // ======================================================
@@ -242,13 +233,30 @@ const initEvents = (context) => {
 // ======================================================
 
 const initComponents = (context) => {
-  context.components.usuarioFilter = usuarioFilter.init(context.dom.components.usuarioFilter, context.dependencies, context.onError, handleCriteriaChange.bind(null, context));
+  context.components.usuarioFilter = usuarioFilter.init(
+    context.dom.components.usuarioFilter,
+    context.dependencies,
+    context.onError, handleCriteriaChange.bind(null, context),
+    handleCriteriaChange.bind(null, context),
+  );
   if (!context.components.usuarioFilter)
     return false;
   context.components.pagination = paginationComponent.init(context.dom.components.pagination, context.dependencies, context.onError);
   if (!context.components.pagination)
     return false;
-  context.components.usuarioList = usuarioList.init(context.dom.components.usuarioList, context.dependencies, context.onError);
+  context.components.usuarioList = usuarioList.init(
+    context.dom.components.usuarioList,
+    context.dependencies,
+    context.onError,
+    {
+      onEdit: handleEdit.bind(null, context),
+      onDelete: handleDelete.bind(null, context),
+      onProfileEdit: handleProfileEdit.bind(null, context),
+      onProfileDelete: handleProfileDelete.bind(null, context),
+      onProfileReactivate: handleProfileReactivate.bind(null, context),
+      onDetail: handleDetail.bind(null, context)
+    },
+  );
   if (!context.components.usuarioList)
     return false;
   context.components.usuarioDetalle = usuarioDetalle.init(context.dom.components.usuarioDetalle, context.dependencies);
@@ -261,7 +269,6 @@ const initComponents = (context) => {
 // ======================================================
 
 const initializePage = async (context) => {
-  initEvents(context);
   const roles = await context.dependencies.usuarioService.getRolesDisponibles();
   usuarioFilter.renderRoles(context.components.usuarioFilter, roles);
   return await loadUsuarios(context);

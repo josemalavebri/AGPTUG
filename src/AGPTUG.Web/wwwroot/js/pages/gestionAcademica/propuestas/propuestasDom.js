@@ -15,6 +15,26 @@ const initDetallePropuestaPageDom = (root) => {
   };
 };
 
+const validateDetallePropuestaPageDom = ({ status, content, principal, fichaTemplate, versionTemplate, browser }) => {
+  if (!status || !content || !principal || !browser || !fichaTemplate?.content?.querySelector("article[id]")) {
+    return false;
+  }
+
+  const fichaSelectors = [
+    "[data-ficha-etiqueta] span", "[data-ficha-encabezado]", "[data-ficha-enlace]",
+    "[data-ficha-navegacion]", "[data-vigencia-etiqueta]", "[data-historial]",
+    "[data-versiones-titulo]", "[data-versiones]", '[data-field="ciclo"]',
+    '[data-field="registro"]', '[data-field="vigencia"]', '[data-field="participantes"]',
+  ];
+  const versionSelectors = [
+    "button", ".accordion-collapse", '[data-field="general"]',
+    '[data-field="especificos"]', '[data-field="alcance"]',
+  ];
+  const hasFicha = fichaSelectors.every((selector) => principal.querySelector(selector));
+  const hasVersion = versionSelectors.every((selector) => versionTemplate?.content?.querySelector(selector));
+  return hasFicha && hasVersion;
+};
+
 const createAntecedenteCard = ({ fichaTemplate, principal }) => {
   const card = fichaTemplate.content.cloneNode(true).querySelector("article");
   if (card) card.append(...principal.cloneNode(true).children);
@@ -150,6 +170,7 @@ const initPropuestasPageDom = (root) => {
 
 export default {
   initDetallePropuestaPageDom,
+  validateDetallePropuestaPageDom,
   createAntecedenteCard,
   initCrearPropuestaPageDom,
   initEditarPropuestaPageDom,

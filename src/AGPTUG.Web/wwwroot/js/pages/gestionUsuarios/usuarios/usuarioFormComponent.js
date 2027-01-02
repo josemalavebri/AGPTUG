@@ -226,7 +226,8 @@ const handleInput = async (context, field, input) => {
     return validateChangedField(context, field, input);
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 
@@ -236,7 +237,8 @@ const handleRestrictedInput = async (context, field, input, disallowed) => {
     return validateChangedField(context, field, input);
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
 };
 
@@ -250,10 +252,12 @@ const handleFormSubmit = async (context, onSubmit, validateWithServer, event) =>
     event.preventDefault();
     if (!validate(context) && !validateWithServer)
       return false;
-    return await onSubmit?.(getData(context));
+    const result = await onSubmit?.(getData(context));
+    return result;
   }
   catch (error) {
-    return context.onError(errors.normalizeClientError(error));
+    const result = context.onError(errors.normalizeClientError(error));
+    return result;
   }
   finally {
     context.state.pendingSubmissions.delete("handleFormSubmit");
@@ -310,14 +314,17 @@ const initFormSubmitEvent = (context, onSubmit, validateWithServer) => {
 // INICIALIZACIÓN DEL MÓDULO
 // ======================================================
 
-const init = (dom, dependencies, onError) => {
-  if (!validateDom(dom))
+const init = (dom, dependencies, onError, onSubmit, options) => {
+  if (!validateDom(dom)) {
     return null;
-  if (typeof onError !== "function")
+  }
+  if (typeof onError !== "function") {
     return null;
+  }
   const context = createContext(dom, dependencies, onError);
   initializeState(context);
+  initEvents(context, onSubmit, options);
   return context;
 };
 
-export default { init, initEvents, getData, setData, renderRoles, setLoading, reset, validate, showServerErrors, validateDom };
+export default { init, getData, setData, renderRoles, setLoading, reset, validate, showServerErrors, validateDom };

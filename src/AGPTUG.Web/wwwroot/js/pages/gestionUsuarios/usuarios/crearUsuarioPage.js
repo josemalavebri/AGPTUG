@@ -94,11 +94,6 @@ const handleSubmit = async (context, request) => {
 // ======================================================
 
 const initEvents = (context) => {
-  usuarioFormulario.initEvents(context.components.usuarioFormulario, handleSubmit.bind(null, context), {
-    requirePassword: true,
-    validateWithServer: true
-  });
-  perfilDocenteFormulario.initEvents(context.components.perfilDocente, loadPerfilCatalogs.bind(null, context));
   return true;
 };
 // ======================================================
@@ -106,10 +101,23 @@ const initEvents = (context) => {
 // ======================================================
 
 const initComponents = (context) => {
-  context.components.usuarioFormulario = usuarioFormulario.init(context.dom.components.usuarioFormulario, context.dependencies, context.onError);
+  context.components.usuarioFormulario = usuarioFormulario.init(
+    context.dom.components.usuarioFormulario,
+    context.dependencies,
+    context.onError,
+    handleSubmit.bind(null, context), {
+      requirePassword: true,
+      validateWithServer: true
+    },
+  );
   if (!context.components.usuarioFormulario)
     return false;
-  context.components.perfilDocente = perfilDocenteFormulario.init(context.dom.components.perfilDocente, context.onError);
+  context.components.perfilDocente = perfilDocenteFormulario.init(
+    context.dom.components.perfilDocente,
+    context.dependencies,
+    context.onError,
+    loadPerfilCatalogs.bind(null, context),
+  );
   if (!context.components.perfilDocente)
     return false;
   return true;
@@ -119,7 +127,6 @@ const initComponents = (context) => {
 // ======================================================
 
 const initializePage = async (context) => {
-  initEvents(context);
   return await loadRoles(context);
 };
 // ======================================================

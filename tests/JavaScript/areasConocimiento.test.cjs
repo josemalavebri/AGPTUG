@@ -317,18 +317,18 @@ test('los componentes se inicializan y funcionan sin importar la página', async
     emptyState: fixture.nodes.get('#areasEmptyState'),
   };
   const onSubmit = async () => ({ success: true });
-  assert.equal(form.init({ ...elements, nombreInput: null }, fixture.dependencies, onSubmit), null);
-  assert.equal(filters.init({ ...elements, searchInput: null }, () => {}), null);
-  assert.equal(list.init({ ...elements, tableBody: null }, fixture.dependencies.emptyState, {}), null);
+  assert.equal(form.init({ ...elements, nombreInput: null }, fixture.dependencies, fixture.dependencies.handleError, onSubmit), null);
+  assert.equal(filters.init({ ...elements, searchInput: null }, fixture.dependencies, fixture.dependencies.handleError, () => {}), null);
+  assert.equal(list.init({ ...elements, tableBody: null }, fixture.dependencies, fixture.dependencies.handleError, {}), null);
   assert.ok([...fixture.nodes.values()].every(node => node.listeners.size === 0));
 
-  const formContext = form.init(elements, fixture.dependencies, onSubmit, fixture.dependencies.handleError);
+  const formContext = form.init(elements, fixture.dependencies, fixture.dependencies.handleError, onSubmit);
   assert.equal(form.openEdit(formContext, { id: 7, nombre: 'Área independiente', descripcion: 'Descripción independiente' }), true);
   assert.equal(elements.nombreInput.value, 'Área independiente');
   assert.equal((await elements.form.emit('submit'))[0].success, true);
 
   let filterChanges = 0;
-  const filterContext = filters.init(elements, () => { filterChanges++; }, fixture.dependencies.handleError);
+  const filterContext = filters.init(elements, fixture.dependencies, fixture.dependencies.handleError, () => { filterChanges++; });
   elements.searchInput.value = 'Área';
   const areas = [{ id: 7, nombre: 'Área independiente' }];
   assert.equal(filters.filterAreas(filterContext, areas).length, 1);
@@ -336,10 +336,10 @@ test('los componentes se inicializan y funcionan sin importar la página', async
   assert.equal(filterChanges, 1);
   assert.equal(elements.searchInput.value, '');
 
-  const listContext = list.init(elements, fixture.dependencies.emptyState, {
+  const listContext = list.init(elements, fixture.dependencies, fixture.dependencies.handleError, {
     onEdit: async () => ({ success: true }),
     onDelete: async () => ({ success: true }),
-  }, fixture.dependencies.handleError);
+  });
   list.renderAreas(listContext, areas);
   assert.equal(elements.tableBody.children.length, 1);
   assert.equal((await fixture.triggerAction(7, 'edit'))[0].success, true);
@@ -452,10 +452,10 @@ test('el componente comunica un fallo asíncrono a onError y restaura el envío'
   };
   const original = new Error('Fallo asíncrono');
   const received = [];
-  form.init(elements, fixture.dependencies, async () => { throw original; }, error => {
+  form.init(elements, fixture.dependencies, error => {
     received.push(error);
     return fixture.dependencies.handleError(error);
-  });
+  }, async () => { throw original; });
   elements.nombreInput.value = 'Área';
   const result = (await elements.form.emit('submit'))[0];
   assert.equal(result.handled, true);

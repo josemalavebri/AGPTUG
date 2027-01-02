@@ -39,7 +39,8 @@ const handleFilter = async (context) => {
     await context.onFilter();
     return true;
   } catch (error) {
-    return context.onError(errors.createClientError(error));
+    const result = context.onError(errors.createClientError(error));
+    return result;
   }
 };
 
@@ -49,7 +50,8 @@ const handleResetFilters = async (context) => {
     await context.onFilter();
     return true;
   } catch (error) {
-    return context.onError(errors.createClientError(error));
+    const result = context.onError(errors.createClientError(error));
+    return result;
   }
 };
 
@@ -77,7 +79,7 @@ const createContext = (dom, onFilter, onError) => {
   return { dom, onFilter, onError };
 };
 
-const init = (dom, onFilter, onError) => {
+const init = (dom, _dependencies, onError, onFilter) => {
   if (!validateDom(dom)) return null;
   if (typeof onError !== "function") return null;
 

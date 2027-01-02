@@ -4,7 +4,7 @@ const pages = {
   // HUBS
   // ==========================================
   similitudPage: () =>
-    import("../hub/pages/similitudPage.js"),
+    import("../pages/herramientas/similitud/similitudPage.js"),
 
   // ==========================================
   // AUTENTICACIÓN
