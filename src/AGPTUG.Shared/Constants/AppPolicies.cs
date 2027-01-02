@@ -12,4 +12,5 @@ public static class AppPolicies
     public const string SoloDesarrollador = "SoloDesarrollador";
 
     public const string UsuarioAutenticado = "UsuarioAutenticado";
+    public const string RolInstitucional = "RolInstitucional";
 }

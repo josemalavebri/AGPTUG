@@ -23,6 +23,8 @@ Todos los formularios y DTO de actualización omiten el campo `activo`. Las oper
 
 ## Revisar permisos
 
+Declara los permisos HTTP con `[Authorize]` y las políticas registradas de ASP.NET Core. Usa una política en el controlador para el acceso común y políticas adicionales en las acciones que requieren un permiso más restrictivo. No dupliques la misma regla de roles en filtros MVC. Las comprobaciones sobre el registro concreto siguen aplicándose donde corresponda.
+
 Inspecciona los atributos del controlador y la acción, las políticas registradas en `WebDependencyInjection.cs` y las comprobaciones de alcance en servicios. Revisa también el hub cuando cambie similitud. El menú y los botones reflejan permisos para la interfaz. La decisión de acceso se comprueba en el servidor.
 
 Prueba el acceso directo con identidades anónima, permitida y autenticada sin permiso, según el flujo. Considera el alcance sobre el recurso y verifica que una solicitud rechazada no produzca cambios. Usa las [pruebas HTTP](../operacion/pruebas.md) como referencia para autenticación por cookies y contrato de errores.

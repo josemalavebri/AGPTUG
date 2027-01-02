@@ -62,9 +62,13 @@ public static class WebDependencyInjection
 
     private static IServiceCollection AddWebAuthorization(this IServiceCollection services)
     {
-        services.AddSingleton<IAutorizadorOperaciones, AutorizadorOperaciones>();
         services.AddAuthorization(options =>
         {
+            options.AddPolicy(AppPolicies.RolInstitucional, policy =>
+            {
+                policy.RequireRole("Administrador", "Coordinador", "Revisor", "Dev");
+            });
+
             options.AddPolicy(AppPolicies.SoloAdministrador, policy =>
             {
                 policy.RequireRole("Administrador", "Dev");

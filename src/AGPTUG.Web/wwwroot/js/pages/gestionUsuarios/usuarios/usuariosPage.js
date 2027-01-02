@@ -138,6 +138,28 @@ const handleDetail = async (context, usuarioId, perfilDocenteId) => {
   }
 };
 
+const handleProfileReactivate = async (context, personaId, button) => {
+  button.disabled = true;
+  try {
+    const confirmed = await context.dependencies.alertUI.confirm({
+      title: "Reactivar perfil docente",
+      message: "Se reactivará el perfil docente existente sin cambiar sus datos.",
+      confirmText: "Reactivar perfil",
+      cancelText: "Cancelar"
+    });
+    if (!confirmed)
+      return false;
+    await context.dependencies.perfilDocenteService.reactivar(personaId);
+    return await loadUsuarios(context);
+  }
+  catch (error) {
+    return context.onError(error);
+  }
+  finally {
+    button.disabled = false;
+  }
+};
+
 const handleProfileDelete = async (context, id) => {
   if (!Number.isInteger(id) || id <= 0 || context.state.pendingDeletes.has(`perfil:${id}`))
     return { success: false, reason: "busy" };
@@ -210,6 +232,7 @@ const initEvents = (context) => {
     onDelete: handleDelete.bind(null, context),
     onProfileEdit: handleProfileEdit.bind(null, context),
     onProfileDelete: handleProfileDelete.bind(null, context),
+    onProfileReactivate: handleProfileReactivate.bind(null, context),
     onDetail: handleDetail.bind(null, context)
   });
   return true;

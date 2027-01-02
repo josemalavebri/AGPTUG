@@ -159,20 +159,63 @@ public sealed class AuthorizationTests
     }
 
     [Theory]
-    [InlineData("Coordinador", "GET", HttpStatusCode.NoContent)]
-    [InlineData("Coordinador", "POST", HttpStatusCode.Forbidden)]
-    [InlineData("Administrador", "POST", HttpStatusCode.NoContent)]
-    public async Task PermisoModulo_DistingueConsultaDeCreacion(
-        string role, string method, HttpStatusCode expected)
+    [InlineData(null, HttpStatusCode.Unauthorized)]
+    [InlineData("Revisor", HttpStatusCode.Forbidden)]
+    [InlineData("Coordinador", HttpStatusCode.NoContent)]
+    [InlineData("Administrador", HttpStatusCode.NoContent)]
+    [InlineData("Dev", HttpStatusCode.NoContent)]
+    public async Task Put_ReactivarPerfilDocente_RespetaRolYSoloRecibeId(
+        string? role, HttpStatusCode expected)
     {
         await using var factory = new ApiFactory();
         using var client = factory.CrearCliente();
-        using var login = await client.PostAsync($"/api/test-contract/session/{role}", null);
+        if (role is not null)
+        {
+            using var login = await client.PostAsync($"/api/test-contract/session/{role}", null);
+            Assert.Equal(HttpStatusCode.NoContent, login.StatusCode);
+        }
+
+        using var response = await client.PutAsync("/api/PerfilDocente/personas/42/reactivar", null);
+        Assert.Equal(expected, response.StatusCode);
+        Assert.Equal(expected == HttpStatusCode.NoContent ? 42 : null, factory.PerfilesDocentes.PersonaReactivadaId);
+    }
+
+    [Theory]
+    [InlineData("POST", "/api/PerfilDocente")]
+    [InlineData("PUT", "/api/PerfilDocente/1")]
+    [InlineData("DELETE", "/api/PerfilDocente/1")]
+    [InlineData("GET", "/Usuario/CrearUsuario")]
+    [InlineData("GET", "/Usuario/EditarUsuario/1")]
+    public async Task Coordinador_NoPuedeCrearEditarODarDeBaja(string method, string route)
+    {
+        await using var factory = new ApiFactory();
+        using var client = factory.CrearCliente();
+        using var login = await client.PostAsync("/api/test-contract/session/Coordinador", null);
         Assert.Equal(HttpStatusCode.NoContent, login.StatusCode);
 
-        using var request = new HttpRequestMessage(
-            new HttpMethod(method), "/api/test-permissions");
+        using var request = new HttpRequestMessage(new HttpMethod(method), route);
         using var response = await client.SendAsync(request);
-        Assert.Equal(expected, response.StatusCode);
+        if (method == "GET")
+            Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
+        else
+            Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Get_UsuariosComoCoordinador_MuestraReactivarSinAccionesDeAdministracion()
+    {
+        await using var factory = new ApiFactory();
+        using var client = factory.CrearCliente();
+        using var login = await client.PostAsync("/api/test-contract/session/Coordinador", null);
+        Assert.Equal(HttpStatusCode.NoContent, login.StatusCode);
+
+        using var response = await client.GetAsync("/Usuario");
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var html = await response.Content.ReadAsStringAsync();
+        Assert.Contains("data-action=\"perfil-reactivar\"", html);
+        Assert.DoesNotContain("data-action=\"perfil-edit\"", html);
+        Assert.DoesNotContain("data-action=\"perfil-delete\"", html);
+        Assert.DoesNotContain("Nuevo perfil", html);
+        Assert.DoesNotContain("Nuevo usuario", html);
     }
 }

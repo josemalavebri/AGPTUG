@@ -1,6 +1,4 @@
 namespace AGPTUG.Web.Controllers.Api.GestionInvestigacion;
-
-[PermisoModulo(Modulo.LineasInvestigacion)]
 [Authorize(Policy = AppPolicies.AdministradorRevisor)]
 public class LineasInvestigacionController : BaseApiController
 {

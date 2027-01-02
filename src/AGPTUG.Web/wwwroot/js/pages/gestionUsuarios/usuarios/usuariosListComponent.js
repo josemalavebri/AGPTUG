@@ -93,6 +93,12 @@ const createUsuarioElement = (context, usuario) => {
   const perfilDeleteButton = clone.querySelector(".usuario-perfil-delete");
   if (perfilDeleteButton)
     perfilDeleteButton.disabled = !usuario.perfilDocenteId;
+  const reactivarButton = clone.querySelector('[data-action="perfil-reactivar"]');
+  const perfilInactivo = usuario.tienePerfilDocenteInactivo === true;
+  if (reactivarButton) {
+    reactivarButton.disabled = !perfilInactivo;
+    reactivarButton.classList.toggle("d-none", !perfilInactivo);
+  }
   const nombreCompleto = `${usuario.nombres ?? ""} ${usuario.apellidos ?? ""}`.trim();
   setTextIn(clone, ".usuario-id", String(usuario.id));
   setTextIn(clone, ".usuario-cedula", usuario.cedula ?? "—");
@@ -103,7 +109,7 @@ const createUsuarioElement = (context, usuario) => {
     badge.className = usuario.perfilDocenteId
       ? "badge border-0 bg-success-subtle text-success-emphasis"
       : "badge border-0 bg-secondary-subtle text-secondary-emphasis";
-    badge.textContent = usuario.perfilDocenteId ? "Sí" : "No";
+    badge.textContent = usuario.perfilDocenteId ? "Sí" : perfilInactivo ? "Inactivo" : "No";
     perfilEstado.replaceChildren(badge);
   }
   setTextIn(clone, ".usuario-correo-personal", usuario.correoPersonal ?? "—");
@@ -137,6 +143,9 @@ const handleUsuarioContainerClick = async (context, actions, event) => {
       case "perfil-delete":
         if (Number(usuarioElement.dataset.perfilDocenteId) > 0)
           await actions.onProfileDelete?.(Number(usuarioElement.dataset.perfilDocenteId));
+        break;
+      case "perfil-reactivar":
+        await actions.onProfileReactivate?.(Number(usuarioElement.dataset.personaId), button);
         break;
       case "detail":
         await actions.onDetail?.(usuarioId, Number(usuarioElement.dataset.perfilDocenteId));

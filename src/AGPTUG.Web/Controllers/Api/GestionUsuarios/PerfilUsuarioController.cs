@@ -1,7 +1,5 @@
 namespace AGPTUG.Web.Controllers.Api.GestionUsuarios;
-
-[PermisoModulo(Modulo.PerfilPropio)]
-[Authorize]
+[Authorize(Policy = AppPolicies.RolInstitucional)]
 public class PerfilusuarioController : BaseApiController
 {
     private readonly IPerfilUsuarioService _perfilUsuarioService;
@@ -63,7 +61,6 @@ public class PerfilusuarioController : BaseApiController
     // ==========================================
 
     [HttpPut("password")]
-    [PermisoAccion(Accion.CambiarContrasena)]
     public async Task<IActionResult> UpdatePassword(
         PerfilUsuarioPasswordUpdateRequestDto request)
     {

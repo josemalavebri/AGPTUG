@@ -69,6 +69,19 @@ public class UsuariosRepository : IUsuariosRepository
                         .ToList()
                 })
                 .ToListAsync();
+            var personasSinPerfilActivo = items.Where(u => u.PerfilDocenteId is null)
+                .Select(u => u.PersonaId)
+                .ToArray();
+            if (personasSinPerfilActivo.Length > 0)
+            {
+                var perfilesInactivos = await _context.PerfilesDocentes.IgnoreQueryFilters()
+                    .Where(p => !p.Activo && personasSinPerfilActivo.Contains(p.PersonaId))
+                    .Select(p => p.PersonaId)
+                    .ToHashSetAsync();
+                foreach (var usuario in items)
+                    usuario.TienePerfilDocenteInactivo = perfilesInactivos.Contains(usuario.PersonaId);
+            }
+
             return new PagedResult<UsuarioListResponseDto>
             {
                 Items = items, Page = query.Page, PageSize = query.PageSize,

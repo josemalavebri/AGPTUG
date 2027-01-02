@@ -1,7 +1,5 @@
 
 namespace AGPTUG.Web.Controllers.Api.RevisionAcademica;
-
-[PermisoModulo(Modulo.Revisiones)]
 [Authorize(Policy = AppPolicies.SoloRevisor)]
 public class RevisionesController : BaseApiController
 {
@@ -80,7 +78,6 @@ public class RevisionesController : BaseApiController
     }
 
     [HttpPost("asignaciones/{asignacionId:int}/solicitar-cambio-revisor")]
-    [PermisoAccion(Accion.SolicitarCambioRevisor)]
     public async Task<IActionResult> RequestReviewerChange(
         int asignacionId,
         [FromBody] RevisionCreateRequestDto request)
@@ -104,7 +101,6 @@ public class RevisionesController : BaseApiController
     }
 
     [HttpPost("observaciones")]
-    [PermisoAccion(Accion.AgregarObservacion)]
     public async Task<IActionResult> CreateObservacion(
         [FromBody] ObservacionCreateRequestDto request)
     {

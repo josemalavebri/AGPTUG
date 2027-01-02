@@ -1,12 +1,18 @@
+@using Microsoft.AspNetCore.Authorization
+@using AGPTUG.Shared.Constants
+@inject IAuthorizationService Autorizacion
 @{
   ViewData["Title"] = "Gestión de Usuarios";
   ViewData["Description"] = "Consulta y administra las cuentas de usuario.";
+  var puedeAdministrar = (await Autorizacion.AuthorizeAsync(User, AppPolicies.SoloAdministrador)).Succeeded;
 }
 
 <div id="app" data-page="usuariosPage">
 
   <section class="tabla-listado" aria-label="Usuarios registrados">
     <!-- ACCIONES -->
+    @if (puedeAdministrar)
+    {
     <div class="tabla-listado__acciones d-flex flex-wrap align-items-center gap-2 px-3 py-3">
       <a asp-controller="Usuario" asp-action="CrearUsuario" class="btn btn-primary btn-sm">
         <i class="bi bi-plus-lg me-1"></i>
@@ -17,6 +23,7 @@
         Nuevo perfil
       </a>
     </div>
+    }
 
     <!-- FILTROS -->
     <div class="tabla-listado__filtros p-3">
@@ -110,5 +117,5 @@
   </section>
 </div>
 
-<partial name="~/Views/GestionUsuarios/Usuarios/Partials/_UsuarioItem.cshtml" />
+<partial name="~/Views/GestionUsuarios/Usuarios/Partials/_UsuarioItem.cshtml" model="puedeAdministrar" />
 <partial name="~/Views/GestionUsuarios/Usuarios/Partials/_UsuarioDetalleModal.cshtml" />

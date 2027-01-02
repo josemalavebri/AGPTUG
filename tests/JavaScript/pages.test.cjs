@@ -1062,6 +1062,26 @@ test('usuariosPage: edita y desactiva solo perfiles existentes y ofrece el alta 
   assert.equal(fixture.errors.length, 0);
 });
 
+test('usuariosPage: reactiva desde la fila y actualiza el listado', async () => {
+  let perfilInactivo = true;
+  const fixture = await createPageFixture(pageFile('usuariosPage'), {
+    responses: {
+      'services/gestionUsuarios/usuarioService.js:getAll': () => [
+        { ...sample, personaId: 22, tienePerfilDocenteInactivo: perfilInactivo, perfilDocenteId: perfilInactivo ? null : 33 },
+        { ...sample, id: 2, personaId: 23 }
+      ],
+      'services/gestionUsuarios/perfilDocenteService.js:reactivar': () => { perfilInactivo = false; }
+    }
+  });
+  const container = fixture.document.getElementById('usuarioContainer');
+  const buttons = container.querySelectorAll('[data-action="perfil-reactivar"]');
+  assert.equal(buttons[0].disabled, false);
+  assert.equal(buttons[1].disabled, true);
+  await container.emit('click', { target: buttons[0] });
+  assert.deepEqual(fixture.calls.find(call => call.method === 'reactivar').args, [22]);
+  assert.equal(container.querySelector('[data-action="perfil-reactivar"]').disabled, true);
+});
+
 test('usuariosPage: detalle muestra Usuario, Persona y Perfil Docente sin contraseña', async () => {
   const usuario = {
     ...sample, id: 2, personaId: 22, perfilDocenteId: 33, carrera: 'Sistemas',

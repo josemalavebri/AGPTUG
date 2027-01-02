@@ -1,6 +1,4 @@
 namespace AGPTUG.Web.Controllers.Api.GestionUsuarios;
-
-[PermisoModulo(Modulo.PerfilesDocentes)]
 [Authorize(Policy = AppPolicies.AdministradorCoordinador)]
 public class PerfilDocenteController : BaseApiController
 {
@@ -58,7 +56,6 @@ public class PerfilDocenteController : BaseApiController
     }
 
     [HttpPut("personas/{personaId:int:min(1)}/reactivar")]
-    [Authorize(Policy = AppPolicies.SoloAdministrador)]
     [EndpointSummary("Reactivar el perfil docente de una persona")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]

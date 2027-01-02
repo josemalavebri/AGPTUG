@@ -96,12 +96,11 @@
       <div class="collapse @(gestionActiva ? "show" : "")" id="menuGestion">
         <div class="app-sidebar__submenu border-start ms-2 ps-2 mb-1 overflow-hidden">
 
+          <a asp-controller="Usuario" asp-action="Index" class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("Usuario", "Index")">
+            <span class="flex-grow-1 text-wrap">Usuarios</span>
+          </a>
           @if (puedeAdministrador)
           {
-
-            <a asp-controller="Usuario" asp-action="Index" class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("Usuario", "Index")">
-              <span class="flex-grow-1 text-wrap">Usuarios</span>
-            </a>
             <a asp-controller="CicloAcademico" asp-action="Index"
                class="nav-link app-sidebar__link d-flex align-items-center gap-2 w-100 py-2 px-2 mb-1 text-start @Model.ActiveClass("CicloAcademico", "Index")">
               <span class="flex-grow-1 text-wrap">Ciclos académicos</span>

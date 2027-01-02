@@ -1,6 +1,4 @@
 namespace AGPTUG.Web.Controllers.Api.GestionUsuarios;
-
-[PermisoModulo(Modulo.Usuarios)]
 [Authorize(Policy = AppPolicies.AdministradorCoordinador)]
 public class UsuariosController : BaseApiController
 {

@@ -1,6 +1,4 @@
 namespace AGPTUG.Web.Controllers.Api.RevisionAcademica;
-
-[PermisoModulo(Modulo.Asignaciones)]
 [Authorize(Policy = AppPolicies.SoloCoordinador)]
 public class AsignacionesController : BaseApiController
 {

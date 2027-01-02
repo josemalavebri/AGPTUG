@@ -23,6 +23,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
     public AreasServiceDouble Areas { get; } = new();
     public RevisionesServiceDouble Revisiones { get; } = new();
     public PerfilUsuarioServiceDouble Perfiles { get; } = new();
+    public PerfilDocenteServiceDouble PerfilesDocentes { get; } = new();
     public UsuarioCreateValidationServiceDouble UsuariosValidation { get; } = new();
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
@@ -48,6 +49,8 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
             services.AddSingleton<IRevisionesService>(Revisiones);
             services.RemoveAll<IPerfilUsuarioService>();
             services.AddSingleton<IPerfilUsuarioService>(Perfiles);
+            services.RemoveAll<IPerfilDocenteService>();
+            services.AddSingleton<IPerfilDocenteService>(PerfilesDocentes);
             services.RemoveAll<IUsuarioCreateValidationService>();
             services.AddSingleton<IUsuarioCreateValidationService>(UsuariosValidation);
             services.AddControllers().AddApplicationPart(typeof(ContractProbeController).Assembly);

@@ -1,7 +1,5 @@
 namespace AGPTUG.Web.Controllers.Api.Herramientas;
-
-[PermisoModulo(Modulo.Herramientas)]
-[Authorize]
+[Authorize(Policy = AppPolicies.RolInstitucional)]
 public class PropuestasHistoricasController : BaseApiController
 {
     private readonly IPropuestasHistoricasService _propuestasService;

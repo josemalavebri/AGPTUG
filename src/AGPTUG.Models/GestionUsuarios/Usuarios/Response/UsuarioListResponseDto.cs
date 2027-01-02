@@ -5,6 +5,7 @@ public class UsuarioListResponseDto
     public int Id { get; set; }
     public int PersonaId { get; set; }
     public int? PerfilDocenteId { get; set; }
+    public bool TienePerfilDocenteInactivo { get; set; }
 
     public string Cedula { get; set; } = string.Empty;
 

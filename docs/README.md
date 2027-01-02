@@ -24,6 +24,7 @@ Las reglas funcionales que necesitan una referencia estable viven en `docs/modul
 4. [Pruebas](operacion/pruebas.md): elegir y ejecutar las comprobaciones.
 
 Los listados de gestión tienen una [referencia de criterios de ordenamiento](modulos/ordenamiento-listados.md).
+Los accesos de Usuarios y Perfil Docente se detallan en [Gestión de usuarios](modulos/gestion-usuarios.md).
 
 ## Para cambiar una funcionalidad
 

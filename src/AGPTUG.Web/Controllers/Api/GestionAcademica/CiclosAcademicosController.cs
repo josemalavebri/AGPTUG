@@ -1,6 +1,4 @@
 namespace AGPTUG.Web.Controllers.Api.GestionAcademica;
-
-[PermisoModulo(Modulo.CiclosAcademicos)]
 [Authorize(Policy = AppPolicies.AdministradorCoordinador)]
 public class CiclosAcademicosController : BaseApiController
 {

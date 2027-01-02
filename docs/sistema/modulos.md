@@ -6,7 +6,7 @@ La columna de ubicación identifica el dominio principal para buscar vistas, con
 | --- | --- |
 | `GestionAcademica` | Ciclos, estudiantes, pilotos, propuestas y versiones. Empieza por los controladores de Propuestas o VersionesPropuesta para seguir los cambios de propuestas. |
 | `GestionInvestigacion` | Áreas de conocimiento, líneas y sublíneas. Áreas de Conocimiento es la referencia para catálogos. Los tipos de trabajo de titulación son datos fijos usados por Perfil Docente. |
-| `GestionUsuarios` | Usuarios, roles y perfiles. Perfil Docente sirve de referencia para formularios separados y relaciones. |
+| `GestionUsuarios` | Usuarios, roles y perfiles. Consulta los [permisos de gestión de usuarios](../modulos/gestion-usuarios.md). Perfil Docente sirve de referencia para formularios separados y relaciones. |
 | `RevisionAcademica` | Asignaciones, revisores, revisiones, observaciones y seguimiento. Sigue la versión de la propuesta al revisar relaciones entre operaciones. |
 | `Auth` | Acceso, sesión y cierre de sesión. El controlador API de Auth está en `Controllers/Api/GestionAcademica` y la vista en `Controllers/View/Auth`. |
 | `Dashboard` | Vista de panel y API DashboardAcademico. |

@@ -1,6 +1,4 @@
 namespace AGPTUG.Web.Controllers.Api.GestionAcademica;
-
-[PermisoModulo(Modulo.VersionesPropuestas)]
 [Authorize(Policy = AppPolicies.SoloAdministrador)]
 public class VersionesPropuestaController : BaseApiController
 {
