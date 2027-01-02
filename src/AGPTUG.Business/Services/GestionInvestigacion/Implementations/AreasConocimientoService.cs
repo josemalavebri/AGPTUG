@@ -29,7 +29,6 @@ public class AreasConocimientoService : IAreasConocimientoService
     public async Task<AreaConocimientoResponseDto> CreateAsync(
         AreaConocimientoCreateRequestDto request)
     {
-        _validator.ValidateCreate(request);
         _validator.ValidateNameIsUnique(
             await _repository.ExistsByNombreAsync(request.Nombre));
 
@@ -42,7 +41,6 @@ public class AreasConocimientoService : IAreasConocimientoService
     {
         var area = await _repository.GetByIdAsync(id);
         _validator.ValidateExists(area);
-        _validator.ValidateUpdate(request);
         _validator.ValidateNameIsUnique(
             await _repository.ExistsByNombreAsync(request.Nombre, id));
 

@@ -56,12 +56,31 @@ const handleSubmit = async (context, request) => {
     context.dependencies.browser.location.href = "/Usuario";
   }
   catch (error) {
-    return context.onError(error, { renderValidation: () => perfilDocenteForm.showServerErrors(context.components.perfilDocenteForm, error) });
+    await context.onError(error, { renderValidation: () => perfilDocenteForm.showServerErrors(context.components.perfilDocenteForm, error) });
+    return false;
   }
   finally {
     perfilDocenteForm.setLoading(context.components.perfilDocenteForm, false);
   }
   return { success: true };
+};
+
+const handlePersonaSelection = async (context, persona) => {
+  if (persona.tienePerfilInactivo === true) {
+    try {
+      await context.dependencies.perfilDocenteService.reactivar(Number(persona.id));
+      context.dependencies.browser.location.href = "/Usuario";
+      return true;
+    }
+    catch (error) {
+      await context.onError(error);
+      return false;
+    }
+  }
+
+  const select = context.dom.components.perfilDocenteForm.personaSelect;
+  select.value = String(persona.id);
+  select.dispatchEvent(new Event("change", { bubbles: true }));
 };
 // ======================================================
 // REGISTRO DE EVENTOS
@@ -81,7 +100,10 @@ const initComponents = (context) => {
     return false;
   context.components.usuarioSelectorModal = usuarioSelectorModal.init(
     context.dom.components.usuarioSelectorModal, context.dependencies, context.onError,
-    { getPersonas: () => context.components.perfilDocenteForm.state.personasDisponibles });
+    {
+      getPersonas: () => context.components.perfilDocenteForm.state.personasDisponibles,
+      onSelect: handlePersonaSelection.bind(null, context)
+    });
   if (!context.components.usuarioSelectorModal)
     return false;
   return true;

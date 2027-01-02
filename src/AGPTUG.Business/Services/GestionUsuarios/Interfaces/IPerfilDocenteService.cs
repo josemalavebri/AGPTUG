@@ -18,5 +18,7 @@ public interface IPerfilDocenteService
 
     Task<bool> DeleteAsync(int id);
 
+    Task ReactivarAsync(int personaId, CancellationToken cancellationToken);
+
     Task<bool> ExistsAsync(int id);
 }

@@ -74,7 +74,6 @@ public class LineaInvestigacionService : ILineaInvestigacionService
     public async Task<SublineaInvestigacionResponseDto?> CreateSublineaAsync(
         SublineaInvestigacionCreateRequestDto request)
     {
-        _validator.ValidateCreateSublinea(request);
         _validator.ValidateLineaExists(
             await _lineaRepository.ExistsAsync(request.LineaInvestigacionId));
         _validator.ValidateSublineaNameIsUnique(
@@ -92,7 +91,6 @@ public class LineaInvestigacionService : ILineaInvestigacionService
         var sublinea = await _lineaRepository.GetSublineaByIdAsync(id);
 
         _validator.ValidateSublineaExists(sublinea);
-        _validator.ValidateUpdateSublinea(request);
         _validator.ValidateLineaExists(
             await _lineaRepository.ExistsAsync(request.LineaInvestigacionId));
         _validator.ValidateSublineaNameIsUnique(

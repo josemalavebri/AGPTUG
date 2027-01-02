@@ -21,7 +21,7 @@ public sealed class SqlServerConstraintsTests(SqlServerFixture database)
     public async Task Sublinea_ClaveForaneaInexistente_NoSeGuarda()
     {
         await using var context = database.CrearContexto();
-        context.SublineasInvestigacion.Add(new() { Nombre = "Inexistente", LineaInvestigacionId = int.MaxValue });
+        context.SublineasInvestigacion.Add(new() { Descripcion = "Descripción de prueba", Nombre = "Inexistente", LineaInvestigacionId = int.MaxValue });
         await Assert.ThrowsAsync<DbUpdateException>(() => context.SaveChangesAsync());
     }
 
@@ -32,7 +32,7 @@ public sealed class SqlServerConstraintsTests(SqlServerFixture database)
         await using (var context = database.CrearContexto())
         {
             var linea = new LineaInvestigacion { Nombre = $"Línea {Guid.NewGuid():N}", Descripcion = "Descripción de prueba" };
-            context.SublineasInvestigacion.Add(new() { Nombre = "Hija", LineaInvestigacion = linea });
+            context.SublineasInvestigacion.Add(new() { Descripcion = "Descripción de prueba", Nombre = "Hija", LineaInvestigacion = linea });
             await context.SaveChangesAsync();
             id = linea.Id;
         }
@@ -46,9 +46,9 @@ public sealed class SqlServerConstraintsTests(SqlServerFixture database)
     {
         await using var context = database.CrearContexto();
         var linea = new LineaInvestigacion { Nombre = $"Línea {Guid.NewGuid():N}", Descripcion = "Descripción de prueba" };
-        context.SublineasInvestigacion.Add(new() { Nombre = "Mismo nombre", LineaInvestigacion = linea });
+        context.SublineasInvestigacion.Add(new() { Descripcion = "Descripción de prueba", Nombre = "Mismo nombre", LineaInvestigacion = linea });
         await context.SaveChangesAsync();
-        context.SublineasInvestigacion.Add(new() { Nombre = "Mismo nombre", LineaInvestigacionId = linea.Id });
+        context.SublineasInvestigacion.Add(new() { Descripcion = "Descripción de prueba", Nombre = "Mismo nombre", LineaInvestigacionId = linea.Id });
         await Assert.ThrowsAsync<DbUpdateException>(() => context.SaveChangesAsync());
     }
 
@@ -57,7 +57,7 @@ public sealed class SqlServerConstraintsTests(SqlServerFixture database)
     {
         await using var context = database.CrearContexto();
         foreach (var _ in Enumerable.Range(0, 2))
-            context.SublineasInvestigacion.Add(new() { Nombre = "Nombre compartido", LineaInvestigacion = new() { Nombre = $"Línea {Guid.NewGuid():N}", Descripcion = "Descripción de prueba" } });
+            context.SublineasInvestigacion.Add(new() { Descripcion = "Descripción de prueba", Nombre = "Nombre compartido", LineaInvestigacion = new() { Nombre = $"Línea {Guid.NewGuid():N}", Descripcion = "Descripción de prueba" } });
         await context.SaveChangesAsync();
         Assert.Equal(2, context.ChangeTracker.Entries<SublineaInvestigacion>().Count());
     }

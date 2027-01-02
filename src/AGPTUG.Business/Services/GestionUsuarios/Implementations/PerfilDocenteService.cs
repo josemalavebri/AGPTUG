@@ -40,6 +40,13 @@ public class PerfilDocenteService : IPerfilDocenteService
         return creado;
     }
 
+    public async Task ReactivarAsync(int personaId, CancellationToken cancellationToken)
+    {
+        var reactivado = await _repository.ReactivarAsync(personaId, cancellationToken);
+        reactivado.RequireCondition(ErrorCode.NotFound,
+            "No se encontró un perfil docente para una persona con usuario activo.");
+    }
+
     public async Task<PerfilDocenteResponseDto?> UpdateAsync(
         int id,
         PerfilDocenteUpdateRequestDto request)

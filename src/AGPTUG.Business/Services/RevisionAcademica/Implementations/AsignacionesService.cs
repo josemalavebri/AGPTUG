@@ -49,7 +49,6 @@ public class AsignacionesService : IAsignacionesService
     public async Task<AsignacionDetailResponseDto?> CreateAsync(
         AsignacionCreateRequestDto request)
     {
-        _validator.ValidateCreate(request);
 
         var propuestaExists =
             await _propuestaRepository.ExistsAsync(request.PropuestaId);

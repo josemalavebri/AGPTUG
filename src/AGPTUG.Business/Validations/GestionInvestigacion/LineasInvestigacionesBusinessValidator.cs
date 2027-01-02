@@ -23,22 +23,6 @@ public class LineasInvestigacionesBusinessValidator : ILineasInvestigacionesBusi
         }
     }
 
-    public void ValidateCreateSublinea(
-        SublineaInvestigacionCreateRequestDto request)
-    {
-        ValidateNombre(request.Nombre, "de la sublínea");
-        ValidateDescripcion(request.Descripcion);
-        ValidateLineaId(request.LineaInvestigacionId);
-    }
-
-    public void ValidateUpdateSublinea(
-        SublineaInvestigacionUpdateRequestDto request)
-    {
-        ValidateNombre(request.Nombre, "de la sublínea");
-        ValidateDescripcion(request.Descripcion);
-        ValidateLineaId(request.LineaInvestigacionId);
-    }
-
     public void ValidateOperationResult(bool succeeded)
     {
         if (!succeeded)
@@ -99,40 +83,4 @@ public class LineasInvestigacionesBusinessValidator : ILineasInvestigacionesBusi
         }
     }
 
-    private static void ValidateNombre(string? nombre, string etiqueta)
-    {
-        if (string.IsNullOrWhiteSpace(nombre))
-        {
-            throw new BusinessException(
-                ErrorCode.Validation,
-                $"El nombre {etiqueta} es obligatorio.");
-        }
-
-        if (nombre.Trim().Length > 150)
-        {
-            throw new BusinessException(
-                ErrorCode.Validation,
-                "El nombre no puede superar los 150 caracteres.");
-        }
-    }
-
-    private static void ValidateDescripcion(string? descripcion)
-    {
-        if (descripcion?.Length > 500)
-        {
-            throw new BusinessException(
-                ErrorCode.Validation,
-                "La descripción no puede superar los 500 caracteres.");
-        }
-    }
-
-    private static void ValidateLineaId(int lineaId)
-    {
-        if (lineaId <= 0)
-        {
-            throw new BusinessException(
-                ErrorCode.Validation,
-                "Debe seleccionar una línea de investigación válida.");
-        }
-    }
 }

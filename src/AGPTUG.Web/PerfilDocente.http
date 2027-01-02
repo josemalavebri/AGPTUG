@@ -1,0 +1,11 @@
+@baseUrl = http://localhost:5273
+@authCookie = AGPTUG.Auth=pegar-valor-de-la-cookie
+@personaId = 1
+
+### Reactivar un perfil existente (204)
+PUT {{baseUrl}}/api/PerfilDocente/personas/{{personaId}}/reactivar
+Cookie: {{authCookie}}
+
+### Persona sin perfil (404)
+PUT {{baseUrl}}/api/PerfilDocente/personas/2147483647/reactivar
+Cookie: {{authCookie}}

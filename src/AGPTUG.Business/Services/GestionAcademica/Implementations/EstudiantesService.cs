@@ -47,7 +47,6 @@ public class EstudiantesService : IEstudiantesService
     public async Task<EstudianteResponseDto?> CreateAsync(
         EstudianteCreateRequestDto request)
     {
-        _validator.ValidateCreate(request);
         _validator.ValidatePersonIsNotUser(
             await _usuarioRepository.ExistsByCedulaAsync(request.Cedula));
 
@@ -65,7 +64,6 @@ public class EstudiantesService : IEstudiantesService
     {
         (await _estudianteRepository.GetByIdAsync(id))
             .RequireFound("El estudiante no existe.");
-        _validator.ValidateUpdate(request);
 
         var estudianteActualizado =
             await _estudianteRepository.UpdateAsync(id, request);

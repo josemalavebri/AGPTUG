@@ -382,13 +382,20 @@ public sealed class UsuariosRepositoryTests(SqlServerFixture database)
         Assert.Null(await repo.GetByIdAsync(perfil.Id));
         Assert.False((await db.Repository<PerfilUsuarioRepository>()
             .GetByUsuarioIdAsync(user.Id))!.TienePerfilDocente);
-        Assert.Contains(await repo.GetPersonasDisponiblesAsync(), x => x.Id == user.PersonaId);
-        var reactivado = await repo.CreateAsync(new()
+        Assert.Contains(await repo.GetPersonasDisponiblesAsync(), x => x.Id == user.PersonaId && x.TienePerfilInactivo);
+        var solicitud = new AGPTUG.Models.GestionUsuarios.PerfilDocente.Request.PerfilDocenteCreateRequestDto
         {
             PersonaId = user.PersonaId, TituloTercerNivel = "Ingeniería nueva",
             TipoTrabajoTitulacionId = tipo, AreasConocimientoIds = [areas[0]]
-        });
-        Assert.Equal(perfil.Id, reactivado!.Id);
+        };
+        Assert.Null(await repo.CreateAsync(solicitud));
+        Assert.Null(await repo.GetByIdAsync(perfil.Id));
+        Assert.False(await repo.ReactivarAsync(int.MaxValue, CancellationToken.None));
+        Assert.True(await repo.ReactivarAsync(user.PersonaId, CancellationToken.None));
+        Assert.True(await repo.ReactivarAsync(user.PersonaId, CancellationToken.None));
+        var detalle = await repo.GetByIdAsync(perfil.Id);
+        Assert.Equal("Ingeniería editada", detalle!.TituloTercerNivel);
+        Assert.Equal(areas[1], Assert.Single(detalle.AreasConocimientoIds));
         Assert.True((await db.Repository<PerfilUsuarioRepository>()
             .GetByUsuarioIdAsync(user.Id))!.TienePerfilDocente);
     }

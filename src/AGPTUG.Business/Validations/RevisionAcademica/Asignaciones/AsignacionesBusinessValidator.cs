@@ -9,12 +9,6 @@ public class AsignacionesBusinessValidator : IAsignacionesBusinessValidator
             throw new BusinessException(ErrorCode.NotFound, "No se encontró la asignación.");
     }
 
-    public void ValidateCreate(AsignacionCreateRequestDto request)
-    {
-        if (request.PropuestaId <= 0 || request.UsuarioId <= 0)
-            throw new BusinessException(ErrorCode.Validation, "La propuesta y el usuario son obligatorios.");
-    }
-
     public void ValidatePropuestaExists(bool exists)
     {
         if (!exists)

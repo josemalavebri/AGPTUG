@@ -469,6 +469,7 @@ namespace AGPTUG.Data.Migrations
                         .HasDefaultValue(true);
 
                     b.Property<string>("Descripcion")
+                        .IsRequired()
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 

@@ -57,6 +57,17 @@ public class PerfilDocenteController : BaseApiController
         return SuccessCreate(perfil);
     }
 
+    [HttpPut("personas/{personaId:int:min(1)}/reactivar")]
+    [Authorize(Policy = AppPolicies.SoloAdministrador)]
+    [EndpointSummary("Reactivar el perfil docente de una persona")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Reactivar(int personaId, CancellationToken cancellationToken)
+    {
+        await _service.ReactivarAsync(personaId, cancellationToken);
+        return SuccessNoContent();
+    }
+
     [HttpPut("{id:int}")]
     [Authorize(Policy = AppPolicies.SoloAdministrador)]
     public async Task<IActionResult> Update(

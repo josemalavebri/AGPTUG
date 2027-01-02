@@ -7,30 +7,6 @@ public class UsuariosBusinessValidator : IUsuariosBusinessValidator
         // Validar que el usuario exista.
     }
 
-    public void ValidateCreate(UsuarioCreateRequestDto request)
-    {
-        if (request.PerfilDocente is null)
-            return;
-
-        var perfil = request.PerfilDocente;
-        var errores = new Dictionary<string, string[]>();
-        if (string.IsNullOrWhiteSpace(perfil.TituloTercerNivel) ||
-            perfil.TituloTercerNivel.Length > 200 ||
-            string.Equals(perfil.TituloTercerNivel.Trim(), "Pendiente de completar", StringComparison.OrdinalIgnoreCase))
-            errores["perfilDocente.tituloTercerNivel"] = ["Debe ingresar un título de tercer nivel válido."];
-        if (perfil.TituloCuartoNivel?.Length > 200)
-            errores["perfilDocente.tituloCuartoNivel"] = ["El título de cuarto nivel no puede superar 200 caracteres."];
-        if (perfil.TipoTrabajoTitulacionId <= 0)
-            errores["perfilDocente.tipoTrabajoTitulacionId"] = ["Debe seleccionar un tipo de trabajo de titulación."];
-        if (perfil.AreasConocimientoIds is null || perfil.AreasConocimientoIds.Count == 0 ||
-            perfil.AreasConocimientoIds.Any(id => id <= 0) ||
-            perfil.AreasConocimientoIds.Distinct().Count() != perfil.AreasConocimientoIds.Count)
-            errores["perfilDocente.areasConocimientoIds"] = ["Debe seleccionar áreas de conocimiento válidas y sin duplicados."];
-        if (errores.Count > 0)
-            throw new BusinessException(ErrorCode.Validation,
-                "Los datos del perfil docente no son válidos.", errores);
-    }
-
     public void ValidateCreateUniqueness(bool cedulaUsuario, bool cedulaEstudiante,
         bool correoPersonal, bool correoInstitucional)
     {

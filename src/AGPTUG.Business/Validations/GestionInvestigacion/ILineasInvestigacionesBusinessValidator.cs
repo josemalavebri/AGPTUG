@@ -4,8 +4,6 @@ public interface ILineasInvestigacionesBusinessValidator
 {
     void ValidateExists(LineaInvestigacionDetailResponseDto? linea);
     void ValidateSublineaExists( SublineaInvestigacionResponseDto? sublinea);
-    void ValidateCreateSublinea( SublineaInvestigacionCreateRequestDto request);
-    void ValidateUpdateSublinea( SublineaInvestigacionUpdateRequestDto request);
     void ValidateOperationResult(bool succeeded);
     void ValidateLineaExists(bool exists);
     void ValidateLineaNameIsUnique(bool exists);

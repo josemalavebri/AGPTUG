@@ -136,15 +136,10 @@ public class PerfilDocenteRepository : IPerfilDocenteRepository
             if (persona is null)
                 return null;
 
-            // Buscar también perfiles inactivos.
-            var perfilExistente = await _context.PerfilesDocentes
+            var existePerfil = await _context.PerfilesDocentes
                 .IgnoreQueryFilters()
-                .Include(p => p.AreasConocimiento)
-                .FirstOrDefaultAsync(p =>
-                    p.PersonaId == request.PersonaId);
-
-            // No permitir crear otro perfil si ya existe uno activo.
-            if (perfilExistente is not null && perfilExistente.Activo)
+                .AnyAsync(p => p.PersonaId == request.PersonaId);
+            if (existePerfil)
                 return null;
 
             // Validar tipo de trabajo de titulación.
@@ -165,41 +160,15 @@ public class PerfilDocenteRepository : IPerfilDocenteRepository
             if (areasValidas != areasIds.Count)
                 return null;
 
-            PerfilDocente perfil;
-
-            if (perfilExistente is not null)
+            var perfil = new PerfilDocente
             {
-                // Reactivar el perfil existente.
-                perfil = perfilExistente;
-
-                perfil.TituloTercerNivel = request.TituloTercerNivel;
-                perfil.TituloCuartoNivel = request.TituloCuartoNivel;
-
-                perfil.TipoTrabajoTitulacionId =
-                    request.TipoTrabajoTitulacionId;
-
-                perfil.Activo = true;
-
-                perfil.AreasConocimiento.Clear();
-            }
-            else
-            {
-                // Crear un perfil nuevo.
-                perfil = new PerfilDocente
-                {
-                    PersonaId = request.PersonaId,
-
-                    TituloTercerNivel = request.TituloTercerNivel,
-                    TituloCuartoNivel = request.TituloCuartoNivel,
-
-                    TipoTrabajoTitulacionId =
-                        request.TipoTrabajoTitulacionId,
-
-                    Activo = true
-                };
-
-                _context.PerfilesDocentes.Add(perfil);
-            }
+                PersonaId = request.PersonaId,
+                TituloTercerNivel = request.TituloTercerNivel,
+                TituloCuartoNivel = request.TituloCuartoNivel,
+                TipoTrabajoTitulacionId = request.TipoTrabajoTitulacionId,
+                Activo = true
+            };
+            _context.PerfilesDocentes.Add(perfil);
 
             // Registrar las nuevas áreas de conocimiento.
             foreach (var areaId in areasIds)
@@ -220,6 +189,20 @@ public class PerfilDocenteRepository : IPerfilDocenteRepository
                     $"{persona.Nombres} {persona.Apellidos}",
                 Activo = perfil.Activo
             };
+        });
+    }
+
+    public Task<bool> ReactivarAsync(int personaId, CancellationToken cancellationToken)
+    {
+        return _persistenceService.ExecuteAsync(async () =>
+        {
+            var personasActivas = _context.Personas.Where(p => p.Activo && p.Usuario != null && p.Usuario.Activo);
+            var actualizados = await _context.PerfilesDocentes
+                .IgnoreQueryFilters()
+                .Where(p => p.PersonaId == personaId && personasActivas.Any(persona => persona.Id == p.PersonaId))
+                .ExecuteUpdateAsync(setters => setters.SetProperty(p => p.Activo, true), cancellationToken);
+
+            return actualizados > 0;
         });
     }
 

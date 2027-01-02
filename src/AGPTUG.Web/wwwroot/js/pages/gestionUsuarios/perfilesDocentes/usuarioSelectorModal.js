@@ -16,10 +16,23 @@ const createResult = (context, persona) => {
   const details = document.createElement("div");
   details.className = "small text-muted";
   details.textContent = `${persona.cedula ?? ""} · ${persona.correo ?? ""}`;
-  const icon = document.createElement("i");
-  icon.className = "bi bi-plus-circle text-primary fs-5";
   information.append(name, details);
-  content.append(information, icon);
+  content.append(information);
+  if (persona.tienePerfilInactivo === true) {
+    const notice = document.createElement("div");
+    notice.className = "small text-muted";
+    notice.textContent = "Ya tiene un perfil docente inactivo.";
+    information.append(notice);
+    const action = document.createElement("span");
+    action.className = "fw-semibold text-primary";
+    action.textContent = "Reactivar perfil";
+    content.append(action);
+  } else {
+    const icon = document.createElement("i");
+    icon.className = "bi bi-plus-circle text-primary fs-5";
+    icon.setAttribute("aria-hidden", "true");
+    content.append(icon);
+  }
   button.append(content);
   return button;
 };
@@ -33,13 +46,8 @@ const loadItems = (context, term) => {
     [(persona.nombres ?? "") + " " + (persona.apellidos ?? ""), persona.cedula, persona.correo]
       .some((value) => String(value ?? "").toLocaleLowerCase("es").includes(normalizedTerm)));
 };
-const onSelect = (context, persona) => {
-  context.dom.personaSelect.value = String(persona.id);
-  context.dom.personaSelect.dispatchEvent(new Event("change", { bubbles: true }));
-};
-
 // VALIDACIÓN DEL DOM
-const validateDom = (dom) => Boolean(dom?.openButton && dom.personaSelect && selector.validateDom(dom));
+const validateDom = (dom) => Boolean(dom?.openButton && selector.validateDom(dom));
 
 // ACCIONES
 const open = (context) => selector.open(context.components.selector);
@@ -52,12 +60,13 @@ const initEvent = (context) => {
 
 // INICIALIZACIÓN
 const init = (dom, dependencies, onError, options = {}) => {
-  if (!validateDom(dom) || typeof options.getPersonas !== "function") return null;
+  if (!validateDom(dom) || typeof options.getPersonas !== "function" || typeof options.onSelect !== "function")
+    return null;
   const context = { dom, dependencies, onError, options, state: {}, components: {} };
   context.components.selector = selector.init(dom, dependencies, onError, {
     loadItems: loadItems.bind(null, context),
     createResult: createResult.bind(null, context),
-    onSelect: onSelect.bind(null, context)
+    onSelect: options.onSelect
   });
   if (!context.components.selector) return null;
   initEvent(context);

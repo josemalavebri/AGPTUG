@@ -31,7 +31,6 @@ public class UsuariosService : IUsuariosService, IUsuarioCreateValidationService
     public async Task<UsuarioResponseDto?> CreateAsync(
         UsuarioCreateRequestDto request)
     {
-        _validator.ValidateCreate(request);
         var errors = await GetCreateErrorsAsync(request);
         if (errors.Count > 0)
             throw new BusinessException(ErrorCode.Validation,

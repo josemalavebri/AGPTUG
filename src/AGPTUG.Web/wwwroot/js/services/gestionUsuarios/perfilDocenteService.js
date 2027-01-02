@@ -24,6 +24,10 @@ const create = async (request) => {
   await apiClient.post(API_ROUTES.perfilDocente.create, request);
 };
 
+const reactivar = async (personaId) => {
+  await apiClient.put(API_ROUTES.perfilDocente.reactivar(personaId));
+};
+
 const update = async (id, request) => {
   await apiClient.put(API_ROUTES.perfilDocente.update(id), request);
 };
@@ -50,6 +54,7 @@ export default {
   getTiposTrabajoTitulacion,
   getAreasConocimiento,
   create,
+  reactivar,
   update,
   delete: remove,
 };

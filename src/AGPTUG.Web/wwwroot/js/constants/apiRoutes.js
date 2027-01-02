@@ -36,6 +36,7 @@ export const API_ROUTES = {
     getPersonasDisponibles: "/PerfilDocente/personas-disponibles",
     getTiposTrabajoTitulacion: "/PerfilDocente/tipos-trabajo-titulacion",
     create: "/PerfilDocente",
+    reactivar: (personaId) => `/PerfilDocente/personas/${personaId}/reactivar`,
     update: (id) => `/PerfilDocente/${id}`,
     delete: (id) => `/PerfilDocente/${id}`,
   },

@@ -8,7 +8,7 @@ public sealed class SublineaInvestigacionUpdateRequestValidatorTests
     private static SublineaInvestigacionUpdateRequestDto CrearSolicitudValida() => new()
     {
         Nombre = "Texto válido",
-        Descripcion = null,
+        Descripcion = "Descripción válida",
         LineaInvestigacionId = 1,
     };
 
@@ -65,30 +65,30 @@ public sealed class SublineaInvestigacionUpdateRequestValidatorTests
     }
 
     [Fact]
-    public void Validate_DescripcionNulo_SinErrores()
+    public void Validate_DescripcionNulo_ErrorDeCampo()
     {
         var request = CrearSolicitudValida();
         request.Descripcion = null!;
         var result = new SublineaInvestigacionUpdateRequestValidator().Validate(request);
-        Assert.True(result.IsValid, string.Join("; ", result.Errors));
+        Assert.Contains(result.Errors, error => error.PropertyName == nameof(request.Descripcion));
     }
 
     [Fact]
-    public void Validate_DescripcionVacio_SinErrores()
+    public void Validate_DescripcionVacio_ErrorDeCampo()
     {
         var request = CrearSolicitudValida();
         request.Descripcion = "";
         var result = new SublineaInvestigacionUpdateRequestValidator().Validate(request);
-        Assert.True(result.IsValid, string.Join("; ", result.Errors));
+        Assert.Contains(result.Errors, error => error.PropertyName == nameof(request.Descripcion));
     }
 
     [Fact]
-    public void Validate_DescripcionEspacios_SinErrores()
+    public void Validate_DescripcionEspacios_ErrorDeCampo()
     {
         var request = CrearSolicitudValida();
         request.Descripcion = "   ";
         var result = new SublineaInvestigacionUpdateRequestValidator().Validate(request);
-        Assert.True(result.IsValid, string.Join("; ", result.Errors));
+        Assert.Contains(result.Errors, error => error.PropertyName == nameof(request.Descripcion));
     }
 
     [Fact]

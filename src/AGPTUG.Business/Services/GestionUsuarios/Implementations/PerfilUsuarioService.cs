@@ -28,13 +28,8 @@ public class PerfilUsuarioService : IPerfilUsuarioService
         int usuarioId,
         PerfilUsuarioUpdateRequestDto request)
     {
-        var perfil = (await _perfilUsuarioRepository.GetByUsuarioIdAsync(usuarioId))
+        (await _perfilUsuarioRepository.GetByUsuarioIdAsync(usuarioId))
             .RequireFound("El usuario no existe.");
-        if (perfil.TienePerfilDocente)
-            (!string.IsNullOrWhiteSpace(request.TituloTercerNivel) &&
-             request.TipoTrabajoTitulacionId > 0 &&
-             request.AreasConocimientoIds?.Count > 0)
-                .RequireCondition(ErrorCode.Validation, "Los datos académicos son obligatorios para un perfil docente.");
         var actualizado = await _perfilUsuarioRepository.UpdateAsync(usuarioId, request);
         actualizado.RequireCondition(ErrorCode.InvalidOperation, "No se pudo actualizar el perfil.");
         return true;

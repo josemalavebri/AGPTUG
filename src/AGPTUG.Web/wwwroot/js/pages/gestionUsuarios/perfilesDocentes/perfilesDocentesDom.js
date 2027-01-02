@@ -17,7 +17,6 @@ const initUsuarioSelectorModalDom = (root) => {
   return {
     modalElement,
     openButton: root.querySelector("#buscarPersonaButton"),
-    personaSelect: root.querySelector("#personaSelect"),
     searchInput: modalElement?.querySelector("#buscarUsuario"),
     clearButton: modalElement?.querySelector("#limpiarBusquedaUsuario"),
     loading: modalElement?.querySelector("#usuarioSearchLoading"),

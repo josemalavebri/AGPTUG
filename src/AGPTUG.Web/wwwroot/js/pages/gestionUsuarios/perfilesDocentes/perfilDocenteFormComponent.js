@@ -153,12 +153,13 @@ const renderCreateMode = (context) => {
   if (!context.dom.perfilInactivoNotice)
     return;
   const personaId = Number(context.dom.personaSelect.value);
-  const reactivar = context.state.personasDisponibles.some((persona) =>
-    Number(persona.id) === personaId && persona.tienePerfilInactivo === true);
-  context.dom.perfilInactivoNotice.classList.toggle("d-none", !reactivar);
-  context.dom.saveButton.innerHTML = `<i class="bi bi-check-lg me-1"></i>${reactivar ? "Reactivar perfil docente" : "Crear perfil docente"}`;
-  context.state.defaultButtonHtml = context.dom.saveButton.innerHTML;
+  context.dom.perfilInactivoNotice.classList.toggle("d-none", !hasInactiveProfile(context, personaId));
+  context.dom.perfilInactivoNotice.textContent =
+    "Esta persona ya tiene un perfil docente inactivo. Abre el selector de usuarios y elige «Reactivar perfil».";
 };
+
+const hasInactiveProfile = (context, personaId) => context.state.personasDisponibles.some((persona) =>
+  Number(persona.id) === personaId && persona.tienePerfilInactivo === true);
 
 const renderTiposTrabajo = (context, tipos = []) => {
   const options = tipos.map(({ id, nombre }) => ({ value: id, label: nombre }));
@@ -219,9 +220,14 @@ const handleFormSubmit = async (context, onSubmit, event) => {
   context.state.pendingSubmissions.add("handleFormSubmit");
   try {
     event.preventDefault();
+    const request = getData(context);
+    if (context.dom.perfilInactivoNotice && hasInactiveProfile(context, request.personaId)) {
+      renderFieldState(context, "personaId", "Elige «Reactivar perfil» en el selector de usuarios.");
+      return false;
+    }
     if (!validate(context))
       return false;
-    return await onSubmit?.(getData(context));
+    return await onSubmit?.(request);
   }
   catch (error) {
     return context.onError(errors.normalizeClientError(error));

@@ -255,24 +255,26 @@ function fillForm(form, document) {
     input.value = type === 'date' ? (key.includes('fin') ? '2026-12-31' : '2026-01-01') : key.includes('correo') ? 'prueba@example.test' : key.includes('cedula') ? '0102030405' : key.includes('telefono') ? '0999999999' : key.includes('contrasena') ? 'Prueba2026!' : 'Prueba';
   }
 }
-test('lineasInvestigacionPage: exige una descripción con texto antes de guardar', async () => {
-  const fixture = await createPageFixture(pageFile('lineasInvestigacionPage'));
-  const form = fixture.document.getElementById('lineaForm');
-  const descripcion = fixture.document.getElementById('lineaDescripcion');
-  fillForm(form, fixture.document);
-  descripcion.value = '   ';
+for (const prefijo of ['linea', 'sublinea']) {
+  test("lineasInvestigacionPage: exige descripción en " + prefijo, async () => {
+    const fixture = await createPageFixture(pageFile('lineasInvestigacionPage'));
+    const form = fixture.document.getElementById(prefijo + 'Form');
+    const descripcion = fixture.document.getElementById(prefijo + 'Descripcion');
+    fillForm(form, fixture.document);
+    descripcion.value = '   ';
 
-  await form.emit('submit');
+    await form.emit('submit');
 
-  assert.ok(descripcion.classList.contains('is-invalid'));
-  assert.ok(!fixture.calls.some(call => call.method === 'create'));
+    assert.ok(descripcion.classList.contains('is-invalid'));
+    assert.ok(!fixture.calls.some(call => call.method === 'create'));
 
-  descripcion.value = '  Descripción de prueba  ';
-  await form.emit('submit');
+    descripcion.value = '  Descripción de prueba  ';
+    await form.emit('submit');
 
-  const write = fixture.calls.find(call => call.method === 'create');
-  assert.equal(write?.args[0].descripcion, 'Descripción de prueba');
-});
+    const write = fixture.calls.find(call => call.method === 'create');
+    assert.equal(write?.args[0].descripcion, 'Descripción de prueba');
+  });
+}
 
 for (const [name, formId, serviceName, method] of formCases) {
   test(name + ': validación del servidor queda en el formulario y permite reintentar', async () => {
@@ -1364,22 +1366,45 @@ test('crearPerfilDocentePage: indica cuando la búsqueda no encuentra usuarios',
   assert.equal(document.getElementById('usuarioSearchResults').children.length, 0);
 });
 
-test('crearPerfilDocentePage: informa la reactivación del perfil inactivo', async () => {
+test('crearPerfilDocentePage: reactiva desde el modal y vuelve a usuarios solo si guarda', async () => {
   const document = readView('crearPerfilDocentePage');
+  let attempts = 0;
   const fixture = await createPageFixture(pageFile('crearPerfilDocentePage'), {
     rootDocument: document,
     dependencies: { browser: { document, location: { search: '?personaId=22', href: '' } } },
     responses: { 'services/gestionUsuarios/perfilDocenteService.js:getPersonasDisponibles': [
       { id: 22, nombres: 'Ana', apellidos: 'Pérez', cedula: '0912345678', tienePerfilInactivo: true },
       { id: 23, nombres: 'Luis', apellidos: 'Gómez', cedula: '0912345679', tienePerfilInactivo: false }
-    ] }
+    ], 'services/gestionUsuarios/perfilDocenteService.js:reactivar': () => {
+      if (++attempts === 1) throw { status: 409, code: 'Conflict' };
+    } }
   });
   assert.equal(fixture.result.success, true);
   const select = document.getElementById('personaSelect');
   const notice = document.getElementById('perfilInactivoNotice');
   const button = document.getElementById('savePerfilDocenteButton');
+  const form = document.getElementById('perfilDocenteForm');
+  fillForm(form, document);
+  select.value = '22';
   assert.equal(notice.classList.contains('d-none'), false);
-  assert.match(button.textContent, /Reactivar perfil docente/);
+  assert.match(notice.textContent, /elige «Reactivar perfil»/);
+  assert.match(button.textContent, /Crear perfil docente/);
+  await form.emit('submit');
+  assert.equal(fixture.calls.some(call => call.method === 'create'), false);
+  await document.getElementById('buscarPersonaButton').emit('click');
+  const result = document.getElementById('usuarioSearchResults').children[0];
+  assert.match(result.textContent, /Ya tiene un perfil docente inactivo/);
+  assert.match(result.textContent, /Reactivar perfil/);
+  await result.emit('click');
+  assert.equal(fixture.options.browser.location.href, '');
+  assert.equal(document.getElementById('usuarioSelectorModal').classList.contains('show'), true);
+  await result.emit('click');
+  assert.equal(attempts, 2);
+  const write = fixture.calls.find(call => call.method === 'reactivar');
+  assert.deepEqual(write.args, [22]);
+  assert.equal(fixture.calls.some(call => call.method === 'create'), false);
+  assert.equal(fixture.options.browser.location.href, '/Usuario');
+  assert.equal(document.getElementById('usuarioSelectorModal').classList.contains('show'), false);
   select.value = '23';
   await select.emit('change');
   assert.equal(notice.classList.contains('d-none'), true);
