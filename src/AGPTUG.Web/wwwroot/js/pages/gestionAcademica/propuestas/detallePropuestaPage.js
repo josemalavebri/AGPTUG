@@ -2,64 +2,145 @@ import propuestaService from "../../../services/gestionAcademica/propuestaServic
 import cicloAcademicoService from "../../../services/gestionAcademica/cicloAcademicoService.js";
 import pilotoService from "../../../services/gestionAcademica/pilotoService.js";
 import errors from "../../../infrastructure/errors.js";
+import propuestasDom from "./propuestasDom.js";
 
-const setField = (card, name, value) => {
-  const field = card.querySelector(`[data-field="${name}"]`);
-  field.textContent = value || "Sin información";
-  field.style.whiteSpace = "pre-line";
-};
-const formatDate = (value) => value?.slice(0, 10).split("-").reverse().join("/");
+// Inicialización y coordinación
 
-const renderVersions = (card, versions, template) => {
-  if (!versions?.length) return;
+const init = async (options = {}) => {
+  const context = preparePageContext(options);
+  if (!context) {
+    return { success: false, reason: "dom" };
+  }
 
-  const accordion = card.querySelector("[data-versiones]");
-  accordion.id = `${card.id}Versiones`;
-  versions.forEach((version, index) => {
-    const item = template.content.cloneNode(true);
-    const button = item.querySelector("button");
-    const panel = item.querySelector(".accordion-collapse");
-    const open = index === 0;
-    panel.id = `${accordion.id}-${index + 1}`;
-    panel.dataset.bsParent = `#${accordion.id}`;
-    panel.classList.toggle("show", open);
-    button.classList.toggle("collapsed", !open);
-    button.dataset.bsTarget = `#${panel.id}`;
-    button.setAttribute("aria-controls", panel.id);
-    button.setAttribute("aria-expanded", String(open));
-    button.textContent = `Versión ${version.numeroVersion} · ${version.titulo}`;
-    setField(item, "general", version.objetivoGeneral);
-    setField(item, "especificos", version.objetivosEspecificos);
-    setField(item, "alcance", version.alcance);
-    accordion.append(item);
-  });
-  card.querySelector("[data-historial]").hidden = false;
+  const id = readPropuestaId(context.dom);
+  if (id === null) {
+    return { success: false, handled: true };
+  }
+
+  const result = await loadDetalle(context, id);
+  return result;
 };
 
-const initFichaNavigation = (principal, antecedente) => {
-  const browser = principal.ownerDocument.defaultView;
-  const principalLink = principal.querySelector("[data-ficha-enlace]");
-  const antecedenteLink = antecedente.querySelector("[data-ficha-enlace]");
-  principalLink.href = `#${antecedente.id}`;
-  principalLink.textContent = "Ver piloto antecedente →";
-  antecedenteLink.href = `#${principal.id}`;
-  antecedenteLink.textContent = "Propuesta derivada →";
-  principal.querySelector("[data-ficha-navegacion]").hidden = false;
-  antecedente.querySelector("[data-ficha-navegacion]").hidden = false;
+const loadDetalle = async (context, id) => {
+  const { dom, dependencies } = context;
+  try {
+    const { propuesta, piloto, cicloVigente } = await fetchDetalle(dependencies, id);
+    const antecedenteId = propuesta.propuestaPilotoAntecedenteId;
+    const antecedente = antecedenteId ? propuestasDom.createAntecedenteCard(dom) : null;
 
-  const showFicha = (moveFocus = false) => {
-    const showAntecedente = browser.location.hash === `#${antecedente.id}`;
-    principal.hidden = showAntecedente;
-    antecedente.hidden = !showAntecedente;
-    if (moveFocus) {
-      const heading = (showAntecedente ? antecedente : principal).querySelector("[data-ficha-encabezado]");
-      heading.tabIndex = -1;
-      heading.focus();
+    populateCard(dom.principal, propuesta, piloto, cicloVigente, dom.versionTemplate);
+    dom.status.hidden = true;
+
+    if (antecedente) {
+      await loadAntecedente(context, antecedente, antecedenteId, cicloVigente);
     }
-  };
-  browser.addEventListener("hashchange", () => showFicha(true));
-  showFicha();
+
+    return { success: true };
+  } catch (error) {
+    dom.status.textContent = "No se pudo cargar el detalle de la propuesta.";
+    const normalizedError = errors.normalizeClientError(error);
+    const result = dependencies.handleError(normalizedError);
+    return result;
+  }
 };
+
+const loadAntecedente = async ({ dom, dependencies }, card, id, cicloVigente) => {
+  try {
+    const [propuesta, piloto] = await fetchAntecedente(dependencies, id);
+    populateCard(card, propuesta, piloto, cicloVigente, dom.versionTemplate);
+    dom.content.append(card);
+    initFichaNavigation(dom.browser, dom.principal, card);
+  } catch {
+    dom.status.hidden = false;
+    dom.status.textContent = "No se pudo cargar el piloto antecedente.";
+  }
+};
+
+// Dependencias y validación del DOM
+
+const preparePageContext = (options) => {
+  const dependencies = getDependencies(options);
+  const dom = propuestasDom.initDetallePropuestaPageDom(dependencies.root);
+  if (!validateDom(dom)) {
+    return null;
+  }
+
+  return { dom, dependencies };
+};
+
+const readPropuestaId = ({ app, status }) => {
+  const id = Number(app.dataset.propuestaId);
+  if (!isValidId(id)) {
+    status.textContent = "El identificador de la propuesta no es válido.";
+    return null;
+  }
+
+  return id;
+};
+
+const getDependencies = (options) => ({
+  root: options.root ?? document,
+  propuestaService: options.propuestaService ?? propuestaService,
+  pilotoService: options.pilotoService ?? pilotoService,
+  cicloAcademicoService: options.cicloAcademicoService ?? cicloAcademicoService,
+  handleError: options.handleError,
+});
+
+const validateDom = ({ status, content, principal, fichaTemplate, versionTemplate }) => {
+  const isComplete = Boolean(status && content && principal && fichaTemplate?.content && versionTemplate?.content);
+  return isComplete;
+};
+
+// Servicios
+
+const fetchDetalle = async ({ propuestaService, pilotoService, cicloAcademicoService }, id) => {
+  const propuesta = await propuestaService.getById(id);
+  const [piloto, cicloVigente] = await Promise.all([
+    propuesta.esPiloto ? pilotoService.getDetail(id) : null,
+    cicloAcademicoService.getVigente(),
+  ]);
+  return { propuesta, piloto, cicloVigente };
+};
+
+const fetchAntecedente = async ({ propuestaService, pilotoService }, id) => {
+  const result = await Promise.all([
+    propuestaService.getById(id),
+    pilotoService.getDetail(id),
+  ]);
+  return result;
+};
+
+// Navegación del navegador
+
+const initFichaNavigation = (browser, principal, antecedente) => {
+  configureFichaLink(principal, antecedente, "Ver piloto antecedente →");
+  configureFichaLink(antecedente, principal, "Propuesta derivada →");
+  browser.addEventListener("hashchange", () => showFicha(browser, principal, antecedente, true));
+  showFicha(browser, principal, antecedente);
+};
+
+const configureFichaLink = (card, target, text) => {
+  const link = card.querySelector("[data-ficha-enlace]");
+  link.href = `#${target.id}`;
+  link.textContent = text;
+  card.querySelector("[data-ficha-navegacion]").hidden = false;
+};
+
+const showFicha = (browser, principal, antecedente, moveFocus = false) => {
+  const showAntecedente = browser.location.hash === `#${antecedente.id}`;
+  principal.hidden = showAntecedente;
+  antecedente.hidden = !showAntecedente;
+  if (!moveFocus) {
+    return;
+  }
+
+  const card = showAntecedente ? antecedente : principal;
+  const heading = card.querySelector("[data-ficha-encabezado]");
+  heading.tabIndex = -1;
+  heading.focus();
+};
+
+// Renderizado
 
 const populateCard = (card, propuesta, piloto, cicloVigente, versionTemplate) => {
   const label = card.querySelector("[data-ficha-etiqueta]");
@@ -85,54 +166,49 @@ const populateCard = (card, propuesta, piloto, cicloVigente, versionTemplate) =>
   card.hidden = false;
 };
 
-const init = async ({ root = document, handleError } = {}) => {
-  const app = root.querySelector("#app");
-  const status = app?.querySelector("#detallePropuestaEstado");
-  const content = app?.querySelector("#detallePropuestaContenido");
-  const template = app?.querySelector("#detallePropuestaFicha");
-  const versionTemplate = app?.querySelector("#detallePropuestaVersion");
-  const principal = app?.querySelector("#detallePropuestaPrincipal");
-  if (!status || !content || !principal || !template?.content || !versionTemplate?.content) {
-    return { success: false, reason: "dom" };
+const renderVersions = (card, versions, template) => {
+  if (!versions?.length) {
+    return;
   }
 
-  const id = Number(app.dataset.propuestaId);
-  if (!Number.isInteger(id) || id <= 0) {
-    status.textContent = "El identificador de la propuesta no es válido.";
-    return { success: false, handled: true };
-  }
-
-  try {
-    const propuesta = await propuestaService.getById(id);
-    const ownPilot = propuesta.esPiloto ? pilotoService.getDetail(id) : null;
-    const [piloto, cicloVigente] = await Promise.all([
-      ownPilot,
-      cicloAcademicoService.getVigente(),
-    ]);
-    const antecedenteId = propuesta.propuestaPilotoAntecedenteId;
-    const antecedenteCard = antecedenteId ? template.content.cloneNode(true).querySelector("article") : null;
-    if (antecedenteCard) antecedenteCard.append(...principal.cloneNode(true).children);
-    populateCard(principal, propuesta, piloto, cicloVigente, versionTemplate);
-    status.hidden = true;
-
-    if (antecedenteCard) {
-      try {
-        const [antecedente, detallePiloto] = await Promise.all([
-          propuestaService.getById(antecedenteId), pilotoService.getDetail(antecedenteId),
-        ]);
-        populateCard(antecedenteCard, antecedente, detallePiloto, cicloVigente, versionTemplate);
-        content.append(antecedenteCard);
-        initFichaNavigation(principal, antecedenteCard);
-      } catch {
-        status.hidden = false;
-        status.textContent = "No se pudo cargar el piloto antecedente.";
-      }
-    }
-    return { success: true };
-  } catch (error) {
-    status.textContent = "No se pudo cargar el detalle de la propuesta.";
-    return handleError(errors.normalizeClientError(error));
-  }
+  const accordion = card.querySelector("[data-versiones]");
+  accordion.id = `${card.id}Versiones`;
+  versions.forEach((version, index) => {
+    accordion.append(renderVersion(template, accordion.id, version, index));
+  });
+  card.querySelector("[data-historial]").hidden = false;
 };
+
+const renderVersion = (template, accordionId, version, index) => {
+  const item = template.content.cloneNode(true);
+  const button = item.querySelector("button");
+  const panel = item.querySelector(".accordion-collapse");
+  const open = index === 0;
+
+  panel.id = `${accordionId}-${index + 1}`;
+  panel.dataset.bsParent = `#${accordionId}`;
+  panel.classList.toggle("show", open);
+  button.classList.toggle("collapsed", !open);
+  button.dataset.bsTarget = `#${panel.id}`;
+  button.setAttribute("aria-controls", panel.id);
+  button.setAttribute("aria-expanded", String(open));
+  button.textContent = `Versión ${version.numeroVersion} · ${version.titulo}`;
+
+  setField(item, "general", version.objetivoGeneral);
+  setField(item, "especificos", version.objetivosEspecificos);
+  setField(item, "alcance", version.alcance);
+  return item;
+};
+
+// Utilidades
+
+const setField = (card, name, value) => {
+  const field = card.querySelector(`[data-field="${name}"]`);
+  field.textContent = value || "Sin información";
+  field.style.whiteSpace = "pre-line";
+};
+const formatDate = (value) => value?.slice(0, 10).split("-").reverse().join("/");
+
+const isValidId = (id) => Number.isInteger(id) && id > 0;
 
 export default { init };

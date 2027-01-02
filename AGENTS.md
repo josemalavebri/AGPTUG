@@ -15,18 +15,18 @@
 - Muestra solo errores, fallos y un resumen breve. No repitas pruebas que ya pasaron sin cambios relevantes.
 - Si detectas pruebas duplicadas, lentas o irrelevantes, repórtalas en lugar de ejecutarlas todas.
 
-Aplica estas instrucciones desde la raíz de la solución .NET 10. Antes de editar, lee la guía correspondiente al comportamiento que vas a cambiar. En `AGPTUG.Web` conviven ambas partes. Consulta el [índice de documentación](docs/README.md) para localizar las demás guías. Antes de decidir si un cambio requiere documentación y dónde registrarlo, lee la [guía de documentación](docs/guia-documentacion.md).
+Aplica estas instrucciones desde la raíz de la solución .NET 10. Antes de editar, lee la guía correspondiente al comportamiento que vas a cambiar. En `AGPTUG.Web` conviven ambas partes. Consulta el [índice de documentación](docs/README.md) para localizar las demás guías. Antes de decidir si un cambio requiere documentación y dónde registrarlo, lee la [guía de documentación](docs/como-hacer/mantener-documentacion.md).
 
 | Trabajo | Guía |
 | --- | --- |
-| MVC de vistas, Razor, navegación, estilos, JavaScript y consumo de la API | [Frontend](docs/guias/frontend.md). Antes de crear o modificar HTML o Razor, revisa la [guía visual](docs/visual/guia-visual.html) y aplica sus patrones de jerarquía, superficies, contraste y componentes. |
-| API, servicios, validaciones de negocio y persistencia | [Backend](docs/guias/backend.md) |
-| Módulo completo o cambios compartidos entre la API y la interfaz | [Frontend](docs/guias/frontend.md) y [Backend](docs/guias/backend.md) |
-| Rutas, DTO, respuestas o permisos | [Contratos y seguridad](docs/guias/contratos-y-seguridad.md) y las guías de las capas afectadas |
-| Arranque local y migraciones | [Desarrollo local](docs/operacion/desarrollo-local.md) |
-| Similitud, documentos y propuestas históricas | [Integraciones](docs/guias/integraciones.md) |
-| Selección y ejecución de comprobaciones | [Pruebas](docs/operacion/pruebas.md) |
-| Decidir si un cambio se documenta y en qué archivo | [Guía de documentación](docs/guia-documentacion.md) |
+| MVC de vistas, Razor, navegación, estilos, JavaScript y consumo de la API | [Frontend](docs/como-hacer/cambiar-frontend.md). Antes de crear o modificar HTML o Razor, revisa la [guía visual](docs/referencia/guia-visual.html) y aplica sus patrones de jerarquía, superficies, contraste y componentes. |
+| API, servicios, validaciones de negocio y persistencia | [Backend](docs/como-hacer/cambiar-backend.md) |
+| Módulo completo o cambios compartidos entre la API y la interfaz | [Frontend](docs/como-hacer/cambiar-frontend.md) y [Backend](docs/como-hacer/cambiar-backend.md) |
+| Rutas, DTO, respuestas o permisos | [Revisar un contrato HTTP](docs/como-hacer/revisar-contrato-http.md) y las guías de las capas afectadas |
+| Arranque local y migraciones | [Primer arranque](docs/tutoriales/primer-arranque.md) y [base local](docs/como-hacer/preparar-base-local.md) |
+| Similitud, documentos y propuestas históricas | [Integraciones](docs/como-hacer/trabajar-con-integraciones.md) |
+| Selección y ejecución de comprobaciones | [Pruebas](docs/como-hacer/verificar-cambios.md) |
+| Decidir si un cambio se documenta y en qué archivo | [Guía de documentación](docs/como-hacer/mantener-documentacion.md) |
 
 ## Antes de cambiar código
 
@@ -38,7 +38,7 @@ Aplica estas instrucciones desde la raíz de la solución .NET 10. Antes de edit
 
 ## Slice lógico de un módulo
 
-Identifica el dominio en el [mapa de módulos](docs/sistema/modulos.md) y consulta [Arquitectura](docs/sistema/arquitectura.md) para seguir la operación entre proyectos. Para un dominio `X` como `GestionAcademica`, empieza por estas cinco ubicaciones.
+Identifica el dominio en el [mapa de módulos](docs/referencia/modulos.md) y consulta [Arquitectura](docs/explicacion/arquitectura.md) para seguir la operación entre proyectos. Para un dominio `X` como `GestionAcademica`, empieza por estas cinco ubicaciones.
 
 | Responsabilidad | Ruta |
 | --- | --- |
@@ -60,8 +60,9 @@ Por ejemplo, en Áreas de Conocimiento la vista se sirve desde `AreaConocimiento
 
 ## Verificación y entrega
 
+- Registra en [BACKLOG.md](BACKLOG.md) todas las recomendaciones y acciones pendientes para el proyecto, incluidas las mejoras fuera del alcance actual y las verificaciones no realizadas. No las dejes solo en la respuesta ni dupliques entradas: actualiza la existente si corresponde. Indica la acción concreta y el criterio de cierre. El backlog no sustituye la ejecución de lo que ya esté autorizado y dentro del alcance.
 - Para cambios en C# o Razor, ejecuta `dotnet build AGPTUG.slnx` desde la raíz. Verifica por separado los cambios en JavaScript, CSS y Python.
-- Para los cambios cubiertos por .NET, ejecuta las pruebas relacionadas de `tests/AGPTUG.Tests/AGPTUG.Tests.csproj` con un filtro adecuado. Usa la [guía de pruebas](docs/operacion/pruebas.md) para elegir las pruebas HTTP, de persistencia y de JavaScript que correspondan. Para integración de persistencia, usa SQL Server o LocalDB con una base aislada de pruebas.
+- Para los cambios cubiertos por .NET, ejecuta las pruebas relacionadas de `tests/AGPTUG.Tests/AGPTUG.Tests.csproj` con un filtro adecuado. Usa la [guía de pruebas](docs/como-hacer/verificar-cambios.md) para elegir las pruebas HTTP, de persistencia y de JavaScript que correspondan. Para integración de persistencia, usa SQL Server o LocalDB con una base aislada de pruebas.
 - Para cambios de Razor, estilos o navegación, comprueba también el flujo en navegador. Para cambios en Python, ejecuta el flujo afectado con una entrada conocida.
 - Comprueba el caso correcto y al menos un fallo relevante según la guía. Usa datos de prueba. Mantén credenciales, conexiones privadas y datos personales fuera de los cambios y de los informes.
 - Resume el comportamiento modificado, las comprobaciones ejecutadas y cualquier limitación. Distingue una revisión estática de una prueba ejecutada.

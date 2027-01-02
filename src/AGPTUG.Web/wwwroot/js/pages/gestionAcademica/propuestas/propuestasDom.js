@@ -2,6 +2,25 @@
 // OBTENCIÓN DEL DOM
 // ======================================================
 
+const initDetallePropuestaPageDom = (root) => {
+  const app = root.querySelector("#app");
+  return {
+    app,
+    status: app?.querySelector("#detallePropuestaEstado"),
+    content: app?.querySelector("#detallePropuestaContenido"),
+    principal: app?.querySelector("#detallePropuestaPrincipal"),
+    fichaTemplate: app?.querySelector("#detallePropuestaFicha"),
+    versionTemplate: app?.querySelector("#detallePropuestaVersion"),
+    browser: app?.ownerDocument.defaultView,
+  };
+};
+
+const createAntecedenteCard = ({ fichaTemplate, principal }) => {
+  const card = fichaTemplate.content.cloneNode(true).querySelector("article");
+  if (card) card.append(...principal.cloneNode(true).children);
+  return card;
+};
+
 const initCrearPropuestaPageDom = (root) => {
   const dom = {};
   dom.appRoot = root.querySelector('#app[data-page="crearPropuestaPage"]');
@@ -130,6 +149,8 @@ const initPropuestasPageDom = (root) => {
 };
 
 export default {
+  initDetallePropuestaPageDom,
+  createAntecedenteCard,
   initCrearPropuestaPageDom,
   initEditarPropuestaPageDom,
   initEstudianteSelectorModalDom,

@@ -1,48 +1,45 @@
 # Documentación de AGPTUG
 
-## Estructura de carpetas
+Elige la lectura según tu objetivo. La estructura sigue [Diátaxis](https://diataxis.fr/); el [criterio para agrupar o separar documentos](como-hacer/mantener-documentacion.md#decide-si-usar-una-sección-o-un-archivo) explica cómo se aplica aquí.
 
-```text
-docs/
-├── README.md                  Índice y rutas de lectura
-├── guia-documentacion.md     Criterios para mantener las guías
-├── sistema/                   Arquitectura y mapa de módulos
-├── modulos/                   Reglas funcionales que necesitan referencia estable
-├── guias/                     Patrones técnicos por capa e integraciones
-├── operacion/                 Arranque local y pruebas
-├── visual/                    Guía visual y prototipo histórico
-└── estandarizacion/           Documentos de una fase anterior
-```
+## Tutoriales
 
-Las reglas funcionales que necesitan una referencia estable viven en `docs/modulos/` y se enlazan desde el [mapa de módulos](sistema/modulos.md).
+Aprender con un recorrido guiado.
 
-## Para empezar
+- [Primer arranque](tutoriales/primer-arranque.md)
 
-1. [Desarrollo local](operacion/desarrollo-local.md): preparar el entorno y ejecutar la aplicación.
-2. [Arquitectura](sistema/arquitectura.md): entender los proyectos y el recorrido entre capas.
-3. [Mapa de módulos](sistema/modulos.md): localizar el dominio y sus puntos de entrada.
-4. [Pruebas](operacion/pruebas.md): elegir y ejecutar las comprobaciones.
+## Cómo hacer
 
-Los listados de gestión tienen una [referencia de criterios de ordenamiento](modulos/ordenamiento-listados.md).
-Los accesos de Usuarios y Perfil Docente se detallan en [Gestión de usuarios](modulos/gestion-usuarios.md).
+Completar una tarea.
 
-## Para cambiar una funcionalidad
+- [Cambiar el frontend](como-hacer/cambiar-frontend.md)
+- [Cambiar el backend](como-hacer/cambiar-backend.md)
+- [Trabajar con integraciones](como-hacer/trabajar-con-integraciones.md)
+- [Verificar cambios](como-hacer/verificar-cambios.md)
+- [Mantener la documentación](como-hacer/mantener-documentacion.md)
+- [Preparar la base local](como-hacer/preparar-base-local.md)
+- [Revisar un contrato HTTP](como-hacer/revisar-contrato-http.md)
 
-Sigue el módulo en el [mapa de módulos](sistema/modulos.md) y consulta las guías de las capas afectadas. Para cambios de punta a punta, lee [frontend](guias/frontend.md) y [backend](guias/backend.md); si cambian rutas, DTO, respuestas o permisos, añade [contratos y seguridad](guias/contratos-y-seguridad.md).
+## Referencia
 
-| Trabajo | Guía |
-| --- | --- |
-| Interfaz MVC, Razor, JavaScript, navegación y estilos | [Frontend](guias/frontend.md) y [referencias visuales](visual/README.md) |
-| API, servicios, validaciones y persistencia | [Backend](guias/backend.md) |
-| Rutas, DTO, respuestas, permisos y alcance | [Contratos y seguridad](guias/contratos-y-seguridad.md) |
-| Similitud, documentos y propuestas históricas | [Integraciones](guias/integraciones.md) |
+Consultar datos y comportamientos.
 
-Los [pendientes de paginación](operacion/pendientes.md#paginación) registran la diferencia aceptada tras bajas y la comprobación visual abierta. El estándar está en [Frontend](guias/frontend.md#pie-y-estado-de-paginación).
+### Por dominio
 
-## Para mantener la documentación
+- [Flujo de propuestas y revisión](referencia/flujo-de-propuestas.md)
+- [Gestión de usuarios](referencia/gestion-usuarios.md)
 
-La [guía de documentación](guia-documentacion.md) indica qué corresponde a cada archivo y cuándo actualizarlo. Las instrucciones de trabajo están en [AGENTS.md](../AGENTS.md).
+### Transversales
 
-## Referencias históricas
+- [Mapa de módulos](referencia/modulos.md)
+- [Contratos y seguridad](referencia/contratos-y-seguridad.md)
+- [Ordenamiento de listados](referencia/ordenamiento-listados.md)
+- [Guía visual](referencia/guia-visual.html)
 
-Los [estándares de una fase anterior](estandarizacion/02-estandares.md) se conservan como antecedente, no como guía de implementación vigente. La [réplica visual](visual/replica.html) es también un prototipo histórico, no una vista vigente.
+## Explicación
+
+Entender el diseño.
+
+- [Arquitectura](explicacion/arquitectura.md)
+
+Para cambiar un flujo, localízalo en el mapa y abre únicamente el procedimiento y las referencias pertinentes. Las instrucciones de trabajo están en [AGENTS.md](../AGENTS.md).

@@ -2,7 +2,7 @@
 
 Rutas relativas a `src/AGPTUG.Web`. La aplicación usa vistas MVC Razor, Bootstrap 5, Bootstrap Icons y módulos JavaScript nativos.
 
-Para paleta, jerarquía y ejemplos de componentes, consulta la [guía visual](../visual/guia-visual.html). Implementa las variantes con tokens de `wwwroot/css/base/variables.css` y verifica que la guía refleje los componentes nuevos o modificados.
+Para paleta, jerarquía y ejemplos de componentes, consulta la [guía visual](../referencia/guia-visual.html). Implementa las variantes con tokens de [variables.css](../../src/AGPTUG.Web/wwwroot/css/base/variables.css) y verifica que la guía refleje los componentes nuevos o modificados.
 
 ## Cómo añadir una página
 
@@ -16,7 +16,7 @@ Para paleta, jerarquía y ejemplos de componentes, consulta la [guía visual](..
 
 Las etiquetas asociadas a campos editables mediante `for` muestran «(obligatorio)» cuando el control tiene `required` y «(opcional)» en los demás casos, también fuera de un elemento `<form>`. El inicio de sesión, los buscadores y los filtros no muestran indicador. En grupos opcionales marcados con `data-requirement-group`, indica la condición solo en el título del grupo. Usa `data-hide-requirement` en una etiqueta cuando el indicador no aporta información, como en controles de consulta que siempre tienen una opción inicial. El indicador compartido sigue los cambios dinámicos de `required`; conserva el atributo HTML sincronizado con las reglas del formulario.
 
-Los formularios y listados de estudiantes, usuarios y perfil de usuario usan `correoInstitucional` en las peticiones y respuestas, con la etiqueta «Correo institucional».
+Para el correo institucional, conserva la etiqueta «Correo institucional» y el [nombre JSON vigente](../referencia/contratos-y-seguridad.md#edición-y-baja-lógica).
 
 Los campos `<select multiple>` se presentan como casillas mediante `multiSelectChoices`. El componente conserva el select como fuente de los valores y sus eventos `change`, para que el formulario y sus validaciones sigan leyendo los identificadores seleccionados.
 
@@ -40,9 +40,9 @@ Búsqueda, filtros, orden y tamaño vuelven a la página 1. Navegar conserva los
 | Selección | Asignar revisor | Cargar todas las páginas de usuarios con perfil docente en lotes de 100, aplicar la elegibilidad existente y paginar los candidatos en memoria. Conservar la selección al navegar. |
 | Resultados progresivos | Similitud | Paginar en memoria y conservar página y tamaño durante las actualizaciones. Reiniciar la página al comenzar otra búsqueda. |
 
-La adopción excluye Líneas y Sublíneas de Investigación, fichas de detalle, participantes y tablas de modales. El historial de detalle tampoco se incorporó a esta entrega.
+La adopción excluye Líneas y Sublíneas de Investigación, fichas de detalle, participantes y tablas de modales. El historial de detalle tampoco usa este componente.
 
-El renderizado local usa `reset: true` por defecto. `reset: false` permite conservar y ajustar la página a la última válida. La diferencia aceptada tras bajas y las comprobaciones abiertas están en [Pendientes, sección Paginación](../operacion/pendientes.md#paginación).
+El renderizado local usa `reset: true` por defecto. `reset: false` permite conservar y ajustar la página a la última válida. Tras una baja, los listados locales que usan el valor por defecto vuelven a la primera página al recargar.
 
 Desde `wwwroot/js/`, usa nombres camelCase, importaciones relativas con extensión `.js` y la indentación local de dos espacios.
 
@@ -79,6 +79,8 @@ Las páginas de `pages` y la página de similitud de `hub` usan inicialización 
 - Usa un contexto explícito con `dom`, `dependencies`, `state`, los contextos de componentes hijos y `onError`. Los componentes reciben `init(dom, dependencies, onError, ...opciones)`; sus métodos públicos reciben el contexto devuelto. Conserva los callbacks de selección y filtrado en las opciones del componente. Evita fábricas que encierren todos los métodos y copias de referencias DOM dentro del estado.
 - `app/main.js` inicializa cada página una sola vez por documento. La navegación MVC carga un documento completo; las recargas de datos llaman al método de carga y no vuelven a ejecutar `init` ni a registrar eventos.
 - Escribe `init` e `initEvents` como una secuencia vertical de llamadas, comprobaciones y retornos. Extrae callbacks largos a manejadores con nombres que describan la acción. Usa `initEvent` cuando solo registres un evento.
+- Aplica el mismo orden vertical a las cargas y acciones: sitúa primero los métodos que coordinan el flujo y deja el detalle en operaciones específicas. Agrupa por separado el renderizado, las llamadas a servicios, la integración con componentes externos o el navegador y las utilidades internas.
+- En los métodos de coordinación, agrupa cada paso en una operación con nombre. Si devuelves el resultado de una llamada, asígnalo primero a una variable y escribe el `return` en su propia línea. Escribe las salidas tempranas en bloques.
 - Separa con comentarios las secciones de dependencias, DOM, helpers internos, renderizado, acciones, eventos e inicialización según las responsabilidades de cada archivo.
 - Mantén JavaScript sin anotaciones de tipos ni comprobación de TypeScript. Los validadores devuelven booleanos; las acciones devuelven resultados que distinguen cancelación, validación, bloqueo y fallo de petición. El renderizado puede no devolver un valor.
 - La página coordina servicios y callbacks; los componentes gestionan su interfaz. La recarga de datos reutiliza los manejadores ya registrados.
@@ -87,6 +89,8 @@ Las páginas de `pages` y la página de similitud de `hub` usan inicialización 
 - En similitud, crea la conexión SignalR desde `init`, pásala a las acciones y registra sus eventos explícitamente. El estado de resultados pertenece a esa página. Importar sus módulos no debe abrir conexiones ni acceder al DOM.
 
 ### Tratamiento compartido de errores
+
+Consulta el [formato HTTP de los errores de validación](../referencia/contratos-y-seguridad.md#errores-de-validación).
 
 - `main.js` prepara `errorHandlerComponent` y pasa `handleError` a `page.init`. Atiende fallos de importación, arranque y resultados fallidos sin `handled`. Una clave `data-page` desconocida se considera fallo de inicialización; las vistas públicas de error registradas en `publicPages` pueden no tener módulo.
 - Cada página delega los fallos en `handleError(error, opciones)` mediante su callback `onError` y devuelve el resultado atendido. El gestor indica `handled` para evitar una segunda alerta desde `main`. La página conserva las decisiones del flujo y las confirmaciones y mensajes de éxito; los componentes reciben `onError` desde su página.
@@ -105,7 +109,7 @@ Las páginas de `pages` y la página de similitud de `hub` usan inicialización 
 - Para filas dinámicas, clona el `<template>` del parcial, usa `textContent` para datos externos y limpia el contenedor antes de renderizar. Evita duplicar manejadores tras recargar la lista.
 - Confirma eliminaciones. Bloquea envíos repetidos y restaura el botón en `finally`. Ante un fallo de guardado conserva los valores del formulario. Distingue un error al guardar de un error al recargar.
 
-Consulta [Pruebas](../operacion/pruebas.md#javascript-navegador-y-python) para ejecutar la suite JavaScript y conocer sus límites.
+Consulta [Pruebas](verificar-cambios.md#javascript-navegador-y-python) para ejecutar la suite JavaScript y conocer sus límites.
 
 ## Estilos y comprobación
 
