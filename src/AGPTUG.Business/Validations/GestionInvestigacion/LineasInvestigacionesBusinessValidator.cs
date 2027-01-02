@@ -23,18 +23,6 @@ public class LineasInvestigacionesBusinessValidator : ILineasInvestigacionesBusi
         }
     }
 
-    public void ValidateCreate(LineaInvestigacionCreateRequestDto request)
-    {
-        ValidateNombre(request.Nombre, "de la línea");
-        ValidateDescripcion(request.Descripcion);
-    }
-
-    public void ValidateUpdate(LineaInvestigacionUpdateRequestDto request)
-    {
-        ValidateNombre(request.Nombre, "de la línea");
-        ValidateDescripcion(request.Descripcion);
-    }
-
     public void ValidateCreateSublinea(
         SublineaInvestigacionCreateRequestDto request)
     {

@@ -255,6 +255,25 @@ function fillForm(form, document) {
     input.value = type === 'date' ? (key.includes('fin') ? '2026-12-31' : '2026-01-01') : key.includes('correo') ? 'prueba@example.test' : key.includes('cedula') ? '0102030405' : key.includes('telefono') ? '0999999999' : key.includes('contrasena') ? 'Prueba2026!' : 'Prueba';
   }
 }
+test('lineasInvestigacionPage: exige una descripción con texto antes de guardar', async () => {
+  const fixture = await createPageFixture(pageFile('lineasInvestigacionPage'));
+  const form = fixture.document.getElementById('lineaForm');
+  const descripcion = fixture.document.getElementById('lineaDescripcion');
+  fillForm(form, fixture.document);
+  descripcion.value = '   ';
+
+  await form.emit('submit');
+
+  assert.ok(descripcion.classList.contains('is-invalid'));
+  assert.ok(!fixture.calls.some(call => call.method === 'create'));
+
+  descripcion.value = '  Descripción de prueba  ';
+  await form.emit('submit');
+
+  const write = fixture.calls.find(call => call.method === 'create');
+  assert.equal(write?.args[0].descripcion, 'Descripción de prueba');
+});
+
 for (const [name, formId, serviceName, method] of formCases) {
   test(name + ': validación del servidor queda en el formulario y permite reintentar', async () => {
     const file = pageFiles.find(x => path.basename(x, '.js') === name);

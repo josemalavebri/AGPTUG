@@ -5,5 +5,6 @@ public sealed class AreaConocimientoCreateRequestValidator : AbstractValidator<A
     public AreaConocimientoCreateRequestValidator()
     {
         RuleFor(x => x.Nombre).RequiredText("El nombre", 150);
+        RuleFor(x => x.Descripcion).RequiredText("La descripción", 500);
     }
 }

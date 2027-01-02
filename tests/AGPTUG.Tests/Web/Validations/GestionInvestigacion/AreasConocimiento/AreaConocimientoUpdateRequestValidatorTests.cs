@@ -8,6 +8,7 @@ public sealed class AreaConocimientoUpdateRequestValidatorTests
     private static AreaConocimientoUpdateRequestDto CrearSolicitudValida() => new()
     {
         Nombre = "Texto válido",
+        Descripcion = "Descripción válida",
     };
 
     [Fact]
@@ -15,6 +16,33 @@ public sealed class AreaConocimientoUpdateRequestValidatorTests
     {
         var result = new AreaConocimientoUpdateRequestValidator().Validate(CrearSolicitudValida());
         Assert.True(result.IsValid, string.Join("; ", result.Errors));
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("   ")]
+    public void Validate_DescripcionObligatoria_ErrorDeCampo(string? descripcion)
+    {
+        var request = CrearSolicitudValida();
+        request.Descripcion = descripcion!;
+
+        var result = new AreaConocimientoUpdateRequestValidator().Validate(request);
+
+        Assert.Contains(result.Errors, error => error.PropertyName == "Descripcion");
+    }
+
+    [Theory]
+    [InlineData(500, true)]
+    [InlineData(501, false)]
+    public void Validate_DescripcionLongitud(int length, bool valid)
+    {
+        var request = CrearSolicitudValida();
+        request.Descripcion = new string('a', length);
+
+        var result = new AreaConocimientoUpdateRequestValidator().Validate(request);
+
+        Assert.Equal(valid, result.IsValid);
     }
 
     [Fact]

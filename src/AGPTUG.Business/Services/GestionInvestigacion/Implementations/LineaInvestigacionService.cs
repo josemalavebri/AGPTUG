@@ -48,7 +48,6 @@ public class LineaInvestigacionService : ILineaInvestigacionService
     public async Task<LineaInvestigacionDetailResponseDto?> CreateAsync(
         LineaInvestigacionCreateRequestDto request)
     {
-        _validator.ValidateCreate(request);
         _validator.ValidateLineaNameIsUnique(
             await _lineaRepository.ExistsByNombreAsync(request.Nombre));
 
@@ -62,7 +61,6 @@ public class LineaInvestigacionService : ILineaInvestigacionService
         var linea = await _lineaRepository.GetByIdAsync(id);
 
         _validator.ValidateExists(linea);
-        _validator.ValidateUpdate(request);
         _validator.ValidateLineaNameIsUnique(
             await _lineaRepository.ExistsByNombreAsync(request.Nombre, id));
 

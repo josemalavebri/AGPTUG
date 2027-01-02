@@ -34,6 +34,7 @@ public sealed class ValidationContractTests
     [Theory]
     [InlineData("{\"nombre\":\"\"}", "nombre")]
     [InlineData("{}", "nombre")]
+    [InlineData("{\"nombre\":\"Área de prueba\"}", "descripcion")]
     [InlineData("{\"nombre\":123}", "nombre")]
     [InlineData("{", "$")]
     [InlineData("", "")]
@@ -69,10 +70,11 @@ public sealed class ValidationContractTests
         await using var factory = new ApiFactory();
         using var client = factory.CrearCliente();
         using var login = await client.PostAsync("/api/test-contract/session/Dev", null);
-        using var response = await client.PostAsJsonAsync("/api/AreasConocimiento", new { nombre = "Área de prueba" });
+        using var response = await client.PostAsJsonAsync("/api/AreasConocimiento", new { nombre = "Área de prueba", descripcion = "Descripción de prueba" });
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
         using var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
         Assert.Equal("Área de prueba", body.RootElement.GetProperty("data").GetProperty("nombre").GetString());
+        Assert.Equal("Descripción de prueba", body.RootElement.GetProperty("data").GetProperty("descripcion").GetString());
         Assert.Equal(1, factory.Areas.Writes);
     }
 

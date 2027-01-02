@@ -134,7 +134,7 @@ public sealed class AreasServiceDouble : IAreasConocimientoService
     public Task<AreaConocimientoResponseDto> CreateAsync(AreaConocimientoCreateRequestDto request)
     {
         Writes++;
-        return Task.FromResult(new AreaConocimientoResponseDto { Id = 1, Nombre = request.Nombre });
+        return Task.FromResult(new AreaConocimientoResponseDto { Id = 1, Nombre = request.Nombre, Descripcion = request.Descripcion });
     }
     public Task<bool> UpdateAsync(int id, AreaConocimientoUpdateRequestDto request) { Writes++; return Task.FromResult(true); }
     public Task<bool> DeleteAsync(int id) { Writes++; return Task.FromResult(true); }

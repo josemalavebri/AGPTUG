@@ -24,10 +24,11 @@ public sealed class AreasConocimientoRepositoryTests(SqlServerFixture database)
         await using (var context = database.CrearContexto())
         {
             var repository = new AreasConocimientoRepository(context, new PersistenceService(context, NullLogger<PersistenceService>.Instance));
-            var response = await repository.CreateAsync(new AreaConocimientoCreateRequestDto { Nombre = $"  {nombre}  " });
+            var response = await repository.CreateAsync(new AreaConocimientoCreateRequestDto { Descripcion = "  Descripción de prueba  ", Nombre = $"  {nombre}  " });
             id = response.Id;
             Assert.True(id > 0);
             Assert.Equal(nombre, response.Nombre);
+            Assert.Equal("Descripción de prueba", response.Descripcion);
         }
         await using var lectura = database.CrearContexto();
         Assert.Equal(nombre, (await lectura.AreasConocimiento.SingleAsync(x => x.Id == id)).Nombre);
@@ -38,10 +39,10 @@ public sealed class AreasConocimientoRepositoryTests(SqlServerFixture database)
     {
         await using var context = database.CrearContexto();
         var repository = new AreasConocimientoRepository(context, new PersistenceService(context, NullLogger<PersistenceService>.Instance));
-        var area = await repository.CreateAsync(new() { Nombre = $"Antes {Guid.NewGuid():N}" });
+        var area = await repository.CreateAsync(new() { Descripcion = "  Descripción de prueba  ", Nombre = $"Antes {Guid.NewGuid():N}" });
         var nombre = $"Después {Guid.NewGuid():N}";
-        Assert.True(await repository.UpdateAsync(area.Id, new() { Nombre = $" {nombre} " }));
-        Assert.False(await repository.UpdateAsync(int.MaxValue, new() { Nombre = nombre }));
+        Assert.True(await repository.UpdateAsync(area.Id, new() { Descripcion = "  Descripción de prueba  ", Nombre = $" {nombre} " }));
+        Assert.False(await repository.UpdateAsync(int.MaxValue, new() { Descripcion = "  Descripción de prueba  ", Nombre = nombre }));
         await using var lectura = database.CrearContexto();
         Assert.Equal(nombre, (await lectura.AreasConocimiento.SingleAsync(x => x.Id == area.Id)).Nombre);
     }
@@ -51,7 +52,7 @@ public sealed class AreasConocimientoRepositoryTests(SqlServerFixture database)
     {
         await using var context = database.CrearContexto();
         var repository = new AreasConocimientoRepository(context, new PersistenceService(context, NullLogger<PersistenceService>.Instance));
-        var area = await repository.CreateAsync(new() { Nombre = $"Área {Guid.NewGuid():N}" });
+        var area = await repository.CreateAsync(new() { Descripcion = "  Descripción de prueba  ", Nombre = $"Área {Guid.NewGuid():N}" });
         Assert.True(await repository.DeactivateAsync(area.Id));
         Assert.Null(await repository.GetByIdAsync(area.Id));
         Assert.DoesNotContain(await repository.GetAllAsync(), x => x.Id == area.Id);
@@ -59,7 +60,7 @@ public sealed class AreasConocimientoRepositoryTests(SqlServerFixture database)
         Assert.True(await repository.ExistsByNombreAsync($" {area.Nombre.ToLowerInvariant()} "));
         Assert.False(await repository.ExistsByNombreAsync(area.Nombre, area.Id));
         Assert.False(await repository.DeactivateAsync(area.Id));
-        await Assert.ThrowsAsync<PersistenceException>(() => repository.CreateAsync(new() { Nombre = area.Nombre }));
+        await Assert.ThrowsAsync<PersistenceException>(() => repository.CreateAsync(new() { Descripcion = "  Descripción de prueba  ", Nombre = area.Nombre }));
     }
 
     [Fact]
@@ -69,7 +70,7 @@ public sealed class AreasConocimientoRepositoryTests(SqlServerFixture database)
         var usuario = await context.UsuarioAsync();
         var repository = new AreasConocimientoRepository(context,
             new PersistenceService(context, NullLogger<PersistenceService>.Instance));
-        var area = await repository.CreateAsync(new() { Nombre = $"Área {Guid.NewGuid():N}" });
+        var area = await repository.CreateAsync(new() { Descripcion = "  Descripción de prueba  ", Nombre = $"Área {Guid.NewGuid():N}" });
         var tipoId = await context.TiposTrabajosTitulacion.Select(t => t.Id).FirstAsync();
         var perfil = await context.Repository<PerfilDocenteRepository>().CreateAsync(new()
         {
@@ -115,7 +116,7 @@ public sealed class AreasConocimientoRepositoryTests(SqlServerFixture database)
         await using var context = database.CrearContexto();
         var repository = new AreasConocimientoRepository(context, new PersistenceService(context, NullLogger<PersistenceService>.Instance));
         var nombre = Guid.NewGuid().ToString("N").PadRight(length, 'a');
-        if (valid) Assert.True((await repository.CreateAsync(new() { Nombre = nombre })).Id > 0);
-        else await Assert.ThrowsAsync<PersistenceException>(() => repository.CreateAsync(new() { Nombre = nombre }));
+        if (valid) Assert.True((await repository.CreateAsync(new() { Descripcion = "  Descripción de prueba  ", Nombre = nombre })).Id > 0);
+        else await Assert.ThrowsAsync<PersistenceException>(() => repository.CreateAsync(new() { Descripcion = "  Descripción de prueba  ", Nombre = nombre }));
     }
 }

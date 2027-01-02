@@ -15,6 +15,7 @@ const validateDom = (dom) => {
     dom.tableBody && dom.emptyState &&
     row?.matches("tr.area-row") &&
     row.querySelector('[data-field="nombre"]') &&
+    row.querySelector('[data-field="descripcion"]') &&
     row.querySelector('[data-field="id"]'),
   );
 };
@@ -27,6 +28,7 @@ const createAreaRow = (context, area) => {
   const rowDom = initAreaRowDom(context.dom.rowTemplate);
   rowDom.row.dataset.areaId = String(area.id);
   rowDom.nombreElement.textContent = area.nombre;
+  rowDom.descripcionElement.textContent = area.descripcion ?? "";
   rowDom.idElement.textContent = String(area.id);
   return rowDom.row;
 };

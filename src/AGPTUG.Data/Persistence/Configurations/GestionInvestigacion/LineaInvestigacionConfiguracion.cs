@@ -15,7 +15,7 @@ public class LineaInvestigacionConfiguracion
 
         builder.Property(e => e.Descripcion)
             .HasMaxLength(500)
-            .IsRequired(false);
+            .IsRequired();
 
         builder.Property(e => e.Activo)
             .HasDefaultValue(true)

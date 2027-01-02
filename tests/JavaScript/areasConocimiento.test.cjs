@@ -54,6 +54,7 @@ class AreaRow extends Element {
     this.fields = new Map([
       ['[data-field="nombre"]', new Element()],
       ['[data-field="id"]', new Element()],
+      ['[data-field="descripcion"]', new Element()],
     ]);
   }
   querySelector(selector) { return this.fields.get(selector) ?? null; }
@@ -76,7 +77,7 @@ async function createFixture() {
     'input#areaSearchInput', 'button#resetAreasFiltersButton', 'tbody#areasTableBody',
     'template#areaRowTemplate', '#areasEmptyState', 'form#areaForm',
     '#areaFormModal', '#areaFormModalTitle', 'input#areaId', 'input#areaNombre',
-    '#areaForm .invalid-feedback', 'button#saveAreaButton',
+    '#areaNombreFeedback', 'textarea#areaDescripcion', '#areaDescripcionFeedback', 'button#saveAreaButton',
   ];
   const nodes = new Map(selectors.map(selector => [selector, new Element()]));
   const { readView } = require('./helpers/viewDom.cjs');
@@ -120,9 +121,12 @@ async function createFixture() {
   };
   const errorHandler = await loadModule('components/ui/feedback/errorHandlerComponent.js');
   dependencies.handleError = errorHandler.init({ alerts: dependencies.alerts });
-  nodes.get('form#areaForm').elements = [nodes.get('input#areaId'), nodes.get('input#areaNombre')];
-  nodes.get('input#areaNombre').nextElementSibling = nodes.get('#areaForm .invalid-feedback');
-  nodes.get('#areaForm .invalid-feedback').classes.add('invalid-feedback');
+  nodes.get('form#areaForm').elements = [nodes.get('input#areaId'), nodes.get('input#areaNombre'), nodes.get('textarea#areaDescripcion')];
+  nodes.get('textarea#areaDescripcion').nextElementSibling = nodes.get('#areaDescripcionFeedback');
+  nodes.get('#areaDescripcionFeedback').classes.add('invalid-feedback');
+  nodes.get('textarea#areaDescripcion').value = 'Descripción de prueba';
+  nodes.get('input#areaNombre').nextElementSibling = nodes.get('#areaNombreFeedback');
+  nodes.get('#areaNombreFeedback').classes.add('invalid-feedback');
   const triggerAction = async (id, action) => {
     const row = nodes.get('tbody#areasTableBody').children.find(item => Number(item.dataset.areaId) === id);
     const button = {
@@ -174,10 +178,12 @@ test('Bootstrap ausente devuelve un fallo de dependencia sin registrar eventos',
 test('lista, filtro y limpieza conservan texto externo como texto', async () => {
   const page = await loadModule();
   const fixture = await createFixture();
-  fixture.state.areas = [{ id: 1, nombre: '<img src=x onerror=alert(1)>' }, { id: 2, nombre: 'Educación' }];
+  fixture.state.areas = [{ id: 1, nombre: '<img src=x onerror=alert(1)>', descripcion: '<b>Descripción de prueba</b>' }, { id: 2, nombre: 'Educación' }];
   await page.init(fixture.dependencies);
   const table = fixture.nodes.get('tbody#areasTableBody');
   assert.equal(table.children[0].querySelector('[data-field="nombre"]').textContent, fixture.state.areas[0].nombre);
+  assert.equal(table.children[0].querySelector('[data-field="descripcion"]').textContent, '<b>Descripción de prueba</b>');
+  assert.equal(table.children[1].querySelector('[data-field="descripcion"]').textContent, '');
   fixture.nodes.get('input#areaSearchInput').value = ' EDUCACIÓN ';
   await fixture.nodes.get('input#areaSearchInput').emit('input');
   assert.equal(table.children.length, 1);
@@ -196,6 +202,11 @@ test('validación local y fallo de guardado conservan valores y restauran el bot
   assert.equal((await form.emit('submit'))[0].reason, 'invalid');
   assert.equal(fixture.calls.creates.length, 0);
   fixture.nodes.get('input#areaNombre').value = 'Área de prueba';
+  const descripcion = fixture.nodes.get('textarea#areaDescripcion');
+  descripcion.value = '   ';
+  assert.equal((await form.emit('submit'))[0].reason, 'invalid');
+  assert.equal(descripcion.classes.has('is-invalid'), true);
+  descripcion.value = 'Descripción de prueba';
   fixture.state.failSave = true;
   assert.equal((await form.emit('submit'))[0].reason, 'request');
   assert.equal(fixture.calls.hidden, 0);
@@ -219,13 +230,15 @@ test('áreas: valida el nombre mientras se escribe y muestra el visto al corregi
 test('alta y edición distinguen escritura correcta de recarga fallida', async () => {
   const page = await loadModule();
   const fixture = await createFixture();
-  fixture.state.areas = [{ id: 1, nombre: 'Anterior' }];
+  fixture.state.areas = [{ id: 1, nombre: 'Anterior', descripcion: 'Descripción anterior' }];
   await page.init(fixture.dependencies);
   await fixture.nodes.get('button#createAreaButton').emit('click');
   fixture.nodes.get('input#areaNombre').value = ' Nueva ';
   assert.equal((await fixture.nodes.get('form#areaForm').emit('submit'))[0].success, true);
   assert.equal(fixture.calls.creates[0].nombre, 'Nueva');
+  assert.equal(fixture.calls.creates[0].descripcion, 'Descripción de prueba');
   await fixture.triggerAction(1, 'edit');
+  assert.equal(fixture.nodes.get('textarea#areaDescripcion').value, 'Descripción anterior');
   fixture.nodes.get('input#areaNombre').value = 'Editada';
   fixture.state.failRead = true;
   const result = (await fixture.nodes.get('form#areaForm').emit('submit'))[0];
@@ -293,7 +306,9 @@ test('los componentes se inicializan y funcionan sin importar la página', async
     modalTitle: fixture.nodes.get('#areaFormModalTitle'),
     idInput: fixture.nodes.get('input#areaId'),
     nombreInput: fixture.nodes.get('input#areaNombre'),
-    nombreFeedback: fixture.nodes.get('#areaForm .invalid-feedback'),
+    nombreFeedback: fixture.nodes.get('#areaNombreFeedback'),
+    descripcionInput: fixture.nodes.get('textarea#areaDescripcion'),
+    descripcionFeedback: fixture.nodes.get('#areaDescripcionFeedback'),
     saveButton: fixture.nodes.get('button#saveAreaButton'),
     searchInput: fixture.nodes.get('input#areaSearchInput'),
     resetFiltersButton: fixture.nodes.get('button#resetAreasFiltersButton'),
@@ -308,7 +323,7 @@ test('los componentes se inicializan y funcionan sin importar la página', async
   assert.ok([...fixture.nodes.values()].every(node => node.listeners.size === 0));
 
   const formContext = form.init(elements, fixture.dependencies, onSubmit, fixture.dependencies.handleError);
-  assert.equal(form.openEdit(formContext, { id: 7, nombre: 'Área independiente' }), true);
+  assert.equal(form.openEdit(formContext, { id: 7, nombre: 'Área independiente', descripcion: 'Descripción independiente' }), true);
   assert.equal(elements.nombreInput.value, 'Área independiente');
   assert.equal((await elements.form.emit('submit'))[0].success, true);
 
@@ -344,7 +359,7 @@ test('validación por campo y validación general permanecen en el formulario si
   const first = (await form.emit('submit'))[0];
   assert.equal(first.reason, 'validation');
   assert.equal(first.handled, true);
-  assert.equal(fixture.nodes.get('#areaForm .invalid-feedback').textContent, 'Revisa el nombre.');
+  assert.equal(fixture.nodes.get('#areaNombreFeedback').textContent, 'Revisa el nombre.');
   assert.equal(form.querySelector('[data-validation-summary]'), null);
   assert.equal(fixture.calls.errors.length, 0);
   assert.equal(fixture.calls.hidden, 0);
@@ -354,7 +369,7 @@ test('validación por campo y validación general permanecen en el formulario si
     participantes: ['Revisa los participantes.'],
   };
   await form.emit('submit');
-  assert.equal(fixture.nodes.get('#areaForm .invalid-feedback').textContent, 'Corrige este campo.');
+  assert.equal(fixture.nodes.get('#areaNombreFeedback').textContent, 'Corrige este campo.');
   assert.equal(form.querySelector('[data-validation-summary]').textContent, 'Revisa los participantes.');
   assert.equal(fixture.calls.errors.length, 0);
 
@@ -388,7 +403,7 @@ test('un error 500 no puede convertirse en validación ni mostrar el detalle del
     validationErrors: { nombre: ['Detalle interno que no debe aparecer'] },
   };
   await fixture.nodes.get('form#areaForm').emit('submit');
-  assert.equal(fixture.nodes.get('#areaForm .invalid-feedback').textContent, '');
+  assert.equal(fixture.nodes.get('#areaNombreFeedback').textContent, '');
   assert.equal(fixture.calls.errors.length, 1);
   assert.equal(fixture.calls.errors[0], 'Error interno del servidor');
 });
@@ -430,7 +445,9 @@ test('el componente comunica un fallo asíncrono a onError y restaura el envío'
     modalTitle: fixture.nodes.get('#areaFormModalTitle'),
     idInput: fixture.nodes.get('input#areaId'),
     nombreInput: fixture.nodes.get('input#areaNombre'),
-    nombreFeedback: fixture.nodes.get('#areaForm .invalid-feedback'),
+    nombreFeedback: fixture.nodes.get('#areaNombreFeedback'),
+    descripcionInput: fixture.nodes.get('textarea#areaDescripcion'),
+    descripcionFeedback: fixture.nodes.get('#areaDescripcionFeedback'),
     saveButton: fixture.nodes.get('button#saveAreaButton'),
   };
   const original = new Error('Fallo asíncrono');

@@ -19,7 +19,9 @@ export const initDom = (root) => {
     modalTitle: root.querySelector('#areaFormModalTitle'),
     idInput: root.querySelector('input#areaId'),
     nombreInput: root.querySelector('input#areaNombre'),
-    nombreFeedback: root.querySelector('#areaForm .invalid-feedback'),
+    nombreFeedback: root.querySelector('#areaNombreFeedback'),
+    descripcionInput: root.querySelector('textarea#areaDescripcion'),
+    descripcionFeedback: root.querySelector('#areaDescripcionFeedback'),
     saveButton: root.querySelector('button#saveAreaButton'),
   };
 };
@@ -30,6 +32,7 @@ export const initAreaRowDom = (template) => {
   return {
     row,
     nombreElement: row.querySelector('[data-field="nombre"]'),
+    descripcionElement: row.querySelector('[data-field="descripcion"]'),
     idElement: row.querySelector('[data-field="id"]'),
   };
 };
@@ -61,6 +64,7 @@ export const validateDom = (dom) => {
   return hasElements && Boolean(
     row?.matches('tr.area-row') &&
     row.querySelector('[data-field="nombre"]') &&
+    row.querySelector('[data-field="descripcion"]') &&
     row.querySelector('[data-field="id"]'),
   );
 };

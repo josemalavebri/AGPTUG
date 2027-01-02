@@ -23,7 +23,8 @@ public class AreasConocimientoRepository : IAreasConocimientoRepository
                 .Select(area => new AreaConocimientoResponseDto
                 {
                     Id = area.Id,
-                    Nombre = area.Nombre
+                    Nombre = area.Nombre,
+                    Descripcion = area.Descripcion
                 })
                 .ToListAsync());
     }
@@ -37,7 +38,8 @@ public class AreasConocimientoRepository : IAreasConocimientoRepository
                 .Select(area => new AreaConocimientoResponseDto
                 {
                     Id = area.Id,
-                    Nombre = area.Nombre
+                    Nombre = area.Nombre,
+                    Descripcion = area.Descripcion
                 })
                 .FirstOrDefaultAsync());
     }
@@ -48,6 +50,7 @@ public class AreasConocimientoRepository : IAreasConocimientoRepository
         var area = new AreaConocimiento
         {
             Nombre = request.Nombre.Trim(),
+            Descripcion = request.Descripcion.Trim(),
             Activo = true
         };
 
@@ -57,7 +60,8 @@ public class AreasConocimientoRepository : IAreasConocimientoRepository
         return new AreaConocimientoResponseDto
         {
             Id = area.Id,
-            Nombre = area.Nombre
+            Nombre = area.Nombre,
+            Descripcion = area.Descripcion
         };
     }
 
@@ -72,6 +76,7 @@ public class AreasConocimientoRepository : IAreasConocimientoRepository
             return false;
 
         area.Nombre = request.Nombre.Trim();
+        area.Descripcion = request.Descripcion.Trim();
         await _persistenceService.SaveChangesAsync();
 
         return true;

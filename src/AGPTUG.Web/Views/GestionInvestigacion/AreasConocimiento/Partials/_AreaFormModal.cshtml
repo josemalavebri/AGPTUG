@@ -11,7 +11,12 @@
           <input type="hidden" id="areaId" />
           <label for="areaNombre" class="form-label">Nombre</label>
           <input id="areaNombre" class="form-control" maxlength="150" required />
-          <div class="invalid-feedback"></div>
+          <div class="invalid-feedback" id="areaNombreFeedback"></div>
+          <div class="mt-3">
+            <label for="areaDescripcion" class="form-label">Descripción <span aria-hidden="true">*</span></label>
+            <textarea id="areaDescripcion" class="form-control" rows="3" maxlength="500" required aria-describedby="areaDescripcionFeedback"></textarea>
+            <div class="invalid-feedback" id="areaDescripcionFeedback"></div>
+          </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>

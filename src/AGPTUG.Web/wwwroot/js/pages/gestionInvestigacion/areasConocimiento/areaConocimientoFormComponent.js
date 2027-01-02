@@ -18,6 +18,8 @@ const validateDom = (dom) => {
     dom.idInput &&
     dom.nombreInput &&
     dom.nombreFeedback &&
+    dom.descripcionInput &&
+    dom.descripcionFeedback &&
     dom.saveButton,
   );
 };
@@ -45,14 +47,13 @@ const createContext = (dom, dependencies, onSubmit, onError) => {
 // HELPERS INTERNOS
 // ======================================================
 
-const getNameError = (context) => {
-  return areaConocimientoFormValidation.validate(getFormData(context).request).nombre ?? null;
-};
-
 const getFormData = (context) => {
   return {
     id: Number(context.dom.idInput.value) || null,
-    request: { nombre: context.dom.nombreInput.value.trim() },
+    request: {
+      nombre: context.dom.nombreInput.value.trim(),
+      descripcion: context.dom.descripcionInput.value.trim(),
+    },
   };
 };
 
@@ -66,16 +67,16 @@ const renderResetForm = (context) => {
   clearFormValidation(context.dom.form);
 };
 
-const validateName = (context) => {
-  const message = getNameError(context);
-  renderFieldError(context.dom.nombreInput, message, context.dom.nombreFeedback);
-  context.dom.nombreInput.classList.toggle("is-valid", !message && Boolean(context.dom.nombreInput.value.trim()));
-  return !message;
+const renderValidation = (context, field, message) => {
+  const input = context.dom[field + "Input"];
+  renderFieldError(input, message ?? null, context.dom[field + "Feedback"]);
+  input.classList.toggle("is-valid", !message && Boolean(input.value.trim()));
 };
 
 const renderServerErrors = (context, error) => {
   return context.dependencies.validationErrors(context.dom.form, error, {
     nombre: context.dom.nombreInput,
+    descripcion: context.dom.descripcionInput,
   });
 };
 
@@ -101,6 +102,7 @@ const openEdit = (context, area) => {
   renderResetForm(context);
   context.dom.idInput.value = String(area.id);
   context.dom.nombreInput.value = area.nombre;
+  context.dom.descripcionInput.value = area.descripcion ?? "";
   context.dom.modalTitle.textContent = "Editar área de conocimiento";
   context.modal.show();
   return true;
@@ -120,10 +122,14 @@ const handleSubmit = async (context, event) => {
   if (context.state.submitting) return { success: false, reason: "busy" };
 
   try {
-    if (!validateName(context)) return { success: false, reason: "invalid" };
+    const data = getFormData(context);
+    const fieldErrors = areaConocimientoFormValidation.validate(data.request);
+    renderValidation(context, "nombre", fieldErrors.nombre);
+    renderValidation(context, "descripcion", fieldErrors.descripcion);
+    if (Object.keys(fieldErrors).length) return { success: false, reason: "invalid" };
 
     renderLoading(context, true);
-    return await context.onSubmit(getFormData(context));
+    return await context.onSubmit(data);
   } catch (error) {
     return context.onError(errors.createClientError(error));
   } finally {
@@ -131,19 +137,18 @@ const handleSubmit = async (context, event) => {
   }
 };
 
-const handleNameInput = (context) => {
+const handleFieldInput = (context, field) => {
   try {
-    return validateName(context);
+    const fieldErrors = areaConocimientoFormValidation.validate(getFormData(context).request);
+    renderValidation(context, field, fieldErrors[field]);
   } catch (error) {
     return context.onError(errors.createClientError(error));
   }
 };
 
-const initNameEvent = (context) => {
-  context.dom.nombreInput.addEventListener(
-    "input",
-    handleNameInput.bind(null, context),
-  );
+const initFieldEvents = (context) => {
+  context.dom.nombreInput.addEventListener("input", handleFieldInput.bind(null, context, "nombre"));
+  context.dom.descripcionInput.addEventListener("input", handleFieldInput.bind(null, context, "descripcion"));
   return true;
 };
 
@@ -153,9 +158,9 @@ const initSubmitEvent = (context) => {
 };
 
 const initEvents = (context) => {
-  const nameReady = initNameEvent(context);
+  const fieldsReady = initFieldEvents(context);
   const submitReady = initSubmitEvent(context);
-  return nameReady && submitReady;
+  return fieldsReady && submitReady;
 };
 
 // ======================================================

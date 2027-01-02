@@ -54,7 +54,7 @@ const getFormData = (context) => {
     id: Number(context.dom.idInput.value) || null,
     request: {
       nombre: context.dom.nombreInput.value.trim(),
-      descripcion: context.dom.descripcionInput.value.trim() || null
+      descripcion: context.dom.descripcionInput.value.trim()
     }
   });
 };

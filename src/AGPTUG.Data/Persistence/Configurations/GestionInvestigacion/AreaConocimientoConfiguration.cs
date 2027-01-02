@@ -13,6 +13,10 @@ public class AreaConocimientoConfiguration
             .IsRequired()
             .HasMaxLength(150);
 
+        builder.Property(x => x.Descripcion)
+            .HasMaxLength(500)
+            .IsRequired();
+
         builder.HasIndex(x => x.Nombre)
             .IsUnique();
 
@@ -25,32 +29,38 @@ public class AreaConocimientoConfiguration
             new AreaConocimiento
             {
                 Id = 1,
-                Nombre = "Desarrollo de software"
+                Nombre = "Desarrollo de software",
+                Descripcion = "Diseño y construcción de aplicaciones y sistemas de software."
             },
             new AreaConocimiento
             {
                 Id = 2,
-                Nombre = "Inteligencia artificial"
+                Nombre = "Inteligencia artificial",
+                Descripcion = "Métodos y sistemas de aprendizaje automático, razonamiento y generación de contenido."
             },
             new AreaConocimiento
             {
                 Id = 3,
-                Nombre = "Bases de datos"
+                Nombre = "Bases de datos",
+                Descripcion = "Modelado, almacenamiento, consulta y administración de datos."
             },
             new AreaConocimiento
             {
                 Id = 4,
-                Nombre = "Redes y telecomunicaciones"
+                Nombre = "Redes y telecomunicaciones",
+                Descripcion = "Comunicación de datos, conectividad e infraestructura de redes."
             },
             new AreaConocimiento
             {
                 Id = 5,
-                Nombre = "Ingeniería de software"
+                Nombre = "Ingeniería de software",
+                Descripcion = "Procesos, arquitectura y calidad durante el ciclo de vida del software."
             },
             new AreaConocimiento
             {
                 Id = 6,
-                Nombre = "Seguridad informática"
+                Nombre = "Seguridad informática",
+                Descripcion = "Protección de sistemas, redes y datos frente a amenazas."
             }
         );
     }

@@ -8,6 +8,7 @@ public sealed class LineaInvestigacionUpdateRequestValidatorTests
     private static LineaInvestigacionUpdateRequestDto CrearSolicitudValida() => new()
     {
         Nombre = "Texto válido",
+        Descripcion = "Descripción válida",
     };
 
     [Fact]
@@ -15,6 +16,18 @@ public sealed class LineaInvestigacionUpdateRequestValidatorTests
     {
         var result = new LineaInvestigacionUpdateRequestValidator().Validate(CrearSolicitudValida());
         Assert.True(result.IsValid, string.Join("; ", result.Errors));
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("   ")]
+    public void Validate_DescripcionSinTexto_ErrorDeCampo(string? descripcion)
+    {
+        var request = CrearSolicitudValida();
+        request.Descripcion = descripcion!;
+        var result = new LineaInvestigacionUpdateRequestValidator().Validate(request);
+        Assert.Contains(result.Errors, error => error.PropertyName == nameof(request.Descripcion));
     }
 
     [Fact]
