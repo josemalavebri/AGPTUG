@@ -4,20 +4,18 @@
 }
 
 <div id="app" data-page="asignacionesPage">
-  <div class="card shadow-sm mb-0 rounded-bottom-0 border-bottom-0">
-    <div class="card-body px-3 py-3">
-      <div class="row g-2 align-items-end">
-        <div class="col-12 col-lg-10">
-          <label for="searchInput" class="form-label small fw-semibold mb-1">Buscar asignaciones</label>
-          <div class="input-group input-group-sm">
-            <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
-            <input type="text" id="searchInput" class="form-control form-control-sm"
-                   placeholder="Buscar propuesta, estudiante o revisor..." autocomplete="off" />
+  <div class="tabla-listado">
+    <div class="tabla-listado__filtros">
+      <div class="card-body px-3 py-3">
+        <div class="row g-2 align-items-end">
+          <div class="col-12 col-lg-10">
+            <label for="searchInput" class="form-label small fw-semibold mb-1">Buscar asignaciones</label>
+            <input type="search" id="searchInput" class="form-control form-control-sm" placeholder="Buscar propuesta, estudiante o revisor" autocomplete="off" />
           </div>
+          <partial name="~/Views/Shared/_SortFilter.cshtml" />
         </div>
-        <partial name="~/Views/Shared/_SortFilter.cshtml" />
       </div>
     </div>
+    @await Html.PartialAsync("~/Views/RevisionAcademica/Asignaciones/Partials/_AsignacionesTabla.cshtml")
   </div>
-  @await Html.PartialAsync("~/Views/RevisionAcademica/Asignaciones/Partials/_AsignacionesTabla.cshtml")
 </div>

@@ -25,6 +25,7 @@ public class LineasInvestigacionRepository
                 {
                     Id = l.Id,
                     Nombre = l.Nombre,
+                    Descripcion = l.Descripcion,
                     TotalSublineas = l.Sublineas.Count()
                 })
                 .ToListAsync());

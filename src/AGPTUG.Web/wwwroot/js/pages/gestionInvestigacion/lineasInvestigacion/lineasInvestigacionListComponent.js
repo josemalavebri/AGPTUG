@@ -59,6 +59,7 @@ const renderLineas = (context, lineas = [], sublineasCache = new Map()) => {
     lineaRow.dataset.lineaId = linea.id;
     sublineasRow.dataset.lineaId = linea.id;
     lineaRow.querySelector("[data-field=\"nombre\"]").textContent = linea.nombre;
+    lineaRow.querySelector("[data-field=\"descripcion\"]").textContent = linea.descripcion || "—";
     lineaRow.querySelector("[data-field=\"id\"]").textContent = String(linea.id);
     host.dataset.lineaId = linea.id;
     const cachedSublineas = sublineasCache.get(Number(linea.id));

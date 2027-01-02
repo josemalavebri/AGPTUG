@@ -160,29 +160,31 @@ const createRevisionBadge = (context, asignacion) => {
 const createActionButton = (context, propuesta, asignacion) => {
   const button = context.dependencies.root.createElement("button");
   button.type = "button";
-  button.className = "btn btn-sm";
+  button.className = "btn btn-sm btn-ghost btn-ghost--row";
   const estadoId = Number(asignacion?.estadoAsignacionId);
+  let label = "No disponible";
+  let icon = "bi-dash-lg";
   if (!asignacion || estadoId === 1) {
-    button.classList.add("btn-primary");
-    button.innerHTML = "<i class=\"bi bi-person-plus me-1\"></i> Asignar";
+    label = "Asignar revisor";
+    icon = "bi-person-plus";
     initButtonClickEvent(context, button, propuesta);
-    return button;
   }
-  if (estadoId === 3) {
-    button.classList.add("btn-outline-warning");
-    button.innerHTML = "<i class=\"bi bi-arrow-repeat me-1\"></i> Cambiar revisor";
+  else if (estadoId === 3) {
+    label = "Cambiar revisor";
+    icon = "bi-arrow-repeat";
     initAssignReviewerEvent(context, button, propuesta);
-    return button;
   }
-  if (estadoId === 2) {
-    button.classList.add("btn-outline-success");
+  else if (estadoId === 2) {
+    label = "Revisor asignado";
+    icon = "bi-check-circle";
     button.disabled = true;
-    button.innerHTML = '<i class="bi bi-check-circle me-1"></i> Asignado';
-    return button;
   }
-  button.classList.add("btn-outline-secondary");
-  button.disabled = true;
-  button.textContent = "No disponible";
+  else {
+    button.disabled = true;
+  }
+  button.title = label;
+  button.setAttribute("aria-label", label);
+  button.innerHTML = `<i class="bi ${icon}" aria-hidden="true"></i>`;
   return button;
 };
 

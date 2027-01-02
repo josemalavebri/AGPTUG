@@ -29,12 +29,14 @@ public class LineaInvestigacionConfiguracion
             {
                 Id = 1,
                 Nombre = "Desarrollo",
+                Descripcion = "Diseño, implementación y mejora de software, sistemas de datos, redes y soluciones de seguridad informática.",
                 Activo = true
             },
             new LineaInvestigacion
             {
                 Id = 2,
                 Nombre = "Investigación",
+                Descripcion = "Estudio y evaluación de métodos computacionales, con énfasis en inteligencia artificial y análisis de datos.",
                 Activo = true
             }
         );

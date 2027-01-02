@@ -17,31 +17,31 @@
 .badge-primary {
   background-color: var(--color-brand-light);
   color: var(--color-brand-active);
-  border: var(--bs-border-width) solid color-mix(in srgb, var(--color-brand) var(--tint-border-weight), transparent);
+  border: var(--bs-border-width) solid var(--color-brand-light);
 }
 
 .badge-secondary {
   background-color: var(--color-bg-subtle);
   color: var(--color-text-secondary);
-  border: var(--bs-border-width) solid var(--color-border);
+  border: var(--bs-border-width) solid var(--color-bg-subtle);
 }
 
 .badge-success {
   background-color: var(--color-success-bg);
   color: var(--color-success);
-  border: var(--bs-border-width) solid color-mix(in srgb, var(--color-success) var(--tint-border-weight), transparent);
+  border: var(--bs-border-width) solid var(--color-success-bg);
 }
 
 .badge-warning {
   background-color: var(--color-warning-bg);
   color: var(--color-warning);
-  border: var(--bs-border-width) solid color-mix(in srgb, var(--color-warning) var(--tint-border-weight), transparent);
+  border: var(--bs-border-width) solid var(--color-warning-bg);
 }
 
 .badge-danger {
   background-color: var(--color-danger-bg);
   color: var(--color-danger);
-  border: var(--bs-border-width) solid color-mix(in srgb, var(--color-danger) var(--tint-border-weight), transparent);
+  border: var(--bs-border-width) solid var(--color-danger-bg);
 }
 
 /* ==========================================

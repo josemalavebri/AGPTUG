@@ -4,11 +4,13 @@
 }
 
 <div id="app" data-page="propuestasHistoricasPage">
+  <div class="tabla-listado">
+    <partial name="~/Views/Herramientas/PropuestasHistoricas/Partials/_PropuestasHistoricasFilter.cshtml" />
 
-  <partial name="~/Views/Herramientas/PropuestasHistoricas/Partials/_PropuestasHistoricasFilter.cshtml" />
+    <partial name="~/Views/Herramientas/PropuestasHistoricas/Partials/_PropuestasHistoricasList.cshtml" />
 
-  <partial name="~/Views/Herramientas/PropuestasHistoricas/Partials/_PropuestasHistoricasList.cshtml" />
-
-  <partial name="~/Views/Herramientas/PropuestasHistoricas/Partials/_PropuestasHistoricasPagination.cshtml" />
-
+    <div class="tabla-listado__pie px-3 py-2">
+      <partial name="~/Views/Herramientas/PropuestasHistoricas/Partials/_PropuestasHistoricasPagination.cshtml" />
+    </div>
+  </div>
 </div>

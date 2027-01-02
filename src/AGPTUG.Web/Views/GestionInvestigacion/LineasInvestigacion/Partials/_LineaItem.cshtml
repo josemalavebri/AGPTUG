@@ -4,13 +4,18 @@
     <td>
       <span class="fw-semibold" data-field="nombre"></span>
     </td>
-    <td><span class="badge rounded-pill text-bg-primary" data-field="totalSublineas"></span></td>
-    <td class="text-end pe-4">
-      <div class="d-inline-flex align-items-center flex-wrap gap-1">
+    <td class="text-body-secondary text-break" data-field="descripcion"></td>
+    <td>
+      <div class="d-inline-flex align-items-center gap-1 text-nowrap">
         <button type="button" class="btn btn-sm btn-ghost btn-ghost--row"
                 data-action="toggle-sublineas" aria-expanded="false">
           <i class="bi bi-diagram-3 me-1"></i>Sublíneas
         </button>
+        <span class="badge rounded-pill text-bg-primary" data-field="totalSublineas"></span>
+      </div>
+    </td>
+    <td class="text-end pe-4">
+      <div class="d-inline-flex align-items-center flex-nowrap gap-1">
         <button type="button" class="btn btn-sm btn-ghost btn-ghost--row" data-action="edit"
                 aria-label="Editar línea">
           <i class="bi bi-pencil"></i>
@@ -23,7 +28,7 @@
     </td>
   </tr>
   <tr class="sublineas-row d-none">
-    <td colspan="4" class="p-0">
+    <td colspan="5" class="p-0">
       <div class="sublineas-host"></div>
     </td>
   </tr>

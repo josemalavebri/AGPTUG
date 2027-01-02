@@ -88,10 +88,9 @@ const renderPage = (context, resultadosPagina, inicio) => {
      href="${uri}"
      target="_blank"
      rel="noopener noreferrer"
-     class="btn btn-sm btn-outline-primary">
-
-     <i class="bi bi-file-earmark-pdf me-1"></i>
-     Ver documento
+     class="btn btn-sm btn-ghost btn-ghost--row"
+     title="Ver documento" aria-label="Ver documento PDF">
+     <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
     </a>
     `
       : `
@@ -122,14 +121,14 @@ const renderPage = (context, resultadosPagina, inicio) => {
  </div>
 
  <div class="table-responsive">
-  <table class="table table-sm table-hover table-striped align-middle mb-0">
+  <table class="table tabla-datos table-sm table-hover table-striped">
 
   <thead class="table-light">
    <tr>
-   <th scope="col">#</th>
-   <th>Nombre de la tesis</th>
-   <th>Documento</th>
-   <th scope="col">Similitud</th>
+   <th scope="col" class="tabla-datos__col-compacta">#</th>
+   <th scope="col" class="tabla-datos__col-amplia">Nombre de la tesis</th>
+   <th scope="col" class="tabla-datos__col-compacta">Documento</th>
+   <th scope="col" class="tabla-datos__col-compacta">Similitud</th>
    </tr>
   </thead>
 

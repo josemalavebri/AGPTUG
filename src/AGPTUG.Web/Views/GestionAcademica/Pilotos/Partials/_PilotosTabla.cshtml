@@ -1,24 +1,16 @@
-<div class="card shadow-sm rounded-top-0">
-  <div class="card-header py-2">
-    <div class="d-flex justify-content-between align-items-center">
-      <h6 class="mb-0 fw-semibold">
-        Listado de pilotos
-      </h6>
-
-    </div>
-  </div>
-
+<div class="card tabla-listado__resultados">
   <div class="card-body p-0">
     <div class="table-responsive">
-      <table class="table table-sm table-hover align-middle mb-0">
+      <table class="table tabla-datos table-sm table-hover">
+        <caption class="visually-hidden">Pilotos registrados</caption>
 
-        <thead class="table-light">
+        <thead>
           <tr>
-            <th class="ps-4">Piloto</th>
+            <th class="ps-3">Piloto</th>
             <th>Ciclo de origen</th>
             <th>Fecha de creación</th>
-            <th>Vigencia</th>
-            <th class="text-end pe-4">Acciones</th>
+            <th class="tabla-datos__col-compacta">Vigencia</th>
+            <th scope="col" class="tabla-datos__col-compacta text-end pe-3">Detalle</th>
           </tr>
         </thead>
 
@@ -26,7 +18,9 @@
 
       </table>
     </div>
- <partial name="~/Views/Shared/_Pagination.cshtml" model='@("Páginas de pilotos")' />
+ <div class="tabla-listado__pie px-3 py-2">
+   <partial name="~/Views/Shared/_Pagination.cshtml" model='@("Páginas de pilotos")' />
+ </div>
 
     <div id="emptyState" class="text-center py-5 d-none"></div>
   </div>

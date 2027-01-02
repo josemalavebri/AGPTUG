@@ -78,6 +78,7 @@ export const API_ROUTES = {
   // Ciclos académicos
   cicloAcademico: {
     getAll: "/CiclosAcademicos",
+    getVigente: "/CiclosAcademicos/vigente",
     getById: (id) => `/CiclosAcademicos/${id}`,
     getEstados: "/CiclosAcademicos/estados",
     create: "/CiclosAcademicos",

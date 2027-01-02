@@ -4,23 +4,24 @@
 }
 
 <div id="app" data-page="lineasInvestigacionPage">
+  <div class="tabla-listado">
+    <div class="tabla-listado__acciones d-flex flex-wrap align-items-center gap-2 px-3 py-3">
 
-  <div class="d-flex justify-content-start mb-3">
-
-    <div class="d-flex gap-2">
-      <button type="button" id="createLineaButton" class="btn btn-primary btn-sm">
-        <i class="bi bi-plus-lg me-1"></i>
-        Nueva línea
-      </button>
-      <button type="button" id="createSublineaButton" class="btn btn-outline-primary btn-sm">
-        <i class="bi bi-plus-lg me-1"></i>
-        Nueva sublínea
-      </button>
+      <div class="d-flex gap-2">
+        <button type="button" id="createLineaButton" class="btn btn-primary btn-sm">
+          <i class="bi bi-plus-lg me-1"></i>
+          Nueva línea
+        </button>
+        <button type="button" id="createSublineaButton" class="btn btn-outline-secondary btn-sm">
+          <i class="bi bi-plus-lg me-1"></i>
+          Nueva sublínea
+        </button>
+      </div>
     </div>
-  </div>
 
-  <partial name="~/Views/GestionInvestigacion/LineasInvestigacion/Partials/_LineasFilters.cshtml" />
-  <partial name="~/Views/GestionInvestigacion/LineasInvestigacion/Partials/_LineasList.cshtml" />
+    <partial name="~/Views/GestionInvestigacion/LineasInvestigacion/Partials/_LineasFilters.cshtml" />
+    <partial name="~/Views/GestionInvestigacion/LineasInvestigacion/Partials/_LineasList.cshtml" />
+  </div>
 </div>
 
 <partial name="~/Views/GestionInvestigacion/LineasInvestigacion/Partials/_LineaItem.cshtml" />

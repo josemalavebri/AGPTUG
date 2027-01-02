@@ -13,6 +13,11 @@ const getById = async (id) => {
   return response.data;
 };
 
+const getVigente = async () => {
+  const response = await apiClient.get(API_ROUTES.cicloAcademico.getVigente);
+  return response.data;
+};
+
 const getEstados = async () => {
   const response = await apiClient.get(API_ROUTES.cicloAcademico.getEstados);
 
@@ -34,6 +39,7 @@ const remove = async (id) => {
 export default {
   getAll,
   getById,
+  getVigente,
   getEstados,
   create,
   update,

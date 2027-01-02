@@ -3,11 +3,11 @@
   ViewData["Description"] = "Compara propuestas y revisa sus resultados de similitud.";
 }
 
-<div id="app" data-page="similitudPage">
+<div id="app" data-page="similitudPage" class="tabla-listado">
 
 
   <!-- BÚSQUEDA -->
-  <div class="card shadow-sm mb-0 rounded-bottom-0 border-bottom-0">
+  <div class="tabla-listado__filtros">
     <div class="card-body px-3 py-3">
 
       <div class="row g-2 align-items-end">
@@ -18,16 +18,7 @@
             Nombre de la propuesta
           </label>
 
-          <div class="input-group input-group-sm">
-
-            <span class="input-group-text">
-              <i class="bi bi-search"></i>
-            </span>
-
-            <input type="text" id="txtPropuestas" class="form-control form-control-sm"
-                   placeholder="Ingresa el título de la propuesta..." autocomplete="off" />
-
-          </div>
+          <input type="search" id="txtPropuestas" class="form-control form-control-sm" placeholder="Ingresa el título de la propuesta" autocomplete="off" />
 
         </div>
 
@@ -56,7 +47,7 @@
   </div>
 
   <!-- RESULTADOS -->
-  <div class="card shadow-sm rounded-top-0">
+  <div class="card tabla-listado__resultados">
 
     <div class="card-header d-flex justify-content-between align-items-center py-2">
 
@@ -88,8 +79,10 @@
         </div>
 
       </div>
-      <partial name="~/Views/Shared/_Pagination.cshtml" model='@("Páginas de resultados de similitud")' />
+    </div>
 
+    <div class="tabla-listado__pie px-3 py-2">
+      <partial name="~/Views/Shared/_Pagination.cshtml" model='@("Páginas de resultados de similitud")' />
     </div>
 
   </div>

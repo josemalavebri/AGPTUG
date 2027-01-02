@@ -261,9 +261,13 @@ const renderPropuesta = (context, item) => {
 };
 
 const renderInfoButton = (context, reviewer) => {
-  const button = createTextElement(context, "button", "", "btn btn-sm btn-outline-secondary d-inline-flex align-items-center justify-content-center text-nowrap");
+  const button = createTextElement(context, "button", "", "btn btn-sm btn-ghost btn-ghost--row");
   button.type = "button";
-  button.append(createTextElement(context, "i", "", "bi bi-person-vcard me-1"), context.dependencies.root.createTextNode("Ver detalles"));
+  button.title = "Ver detalle";
+  button.setAttribute("aria-label", "Ver detalle del revisor");
+  const icon = createTextElement(context, "i", "", "bi bi-eye");
+  icon.setAttribute("aria-hidden", "true");
+  button.append(icon);
   initButtonClickEvent(context, button, reviewer);
   const cell = context.dependencies.root.createElement("td");
   cell.className = "text-center align-middle";

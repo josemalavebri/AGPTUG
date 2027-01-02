@@ -1,25 +1,73 @@
 @{
   ViewData["Title"] = "Detalle de propuesta";
+  ViewData["Description"] = "Consulta el contenido académico y los antecedentes de la propuesta.";
 }
 
-<div id="app" class="container-fluid py-4" data-page="detallePropuestaPage" data-propuesta-id="@ViewBag.PropuestaId">
+<div id="app" class="container py-4" data-page="detallePropuestaPage" data-propuesta-id="@ViewBag.PropuestaId">
   <a asp-controller="Propuesta" asp-action="Index" class="btn btn-outline-secondary mb-4">
     <i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Volver
   </a>
 
-  <p id="detallePropuestaEstado" role="status">Cargando detalle…</p>
-  <div id="detallePropuestaContenido" class="d-grid gap-4"></div>
-
-  <template id="detallePropuestaFicha">
-    <section class="card">
-      <div class="card-body">
-        <h2 class="h5"></h2>
-        <dl class="mb-3"></dl>
-        <button type="button" class="btn btn-outline-secondary" disabled>
-          <i class="bi bi-download me-1" aria-hidden="true"></i> Descargar documento
-        </button>
-        <p class="small text-muted mb-0 mt-2">No hay un documento disponible para descargar.</p>
+  <p id="detallePropuestaEstado" class="text-body-secondary" role="status">Cargando detalle…</p>
+  <div id="detallePropuestaContenido" class="d-grid gap-5">
+    <article id="detallePropuestaPrincipal" class="card border-0 shadow-sm p-3 p-md-4" hidden>
+      <div class="mb-3" data-ficha-etiqueta hidden>
+        <span class="badge rounded-pill text-bg-light text-primary border"></span>
       </div>
-    </section>
+
+      <h2 class="h5 fw-bold border-bottom pb-2 mb-3" data-ficha-encabezado>Datos de la propuesta</h2>
+      <dl class="row row-cols-1 row-cols-sm-3 g-3 mb-0">
+        <div class="col">
+          <dt class="small text-body-secondary">Ciclo académico</dt>
+          <dd class="mb-0 fw-semibold" data-field="ciclo"></dd>
+        </div>
+        <div class="col">
+          <dt class="small text-body-secondary">Fecha de registro</dt>
+          <dd class="mb-0 fw-semibold" data-field="registro"></dd>
+        </div>
+        <div class="col">
+          <dt class="small text-body-secondary" data-vigencia-etiqueta>Vigencia</dt>
+          <dd class="mb-0 fw-semibold" data-field="vigencia"></dd>
+        </div>
+        <div class="w-100 border-top pt-2">
+          <dt class="small text-body-secondary">Participantes</dt>
+          <dd class="mb-0 fw-semibold text-break" data-field="participantes"></dd>
+        </div>
+      </dl>
+
+      <section class="mt-4" data-historial hidden>
+        <h3 class="h5 fw-bold mb-3" data-versiones-titulo>Versiones de la propuesta</h3>
+        <div class="accordion" data-versiones></div>
+      </section>
+
+      <div class="mt-4" data-ficha-navegacion hidden>
+        <a class="btn btn-outline-secondary" data-ficha-enlace></a>
+      </div>
+    </article>
+  </div>
+
+  <partial name="~/Views/GestionAcademica/Propuestas/Partials/_PilotoAntecedenteFicha.cshtml" />
+  <template id="detallePropuestaVersion">
+    <div class="accordion-item">
+      <h4 class="accordion-header">
+        <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse"></button>
+      </h4>
+      <div class="accordion-collapse collapse">
+        <dl class="accordion-body text-body-secondary mb-0 d-grid gap-3">
+          <div>
+            <dt class="small text-body-secondary">Objetivo general</dt>
+            <dd class="mb-0 text-break" data-field="general"></dd>
+          </div>
+          <div>
+            <dt class="small text-body-secondary">Objetivos específicos</dt>
+            <dd class="mb-0 text-break" data-field="especificos"></dd>
+          </div>
+          <div>
+            <dt class="small text-body-secondary">Alcance</dt>
+            <dd class="mb-0 text-break" data-field="alcance"></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
   </template>
 </div>

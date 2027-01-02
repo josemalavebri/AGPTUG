@@ -2,13 +2,13 @@
 
   <tr class="usuario-item">
 
-    <td class="ps-4 text-nowrap usuario-id"></td>
+    <td class="ps-3 text-nowrap usuario-id"></td>
     <td class="text-nowrap usuario-cedula"></td>
     <td>
       <span class="fw-semibold usuario-name"></span>
     </td>
     <td class="text-nowrap usuario-perfil-estado"></td>
-    <td class="text-nowrap usuario-correo-personal"></td>
+    <td class="tabla-datos__texto-ajustable usuario-correo-personal"></td>
 
     <td>
       <div class="usuario-roles d-flex flex-wrap gap-1"></div>
@@ -19,12 +19,12 @@
       <div class="d-inline-flex align-items-center gap-1">
 
         <button type="button" class="btn btn-sm btn-ghost btn-ghost--row" data-action="edit"
-                title="Editar usuario">
+                title="Editar usuario" aria-label="Editar usuario">
           <i class="bi bi-pencil"></i>
         </button>
 
         <button type="button" class="btn btn-sm btn-ghost btn-ghost--row btn-ghost--danger" data-action="delete"
-                title="Desactivar usuario">
+                title="Desactivar usuario" aria-label="Desactivar usuario">
           <i class="bi bi-trash"></i>
         </button>
 
@@ -49,7 +49,7 @@
 
     </td>
 
-    <td class="text-end text-nowrap pe-4">
+    <td class="text-end text-nowrap pe-3">
       <button type="button" class="btn btn-sm btn-ghost btn-ghost--row" data-action="detail"
               title="Ver detalle" aria-label="Ver detalle del usuario">
         <i class="bi bi-eye" aria-hidden="true"></i>

@@ -1,75 +1,88 @@
 import propuestaService from "../../../services/gestionAcademica/propuestaService.js";
+import cicloAcademicoService from "../../../services/gestionAcademica/cicloAcademicoService.js";
 import pilotoService from "../../../services/gestionAcademica/pilotoService.js";
-import lineasService from "../../../services/gestionInvestigacion/lineasInvestigacionService.js";
-import sublineasService from "../../../services/gestionInvestigacion/sublineasInvestigacionService.js";
 import errors from "../../../infrastructure/errors.js";
 
-const addField = (list, label, value) => {
-  const term = list.ownerDocument.createElement("dt");
-  const description = list.ownerDocument.createElement("dd");
-  term.textContent = label;
-  description.textContent = value || "Sin información";
-  description.className = "text-break";
-  description.style.whiteSpace = "pre-line";
-  list.append(term, description);
+const setField = (card, name, value) => {
+  const field = card.querySelector(`[data-field="${name}"]`);
+  field.textContent = value || "Sin información";
+  field.style.whiteSpace = "pre-line";
 };
-
-const proposalTitle = (propuesta) =>
-  propuesta.versionActual?.titulo
-  ?? propuesta.versiones?.find((version) => version.esActual)?.titulo
-  ?? propuesta.versiones?.[0]?.titulo
-  ?? "Propuesta sin título";
-
 const formatDate = (value) => value?.slice(0, 10).split("-").reverse().join("/");
 
-const renderCard = (template, heading, propuesta, piloto, catalogs) => {
-  const fragment = template.content.cloneNode(true);
-  fragment.querySelector("h2").textContent = heading;
-  const list = fragment.querySelector("dl");
-  const version = propuesta.versionActual;
-  const sublinea = catalogs.sublineas.find((item) => item.id === version?.sublineaInvestigacionId);
-  const linea = catalogs.lineas.find((item) => item.id === sublinea?.lineaInvestigacionId);
+const renderVersions = (card, versions, template) => {
+  if (!versions?.length) return;
 
-  addField(list, "Título", proposalTitle(propuesta));
-  addField(list, "Ciclo académico", propuesta.cicloAcademico);
-  if (propuesta.fechaRegistro) addField(list, "Fecha de registro", formatDate(propuesta.fechaRegistro));
-  addField(list, "Participantes", (propuesta.participantes ?? [])
+  const accordion = card.querySelector("[data-versiones]");
+  accordion.id = `${card.id}Versiones`;
+  versions.forEach((version, index) => {
+    const item = template.content.cloneNode(true);
+    const button = item.querySelector("button");
+    const panel = item.querySelector(".accordion-collapse");
+    const open = index === 0;
+    panel.id = `${accordion.id}-${index + 1}`;
+    panel.dataset.bsParent = `#${accordion.id}`;
+    panel.classList.toggle("show", open);
+    button.classList.toggle("collapsed", !open);
+    button.dataset.bsTarget = `#${panel.id}`;
+    button.setAttribute("aria-controls", panel.id);
+    button.setAttribute("aria-expanded", String(open));
+    button.textContent = `Versión ${version.numeroVersion} · ${version.titulo}`;
+    setField(item, "general", version.objetivoGeneral);
+    setField(item, "especificos", version.objetivosEspecificos);
+    setField(item, "alcance", version.alcance);
+    accordion.append(item);
+  });
+  card.querySelector("[data-historial]").hidden = false;
+};
+
+const initFichaNavigation = (principal, antecedente) => {
+  const browser = principal.ownerDocument.defaultView;
+  const principalLink = principal.querySelector("[data-ficha-enlace]");
+  const antecedenteLink = antecedente.querySelector("[data-ficha-enlace]");
+  principalLink.href = `#${antecedente.id}`;
+  principalLink.textContent = "Ver piloto antecedente →";
+  antecedenteLink.href = `#${principal.id}`;
+  antecedenteLink.textContent = "Propuesta derivada →";
+  principal.querySelector("[data-ficha-navegacion]").hidden = false;
+  antecedente.querySelector("[data-ficha-navegacion]").hidden = false;
+
+  const showFicha = (moveFocus = false) => {
+    const showAntecedente = browser.location.hash === `#${antecedente.id}`;
+    principal.hidden = showAntecedente;
+    antecedente.hidden = !showAntecedente;
+    if (moveFocus) {
+      const heading = (showAntecedente ? antecedente : principal).querySelector("[data-ficha-encabezado]");
+      heading.tabIndex = -1;
+      heading.focus();
+    }
+  };
+  browser.addEventListener("hashchange", () => showFicha(true));
+  showFicha();
+};
+
+const populateCard = (card, propuesta, piloto, cicloVigente, versionTemplate) => {
+  const label = card.querySelector("[data-ficha-etiqueta]");
+  const relation = propuesta.esPiloto ? "Piloto"
+    : propuesta.propuestaPilotoAntecedenteId ? "Con piloto antecedente" : "";
+  label.querySelector("span").textContent = relation;
+  label.hidden = !relation;
+
+  setField(card, "ciclo", propuesta.cicloAcademico);
+  setField(card, "registro", formatDate(propuesta.fechaRegistro));
+  const vigenciaPropuesta = cicloVigente?.id === propuesta.cicloAcademicoId ? "Vigente" : "No vigente";
+  setField(card, "vigencia", piloto ? piloto.estadoVigencia : vigenciaPropuesta);
+  if (piloto) {
+    card.querySelector("[data-vigencia-etiqueta]").textContent = "Vigencia del piloto";
+  }
+  setField(card, "participantes", (propuesta.participantes ?? [])
     .map(({ nombres, apellidos }) => [nombres, apellidos].filter(Boolean).join(" "))
     .join("\n"));
-  if (version) {
-    addField(list, "Línea de investigación", linea?.nombre);
-    addField(list, "Sublínea de investigación", version.sublineaInvestigacion || sublinea?.nombre);
-    addField(list, "Objetivo general", version.objetivoGeneral);
-    addField(list, "Objetivos específicos", version.objetivosEspecificos);
-    addField(list, "Alcance", version.alcance);
-    if (version.tieneDocenteAuspiciante) addField(list, "Docente auspiciante", version.docenteAuspicia);
-    if (version.esProyectoFci) addField(list, "Proyecto FCI", version.nombreFci);
-    addField(list, "Versión actual", version.numeroVersion?.toString());
-  }
-  if (propuesta.versiones?.length > 1) {
-    addField(list, "Historial de versiones", propuesta.versiones
-      .map((item) => `Versión ${item.numeroVersion}: ${item.titulo}`).join("\n"));
-  }
-  if (piloto) {
-    addField(list, "Ciclo de inicio del piloto", piloto.cicloInicio);
-    if (piloto.fechaCreacion) addField(list, "Fecha de creación del piloto", formatDate(piloto.fechaCreacion));
-    addField(list, "Vigencia", piloto.estadoVigencia);
-    addField(list, "Ciclos de vigencia", (piloto.ciclosVigencia ?? [])
-      .map((ciclo) => `${ciclo.nombre} (${formatDate(ciclo.fechaInicio)} a ${formatDate(ciclo.fechaFin)})`).join("\n"));
-    if (piloto.propuestasDerivadas?.length) {
-      addField(list, "Propuestas derivadas", piloto.propuestasDerivadas
-        .map((item) => `${proposalTitle(item)} · ${item.cicloAcademico}`).join("\n"));
-    }
-    const versiones = piloto.propuestaOriginal?.versiones ?? [];
-    for (const item of versiones) {
-      if (!item.revisiones?.length) continue;
-      addField(list, `Revisiones de la versión ${item.numeroVersion}`, item.revisiones.map((revision) =>
-        [`${revision.estadoRevision} · ${revision.revisor}`,
-          ...(revision.observaciones ?? []).map((observacion) => observacion.contenido)].join("\n")
-      ).join("\n\n"));
-    }
-  }
-  return fragment;
+
+  card.querySelector("[data-versiones-titulo]").textContent = propuesta.esPiloto
+    ? "Versiones del piloto" : "Versiones de la propuesta";
+  renderVersions(card, propuesta.versiones, versionTemplate);
+  card.hidden = false;
 };
 
 const init = async ({ root = document, handleError } = {}) => {
@@ -77,7 +90,11 @@ const init = async ({ root = document, handleError } = {}) => {
   const status = app?.querySelector("#detallePropuestaEstado");
   const content = app?.querySelector("#detallePropuestaContenido");
   const template = app?.querySelector("#detallePropuestaFicha");
-  if (!status || !content || !template?.content) return { success: false, reason: "dom" };
+  const versionTemplate = app?.querySelector("#detallePropuestaVersion");
+  const principal = app?.querySelector("#detallePropuestaPrincipal");
+  if (!status || !content || !principal || !template?.content || !versionTemplate?.content) {
+    return { success: false, reason: "dom" };
+  }
 
   const id = Number(app.dataset.propuestaId);
   if (!Number.isInteger(id) || id <= 0) {
@@ -88,21 +105,24 @@ const init = async ({ root = document, handleError } = {}) => {
   try {
     const propuesta = await propuestaService.getById(id);
     const ownPilot = propuesta.esPiloto ? pilotoService.getDetail(id) : null;
-    const [lineas, sublineas, piloto] = await Promise.all([
-      lineasService.getAll(), sublineasService.getAll(), ownPilot,
+    const [piloto, cicloVigente] = await Promise.all([
+      ownPilot,
+      cicloAcademicoService.getVigente(),
     ]);
-    const catalogs = { lineas, sublineas };
-    content.append(renderCard(template, propuesta.esPiloto ? "Propuesta piloto" : "Propuesta",
-      propuesta, piloto, catalogs));
+    const antecedenteId = propuesta.propuestaPilotoAntecedenteId;
+    const antecedenteCard = antecedenteId ? template.content.cloneNode(true).querySelector("article") : null;
+    if (antecedenteCard) antecedenteCard.append(...principal.cloneNode(true).children);
+    populateCard(principal, propuesta, piloto, cicloVigente, versionTemplate);
     status.hidden = true;
 
-    const antecedenteId = propuesta.propuestaPilotoAntecedenteId;
-    if (antecedenteId) {
+    if (antecedenteCard) {
       try {
         const [antecedente, detallePiloto] = await Promise.all([
           propuestaService.getById(antecedenteId), pilotoService.getDetail(antecedenteId),
         ]);
-        content.append(renderCard(template, "Piloto antecedente", antecedente, detallePiloto, catalogs));
+        populateCard(antecedenteCard, antecedente, detallePiloto, cicloVigente, versionTemplate);
+        content.append(antecedenteCard);
+        initFichaNavigation(principal, antecedenteCard);
       } catch {
         status.hidden = false;
         status.textContent = "No se pudo cargar el piloto antecedente.";

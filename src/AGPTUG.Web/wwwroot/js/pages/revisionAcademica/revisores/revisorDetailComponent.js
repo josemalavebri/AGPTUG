@@ -170,13 +170,13 @@ const render = (context, revisor) => {
 <h4 class="h6 fw-bold mb-3">Asignaciones vigentes</h4>
 
 <div class="table-responsive border rounded">
- <table class="table table-sm table-hover align-middle mb-0">
+ <table class="table tabla-datos table-sm table-hover">
  <thead class="table-light">
  <tr>
- <th>Propuesta</th>
- <th>Versión</th>
- <th>Estado</th>
- <th>Asignación</th>
+ <th scope="col" class="tabla-datos__col-amplia">Propuesta</th>
+ <th scope="col" class="tabla-datos__col-compacta">Versión</th>
+ <th scope="col">Estado</th>
+ <th scope="col">Asignación</th>
  </tr>
  </thead>
  <tbody>

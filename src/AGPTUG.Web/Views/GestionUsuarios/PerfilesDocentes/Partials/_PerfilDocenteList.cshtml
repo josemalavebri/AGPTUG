@@ -1,20 +1,21 @@
-<div class="card shadow-sm rounded-top-0">
+<div class="card tabla-listado__resultados">
 
   <div class="card-body p-0">
 
     <div class="table-responsive">
 
-      <table class="table table-sm table-hover align-middle mb-0">
+      <table class="table tabla-datos table-sm table-hover">
+        <caption class="visually-hidden">Perfiles docentes registrados</caption>
 
-        <thead class="table-light">
+        <thead>
 
           <tr>
-            <th scope="col" class="ps-4">Docente</th>
-            <th scope="col">Cédula</th>
+            <th scope="col" class="tabla-datos__col-amplia ps-3">Docente</th>
+            <th scope="col" class="tabla-datos__col-compacta">Cédula</th>
             <th scope="col">Título de tercer nivel</th>
             <th scope="col">Título de cuarto nivel</th>
             <th scope="col">Tipo de trabajo</th>
-            <th scope="col" class="text-end pe-4">Acciones</th>
+            <th scope="col" class="tabla-datos__col-compacta text-end pe-3">Acciones</th>
           </tr>
 
         </thead>
@@ -25,7 +26,9 @@
       </table>
 
     </div>
- <partial name="~/Views/Shared/_Pagination.cshtml" model='@("Páginas de perfiles docentes")' />
+ <div class="tabla-listado__pie px-3 py-2">
+   <partial name="~/Views/Shared/_Pagination.cshtml" model='@("Páginas de perfiles docentes")' />
+ </div>
 
     <!-- ESTADO VACÍO -->
     <div id="emptyState" class="text-center py-5 d-none">

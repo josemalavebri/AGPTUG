@@ -76,9 +76,9 @@ const render = (context, revisores) => {
  type="button"
  class="btn btn-sm btn-ghost btn-ghost--row"
  data-action="view-detail"
+ title="Ver detalle" aria-label="Ver detalle del revisor"
  data-revisor-id="${revisor.id}">
- <i class="bi bi-eye me-1"></i>
- Detalle
+ <i class="bi bi-eye" aria-hidden="true"></i>
  </button>
 </td>
 </tr>

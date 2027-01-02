@@ -19,7 +19,7 @@ Aplica estas instrucciones desde la raíz de la solución .NET 10. Antes de edit
 
 | Trabajo | Guía |
 | --- | --- |
-| MVC de vistas, Razor, navegación, estilos, JavaScript y consumo de la API | [Frontend](docs/guias/frontend.md) |
+| MVC de vistas, Razor, navegación, estilos, JavaScript y consumo de la API | [Frontend](docs/guias/frontend.md). Antes de crear o modificar HTML o Razor, revisa la [guía visual](docs/visual/guia-visual.html) y aplica sus patrones de jerarquía, superficies, contraste y componentes. |
 | API, servicios, validaciones de negocio y persistencia | [Backend](docs/guias/backend.md) |
 | Módulo completo o cambios compartidos entre la API y la interfaz | [Frontend](docs/guias/frontend.md) y [Backend](docs/guias/backend.md) |
 | Rutas, DTO, respuestas o permisos | [Contratos y seguridad](docs/guias/contratos-y-seguridad.md) y las guías de las capas afectadas |

@@ -16,38 +16,31 @@
 
     <!-- CICLO ACADÉMICO -->
     <td>
-      <span class="propuesta-ciclo"></span>
+      <span class="badge badge-secondary propuesta-ciclo"></span>
     </td>
 
     <!-- PILOTO ANTECEDENTE -->
     <td>
-      <span class="propuesta-piloto-antecedente"></span>
+      <span class="badge propuesta-piloto-antecedente"></span>
     </td>
 
     <!-- VIGENCIA -->
     <td>
-      <span class="propuesta-vigencia badge"></span>
+      <span class="badge propuesta-vigencia"></span>
     </td>
 
-  
     <!-- ACCIONES -->
-    <td class="text-end pe-4">
+    <td class="text-end">
 
-      <div class="d-inline-flex align-items-center flex-wrap gap-1">
+      <div class="d-inline-flex align-items-center flex-nowrap gap-1">
 
-        <a class="btn btn-sm btn-ghost btn-ghost--row propuesta-detalle"
-           asp-controller="Propuesta" asp-action="DetallePropuesta" asp-route-id=""
-           title="Ver detalle" aria-label="Ver detalle de la propuesta">
-          <i class="bi bi-eye" aria-hidden="true"></i>
-        </a>
-
-        <button type="button" class="btn btn-sm btn-ghost btn-ghost--row" data-action="edit" title="Editar propuesta">
+        <button type="button" class="btn btn-sm btn-ghost btn-ghost--row" data-action="edit" title="Editar propuesta" aria-label="Editar propuesta">
 
           <i class="bi bi-pencil"></i>
 
         </button>
 
-        <button type="button" class="btn btn-sm btn-ghost btn-ghost--row btn-ghost--danger" data-action="delete" title="Eliminar propuesta">
+        <button type="button" class="btn btn-sm btn-ghost btn-ghost--row btn-ghost--danger" data-action="delete" title="Eliminar propuesta" aria-label="Eliminar propuesta">
 
           <i class="bi bi-trash"></i>
 
@@ -57,6 +50,14 @@
 
     </td>
 
+
+    <td class="text-center pe-4">
+      <a class="btn btn-sm btn-ghost btn-ghost--row propuesta-detalle"
+         asp-controller="Propuesta" asp-action="DetallePropuesta" asp-route-id=""
+         title="Ver detalle" aria-label="Ver detalle de la propuesta">
+        <i class="bi bi-eye" aria-hidden="true"></i>
+      </a>
+    </td>
 
   </tr>
 

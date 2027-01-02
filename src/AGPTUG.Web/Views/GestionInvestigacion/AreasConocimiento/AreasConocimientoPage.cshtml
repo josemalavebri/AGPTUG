@@ -4,14 +4,16 @@
 }
 
 <div id="app" data-page="areasConocimientoPage">
-  <div class="d-flex justify-content-start mb-3">
-    <button type="button" id="createAreaButton" class="btn btn-primary btn-sm">
-      <i class="bi bi-plus-lg me-1"></i>Nueva área
-    </button>
-  </div>
+  <div class="tabla-listado">
+    <div class="tabla-listado__acciones d-flex flex-wrap align-items-center gap-2 px-3 py-3">
+      <button type="button" id="createAreaButton" class="btn btn-primary btn-sm">
+        <i class="bi bi-plus-lg me-1"></i>Nueva área
+      </button>
+    </div>
 
-  <partial name="~/Views/GestionInvestigacion/AreasConocimiento/Partials/_AreasFilters.cshtml" />
-  <partial name="~/Views/GestionInvestigacion/AreasConocimiento/Partials/_AreasList.cshtml" />
+    <partial name="~/Views/GestionInvestigacion/AreasConocimiento/Partials/_AreasFilters.cshtml" />
+    <partial name="~/Views/GestionInvestigacion/AreasConocimiento/Partials/_AreasList.cshtml" />
+  </div>
 </div>
 
 <partial name="~/Views/GestionInvestigacion/AreasConocimiento/Partials/_AreaItem.cshtml" />

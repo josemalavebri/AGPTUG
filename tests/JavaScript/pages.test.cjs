@@ -1004,8 +1004,8 @@ test('usuariosPage: edita y desactiva solo perfiles existentes y ofrece el alta 
   assert.equal(headers[4].textContent, 'Correo personal');
   assert.equal(headers.some(header => header.textContent === 'Correo institucional'), false);
   assert.equal(headers[6].textContent, 'Acciones usuario');
-  assert.equal(headers[7].textContent, 'Acciones perfil docente');
-  assert.equal(headers[8].textContent, 'Acciones');
+  assert.equal(headers[7].textContent, 'Acciones perfil');
+  assert.equal(headers[8].textContent, 'Detalle');
   assert.ok(fixture.document.querySelector('a[asp-controller="PerfilDocente"][asp-action="Crear"]'));
   const container = fixture.document.getElementById('usuarioContainer');
   const rows = container.querySelectorAll('.usuario-item');
@@ -1016,7 +1016,9 @@ test('usuariosPage: edita y desactiva solo perfiles existentes y ofrece el alta 
   assert.equal(rows[0].querySelector('.usuario-correo-institucional'), null);
   assert.ok(rows[0].querySelectorAll('td')[6].querySelector('[data-action="edit"]'));
   assert.ok(rows[0].querySelectorAll('td')[7].querySelector('[data-action="perfil-edit"]'));
-  assert.equal(rows[0].querySelectorAll('td')[8].querySelector('[data-action="detail"]').textContent.trim(), 'Detalle');
+  const detailButton = rows[0].querySelectorAll('td')[8].querySelector('[data-action="detail"]');
+  assert.ok(detailButton.querySelector('.bi-eye'));
+  assert.equal(detailButton.getAttribute('aria-label'), 'Ver detalle del usuario');
   assert.equal(rows[0].querySelector('[data-action="perfil-edit"]').disabled, true);
   assert.equal(rows[0].querySelector('[data-action="perfil-delete"]').disabled, true);
   assert.equal(rows[0].querySelector('.usuario-perfil-sin-accion'), null);

@@ -56,8 +56,9 @@ const renderPropuestas = (context, propuestas) => {
 <td>
  ${propuesta.url ? `<a href="${escapeHtml(propuesta.url)}"
  target="_blank"
- rel="noopener noreferrer">
- Consultar
+ rel="noopener noreferrer"
+ class="btn btn-sm btn-ghost btn-ghost--row" title="Abrir enlace" aria-label="Abrir enlace de la propuesta">
+ <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
  </a>` : "-"}
 </td>
 </tr>

@@ -69,12 +69,11 @@ const renderPilotoAntecedente = (
 ) => {
   const element = container.querySelector(".propuesta-piloto-antecedente");
   if (!element) return;
-  element.className = "badge";
   if (tieneAntecedentePiloto) {
-    element.classList.add("text-bg-info");
+    element.classList.add("badge-primary");
     element.textContent = "Con piloto";
   } else {
-    element.classList.add("text-bg-light", "border");
+    element.classList.add("badge-secondary");
     element.textContent = "Sin piloto";
   }
 };
@@ -82,12 +81,11 @@ const renderPilotoAntecedente = (
 const renderVigencia = (context, container, vigente) => {
   const element = container.querySelector(".propuesta-vigencia");
   if (!element) return;
-  element.className = "badge";
   if (vigente) {
-    element.classList.add("text-bg-success");
+    element.classList.add("badge-success");
     element.textContent = "Vigente";
   } else {
-    element.classList.add("text-bg-secondary");
+    element.classList.add("badge-secondary");
     element.textContent = "No vigente";
   }
 };
